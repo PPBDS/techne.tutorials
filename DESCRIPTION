@@ -8,12 +8,12 @@ Authors@R:
            role = c("aut", "cre", "cph"),
            email = "dave.kane@gmail.com",
            comment = c(ORCID = "0000-0002-6660-3934")))
-Description: Collection of tutorials for the Techne course on data
-    science and AI. Students work in 'VS Code' inside GitHub Codespaces
-    and learn how to apply generative AI when coding with R.
-    Covers scripts, 'Quarto' documents, 'Git', 'GitHub', and
-    'Quarto' websites. Tutorials are built with the 'learnr2' package
-    and run in the browser via 'Quarto' and 'WebR'.
+Description: Collection of tutorials for the Techne course at New
+    College of Florida. Students work in 'VS Code' inside GitHub
+    Codespaces and learn how to apply generative AI when coding with R.
+    Covers scripts, 'Quarto' documents, 'Git', 'GitHub', and 'Quarto'
+    websites. Tutorials are built with the 'learnr2' package and run in
+    the browser via 'Quarto' and 'WebR'.
 Depends: R (>= 4.1.0)
 SystemRequirements: Quarto command line tool
     (https://github.com/quarto-dev/quarto-cli).
