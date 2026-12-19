@@ -34,7 +34,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="technetutorials-0009000">techne.tutorials 0.0.0.9000<a class="anchor" aria-label="anchor" href="#technetutorials-0009000"></a></h2>
-<ul><li><p>The Devcontainer Dockerfile tutorial follows the image’s v1.3.9 Dockerfile: the embedded copy is refreshed (Rocker <code>r-ver</code> base, one dated snapshot, course packages last, install debris deleted in each <code>RUN</code>), and the exercises that quoted lines which changed are rewritten. The CatBoost and <code>brms</code> exercises are replaced by ones on the removed-packages note and the image-size guard; the <code>agy</code> exercise now reads its version, build and checksum pins; the workflow excerpt shows the candidate tag and the promote step. Image pins read 1.3.9.</p></li>
+<ul><li><p>The Devcontainer Dockerfile tutorial follows the simplified Dockerfile: one list of R packages installed in one step, helper scripts and smoke tests in the repo’s <code>image/</code> directory, and <code>techne.tutorials</code> as the course package. Exercises that quoted lines which changed are rewritten.</p></li>
+<li><p>The Devcontainer Dockerfile tutorial follows the image’s v1.3.9 Dockerfile: the embedded copy is refreshed (Rocker <code>r-ver</code> base, one dated snapshot, course packages last, install debris deleted in each <code>RUN</code>), and the exercises that quoted lines which changed are rewritten. The CatBoost and <code>brms</code> exercises are replaced by ones on the removed-packages note and the image-size guard; the <code>agy</code> exercise now reads its version, build and checksum pins; the workflow excerpt shows the candidate tag and the promote step. Image pins read 1.3.9.</p></li>
 <li><p>Initial version, copied from <code>vscode.tutorials</code> 0.2.4. See that package’s <code>NEWS.md</code> for the earlier history of these tutorials.</p></li>
 </ul></div>
   </main></div>

@@ -2,6 +2,12 @@
 
 ## techne.tutorials 0.0.0.9000
 
+- The Devcontainer Dockerfile tutorial follows the simplified
+  Dockerfile: one list of R packages installed in one step, helper
+  scripts and smoke tests in the repo’s `image/` directory, and
+  `techne.tutorials` as the course package. Exercises that quoted lines
+  which changed are rewritten.
+
 - The Devcontainer Dockerfile tutorial follows the image’s v1.3.9
   Dockerfile: the embedded copy is refreshed (Rocker `r-ver` base, one
   dated snapshot, course packages last, install debris deleted in each
