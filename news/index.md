@@ -2,5 +2,14 @@
 
 ## techne.tutorials 0.0.0.9000
 
+- The Devcontainer Dockerfile tutorial follows the image’s v1.3.9
+  Dockerfile: the embedded copy is refreshed (Rocker `r-ver` base, one
+  dated snapshot, course packages last, install debris deleted in each
+  `RUN`), and the exercises that quoted lines which changed are
+  rewritten. The CatBoost and `brms` exercises are replaced by ones on
+  the removed-packages note and the image-size guard; the `agy` exercise
+  now reads its version, build and checksum pins; the workflow excerpt
+  shows the candidate tag and the promote step. Image pins read 1.3.9.
+
 - Initial version, copied from `vscode.tutorials` 0.2.4. See that
   package’s `NEWS.md` for the earlier history of these tutorials.
