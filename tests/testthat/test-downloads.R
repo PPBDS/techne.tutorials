@@ -5,7 +5,7 @@
 # still throttled, skip: a rate limit is not evidence the URL is broken.
 #
 # local_path: for URLs that point at THIS repo's main branch, a tutorial-
-# directory rename breaks the URL until the rename is pushed (see CLAUDE.md,
+# directory rename breaks the URL until the rename is pushed (see AGENTS.md,
 # "Renumbering tutorials"). A 404 while the file exists locally means exactly
 # that pending-push state, so skip rather than fail; once pushed, the URL
 # resolves and full validation resumes. A URL with no local counterpart

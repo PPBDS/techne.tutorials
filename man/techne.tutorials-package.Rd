@@ -23,6 +23,7 @@ The package includes tutorials focused on VS Code and modern R development:
 \item \strong{Workflow} (workflow): First tutorial after Orientation --- VS Code, the Terminal, repos, R scripts, plots, and Git
 \item \strong{Code} (code): Introduction to VS Code and writing R code in simple scripts
 \item \strong{Quarto} (quarto): Advanced R coding tricks in VS Code and Quarto document creation
+\item \strong{Antigravity} (antigravity): Sign in to the Antigravity CLI (agy) and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub
 \item \strong{Terminal 1} (terminal-1): First of three bash Terminal tutorials: core commands, paths, and output redirection
 \item \strong{Terminal 2} (terminal-2): Command options, environment variables, looking inside files, and running R and Python programs
 \item \strong{Terminal 3} (terminal-3): Wildcards, regular expressions, grep, and pipes
@@ -46,7 +47,7 @@ To run a tutorial, use:
 \code{learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")}
 
 Available tutorial names include: orientation, workflow, code, quarto,
-terminal-1, terminal-2, terminal-3, github-1,
+antigravity, terminal-1, terminal-2, terminal-3, github-1,
 github-2, dotfiles, websites-1, websites-2, devcontainers,
 our-codespace-starter, docker, your-starter,
 openrouter, and models.
@@ -63,6 +64,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: David Kane \email{dave.kane@gmail.com} (\href{https://orcid.org/0000-0002-6660-3934}{ORCID}) [copyright holder]
+
+Authors:
+\itemize{
+  \item David Kane \email{dave.kane@gmail.com} (\href{https://orcid.org/0000-0002-6660-3934}{ORCID}) [copyright holder]
+}
 
 }
 \keyword{internal}

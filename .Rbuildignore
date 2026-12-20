@@ -14,6 +14,7 @@
 ^inst/tutorials/.*_files(/.*)?$
 ^inst/tutorials/.*/_extensions(/.*)?$
 ^inst/tutorials/.*/\.quarto(/.*)?$
+^AGENTS\.md$
 ^CLAUDE.md$
 ^.claude$
 
