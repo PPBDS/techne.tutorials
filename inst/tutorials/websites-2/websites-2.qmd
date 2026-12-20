@@ -220,24 +220,20 @@ Because `quarto preview` is running, saving `index.qmd` re-renders `index.html` 
 
 Create another code chunk. Create a cool-looking plot using the `billboard` tibble from the **tidyr** package and `ggplot()`. Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on.
 
-You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand, the way we did in the earlier tutorials. Or you can let an AI command-line assistant like `agy` read and edit `index.qmd` for you directly, the way you learned in the Antigravity tutorial. Use whichever you prefer.
+You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand, the way we did in the earlier tutorials. Or you can let an AI command-line assistant like `agy` read and edit `index.qmd` for you directly. Use whichever you prefer.
 
 `Cmd/Ctrl + Shift + K` to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things.
 
-In the R Terminal, run:
-
-```r
-show_file("index.qmd")
-```
-
-CP/CR.
+Paste a screenshot of the home page, showing the plot.
 
 ```{r}
 #| label: the-website-7
 #| echo: false
 learnr2::question(
-  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like agy read and edit index.qmd for you directly. Use whichever you prefer. Press Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. In the R Terminal, run show_file(\"index.qmd\"). CP/CR.",
+  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like agy read and edit index.qmd for you directly. Use whichever you prefer. Press Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. Paste a screenshot of the home page, showing the plot.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -521,30 +517,23 @@ It should look like:
 
 `Cmd/Ctrl + Shift + K`. (Recall that rendering automatically saves the file first.)
 
-In the R Terminal, run:
-
-```r
-show_file("about.qmd", pattern = "Bootcamp")
-```
-
-CP/CR.
-
+Paste a screenshot of the rendered About page.
 
 ```{r}
 #| label: the-website-12
 #| echo: false
 learnr2::question(
-  "At the bottom of about.qmd, create text which is also a hyperlink to a website. Enclose the text \"Kane's Free Data Science Bootcamp\" in brackets []. Then, without a space intervening, add parentheses () which enclose a link to the relevant website: https://bootcamp.davidkane.info. It should look like: [Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info). Press Cmd/Ctrl + Shift + K. (Recall that rendering automatically saves the file first.) In the R Terminal, run show_file(\"about.qmd\", pattern = \"Bootcamp\"). CP/CR.",
+  "At the bottom of about.qmd, create text which is also a hyperlink to a website. Enclose the text \"Kane's Free Data Science Bootcamp\" in brackets []. Then, without a space intervening, add parentheses () which enclose a link to the relevant website: https://bootcamp.davidkane.info. It should look like: [Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info). Press Cmd/Ctrl + Shift + K. (Recall that rendering automatically saves the file first.) Paste a screenshot of the rendered About page.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-[Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info)
-```
+Your screenshot should show "Kane's Free Data Science Bootcamp" as a link at the bottom of the page, without the brackets or the address.
 
 ###
 
@@ -621,29 +610,23 @@ If `sources.qmd` is missing, make sure you are in the `websites-2` directory. Th
 
 In the `sources.qmd` file, below the YAML header, add the text `An overview of sources used in my project.` Save the file.
 
-In the R Terminal, run:
-
-```r
-show_file("sources.qmd", pattern = "overview")
-```
-
-CP/CR.
+`Cmd/Ctrl + Shift + K`. Paste a screenshot of the rendered Sources page.
 
 ```{r}
 #| label: the-website-15
 #| echo: false
 learnr2::question(
-  "In the sources.qmd file, below the YAML header, add the text: An overview of sources used in my project. Save the file. In the R Terminal, run show_file(\"sources.qmd\", pattern = \"overview\"). CP/CR.",
+  "In the sources.qmd file, below the YAML header, add the text: An overview of sources used in my project. Save the file. Press Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered Sources page.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-An overview of sources used in my project.
-```
+Your screenshot should show the title "Sources" with your one sentence below it.
 
 ###
 

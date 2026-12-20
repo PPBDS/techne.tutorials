@@ -193,23 +193,25 @@ github-advanced $
 
 Give the repo something worth keeping, set up the way you learned in the Quarto tutorial: create `analysis.qmd` with the title "GitHub Advanced", your name as author, `execute: echo: false` in the YAML, a setup chunk loading **tidyverse** with `#| message: false`, and a second chunk holding an AI-generated plot using a built-in data set. Also create a `.gitignore` containing `analysis_files`. Render with `Cmd/Ctrl + Shift + K`.
 
-In the R Terminal, run `learnr2::show_file("analysis.qmd")`. CP/CR.
+Paste a screenshot of the rendered document.
 
 ```{r}
 #| label: a-repo-by-hand-5
 #| echo: false
 learnr2::question(
-  "In the R Terminal, run learnr2::show_file(\"analysis.qmd\"). CP/CR.",
+  "Create analysis.qmd with the title \"GitHub Advanced\", your name as author, execute: echo: false in the YAML, a setup chunk loading tidyverse with #| message: false, and a second chunk holding an AI-generated plot using a built-in data set. Also create a .gitignore containing analysis_files. Render with Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered document.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-Your plot code will differ from ours. Something like:
+Your screenshot should show the title, your name, and the plot, with no code. Your plot will differ from ours. Our code:
 
-```{.output}
+```r
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
   geom_point(alpha = 0.7) +
   labs(title = "Engine Displacement vs. Highway MPG",
@@ -358,7 +360,7 @@ https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/
 
 ###
 
-While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.3.7`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
+While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.3.12`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
 
 ### Exercise 2
 

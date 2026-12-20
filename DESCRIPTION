@@ -25,15 +25,11 @@ Config/testthat/edition: 3
 BugReports: https://github.com/PPBDS/techne.tutorials/issues
 URL: https://ppbds.github.io/techne.tutorials/, https://github.com/PPBDS/techne.tutorials
 Imports:
-    learnr2,
-    usethis
+    learnr2
 Suggests:
     ellmer (>= 0.4.2),
-    gitcreds,
     httr2,
     knitr,
-    palmerpenguins,
-    pkgbuild,
     quarto,
     testthat,
     tidyverse

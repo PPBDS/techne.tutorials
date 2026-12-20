@@ -381,37 +381,26 @@ Then, choose `Insert Code Cell`, selecting `r` from the list of options. Within 
 
 You can also insert a code cell with the shortcut key: `Cmd/Ctrl + Shift + I`. 
 
-Save the file. Render it again.
-
-Open an R Terminal: use the drop-down beside `+` on the right side of the Panel, then choose **R Terminal**. Its tab is labeled **R Interactive**. In the R Terminal, run:
-
-```r
-learnr2::show_file("quarto-1.qmd", pattern = "6")
-```
-
-CP/CR.
+Save the file. Render it again. Paste a screenshot of the rendered document.
 
 
 ```{r}
 #| label: quarto-1-5
 #| echo: false
 learnr2::question(
-  "Add a couple of blank lines to the bottom of quarto-1.qmd. Then, add an R code chunk by selecting the More Actions ... button, the three dots in the top-right of the editor. Then, choose Insert Code Cell, selecting r from the list of options. Within the code cell, add 6 + 3. (You can also insert a code cell with the shortcut key Cmd/Ctrl + Shift + I.) Save the file. Render it again. Open an R Terminal: use the drop-down beside + on the right side of the Panel, then choose R Terminal. Its tab is labeled R Interactive. In the R Terminal, run learnr2::show_file(\"quarto-1.qmd\", pattern = \"6\"). CP/CR.",
+  "Add a couple of blank lines to the bottom of quarto-1.qmd. Then, add an R code chunk by selecting the More Actions ... button, the three dots in the top-right of the editor. Then, choose Insert Code Cell, selecting r from the list of options. Within the code cell, add 6 + 3. (You can also insert a code cell with the shortcut key Cmd/Ctrl + Shift + I.) Save the file. Render it again. Paste a screenshot of the rendered document.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-R 4.6.1> learnr2::show_file("quarto-1.qmd", pattern = "6")
-6 + 3
-```
+Your screenshot should show, at the bottom of the document, both the code `6 + 3` and its result, `[1] 9`.
 
 ###
-
-`show_file()` with `pattern = "6"` returns only the lines that contain a `6`, here the one line you added to the code cell.
 
 You did not strictly need to save the file before rendering it. The Codespace auto-saves after a short delay, which is why the black dot next to the file name disappears by itself, and `quarto preview` saves the file as well. Still, make a habit of saving your work before running it. Software that does not autosave will run your old code, and you will wonder why a fix did not work.
 
@@ -930,27 +919,25 @@ Use AI to recreate the chart you see above using R. You can describe it in words
 
 Preview the file. You should see your plot --- but not the code that made it. The `execute: echo: false` you added to the YAML header in Exercise 7 applies to every chunk in the document, including this new one.
 
-In the R Terminal, run:
-
-```r
-learnr2::show_file("quarto-2.qmd")
-```
-
-CP/CR.
+Paste a screenshot of the rendered document.
 
 ```{r}
 #| label: quarto-2-10
 #| echo: false
 learnr2::question(
-  "Create a new code chunk. Use AI to recreate the scatterplot shown above (the iris data, with Sepal.Width on the x-axis, Sepal.Length on the y-axis, points colored by Species, and the title \"Measurements for Different Species of Iris\") using R. You can describe it in words, or even use the image of the chart itself. Then paste the code you get back into your new code chunk. Preview the file. You should see your plot but not the code that made it. In the R Terminal, run learnr2::show_file(\"quarto-2.qmd\"). CP/CR.",
+  "Create a new code chunk. Use AI to recreate the scatterplot shown above (the iris data, with Sepal.Width on the x-axis, Sepal.Length on the y-axis, points colored by Species, and the title \"Measurements for Different Species of Iris\") using R. You can describe it in words, or even use the image of the chart itself. Then paste the code you get back into your new code chunk. Preview the file. You should see your plot but not the code that made it. Paste a screenshot of the rendered document.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
+Your screenshot should show the scatterplot, with no code above it. Our code:
+
+```r
 ggplot(data = iris,
        mapping = aes(x = Sepal.Width,
                      y = Sepal.Length,

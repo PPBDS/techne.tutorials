@@ -43,7 +43,6 @@
 #' openrouter, and models.
 #'
 #' @importFrom learnr2 show_file
-#' @importFrom usethis use_git_config
 #'
 #' @keywords internal
 "_PACKAGE"

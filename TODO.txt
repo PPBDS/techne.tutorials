@@ -1,7 +1,5 @@
 ## topics
 
-We need a quick tutorial for creating a second GitHub account.
-
 There are a couple of tricks that we need to teach before milestone 4, either in current tutorials or in a special 'tricks' tutorial. Key topics:
 
   * Running `connect-repo' several times. You can actually just have a codespace named `Tutorials` and then use it for tutorials. Each time you run connect-repo, it makes a new folder in /workspaces/, and then pops the session into it. It is OK if you have a dozen different folders under /workspaces.

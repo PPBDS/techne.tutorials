@@ -1123,23 +1123,25 @@ Let's make `analysis-1.qmd` worth publishing. Set it up as you learned in the Qu
 
 * Add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with `Cmd/Ctrl + Shift + K` and iterate with your AI until you have a graphic of which you are proud.
 
-(In the Antigravity tutorial you met a CLI agent that can edit your files directly. Either approach is fine throughout these Git tutorials: ask an AI in a chat window and copy/paste the code by hand, or let an agent write it into your file for you. Use whichever you prefer.)
-
-In the R Terminal, run `learnr2::show_file("analysis-1.qmd")`. CP/CR.
+Paste a screenshot of the rendered document.
 
 ```{r}
 #| label: publishing-with-github-pages-1
 #| echo: false
 learnr2::question(
-  "In the R Terminal, run learnr2::show_file(\"analysis-1.qmd\"). CP/CR.",
+  "Set up analysis-1.qmd as you learned in the Quarto tutorial: change the title to \"A Beautiful Graphic\" and add your name as the author, add execute: echo: false to the YAML header, add a code chunk which loads tidyverse with #| message: false, and add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with Cmd/Ctrl + Shift + K and iterate with your AI until you have a graphic of which you are proud. Paste a screenshot of the rendered document.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
+Your screenshot should show the title, your name, and the graphic, with no code. Your plot will differ from ours. Our code:
+
+```r
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
   geom_point(alpha = 0.7) +
   scale_color_brewer(palette = "Set2") +
