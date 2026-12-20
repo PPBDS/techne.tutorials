@@ -1,5 +1,9 @@
 # Changelog
 
+## techne.tutorials (development version)
+
+- Antigravity returns from `misc.tutorials` at ordering 5.
+
 ## techne.tutorials 0.0.0.9000
 
 - The Devcontainer Dockerfile tutorial follows the simplified

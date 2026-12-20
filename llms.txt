@@ -54,6 +54,11 @@ development environment.
 - *Quarto* (“quarto”). Demonstrate more tricks for working with R code
   using VS Code, and also explain Quarto documents.
 
+- *Antigravity* (“antigravity”). Sign in to the Antigravity CLI (`agy`),
+  Google’s terminal-based AI agent, and use it for a few small jobs:
+  reading your repo, writing a file, running a command, and committing
+  to GitHub.
+
 - *Terminal 1* (“terminal-1”). First of three bash Terminal tutorials:
   the core commands, paths, and output redirection.
 

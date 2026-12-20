@@ -30,6 +30,10 @@ development:
 - **Quarto** (quarto): Advanced R coding tricks in VS Code and Quarto
   document creation
 
+- **Antigravity** (antigravity): Sign in to the Antigravity CLI (agy)
+  and use it for a few small jobs: reading your repo, writing a file,
+  running a command, and committing to GitHub
+
 - **Terminal 1** (terminal-1): First of three bash Terminal tutorials:
   core commands, paths, and output redirection
 
@@ -81,9 +85,9 @@ To run a tutorial, use:
 `learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")`
 
 Available tutorial names include: orientation, workflow, code, quarto,
-terminal-1, terminal-2, terminal-3, github-1, github-2, dotfiles,
-websites-1, websites-2, devcontainers, our-codespace-starter, docker,
-your-starter, openrouter, and models.
+antigravity, terminal-1, terminal-2, terminal-3, github-1, github-2,
+dotfiles, websites-1, websites-2, devcontainers, our-codespace-starter,
+docker, your-starter, openrouter, and models.
 
 ## See also
 
@@ -99,3 +103,8 @@ Useful links:
 
 **Maintainer**: David Kane <dave.kane@gmail.com>
 ([ORCID](https://orcid.org/0000-0002-6660-3934)) \[copyright holder\]
+
+Authors:
+
+- David Kane <dave.kane@gmail.com>
+  ([ORCID](https://orcid.org/0000-0002-6660-3934)) \[copyright holder\]
