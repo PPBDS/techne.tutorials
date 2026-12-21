@@ -23,8 +23,6 @@ learnr2::student_info()
 
 <!-- DK: Check that antigravity produces the same responses as gemini. -->
 
-<!-- DK: Replace or delete a lot of the images, which are Gemini. -->
-
 ## Introduction
 
 You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files, asking your permission at each step. This tutorial gets you signed in and has you use it for a few small jobs.
@@ -35,53 +33,51 @@ You should be doing this tutorial in a repo named `antigravity`. If you are not,
 
 ### Exercise 1
 
-Start the Antigravity CLI by running `agy` in the bash Terminal. The first screen asks for a login method. Do not accept the default. Press the down arrow to select "Use a Google Cloud project" and hit `Enter`.
+Start the Antigravity CLI by running `agy` in the bash Terminal. The first screen asks for a login method. The default, "Continue with Google," is right. Hit `Enter`.
 
 ![](images/agy-1.png){width=90%}
 
-New College of Florida is providing some funding for your use of Antigravity. After the course is over, you can get the same sort of access for $20 or so per month. (If you are not an NCF student, choose the plain "Google OAuth" option instead and use your own Google account. The rest of the tutorial works the same.)
-
-The next screen asks for a Google Cloud sign-in method. The default, "Continue with Google Cloud," is right. Hit `Enter`.
+Antigravity provides a URL to authenticate with Google. `Cmd/Ctrl + Click` that big URL or the "Click here to authenticate" link.
 
 ![](images/agy-2.png){width=90%}
 
-NCF has set up a Google Cloud Project for us.
+Doing so will probably bring up this screen in VS Code. Click "Open."
 
 ![](images/agy-3.png){width=90%}
 
-Google needs to confirm that you have the right to use this project. `Cmd/Ctrl + Click` that big URL.
+The next step opens your web browser to sign in to Google. **You must use your NCF email account (`@ncf.edu`), not your personal Google account.** If your browser is already logged in to a personal Gmail account, make sure to switch or choose your NCF account. New College of Florida is funding your use of the course Google Cloud project, which is tied to your NCF email. (If you are not an NCF student, use your own Google account.)
+
+Eventually, Google will give you a verification code. Click "Copy to clipboard."
 
 ![](images/agy-4.png){width=90%}
 
-Doing so will probably bring up this screen. Click "Open."
+Go back to your terminal and paste the code where the cursor is, then hit `Enter`.
 
 ![](images/agy-5.png){width=90%}
 
-The next step might ask you to confirm your Google account. **You must use your NCF email account.**
+Antigravity then asks you to select a plan. Notice that Antigravity displays your signed-in email address at the top (e.g., `Signed in as your-name@ncf.edu`). If you see a personal `@gmail.com` address instead, press `Ctrl + C` twice to cancel and run `agy` again so you sign in with your NCF account.
 
-As Google changes things, this sequence of images won't match exactly what you see. The most important step is choosing "Use a Google Cloud project" at the start.
-
-Eventually, Google will give you a verification code.
+Do not accept the default plan. Press the down arrow to select "Other plan options" and hit `Enter`.
 
 ![](images/agy-6.png){width=90%}
 
-Copy that code and go back to the authorization window in your terminal. You may want to expand the Panel upward to see more of it. Paste the code where the cursor is.
+Under "Other plan options", press the down arrow to select "Gemini platform API". Press `Tab` to move to "Provide Google Cloud Project". The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it in. Press `Tab` to move to "Choose Region" and leave it at "Global". Hit `Enter` to continue.
+
+<!-- MAINTAINER: the project ID changes each year. Update it here, in this exercise's text copy, and retake agy-7.png. -->
 
 ![](images/agy-7.png){width=90%}
 
-Antigravity then asks how to pay. Do not accept the default. Press the down arrow to select "Pay As You Go" and hit `Enter`.
+Next, choose your color scheme. The default, "terminal", matches your terminal theme. Hit `Enter` to confirm.
 
-![](images/pay-as-you-go.png){width=90%}
+![](images/agy-8.png){width=90%}
 
-You will now be asked for a Google Cloud project. The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it and hit `Enter`.
+Review the Terms of Service & Data Use screen, then press `Enter` to select "Done".
 
-<!-- MAINTAINER: the project ID changes each year. Update it here, in this exercise's text copy, and retake project-id.png. -->
+![](images/agy-9.png){width=90%}
 
-![](images/project-id.png){width=90%}
+The last step is Antigravity's own trust prompt, "Do you trust the contents of this project?", which is not the VS Code one you met when the Codespace started. The path above it, `/workspaces/antigravity`, confirms that Antigravity is running in your repo. Hit `Enter` to select "Yes, I trust this folder".
 
-Every question after that takes its default. Hit `Enter` at each one. The last is Antigravity's own trust prompt, "Do you trust the contents of this project?", which is not the VS Code one you met when the Codespace started. The path above it, `/workspaces/antigravity`, confirms that Antigravity is running in your repo.
-
-![](images/agy-11.png){width=90%}
+![](images/agy-10.png){width=90%}
 
 When you are done, CP/CR the first several lines of terminal output, enough to show the `>` prompt that appears after you successfully log in.
 
@@ -89,7 +85,7 @@ When you are done, CP/CR the first several lines of terminal output, enough to s
 #| label: antigravity-cli-1
 #| echo: false
 learnr2::question(
-  "Start the Antigravity CLI by running agy in the bash Terminal. On the login-method screen, press the down arrow to select Use a Google Cloud project, not the default, and hit Enter. On the sign-in method screen, accept Continue with Google Cloud. Open the URL it shows, confirm with your NCF Google account, and paste the verification code back into the terminal. On the billing screen, press the down arrow to select Pay As You Go, not the default. Enter the project ID techne-fall-2026, then accept the default at every remaining question, including the trust prompt. When you are done, CP/CR the first several lines of terminal output, enough to show the > prompt that appears after you successfully log in.",
+  "Start the Antigravity CLI by running agy in the bash Terminal. On the login-method screen, accept the default Continue with Google. Open the authentication link, confirm with your NCF Google account, copy the verification code, and paste it back into the terminal. On the plan screen, select Other plan options, choose Gemini platform API, and enter the project ID techne-fall-2026. Accept the defaults at the remaining screens (color scheme, terms of service, and the trust prompt). When you are done, CP/CR the first several lines of terminal output, enough to show the > prompt that appears after you successfully log in.",
   type = "reflection",
   show_text = FALSE
 )
@@ -101,16 +97,16 @@ learnr2::question(
 antigravity $ agy
 
 
-      ▄▀▀▄        Antigravity CLI 1.1.11
+      ▄▀▀▄        Antigravity CLI 1.6.0
      ▀▀▀▀▀▀       dakane@ncf.edu
-    ▀▀▀▀▀▀▀▀      Gemini 3.6 Flash (High)
-   ▄▀▀    ▀▀▄     /workspaces/antigravity
-  ▄▀▀      ▀▀▄
+    ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
+   ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
+  ▄▀▀      ▀▀▄    /workspaces/antigravity
 
 ───────────────────────────────────────────────────────────────────────────────────────────────────
 >
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-? for shortcuts                                                             Gemini 3.6 Flash · high
+? for shortcuts                                                             Gemini Carbon · medium
 ```
 
 ###
