@@ -2,8 +2,8 @@
 
 The techne.tutorials package provides the interactive tutorials for the
 Techne course. They focus on VS Code and modern development tools,
-covering scripts, Quarto documents, the terminal, Git, GitHub, and
-Quarto websites.
+covering scripts, Quarto documents, the terminal, Git, GitHub, dotfiles,
+Quarto websites, devcontainers, Docker, and AI coding tools.
 
 ## Details
 
@@ -70,7 +70,8 @@ development:
   Dockerfile that builds the PPBDS devcontainer image
 
 - **Your Starter** (your-starter): Build your own version of
-  codespace-starter (under construction)
+  codespace-starter with your own Dockerfile, published image, and
+  devcontainer.json
 
 - **OpenRouter** (openrouter): Get an OpenRouter API key, store it
   safely, and drive aider with it

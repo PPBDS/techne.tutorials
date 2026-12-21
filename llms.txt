@@ -6,8 +6,9 @@ Package website: <https://ppbds.github.io/techne.tutorials/>
 
 **techne.tutorials** is a collection of tutorials for the Techne course
 on data science and AI. Students work in VS Code inside GitHub
-Codespaces. Covers scripts, Quarto documents, git, Github, and Quarto
-websites. Tutorials are built with the
+Codespaces. Covers scripts, Quarto documents, the terminal, Git, GitHub,
+dotfiles, Quarto websites, devcontainers, Docker, and AI coding tools.
+Tutorials are built with the
 **[learnr2](https://ppbds.github.io/learnr2/)** package and run in the
 browser via Quarto and WebR.
 
@@ -31,7 +32,8 @@ As a backup, you can launch a tutorial from the R console with
 [`learnr2::run_tutorial()`](https://ppbds.github.io/learnr2/reference/run_tutorial.html),
 providing the short name of the tutorial and the package name.
 
-``` R
+``` r
+
 learnr2::run_tutorial(name = "workflow",
                       package = "techne.tutorials")
 ```
@@ -99,8 +101,8 @@ development environment.
   that builds the PPBDS devcontainer image.
 
 - *Your Starter* (“your-starter”). Build your own version of
-  `codespace-starter`, with your own Dockerfile, image, and
-  devcontainer.json. Under construction.
+  `codespace-starter`, with your own Dockerfile, published image, and
+  `devcontainer.json`, then turn it into a template repository.
 
 - *OpenRouter* (“openrouter”). Get an OpenRouter account and API key,
   store the key so it survives a rebuild, and use it to drive `aider` on

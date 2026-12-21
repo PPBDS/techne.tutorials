@@ -532,8 +532,8 @@ repo** (find them with
 1.  The Our Codespace Starter tutorial (currently
     `inst/tutorials/our-codespace-starter/our-codespace-starter.qmd`) —
     the expected answer for the find-the-`"image"`-line exercise. CI’s
-    “tutorial 14 still matches codespace-starter’s devcontainer.json”
-    job fails when this one drifts.
+    “our-codespace-starter still matches codespace-starter’s
+    devcontainer.json” job fails when this one drifts.
 2.  The GitHub Advanced tutorial (currently
     `inst/tutorials/github-2/github-2.qmd`) — the second-desk knowledge
     drop that names the image a new Codespace was built from.
