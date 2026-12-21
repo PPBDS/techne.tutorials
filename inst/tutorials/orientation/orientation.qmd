@@ -68,7 +68,7 @@ codespace-starter $
 
 ### Exercise 2
 
-In the bash Terminal, run `echo $0`. ("Run" means to type the command and then press `Enter`, which is the `return` key on a Mac and the `enter` on Windows/Linux. "Execute" means the same thing as "run" in this context.)
+In the bash Terminal, run `echo $0`. ("Run" means to type the command and then press `Enter`, which is the `return` key on a Mac and the `enter` key on Windows/Linux. "Execute" means the same thing as "run" in this context.)
 
 CP/CR.
 
@@ -76,7 +76,7 @@ CP/CR.
 #| label: bash-terminal-2
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run echo $0. (\"Run\" means to type the command and then press Enter, which is the return key on a Mac and the enter on Windows/Linux. \"Execute\" means the same thing as \"run\" in this context.) CP/CR.",
+  "In the bash Terminal, run echo $0. (\"Run\" means to type the command and then press Enter, which is the return key on a Mac and the enter key on Windows/Linux. \"Execute\" means the same thing as \"run\" in this context.) CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -393,6 +393,7 @@ learnr2::question(
 
 ```{r}
 #| label: r-terminal-5-answer
+#| echo: false
 learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
 ```
 
@@ -420,7 +421,7 @@ Once you submit an answer, it is locked: you cannot change it. You also cannot c
 
 If you get stuck, write "I skipped this question" or words to that effect. Skipping a question or two is *never* a problem.
 
-Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. If the tutorial page ever greys out or stops responding, reload the browser tab. If that does not help, restart the tutorial from the R Tutorials panel, first closing the broken tab and trashing the old "R Tutorial" terminal. Your answers will still be there.
+Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. If the tutorial page ever grays out or stops responding, reload the browser tab. If that does not help, restart the tutorial from **R Tutorials** in the Activity Bar, first closing the broken tab and trashing the old **R Tutorial** terminal. Your answers will still be there.
 
 ### Exercise 7
 
@@ -460,7 +461,7 @@ Copilot Chat usually opens automatically when your Codespace starts. If it is no
 
 ![](images/cs-open-copilot-chat.png){width=90%}
 
-When the Copilot Chat view opens, **Agent** will probably be selected by default from the mode menu near the chat box. Agent mode lets Copilot work with files and Terminals in your Codespace. If you are asked to sign in or authorize GitHub Copilot, follow the instructions on the screen. Keep the Chat view open throughout this section.
+When the Copilot Chat view opens, **Agent** will probably be selected by default from the mode menu near the chat box. Agent mode lets Copilot work with files and terminals in your Codespace. If you are asked to sign in or authorize GitHub Copilot, follow the instructions on the screen. Keep the Chat view open throughout this section.
 
 ### Exercise 1
 
@@ -720,7 +721,7 @@ codespace-starter $
 
 ###
 
-`Rscript` starts a new R process, runs the file, and closes that process when the script finishes. It does not use the R session that is already open in your other Terminal.
+`Rscript` starts a new R process, runs the file, and closes that process when the script finishes. It does not use the R session that is already open in your R Terminal.
 
 ### Exercise 8
 

@@ -11,8 +11,9 @@ Authors@R:
 Description: Collection of tutorials for the Techne course at New
     College of Florida. Students work in 'VS Code' inside GitHub
     Codespaces and learn how to apply generative AI when coding with R.
-    Covers scripts, 'Quarto' documents, 'Git', 'GitHub', and 'Quarto'
-    websites. Tutorials are built with the 'learnr2' package and run in
+    Covers scripts, 'Quarto' documents, the terminal, 'Git', 'GitHub',
+    dotfiles, 'Quarto' websites, devcontainers, 'Docker', and AI coding
+    tools. Tutorials are built with the 'learnr2' package and run in
     the browser via 'Quarto' and 'WebR'.
 Depends: R (>= 4.1.0)
 SystemRequirements: Quarto command line tool

@@ -126,7 +126,7 @@ CP/CR.
 #| label: api-1
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print(len(json.load(sys.stdin)['data']))\" CP/CR.",
+  "Ask OpenRouter how many models it offers. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print(len(json.load(sys.stdin)['data']))\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -149,13 +149,13 @@ Several hundred models, from dozens of companies, through one account and one ke
 
 ### Exercise 2
 
-Now send an actual prompt. Replace the model with any free one from the list you made in the OpenRouter tutorial if this one is gone:
+Now send an actual prompt. Replace `google/gemma-4-31b-it:free` with any `:free` model currently in OpenRouter's catalogue if this one is gone:
 
 ```bash
 curl -s https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "In one sentence, what is a tibble?"}]}' \
+  -d '{"model": "google/gemma-4-31b-it:free", "messages": [{"role": "user", "content": "In one sentence, what is a tibble?"}]}' \
   | python -m json.tool
 ```
 
@@ -165,7 +165,7 @@ CP/CR.
 #| label: api-2
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/chat/completions \\ -H \"Authorization: Bearer $OPENROUTER_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{\"model\": \"openai/gpt-oss-20b:free\", \"messages\": [{\"role\": \"user\", \"content\": \"In one sentence, what is a tibble?\"}]}' \\ | python -m json.tool CP/CR.",
+  "In the bash Terminal, send a prompt to OpenRouter (substituting another active :free model if google/gemma-4-31b-it:free is gone): curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"google/gemma-4-31b-it:free\", \"messages\": [{\"role\": \"user\", \"content\": \"In one sentence, what is a tibble?\"}]}' | python -m json.tool. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -173,7 +173,7 @@ learnr2::question(
 
 ###
 
-Ours, with the model's chain of thought cut short to fit:
+Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`), with the model's chain of thought cut short to fit:
 
 ```{.output}
 {
@@ -226,7 +226,7 @@ That is the whole thing: a model name, a list of messages, and a key. Every chat
 
 Prices are published in that same catalogue. Have AI write you a command that reads <https://openrouter.ai/api/v1/models> and prints the input and output price per million tokens for these three models:
 
-```{.output}
+```default
 qwen/qwen3-coder-30b-a3b-instruct
 deepseek/deepseek-v3.2
 anthropic/claude-opus-4.8
@@ -238,13 +238,15 @@ Run it. CP/CR.
 #| label: api-3
 #| echo: false
 learnr2::question(
-  "qwen/qwen3-coder-30b-a3b-instruct deepseek/deepseek-v3.2 anthropic/claude-opus-4.8 Run it. CP/CR.",
+  "Have AI write you a command that reads https://openrouter.ai/api/v1/models and prints the input and output price per million tokens for qwen/qwen3-coder-30b-a3b-instruct, deepseek/deepseek-v3.2, and anthropic/claude-opus-4.8. Run it. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
 ```
 
 ###
+
+Yours may differ slightly as providers adjust prices:
 
 ```{.output}
     0.07     0.27  qwen/qwen3-coder-30b-a3b-instruct
@@ -266,14 +268,14 @@ Why should two things that both answer questions in English differ in price by a
 
 Ask the same question of a cheap open weights model and of an expensive frontier model, and compare.
 
-First the cheap one:
+First the free open-weights one (again, substitute another `:free` model from OpenRouter's catalogue if `google/gemma-4-31b-it:free` is gone):
 
 ```bash
 curl -s https://openrouter.ai/api/v1/chat/completions \
   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
-  | python -c "import sys, json; print(json.load(sys.stdin)['choices'][0]['message']['content'])"
+  -d '{"model": "google/gemma-4-31b-it:free", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content'] if 'choices' in d else d)"
 ```
 
 CP/CR.
@@ -282,7 +284,7 @@ CP/CR.
 #| label: weights-1
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/chat/completions \\ -H \"Authorization: Bearer $OPENROUTER_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{\"model\": \"openai/gpt-oss-20b:free\", \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' \\ | python -c \"import sys, json; print(json.load(sys.stdin)['choices'][0]['message']['content'])\" CP/CR.",
+  "In the bash Terminal, ask a free open-weights model (substituting another active :free model if google/gemma-4-31b-it:free is gone): curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"google/gemma-4-31b-it:free\", \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content'] if 'choices' in d else d)\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -290,7 +292,7 @@ learnr2::question(
 
 ###
 
-Ours, abridged --- it ran to 546 tokens and offered three different solutions:
+Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`), abridged --- it ran to 546 tokens and offered three different solutions:
 
 ```{.output}
 Below is a compact **R** script that will give you the number of observations
@@ -387,7 +389,7 @@ CP/CR.
 #| label: weights-3
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\" CP/CR.",
+  "Go to https://openrouter.ai/settings/credits and buy $10 of credits. When the purchase has gone through, check it from the bash Terminal: curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -432,7 +434,7 @@ CP/CR.
 #| label: weights-4
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/chat/completions \\ -H \"Authorization: Bearer $OPENROUTER_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{\"model\": \"anthropic/claude-opus-4.8\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' \\ | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('-- cost:', d['usage']['cost'])\" CP/CR.",
+  "In the bash Terminal, run the request against anthropic/claude-opus-4.8 with max_tokens 400 and print the content and cost: curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"anthropic/claude-opus-4.8\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -588,7 +590,7 @@ CP/CR.
 #| label: cheap-2
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/chat/completions \\ -H \"Authorization: Bearer $OPENROUTER_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{\"model\": \"qwen/qwen3-coder-30b-a3b-instruct\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' \\ | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('-- cost:', d['usage']['cost'])\" CP/CR.",
+  "Give the cheap model the same job you gave Opus. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"qwen/qwen3-coder-30b-a3b-instruct\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -718,11 +720,6 @@ learnr2::question(
 
 ###
 
-<!-- ellmer must be in the PPBDS/devcontainers image before this ships; until then
-     students hit "there is no package called 'ellmer'". Verified against ellmer
-     0.4.2: chat_openrouter(model = ...) constructs, reads OPENROUTER_API_KEY,
-     returns an R6 Chat object. -->
-
 ```{.output}
 > library(ellmer)
 ```
@@ -735,10 +732,10 @@ It is not the only choice. **[httr2](https://httr2.r-lib.org/)** would let you b
 
 ### Exercise 2
 
-Still in the R Terminal, create a chat and ask it something:
+Still in the R Terminal, create a chat and ask it something (substituting another active `:free` model if `google/gemma-4-31b-it:free` is gone):
 
 ```r
-chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+chat <- chat_openrouter(model = "google/gemma-4-31b-it:free")
 chat$chat("In one sentence, what is a tibble?")
 ```
 
@@ -748,13 +745,15 @@ CP/CR.
 #| label: ellmer-2
 #| echo: false
 learnr2::question(
-  "chat <- chat_openrouter(model = \"openai/gpt-oss-20b:free\") chat$chat(\"In one sentence, what is a tibble?\") CP/CR.",
+  "Still in the R Terminal, create a chat and ask it something (substituting another active :free model if google/gemma-4-31b-it:free is gone): run chat <- chat_openrouter(model = \"google/gemma-4-31b-it:free\") and chat$chat(\"In one sentence, what is a tibble?\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
 ```
 
 ###
+
+Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`):
 
 ```{.output}
 > chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
@@ -779,13 +778,13 @@ Always name the model. `ellmer` has a default, and its own documentation warns t
 
 ### Exercise 3
 
-In the R Terminal:
+In the R Terminal (again substituting another active `:free` model if `google/gemma-4-31b-it:free` is gone):
 
 ```r
 reviews <- c("the room was filthy", "staff went out of their way for us",
              "fine, but overpriced", "would absolutely stay again")
 
-chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+chat <- chat_openrouter(model = "google/gemma-4-31b-it:free")
 chat$chat(paste("Label each line positive, negative, or mixed. One label per line, nothing else:",
                 paste(reviews, collapse = "\n")))
 ```
@@ -796,7 +795,7 @@ CP/CR.
 #| label: ellmer-3
 #| echo: false
 learnr2::question(
-  "chat <- chat_openrouter(model = \"openai/gpt-oss-20b:free\") chat$chat(paste(\"Label each line positive, negative, or mixed. One label per line, nothing else:\", paste(reviews, collapse = \"\\n\"))) CP/CR.",
+  "In the R Terminal (substituting another active :free model if google/gemma-4-31b-it:free is gone), define reviews <- c(\"the room was filthy\", \"staff went out of their way for us\", \"fine, but overpriced\", \"would absolutely stay again\"), then run chat <- chat_openrouter(model = \"google/gemma-4-31b-it:free\") and chat$chat(paste(\"Label each line positive, negative, or mixed. One label per line, nothing else:\", paste(reviews, collapse = \"\\n\"))). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -804,7 +803,7 @@ learnr2::question(
 
 ###
 
-Ours, with the reasoning trimmed --- the last four lines are what it offered as the answer:
+Ours (from `openai/gpt-oss-20b:free`), with the reasoning trimmed --- the last four lines are what it offered as the answer:
 
 ```{.output}
 1. "the room was filthy" -> Negative (clear negative).
@@ -850,7 +849,7 @@ CP/CR.
 #| label: paying-1
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\" CP/CR.",
+  "In the bash Terminal, check what you have spent: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -908,7 +907,7 @@ Any credential that can spend money should have the smallest limit that still le
 
 ### Exercise 3
 
-Commit and push your work.
+Have AI create a short `README.md` in your `models-and-money` repo summarizing in two sentences what you learned about model pricing, then commit and push your work.
 
 In the bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -916,7 +915,7 @@ In the bash Terminal, run `git log --oneline`. CP/CR.
 #| label: paying-3
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run git log --oneline. CP/CR.",
+  "Have AI create a short README.md in your models-and-money repo summarizing in two sentences what you learned about model pricing, then commit and push your work. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

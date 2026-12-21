@@ -61,7 +61,7 @@ https://github.com/ppbds-student/openrouter
 
 ###
 
-Everything here happens in a Terminal. There is no `analysis.qmd` and nothing to render.
+Everything here happens in the bash Terminal. There is no `analysis.qmd` and nothing to render.
 
 ### Exercise 2
 
@@ -260,7 +260,7 @@ CP/CR.
 #| label: key-5
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep -E '\"label\"|\"usage\"|\"is_free_tier\"' CP/CR.",
+  "In the bash Terminal, use the key to ask OpenRouter what it knows about your account: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep -E '\"label\"|\"usage\"|\"is_free_tier\"'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -368,7 +368,7 @@ In the bash Terminal, run `cat .gitignore`. CP/CR.
 #| label: key-8
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat .gitignore. CP/CR.",
+  "Ask AI to create a .gitignore in your openrouter repo containing .env on its own line. In the bash Terminal, run cat .gitignore. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -416,7 +416,7 @@ CP/CR.
 #| label: aider-1
 #| echo: false
 learnr2::question(
-  "aider --list-models openrouter/ | grep ':free' CP/CR.",
+  "In the bash Terminal, in your openrouter repo, run aider --list-models openrouter/ | grep ':free'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -454,7 +454,7 @@ CP/CR.
 #| label: aider-2
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print('\\n'.join(sorted(m['id'] for m in json.load(sys.stdin)['data'] if m['id'].endswith(':free'))))\" CP/CR.",
+  "Ask OpenRouter instead. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print('\\n'.join(sorted(m['id'] for m in json.load(sys.stdin)['data'] if m['id'].endswith(':free'))))\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -490,10 +490,10 @@ In `google/gemma-4-31b-it:free`, `google` is the company that made it, `gemma-4-
 
 ### Exercise 3
 
-Pick any model from the list you just printed and start `aider` with it. We used `openai/gpt-oss-20b:free`. If yours is gone, substitute one of your own. Note the `openrouter/` on the front --- that part tells `aider` which service to route through.
+Pick any model from the list you just printed and start `aider` with it. We used `nvidia/nemotron-3-ultra-550b-a55b:free` (earlier runs used `openai/gpt-oss-20b:free`). If yours is gone, substitute one from your Exercise 2 list. Note the `openrouter/` on the front --- that part tells `aider` which service to route through.
 
 ```bash
-aider --model openrouter/openai/gpt-oss-20b:free --no-auto-commits
+aider --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --no-auto-commits
 ```
 
 Answer `Yes` if it offers to add `.aider*` to your `.gitignore`.
@@ -527,7 +527,7 @@ Repo-map: using 4096 tokens, auto refresh
 
 Without `--no-auto-commits`, `aider` commits every change it makes for you. That is a reasonable default but a confusing one to learn with, so we turned it off. You will commit by hand at the end.
 
-The `>` at the bottom is a prompt. `aider` is now waiting for you inside your Terminal. The slash commands you are about to type belong to `aider`, not to bash.
+The `>` at the bottom is a prompt. `aider` is now waiting for you inside your bash Terminal. The slash commands you are about to type belong to `aider`, not to bash.
 
 ### Exercise 4
 
@@ -617,7 +617,7 @@ CP/CR.
 #| label: aider-6
 #| echo: false
 learnr2::question(
-  "/model openrouter/google/gemma-4-31b-it:free CP/CR.",
+  "Switch models without leaving the session. Pick a different model from the live list you printed in Exercise 2, and put openrouter/ on the front of it. At the aider prompt, run /model openrouter/google/gemma-4-31b-it:free (or another model from your list). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -659,7 +659,7 @@ CP/CR.
 #| label: aider-7
 #| echo: false
 learnr2::question(
-  "/ask What would break in hello.R if ggplot2 were not installed? CP/CR.",
+  "At the aider prompt, run /ask What would break in hello.R if ggplot2 were not installed? CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -700,7 +700,7 @@ CP/CR.
 #| label: aider-8
 #| echo: false
 learnr2::question(
-  "curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep '\"usage\"' CP/CR.",
+  "Leave aider by typing /quit. Then, back in the bash Terminal, check what all that cost you: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep '\"usage\"'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -732,7 +732,7 @@ In the bash Terminal, run `git log --oneline`. CP/CR.
 #| label: aider-9
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run git log --oneline. CP/CR.",
+  "Commit and push your work --- hello.R and .gitignore. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

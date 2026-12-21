@@ -91,7 +91,16 @@ learnr2::question(
 
 ###
 
-`mkdir` creates an empty directory. We --- and most other people --- use the terms "folder" and "directory" interchangeably.
+```{.output}
+terminal-1 $ mkdir example
+terminal-1 $ ls
+AGENTS.md  example
+terminal-1 $
+```
+
+###
+
+`mkdir` creates an empty directory. We --- and most other people --- use the terms "folder" and "directory" interchangeably. The other item `ls` listed, `AGENTS.md`, was placed in your repo by `connect-repo`.
 
 ### Exercise 3
 
@@ -113,16 +122,13 @@ learnr2::question(
 Your answer should look like:
 
 ```{.output}
-terminal-1 $ mkdir example
-terminal-1 $ ls
-AGENTS.md  example
 terminal-1 $ cd example
 example $ pwd
 /workspaces/terminal-1/example
 example $
 ```
 
-The `example` directory is one level below the directory in which you started. The other item `ls` listed, `AGENTS.md`, was placed in your repo by `connect-repo`.
+The `example` directory is one level below the directory in which you started.
 
 ### Exercise 4
 
@@ -134,7 +140,7 @@ Run `ls` to confirm that the new file exists inside the current directory. CP/CR
 #| label: terminal-4
 #| echo: false
 learnr2::question(
-  "Run ls to confirm that the new file exists inside the current directory. CP/CR.",
+  "Let's create a file called my.txt. Run echo \"\" > my.txt, then run ls to confirm that the new file exists inside the current directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -239,7 +245,7 @@ Be careful with the `rm` command in the bash Terminal. Unlike moving files to Tr
 
 ### Exercise 8
 
-We want to remove the `example` directory. But we can't do that while we are "located" in that directory. That is, the computer is aware that our Terminal process --- the entity that is executing our commands like `ls` and `cp` --- is currently working from the `example` directory.
+We want to remove the `example` directory. But we can't do that while we are "located" in that directory. That is, the computer is aware that our bash shell --- the program that is executing our commands like `ls` and `cp` --- is currently working from the `example` directory.
 
 Run `cd ..`. The "dot-dot" symbol --- `..` --- references the directory that contains the current directory. Run `pwd` to confirm. CP/CR.
 
@@ -247,7 +253,7 @@ Run `cd ..`. The "dot-dot" symbol --- `..` --- references the directory that con
 #| label: terminal-8
 #| echo: false
 learnr2::question(
-  "Run cd ... The \"dot-dot\" symbol -- .. -- references the directory that contains the current directory. Run pwd to confirm. CP/CR.",
+  "Run cd .. (cd followed by two dots). The \"dot-dot\" symbol --- .. --- references the directory that contains the current directory. Run pwd to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -299,7 +305,7 @@ You will practice using paths both inside and outside the current working direct
 
 ### Exercise 1
 
-Every bash Terminal in this Codespace --- the one that was already open and any new one you open with `+` --- starts in `/workspaces/terminal-1`, your repo. VS Code normally starts a terminal in the folder you have open, and `connect-repo` also added a line to your shell's startup file that moves each new terminal into the repo, so you land there either way.
+Every bash Terminal in this Codespace --- the one `connect-repo` restarted and any new one you open with `+` --- starts in `/workspaces/terminal-1`, your repo, because VS Code opens terminals in whichever folder the Explorer has open (`connect-repo` switched the Explorer to `/workspaces/terminal-1` for you).
 
 Run `pwd` to show your current working directory. CP/CR.
 
@@ -399,7 +405,7 @@ Run `ls lessons` to check to see if `fruits` exists inside the `lessons` directo
 #| label: paths-5
 #| echo: false
 learnr2::question(
-  "Run ls lessons to check to see if fruits exists inside the lessons directory. CP/CR.",
+  "Make a directory within lessons called fruits by running mkdir lessons/fruits, then run ls lessons to check to see if fruits exists inside the lessons directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -430,7 +436,7 @@ CP/CR.
 #| label: paths-6
 #| echo: false
 learnr2::question(
-  "As you are typing this command, type only the f in fruits and then press the tab key (twice may be necessary on some computers). Pressing tab autocompletes the name of a file or directory. CP/CR.",
+  "Let's change our working directory to fruits: run cd lessons/fruits. As you are typing this command, type only the f in fruits and then press the tab key (twice may be necessary on some computers) to autocomplete. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -582,7 +588,7 @@ Use `cd` to change the working directory up to `paths` by running `cd ..`. Confi
 #| label: paths-12
 #| echo: false
 learnr2::question(
-  "Use cd to change the working directory up to paths by running cd ... Confirm with pwd. Use mv and the . shorthand to move the directory tbd directly inside of paths by running mv lessons/tbd .. Confirm with ls. CP/CR.",
+  "Use cd to change the working directory up to paths by running cd .. (two dots). Confirm with pwd. Use mv and the . shorthand to move the directory tbd directly inside of paths by running mv lessons/tbd . (single dot). Confirm with ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -610,7 +616,7 @@ Move up one more directory, back to the original working directory, by running `
 #| label: paths-13
 #| echo: false
 learnr2::question(
-  "Move up one more directory, back to the original working directory, by running cd ... Confirm with pwd. Run rm -r paths to remove all the directories and files that we have been working with. CP/CR.",
+  "Move up one more directory, back to the original working directory, by running cd .. (two dots). Confirm with pwd. Run rm -r paths to remove all the directories and files that we have been working with. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -725,13 +731,13 @@ One level up is your repo, where `symbols` sits beside `AGENTS.md`, the plain-te
 
 ### Exercise 4
 
-Run `pwd` again. This returns the current working directory. Note that the return value is an **absolute path**. It tells you exactly where you --- meaning your Terminal session or instance --- are located on your computer. CP/CR.
+Run `pwd` again. This returns the current working directory. Note that the return value is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
 
 ```{r}
 #| label: important-symbols-4
 #| echo: false
 learnr2::question(
-  "Run pwd again. This returns the current working directory. Note that the return value is an absolute path. It tells you exactly where you -- meaning your Terminal session or instance -- are located on your computer. CP/CR.",
+  "Run pwd again. This returns the current working directory. Note that the return value is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # check-config-drift.R — cross-repo drift guard.
 #
-# Tutorial 14 ("Our Codespace Starter") tours codespace-starter's
+# "Our Codespace Starter" tours codespace-starter's
 # devcontainer.json line by line: "find this line, copy and paste it", with the
 # expected paste shown in a fenced block. Nothing else notices when that file
 # changes underneath the tutorial — on 2026-08-22 two exercises started pointing
@@ -37,7 +37,8 @@ for (i in seq_along(tut)) {
   if (length(fence) == 1) {
     if (!in_block) {
       in_block <- TRUE; open_len <- nchar(fence)
-      check <- !grepl("\\{", ln)          # plain ``` blocks only; skip ```{r} / ```{verbatim}
+      # Check plain ```, ```{.output}, and ```json blocks; skip executable/verbatim blocks.
+      check <- !grepl("\\{(r|webr|verbatim)\\b", ln)
     } else if (nchar(fence) == open_len) {
       in_block <- FALSE; check <- FALSE
     }
@@ -55,6 +56,11 @@ if (length(misses) > 0) {
   cat(misses, sep = "\n"); cat("\n")
   cat(sprintf("%d of %d quoted lines missing. Fix the tutorial's exercise(s) or expected output.\n",
               length(misses), checked))
+  quit(status = 1)
+}
+if (checked == 0L) {
+  cat("CONFIG DRIFT ERROR — checked 0 quoted config lines in ", tutorial,
+      ". Check fence parsing in check-config-drift.R.\n", sep = "")
   quit(status = 1)
 }
 cat(sprintf("config-drift OK: all %d quoted config lines present in %s\n", checked, source))

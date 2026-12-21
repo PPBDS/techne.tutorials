@@ -7,7 +7,7 @@
 #' @description
 #' The techne.tutorials package provides the interactive tutorials for the Techne
 #' course. They focus on VS Code and modern development tools, covering scripts, Quarto documents, the terminal,
-#' Git, GitHub, and Quarto websites.
+#' Git, GitHub, dotfiles, Quarto websites, devcontainers, Docker, and AI coding tools.
 #'
 #' @section VS Code and Development Tools Tutorials:
 #' The package includes tutorials focused on VS Code and modern R development:
@@ -28,7 +28,7 @@
 #'   \item \strong{Devcontainers} (devcontainers): An introduction to devcontainers, touring a pre-built Jupyter devcontainer.json and building an R devcontainer.json from scratch
 #'   \item \strong{Our Codespace Starter} (our-codespace-starter): A tour of the devcontainer.json behind codespace-starter itself
 #'   \item \strong{The Devcontainer Dockerfile} (docker): A reading tour of the Dockerfile that builds the PPBDS devcontainer image
-#'   \item \strong{Your Starter} (your-starter): Build your own version of codespace-starter (under construction)
+#'   \item \strong{Your Starter} (your-starter): Build your own version of codespace-starter with your own Dockerfile, published image, and devcontainer.json
 #'   \item \strong{OpenRouter} (openrouter): Get an OpenRouter API key, store it safely, and drive aider with it
 #'   \item \strong{Models And Money} (models): Buy $10 of OpenRouter credits (the only credit card in the course), call the API from bash and R, and compare what the price gap between free and frontier models buys
 #' }

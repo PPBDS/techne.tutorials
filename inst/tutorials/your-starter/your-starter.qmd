@@ -98,7 +98,7 @@ RUN R -q -e 'stopifnot(requireNamespace("praise"))'
 
 ###
 
-The `FROM` line starts from the same Rocker family as the PPBDS image, but at `:4.5`, not `:4.6`. R 4.6 changed how R starts up in a way that breaks the R extension's plot pane unless the image patches around it. The PPBDS Dockerfile carries such a patch, the `.First` shim near its arf section. Starting one version back sidesteps the problem. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade you read about in the previous tutorial.
+The `FROM` line starts from the same Rocker family as the PPBDS image, pinned to a specific minor series (`:4.5`) rather than floating `:4`. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade you read about in the previous tutorial.
 
 The two `RUN` lines are the PPBDS discipline in miniature: install something, then **test** that it installed, so a broken build fails loudly instead of shipping a broken image.
 
@@ -389,13 +389,13 @@ learnr2::question(
 ###
 
 ```{.output}
-your-starter $ R --version | head -n 1
-R version 4.5.3 (2026-03-11) -- "Reassured Reassurer"
+@ppbds-student ➜ /workspaces/your-starter (main) $ R --version | head -n 1
+R version 4.5.3 (2026-03-11) -- "Synchronized Schedulers"
 ```
 
 ###
 
-R 4.5, as you chose in the `FROM` line. When you are ready to move to 4.6: bump the tag, add the startup shim the PPBDS Dockerfile uses, rebuild, release `v1.1.0`, and repin.
+R 4.5, as you chose in the `FROM` line (your exact `4.5.x` patch version may differ). Notice the long bash prompt too: this Codespace has no `setup.sh`, so it shows GitHub's default prompt rather than `codespace-starter`'s short one. When you are ready to move to a newer R series: bump the `FROM` tag (and the R extension version if needed), push, release `v1.1.0`, and repin.
 
 ### Exercise 11
 

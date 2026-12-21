@@ -162,7 +162,7 @@ CP/CR.
 #| label: packages-2
 #| echo: false
 learnr2::question(
-  "Run search() in the R Terminal to see the libraries that you have currently loaded. CP/CR.",
+  "Load the learnr2 package into your R Terminal using library(learnr2), then run search() in the R Terminal to see the libraries that you have currently loaded. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -189,6 +189,8 @@ At the R Terminal, run:
 ```r
 show_file(file.path(R.home(), "COPYING"), end = 7)
 ```
+
+CP/CR.
 
 ```{r}
 #| label: packages-3
@@ -544,11 +546,11 @@ Typing an object's name at the R Terminal prints its value.
 
 ### Exercise 8
 
-`script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `script-1.R` (and `AGENTS.md`) listed under **Changes**. Type a commit message, such as "Add script-1", and click to commit. 
+`script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `script-1.R` (and `AGENTS.md`) listed under **Changes**. Type a commit message, such as "Add script-1," and click to commit. 
 
 ![](images/git-1.png){width=90%}
 
-Click "Publish Branch" to copy your commit to GitHub. In general only the first "push" to a repo is labelled "Publish Branch." Subsequent pushes are labelled "Sync Changes" or "Push."
+Click "Publish Branch" to copy your commit to GitHub. In general only the first "push" to a repo is labeled "Publish Branch." Subsequent pushes are labeled "Sync Changes" or "Push."
 
 Your script now exists in two places: this Codespace and GitHub. Professionals keep their work in the cloud because laptops --- and Codespaces --- fail.
 
@@ -749,9 +751,11 @@ learnr2::question(
 ###
 
 ```{.output}
+code $ cat script-2.R
 library(tidyverse)
 
 # Had an OK filet mignon at Cheesecake Factory.
+code $
 ```
 
 ###
@@ -843,6 +847,7 @@ learnr2::question(
 ###
 
 ```{.output}
+code $ cat script-2.R
 library(tidyverse)
 
 # Had an OK filet mignon at Cheesecake Factory.
@@ -854,8 +859,9 @@ ggplot(data = diamonds,
   labs(title = "Histogram of Carat (Weight) among 50,000 Diamonds",
        subtitle = "Carats just at or above meaningful numbers are very common",
        x = "Carat",
-       y = "Count",
+       y = "Number",
        caption = "diamonds dataset from ggplot2 package")
+code $
 ```
 
 ###
@@ -864,7 +870,7 @@ Your AI's code will differ from ours. What matters is the plot. The `subtitle` i
 
 ### Exercise 8
 
-Right now, the plot exists only while `script-2.R` runs. `ggsave()` saves it to a file. Type `?ggsave` in the R Terminal. This will open the help page for `ggsave()` in a new tab. Take a screenshot of the **Description** section of the help page and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows) to paste it.
+Right now, the plot exists only while `script-2.R` runs. `ggsave()` saves it to a file. Type `?ggsave` in the R Terminal. This will open the help page for `ggsave()` in a new tab. Take a screenshot of the **Description** section of the help page and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
 
 ```{r}
 #| label: script-2-8
@@ -926,7 +932,7 @@ Then, in the bash Terminal, run `git log -1`. CP/CR.
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Then, in the bash Terminal, run git log -1. CP/CR.",
+  "Commit and push your new changes with the commit message Finish code tutorial. Then, in the bash Terminal, run git log -1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

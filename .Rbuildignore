@@ -3,6 +3,7 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^TODO.txt$
+^SCREENSHOTS\.md$
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$

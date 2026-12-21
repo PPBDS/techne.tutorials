@@ -19,10 +19,6 @@ learnr2:
 learnr2::student_info()
 ```
 
-<!-- DK: Change default answers prompt. -->
-
-<!-- DK: Check that antigravity produces the same responses as gemini. -->
-
 ## Introduction
 
 You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files, asking your permission at each step. This tutorial gets you signed in and has you use it for a few small jobs.
@@ -61,21 +57,21 @@ Do not accept the default plan. Press the down arrow to select "Other plan optio
 
 ![](images/agy-6.png){width=90%}
 
-Under "Other plan options", press the down arrow to select "Gemini platform API". Press `Tab` to move to "Provide Google Cloud Project". The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it in. Press `Tab` to move to "Choose Region" and leave it at "Global". Hit `Enter` to continue.
+Under "Other plan options," press the down arrow to select "Gemini platform API." Press `Tab` to move to "Provide Google Cloud Project." The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it in. Press `Tab` to move to "Choose Region" and leave it at "Global." Hit `Enter` to continue.
 
 <!-- MAINTAINER: the project ID changes each year. Update it here, in this exercise's text copy, and retake agy-7.png. -->
 
 ![](images/agy-7.png){width=90%}
 
-Next, choose your color scheme. The default, "terminal", matches your terminal theme. Hit `Enter` to confirm.
+Next, choose your color scheme. The default, "terminal," matches your terminal theme. Hit `Enter` to confirm.
 
 ![](images/agy-8.png){width=90%}
 
-Review the Terms of Service & Data Use screen, then press `Enter` to select "Done".
+Review the Terms of Service & Data Use screen, then press `Enter` to select "Done."
 
 ![](images/agy-9.png){width=90%}
 
-The last step is Antigravity's own trust prompt, "Do you trust the contents of this project?", which is not the VS Code one you met when the Codespace started. The path above it, `/workspaces/antigravity`, confirms that Antigravity is running in your repo. Hit `Enter` to select "Yes, I trust this folder".
+The last step is Antigravity's own trust prompt, "Do you trust the contents of this project?", which is not the VS Code one you met when the Codespace started. The path above it, `/workspaces/antigravity`, confirms that Antigravity is running in your repo. Hit `Enter` to select "Yes, I trust this folder."
 
 ![](images/agy-10.png){width=90%}
 
@@ -97,7 +93,7 @@ learnr2::question(
 antigravity $ agy
 
 
-      ▄▀▀▄        Antigravity CLI 1.6.0
+      ▄▀▀▄        Antigravity CLI 1.6.1
      ▀▀▀▀▀▀       dakane@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
@@ -115,7 +111,7 @@ The banner shows the account you signed in with, the model Antigravity will use,
 
 ### Exercise 2
 
-Type `/help` and press `Enter`. CP/CR.
+In the Antigravity CLI, type `/help` and press `Enter`. CP/CR.
 
 ```{r}
 #| label: antigravity-cli-2
@@ -136,7 +132,7 @@ Antigravity CLI   general    commands    shortcuts   (←/→ or tab to cycle)
 Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
-Version 1.1.11
+Version 1.6.1
 dakane@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
@@ -156,7 +152,7 @@ Slash commands control the program itself. `/help` tells the *program* to print 
 
 ### Exercise 3
 
-Type `/model` and press `Enter`. CP/CR.
+In the Antigravity CLI, type `/model` and press `Enter`. CP/CR.
 
 ```{r}
 #| label: antigravity-cli-3
@@ -292,7 +288,7 @@ Your job is to help them **learn**, not to do the work for them. Default AI beha
 
 ###
 
-`AGENTS.md` is a plain text file that `connect-repo` copies into every new repo. Antigravity, Copilot, and the other agents read it from the repo root and follow its rules: short, narrated steps, and no solving a whole exercise for you. The "act, don't nag" section is why Antigravity will stop asking permission for routine commands once it has read the file.
+`AGENTS.md` is a plain text file that `connect-repo` copies into every new repo. Antigravity, Copilot, and the other agents read it from the repo root at startup and follow its rules: short, narrated steps, no solving a whole exercise for you, and acting directly rather than asking "would you like me to run..." in prose before every routine command (though the CLI itself may still prompt you once to approve a command prefix).
 
 ### Exercise 3
 
@@ -321,6 +317,7 @@ antigravity $ cat README.md
 # antigravity
 
 This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and currently contains the course guidance file, AGENTS.md.
+antigravity $
 ```
 
 ###
@@ -354,12 +351,12 @@ learnr2::question(
 
 ● Bash(wc -l AGENTS.md) (ctrl+o to expand)
 
-  AGENTS.md has 41 lines.
+  AGENTS.md has 46 lines.
 ```
 
 ###
 
-Antigravity ran `wc -l AGENTS.md` without asking, because `AGENTS.md` gave it standing permission for bash commands. In the second bash Terminal, `wc -l AGENTS.md` gives you the same number, which is how you check an agent's claim.
+Antigravity ran `wc -l AGENTS.md` and read the number from its output rather than guessing. (Choose `2` if the CLI prompts you to allow `wc`.) In the second bash Terminal, `wc -l AGENTS.md` gives you the same number, which is how you check an agent's claim.
 
 ### Exercise 5
 
@@ -401,7 +398,7 @@ learnr2::question(
 ───────────────────────────────────────────────────────────────────────────────────────────
 >
 ───────────────────────────────────────────────────────────────────────────────────────────
-? for shortcuts                                                             Gemini 3.6 Flash · high
+? for shortcuts                                                           Gemini Carbon · medium
 ```
 
 ###
@@ -427,6 +424,7 @@ learnr2::question(
 ```{.output}
 antigravity $ git log --oneline
 3b7e9c2 (HEAD -> main, origin/main) Add README describing the repository
+antigravity $
 ```
 
 ###
@@ -451,7 +449,8 @@ learnr2::question(
 
 ```{.output}
 antigravity $ agy --version
-1.1.11
+1.6.1
+antigravity $
 ```
 
 ###

@@ -85,7 +85,7 @@ If a sign-in message appears, follow it as you did in the Workflow tutorial: pre
 
 If the window switched, the terminals you had open are gone, replaced by a single new bash Terminal that already sits in `quarto`. The tutorial tab in your browser keeps working, because the tutorial's server survived the switch.
 
-If the tutorial page ever greys out or stops responding, reload the browser tab. If that does not fix it, restart the tutorial the same way you started it: close the broken tab, trash the old **R Tutorial** terminal, click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. Your answers are saved in your browser, so they will still be there.
+If the tutorial page ever grays out or stops responding, reload the browser tab. If that does not fix it, restart the tutorial the same way you started it: close the broken tab, trash the old **R Tutorial** terminal, click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. Your answers are saved in your browser, so they will still be there.
 
 ###
 
@@ -113,7 +113,7 @@ Stop and fix the open folder if your result does not end in `quarto`. All work i
 
 ###
 
-Going forward, every tutorial will begin by assuming that you are already in a repo named after the tutorial. The repo name is the tutorial's title, all in lower case, with spaces replaced by dashes. This tutorial is titled "Quarto", so its repo is `quarto`. A tutorial titled "Terminal 1" is associated with a repo named `terminal-1`. Later tutorials will not walk you through `connect-repo`. Create and connect to the repo before you begin.
+Going forward, every tutorial uses its own repo, named after the tutorial's title: all in lowercase, with spaces replaced by dashes. This tutorial is titled "Quarto," so its repo is `quarto`. A tutorial titled "Terminal 1" uses a repo named `terminal-1`. Later tutorials will simply remind you at the start to create and connect to that repo with `connect-repo` rather than walking through each step.
 
 ## Quarto 1
 
@@ -138,7 +138,7 @@ The top of the new document is called the YAML header. It should look like:
 
 ![](images/q-3.png){width=90%}
 
-Change the title to “My First Quarto Document”.
+Change the title to "My First Quarto Document."
 
 ###
 
@@ -417,7 +417,7 @@ Browse at http://localhost:3807/
 
 ### Exercise 6
 
-Delete the first code cell. Add `This is my first Markdown text.` two lines below the YAML header. Save the file.
+Delete the code cell. Add `This is my first Markdown text.` two lines below the YAML header. Save the file.
 
 In the bash Terminal, run:
 
@@ -431,7 +431,7 @@ CP/CR.
 #| label: quarto-1-6
 #| echo: false
 learnr2::question(
-  "Delete the first code cell. Add This is my first Markdown text. two lines below the YAML header. Save the file. In the bash Terminal, run cat quarto-1.qmd. CP/CR.",
+  "Delete the code cell. Add This is my first Markdown text. two lines below the YAML header. Save the file. In the bash Terminal, run cat quarto-1.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -520,7 +520,7 @@ In the Explorer (the file tree on the left side of VS Code), find `quarto-1.html
 
 ![](images/live-server.png){width=90%}
 
-Two notices pop up --- "Server is Started at port : 5500" and "Your application running on port 5500 is available" --- and **Port : 5500** appears in the Status Bar at the bottom of the window.
+**Port : 5500** appears in the Status Bar at the bottom of the window (`codespace-starter` silences Live Server's pop-up notifications so they do not clutter your screen, though on a local setup you may also see a port notice).
 
 ![](images/live-server-started.png){width=90%}
 
@@ -534,7 +534,7 @@ Copy/paste that URL below.
 #| label: quarto-1-8
 #| echo: false
 learnr2::question(
-  "In the Explorer (the file tree on the left side of VS Code), find quarto-1.html. Right-click it and select Open with Live Server. Two notices pop up, Server is Started at port : 5500 and Your application running on port 5500 is available, and Port : 5500 appears in the Status Bar at the bottom of the window. A new browser tab opens with quarto-1.html, served through your Codespace. The URL will look something like https://[codespace-name]-5500.app.github.dev/quarto-1.html. Copy/paste that URL below.",
+  "In the Explorer (the file tree on the left side of VS Code), find quarto-1.html. Right-click it and select Open with Live Server. Port : 5500 appears in the Status Bar at the bottom of the window, and a new browser tab opens with quarto-1.html, served through your Codespace. The URL will look something like https://[codespace-name]-5500.app.github.dev/quarto-1.html. Copy/paste that URL below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -690,7 +690,7 @@ The rendered page shows both the code and its result. Anyone can re-render the d
 
 ### Exercise 4
 
-You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe", followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
+You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe," followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
 
 Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: calculation`.
 
@@ -937,7 +937,7 @@ learnr2::question(
 
 Your screenshot should show the scatterplot, with no code above it. Our code:
 
-```r
+```{.output}
 ggplot(data = iris,
        mapping = aes(x = Sepal.Width,
                      y = Sepal.Length,

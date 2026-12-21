@@ -94,13 +94,13 @@ learnr2::question(
 devcontainers $ pwd
 /workspaces/devcontainers
 devcontainers $ ls -a
-.  ..  .git
+.  ..  .git  AGENTS.md
 devcontainers $
 ```
 
 ###
 
-Your `devcontainers` repo starts almost empty. The `.git` directory shows it is tracked by Git, but there is nothing else here yet. In particular, there is no `.devcontainer` directory, even though this Codespace clearly has one configured.
+Your `devcontainers` repo starts almost empty --- just `.git` (and `AGENTS.md` if you created the repo with `connect-repo`). In particular, there is no `.devcontainer` directory here, even though this Codespace clearly has one configured.
 
 ### Exercise 4
 
@@ -200,8 +200,8 @@ learnr2::question(
 ###
 
 ```{.output}
-devcontainers      ppbds-student/devcontainers       main    Active
-codespaces-jupyter    ppbds-student/codespaces-jupyter     main    Active
+congenial-chainsaw    PPBDS/codespace-starter             main    Active
+codespaces-jupyter    ppbds-student/codespaces-jupyter    main    Active
 ```
 
 ###
@@ -406,9 +406,6 @@ Until you commit, changes exist only in your local files and can be discarded at
 
 
 ### Exercise 9
-
-
-<!-- DK: What is going on here? Can we really commit (and push?!) changes in the Jupyter codespace? How does that work? -->
 
 Replace the first paragraph of `README.md` with:
 
@@ -906,10 +903,10 @@ learnr2::question(
 Your log should look like this:
 
 ```{.output}
-main $ git log --oneline
+@ppbds-student ➜ /workspaces/blank (main) $ git log --oneline
 abc1234 (HEAD -> main, origin/main) add R devcontainer
 def5678 Initial commit
-main $
+@ppbds-student ➜ /workspaces/blank (main) $
 ```
 
 ###

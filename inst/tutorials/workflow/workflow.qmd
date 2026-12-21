@@ -63,7 +63,7 @@ You can make a part bigger or smaller by dragging its edge. If you close somethi
 
 Most questions ask for you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse --- as you have seen in earlier tutorials.
 
-Your answer may look a little different from ours. Usernames and version numbers vary. The **prompt** --- the text the Terminal prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
+Your answer may look a little different from ours. Usernames and version numbers vary. The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
 
 ## The Terminal
 
@@ -116,7 +116,7 @@ codespace-starter $
 
 Options change what a command does. Many commands also have a `--help` option that explains how they work without doing anything.
 
-Run:
+In the bash Terminal, run:
 
 ```bash
 ls --help
@@ -128,7 +128,7 @@ CP/CR. The response is long, so paste just the first several lines.
 #| label: the-terminal-2
 #| echo: false
 learnr2::question(
-  "CP/CR. The response is long, so paste just the first several lines.",
+  "In the bash Terminal, run ls --help. CP/CR. The response is long, so paste just the first several lines.",
   type = "reflection",
   show_text = FALSE
 )
@@ -197,7 +197,7 @@ An R script is a text file containing R commands. `Rscript warmup.R` asks R to r
 
 ### Exercise 4
 
-Run `ls`. (Again, this is the lowercase letter `L` followed by the lowercase letter `S`.)
+In the bash Terminal, run `ls`. (Again, this is the lowercase letter `L` followed by the lowercase letter `S`.)
 
 CP/CR.
 
@@ -205,7 +205,7 @@ CP/CR.
 #| label: the-terminal-4
 #| echo: false
 learnr2::question(
-  "Run ls. (Again, this is the lowercase letter L followed by the lowercase letter S.) CP/CR.",
+  "In the bash Terminal, run ls. (Again, this is the lowercase letter L followed by the lowercase letter S.) CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -280,7 +280,7 @@ Paste your code into the boxes and press **Continue**. If GitHub asks you to aut
 
 ###
 
-Back in the Terminal, `connect-repo` finishes its work:
+Back in the bash Terminal, `connect-repo` finishes its work:
 
 ```{.output}
 → git config --global credential.helper store   (saves your token in ~/.git-credentials so the Sync button pushes as you; see --help)
@@ -316,7 +316,7 @@ VS Code then rebuilds itself around `/workspaces/workflow`. The old terminals, i
 
 ###
 
-Run `ls`. CP/CR.
+In the bash Terminal, run `ls`. CP/CR.
 
 ```{r}
 #| label: git-and-github-1
@@ -351,13 +351,13 @@ The first supplied the Codespace and the tutorial. The second is yours and will 
 
 ### Exercise 2
 
-If you need a new bash Terminal, click the `+` at the right of the Panel. It starts in `workflow`, not in `codespace-starter`: `connect-repo` arranged for every new terminal to begin in your repo. Run `pwd`. CP/CR.
+If you need a new bash Terminal, click the `+` at the right of the Panel. Because the Explorer is now open on `workflow`, every new terminal starts in `/workspaces/workflow`, not in `codespace-starter`. In the bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
 #| label: git-and-github-2
 #| echo: false
 learnr2::question(
-  "If you need a new bash Terminal, click the + at the right of the Panel. Run pwd. CP/CR.",
+  "If you need a new bash Terminal, click the + at the right of the Panel. In the bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -373,17 +373,17 @@ workflow $
 
 ###
 
-If your result still ends in `codespace-starter`, that terminal was never moved. Run `cd /workspaces/workflow`, or open a new bash Terminal with the `+`, which starts in the right place. If the Explorer still shows `CODESPACE-STARTER`, that is a separate problem: use `File -> Open Folder...` to open `/workspaces/workflow`, as described above, then click **Trust Folder & Continue**. The reload may stop this tutorial. Restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
+If your result still ends in `codespace-starter` even though the Explorer shows `WORKFLOW`, that terminal was opened before the switch --- run `cd /workspaces/workflow` or open a new bash Terminal with `+`. If the Explorer itself still shows `CODESPACE-STARTER`, open the folder first: use `File -> Open Folder...` to open `/workspaces/workflow`, as described above, then click **Trust Folder & Continue**. The reload may stop this tutorial. Restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
 
 ### Exercise 3
 
-Run `ls -a`. CP/CR.
+In the bash Terminal, run `ls -a`. CP/CR.
 
 ```{r}
 #| label: git-and-github-3
 #| echo: false
 learnr2::question(
-  "Run ls -a. CP/CR.",
+  "In the bash Terminal, run ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -417,7 +417,7 @@ Find the repo named **workflow**. Click it.
 
 This is your repository's page. Your username appears in the address bar, like `github.com/your-username/workflow`, so the repository belongs to **you**. It is empty because you have not committed anything.
 
-Take a screenshot of the page, from the repository name at the top down through the blue "Quick setup" box, and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows) to paste it.
+Take a screenshot of the page, from the repository name at the top down through the blue "Quick setup" box, and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
 
 ```{r}
 #| label: git-and-github-4
@@ -476,14 +476,16 @@ If the Chat window --- normally the Secondary Side Bar on the right of the VS Co
 ![](images/toggle-chat.png){width=90%}
 
 
-Before starting any AI agent, check that its Terminal or workspace is `/workspaces/workflow`. An agent reads and writes files relative to the folder it starts in. An agent accidentally started in `codespace-starter` can create files that never show up in your `workflow` Explorer and never reach your repository.
+Before starting any AI agent, check that its terminal or workspace is `/workspaces/workflow`. An agent reads and writes files relative to the folder it starts in. An agent accidentally started in `codespace-starter` can create files that never show up in your `workflow` Explorer and never reach your repository.
 
 
 ### Exercise 1
 
 Give Copilot this prompt, adjusting the wording if needed:
 
-> Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages.
+```default
+Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages.
+```
 
 Review and approve the creation of `script-1.R` and the `Rscript` command one at a time. Then, in the bash Terminal, run:
 
@@ -491,7 +493,7 @@ Review and approve the creation of `script-1.R` and the `Rscript` command one at
 cat script-1.R
 ```
 
-`cat` prints a file's contents in the Terminal. It is the quickest way to show us --- and any AI you are working with --- exactly what is in a file.
+`cat` prints a file's contents in the bash Terminal. It is the quickest way to show us --- and any AI you are working with --- exactly what is in a file.
 
 CP/CR.
 
@@ -499,7 +501,7 @@ CP/CR.
 #| label: script-1-github-copilot-1
 #| echo: false
 learnr2::question(
-  "cat prints a file's contents in the Terminal. It is the quickest way to show us -- and any AI you are working with -- exactly what is in a file. CP/CR.",
+  "Give Copilot this prompt: Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages. Review and approve the creation of script-1.R and the Rscript command, then in the bash Terminal run cat script-1.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -558,7 +560,9 @@ The file is saved, but Git will not track it until you commit it.
 
 Finish the script with a plot. Ask Copilot:
 
-> Update script-1.R so that it keeps the addition example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Save the plot as diamonds-1.png. Run the script and fix any errors. Do not install packages.
+```default
+Update script-1.R so that it keeps the addition example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Save the plot as diamonds-1.png. Run the script and fix any errors. Do not install packages.
+```
 
 You should see something like:
 
@@ -585,7 +589,7 @@ learnr2::question(
 
 Here is one possible answer:
 
-```r
+```{.output}
 library(tidyverse)
 
 numbers <- 1:10
@@ -678,7 +682,9 @@ From this point forward, we are **AI agnostic**. "Ask AI" means use whichever AI
 
 Use any AI to complete this task:
 
-> Create script-2.R. Choose ten positive numbers, store them in a vector, and print their sum and mean. Run the script with Rscript and fix any errors. Do not install packages.
+```default
+Create script-2.R. Choose ten positive numbers, store them in a vector, and print their sum and mean. Run the script with Rscript and fix any errors. Do not install packages.
+```
 
 In the bash Terminal, run `cat script-2.R`. CP/CR.
 
@@ -686,7 +692,7 @@ In the bash Terminal, run `cat script-2.R`. CP/CR.
 #| label: script-2-ai-agnostic-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat script-2.R. CP/CR.",
+  "Use any AI to create script-2.R (choose ten positive numbers, store them in a vector, print their sum and mean, run with Rscript, do not install packages). Then, in the bash Terminal, run cat script-2.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -713,7 +719,9 @@ The particular numbers do not matter. What matters is a saved script that runs s
 
 Finish the second script with another plot. Ask your AI:
 
-> Update script-2.R so that it deletes the number example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Make a different kind of plot from the one in script-1.R, save it as diamonds-2.png, run the script, and fix any errors. Do not install packages.
+```default
+Update script-2.R so that it deletes the number example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Make a different kind of plot from the one in script-1.R, save it as diamonds-2.png, run the script, and fix any errors. Do not install packages.
+```
 
 Your screen can become confusing:
 
@@ -723,7 +731,7 @@ Your screen can become confusing:
 
 * The black-dot-square also appears next to `script-2.R` in the name of the tab in the Editor.
 
-* To save `script-2.R`, select "Keep". VS Code offers three different "Keep" buttons, all of which do the same thing.
+* To save `script-2.R`, select "Keep." VS Code offers three different "Keep" buttons, all of which do the same thing.
 
 * The red shaded portion of `script-2.R` in the Editor indicates code that the AI wants to remove. The green shaded portion indicates code that the AI wants to add. 
 
@@ -749,7 +757,7 @@ learnr2::question(
 
 Here is one possible plot:
 
-```r
+```{.output}
 library(tidyverse)
 
 diamonds_plot <- diamonds |>
@@ -782,7 +790,7 @@ Then press **Sync Changes 1** to push.
 
 ![](images/push-2.png){width=90%}
 
-The `1` in "Sync Changes 1" means you have one commit to push. The first push of a repo is labeled "Publish Branch". Every later push is "Sync Changes".
+The `1` in "Sync Changes 1" means you have one commit to push. The first push of a repo is labeled "Publish Branch." Every later push is "Sync Changes."
 
 ###
 
@@ -821,7 +829,7 @@ You used the major parts of VS Code, practiced bash commands, created and connec
 From now on, begin course work with the same routine:
 
 1. Open a Codespace on `main` from `PPBDS/codespace-starter`.
-2. Start the tutorial from the R Tutorials panel in the Activity Bar.
+2. Start the tutorial from **R Tutorials** in the Activity Bar.
 3. When the tutorial tells you to, run `connect-repo` to create and connect to a new repo, named after the tutorial you are doing.
 4. Start whichever AI you want to use. GitHub Copilot is always available, but you may prefer another agent. Review everything it proposes before you approve it.
 

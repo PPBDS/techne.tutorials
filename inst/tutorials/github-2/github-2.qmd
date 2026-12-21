@@ -35,17 +35,19 @@ Everything in this section happens in your current Codespace. You will make the 
 
 Open a new bash Terminal and run `cd /workspaces`. (VS Code opens new terminals in whatever folder the Explorer shows, so yours may start inside a repo from an earlier tutorial. From now on, we `cd` ourselves.) Then run `gh auth status`.
 
-If the parentheses say `(GITHUB_TOKEN)` rather than `hosts.yml`, run these five commands, the sign-in steps from the GitHub Introduction tutorial, and then run `gh auth status` again:
+If the parentheses say `(GITHUB_TOKEN)` rather than `hosts.yml`, run these seven commands, the sign-in steps from the GitHub Introduction tutorial, and then run `gh auth status` again:
 
 ```bash
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
 gh auth login --hostname github.com --git-protocol https --web --clipboard=false
-git config --global credential.helper store
+git config --global --replace-all credential.helper ""
+git config --global --add credential.helper store
 printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 ```
 
-For the login, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)` --- press `Enter`. It then shows a one-time code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste the code into the GitHub tab that opens, and come back to the Terminal.
+For the login, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)` --- press `Enter`. It then shows a one-time code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste the code into the GitHub tab that opens, and come back to the bash Terminal.
 
 CP/CR.
 
@@ -53,7 +55,7 @@ CP/CR.
 #| label: a-repo-by-hand-1
 #| echo: false
 learnr2::question(
-  "Open a new bash Terminal and run cd /workspaces. (VS Code opens new terminals in whatever folder the Explorer shows, so yours may start inside a repo from an earlier tutorial. From now on, we cd ourselves.) Then run gh auth status. If the parentheses say (GITHUB_TOKEN) rather than hosts.yml, run these five commands, the sign-in steps from the GitHub Introduction tutorial, and then run gh auth status again: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false, then git config --global credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials. For the login, gh first asks Authenticate Git with your GitHub credentials? (Y/n), press Enter. It then shows a one-time code and says Press Enter to open https://github.com/login/device in your browser... Press Enter, paste the code into the GitHub tab that opens, and come back to the Terminal. CP/CR.",
+  "Open a new bash Terminal and run cd /workspaces. (VS Code opens new terminals in whatever folder the Explorer shows, so yours may start inside a repo from an earlier tutorial. From now on, we cd ourselves.) Then run gh auth status. If the parentheses say (GITHUB_TOKEN) rather than hosts.yml, run these seven commands, the sign-in steps from the GitHub Introduction tutorial, and then run gh auth status again: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false, then git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then chmod 600 ~/.git-credentials. For the login, gh first asks Authenticate Git with your GitHub credentials? (Y/n), press Enter. It then shows a one-time code and says Press Enter to open https://github.com/login/device in your browser... Press Enter, paste the code into the GitHub tab that opens, and come back to the bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -370,8 +372,10 @@ In the **new** Codespace, use the bash Terminal that is already open --- it has 
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
 gh auth login --hostname github.com --git-protocol https --web --clipboard=false
-git config --global credential.helper store
+git config --global --replace-all credential.helper ""
+git config --global --add credential.helper store
 printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 gh auth status
 ```
 
@@ -381,7 +385,7 @@ For the login, follow the prompts in order: press `Enter` at `Authenticate Git w
 #| label: a-second-desk-2
 #| echo: false
 learnr2::question(
-  "In the new Codespace, use the bash Terminal that is already open, it has the short prompt, codespace-starter $, and run the sign-in ritual by hand. This machine has never met you, so this time the sign-in is needed. Run these commands, one at a time: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false, then git config --global credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then gh auth status. For the login, follow the prompts in order: press Enter at Authenticate Git with your GitHub credentials? (Y/n), copy the one-time code, press Enter at Press Enter to open https://github.com/login/device in your browser..., paste the code into the GitHub tab that opens, and return. CP/CR the final gh auth status output.",
+  "In the new Codespace, use the bash Terminal that is already open, it has the short prompt, codespace-starter $, and run the sign-in ritual by hand. This machine has never met you, so this time the sign-in is needed. Run these commands, one at a time: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false, then git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then chmod 600 ~/.git-credentials, then gh auth status. For the login, follow the prompts in order: press Enter at Authenticate Git with your GitHub credentials? (Y/n), copy the one-time code, press Enter at Press Enter to open https://github.com/login/device in your browser..., paste the code into the GitHub tab that opens, and return. CP/CR the final gh auth status output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -421,7 +425,7 @@ github.com
 
 Why the `unset`? A Codespace starts with a built-in token that acts as the *Codespace*, not as *you* --- it can read `codespace-starter` and nothing more. Clearing it forces `gh` to use your real login instead. This whole ritual happens once per machine. On your own laptop, the equivalent is installing `gh` and running `gh auth login` --- same command, no `unset` needed.
 
-Why step 3? `gh auth login` hands your token to Git, but only to Git's short-term memory: the Codespace comes configured with a credential *cache* that forgets after an hour. Skip step 3 and `git push` works for an hour, then stops at `Username for 'https://github.com':`. `git config --global credential.helper store` tells Git to also keep the token in a file, `~/.git-credentials`. The `printf` line writes your token into that file now: `gh auth token` prints it, and `>` puts it there. From then on every push from this Codespace goes out as you. `connect-repo` goes one step further and makes that file the *only* place Git looks. That is what lets the Source Control pane's Sync button --- whose copy of Git still carries the Codespace's built-in token --- push as you too. If a push ever does stop at the `Username` prompt, press `Ctrl + C` and run the login command again.
+Why the credential-helper lines after `gh auth login`? Every Codespace comes pre-configured in `/etc/gitconfig` with a system credential helper that hands Git the Codespace's built-in `GITHUB_TOKEN`. In the bash Terminal you cleared `GITHUB_TOKEN`, so `gh` uses your own login --- but VS Code's Source Control view still carries `GITHUB_TOKEN` in its own environment, and Git consults system helpers *before* global ones unless an empty entry resets the list. `--replace-all credential.helper ""` clears that inherited helper, `--add credential.helper store` makes `~/.git-credentials` the only place Git looks, `printf` writes your token (`gh auth token`) into that file, and `chmod 600` makes it readable by you alone. From then on every push --- from the bash Terminal or from the Source Control Sync button --- goes out as you.
 
 ### Exercise 3
 
@@ -650,16 +654,18 @@ The machine that wrote the second commit no longer exists, and the commit surviv
 
 ## Summary
 
-You ran the entire repo lifecycle without `connect-repo`: signed in with `gh auth login` and made it stick with `git config --global credential.helper store` and a token written to `~/.git-credentials`, created a repo with `gh repo create --public --clone`, inspected its wiring with `git remote -v`, pushed a first commit with `git push -u origin main`, cloned onto a brand-new machine with `gh repo clone`, pushed from there with plain `git push`, brought the change home with `git pull`, and deleted a Codespace without losing a byte.
+You ran the entire repo lifecycle without `connect-repo`: signed in with `gh auth login` and made it stick everywhere by resetting `credential.helper` to `store` and saving your token to `~/.git-credentials`, created a repo with `gh repo create --public --clone`, inspected its wiring with `git remote -v`, pushed a first commit with `git push -u origin main`, cloned onto a brand-new machine with `gh repo clone`, pushed from there with plain `git push`, brought the change home with `git pull`, and deleted a Codespace without losing a byte.
 
 These are the commands you now own:
 
 ```bash
-unset GITHUB_TOKEN                           # once per terminal, and once per machine via:
+unset GITHUB_TOKEN                                         # once per terminal, and once per machine via:
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login                                # once per machine
-git config --global credential.helper store  # once per machine, right after the login
-printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials   # once per machine, right after that
+gh auth login                                              # once per machine
+git config --global --replace-all credential.helper ""     # once per machine: clear Codespaces' built-in helper
+git config --global --add credential.helper store          # once per machine: use ~/.git-credentials instead
+printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+chmod 600 ~/.git-credentials
 gh repo create <name> --public --clone
 gh repo clone <name>
 git status
@@ -674,7 +680,7 @@ git log --oneline
 
 `connect-repo` is a convenience, not a dependency.
 
-The three "once per machine" lines are the only part of this that is still a chore, and the next tutorial, "Dotfiles," retires them: a brand new Codespace will arrive already signed in as you.
+The "once per machine" sign-in and credential lines are the only part of this that is still a chore, and the next tutorial, "Dotfiles," retires them: a brand new Codespace will arrive already signed in as you.
 
 ### Exercise 1
 

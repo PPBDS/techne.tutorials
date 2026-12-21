@@ -1,7 +1,7 @@
 ---
 title: "Our Codespace Starter"
 author: David Kane
-description: "A tour of the devcontainer.json behind codespace-starter itself --- the custom PPBDS image, the VS Code extensions array, the settings that control auto-save, plots, and Git commits, and the retired postCreateCommand whose recipe is kept dormant in a comment."
+description: "A tour of the devcontainer.json behind codespace-starter itself --- the custom PPBDS image, the VS Code extensions array, the settings that control auto-save, plots, and Git commits, and why there is no postCreateCommand."
 format: live-html
 engine: knitr
 toc: true
@@ -47,11 +47,9 @@ https://github.com/ppbds-student/our-codespace-starter
 
 ###
 
-This new repo is empty except for a `.git` folder. The `devcontainer.json` that configured this Codespace lives in `codespace-starter`, not here.
+This new repo holds none of this Codespace's configuration. The `devcontainer.json` that configured this Codespace lives in `codespace-starter`, not here.
 
 ### Exercise 2
-
-<!-- DK: Delete the next few questions? They are the same as in 10. Bug or feature? -->
 
 Copy and paste the URL for your codespace.
 
@@ -170,12 +168,12 @@ learnr2::question(
 ###
 
 ```{.output}
-"reditorsupport.r@3.0.1",
+"reditorsupport.r@3.2.2",
 ```
 
 ###
 
-`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.0.1` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. Version 3.0 of this extension changed how it attaches to a running R session, which is what gets plots into the plot pane, and it needs a matching R package, `sess`, that the image bakes in alongside this exact version. An uninvited update would have broken plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
+`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.2.2` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. Version 3.0 of this extension changed how it attaches to a running R session, which is what gets plots into the plot pane, and it needs a matching R package, `sess`, that the image bakes in alongside this exact version. An uninvited update would have broken plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
 
 ### Exercise 4
 
@@ -203,13 +201,13 @@ learnr2::question(
 
 ### Exercise 5
 
-One extension is missing from the `"extensions"` array: `PPBDS.vscode-r-tutorials`, the extension this tutorial is running in. Find the `NOTE` comment just above the array that explains why it is not listed. Copy and paste the comment's first two lines.
+One extension is missing from the `"extensions"` array: `PPBDS.vscode-r-tutorials`, the extension this tutorial is running in. In the `DELIBERATELY ABSENT` comment block just above `"extensions"`, find the bullet for `PPBDS.vscode-r-tutorials` and copy and paste its first two lines.
 
 ```{r}
 #| label: codespace-starter-5
 #| echo: false
 learnr2::question(
-  "One extension is missing from the \"extensions\" array: PPBDS.vscode-r-tutorials, the extension this tutorial is running in. Find the NOTE comment just above the array that explains why it is not listed. Copy and paste the comment's first two lines.",
+  "One extension is missing from the \"extensions\" array: PPBDS.vscode-r-tutorials, the extension this tutorial is running in. In the DELIBERATELY ABSENT comment block just above \"extensions\", find the bullet for PPBDS.vscode-r-tutorials and copy and paste its first two lines.",
   type = "reflection",
   show_text = FALSE
 )
@@ -218,8 +216,8 @@ learnr2::question(
 ###
 
 ```{.output}
-// NOTE — PPBDS.vscode-r-tutorials is deliberately NOT in this list.
-// We publish it to Open VSX, and this list can only install from the
+//  - PPBDS.vscode-r-tutorials. We publish it to Open VSX, and this
+//    list installs only from the Microsoft Marketplace. It is baked
 ```
 
 ###
@@ -228,13 +226,13 @@ The `"extensions"` array can only install from the Microsoft Marketplace, and we
 
 ### Exercise 6
 
-Just below `"mechatroner.rainbow-csv"`, find the comment that begins `ALSO DELIBERATELY ABSENT`. Copy and paste its first four lines.
+In that same `DELIBERATELY ABSENT` comment block, find the bullet for the Python extensions and copy and paste its first three lines.
 
 ```{r}
 #| label: codespace-starter-6
 #| echo: false
 learnr2::question(
-  "Just below \"mechatroner.rainbow-csv\", find the comment that begins ALSO DELIBERATELY ABSENT. Copy and paste its first four lines.",
+  "In that same DELIBERATELY ABSENT comment block, find the bullet for the Python extensions and copy and paste its first three lines.",
   type = "reflection",
   show_text = FALSE
 )
@@ -243,11 +241,9 @@ learnr2::question(
 ###
 
 ```{.output}
-// ALSO DELIBERATELY ABSENT (dropped 2026-08-20, David): the Python
-// extensions (ms-python.python, ms-toolsai.jupyter). Students use
-// only a handful of Activity Bar icons, and these two added Python/
-// Jupyter icons plus Welcome-page walkthrough cards for tooling the
-// course doesn't teach interactively. Removing them does NOT break
+//  - The Python extensions (ms-python.python, ms-toolsai.jupyter).
+//    They add Activity Bar icons and walkthrough cards for tooling the
+//    course does not teach interactively. `quarto render` of .qmd
 ```
 
 ###
@@ -520,13 +516,13 @@ This line is behind the "✅ YOUR CODESPACE IS READY" banner that greeted you in
 
 ### Exercise 18
 
-You might expect a `"postCreateCommand"` field --- a command that runs every time a Codespace is created. There isn't one. Find the comment that begins `NO postCreateCommand right now`. Copy and paste its first four lines.
+You might expect a `"postCreateCommand"` field --- a command that runs every time a Codespace is created. There isn't one. Find the three-line comment that begins `// NO postCreateCommand.` and copy and paste it.
 
 ```{r}
 #| label: codespace-starter-16
 #| echo: false
 learnr2::question(
-  "You might expect a \"postCreateCommand\" field -- a command that runs every time a Codespace is created. There isn't one. Find the comment that begins NO postCreateCommand right now. Copy and paste its first four lines.",
+  "You might expect a \"postCreateCommand\" field --- a command that runs every time a Codespace is created. There isn't one. Find the three-line comment that begins // NO postCreateCommand. and copy and paste it.",
   type = "reflection",
   show_text = FALSE
 )
@@ -535,17 +531,16 @@ learnr2::question(
 ###
 
 ```{.output}
-// NO postCreateCommand right now — RETIRED 2026-07-30. All course
-// packages ship at whatever versions the image baked; the live at-create
-// refresh of a course package was removed because the baked version is
-// recent enough, making creates faster and GitHub-independent.
+// NO postCreateCommand. All course packages ship at the versions the image
+// baked; nothing is refreshed when a Codespace is created, which keeps
+// creates fast and independent of GitHub.
 ```
 
 ###
 
-There used to be a `postCreateCommand` here that refreshed the course packages from GitHub every time a Codespace was created. The course packages now ship at whatever versions the image baked, and updates reach students through a new image release plus a bump of the `"image"` pin you found in Exercise 2. That makes Codespace creation faster and independent of GitHub being reachable.
+Earlier versions of `codespace-starter` had a `postCreateCommand` here that refreshed the course packages from GitHub every time a Codespace was created. The course packages now ship at the versions the image baked, and updates reach students through a new image release plus a bump of the `"image"` pin you found in Exercise 2. That makes Codespace creation faster and independent of GitHub being reachable.
 
-The rest of the comment keeps the old recipe, dormant, in case course content ever again needs to move faster than image releases. It also records why a revived refresh must be a `postCreateCommand` rather than an `onCreateCommand`, the opposite choice from `setup.sh`. Setup can be frozen into the prebuild. A package refresh cannot, since it would fetch whatever was current when the prebuild ran, not when the Codespace was created. The baked packages cover only the course. Anything else you need, you install yourself, by hand or by asking AI.
+Notice why any per-create refresh would have to be a `postCreateCommand` rather than an `onCreateCommand`, the opposite choice from `setup.sh`. Setup can be frozen into the prebuild. A live package refresh cannot, since an `onCreateCommand` would fetch whatever was current when the prebuild ran, not when the Codespace was created. The baked packages cover only the course. Anything else you need, you install yourself, by hand or by asking AI.
 
 ### Exercise 19
 
@@ -586,7 +581,7 @@ downloaded 6431 bytes
 
 ###
 
-`install.packages()` is base R's package manager: it downloads one package from CRAN and compiles or unpacks it into your library, one call at a time. Contrast this with **pak**: pak resolves and installs entire dependency trees in parallel, which is why the image build (and the dormant refresh recipe you read in Exercise 18) uses `pak::pkg_install()` for the four course packages.
+`install.packages()` is base R's package manager: it downloads one package from CRAN and compiles or unpacks it into your library, one call at a time. Contrast this with **pak**: pak resolves and installs entire dependency trees in parallel, which is why the image build uses `pak::pkg_install()` for the course packages.
 
 ### Exercise 20
 
@@ -684,7 +679,7 @@ A good AI agent in this Codespace targets `/opt/venv/bin/pip`, the environment `
 
 ## Summary
 
-This tutorial toured the `devcontainer.json` behind `codespace-starter` itself: its pinned custom PPBDS image, its VS Code extensions array, the settings that control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand` --- course packages now ship baked into the image, with the refresh recipe kept dormant in a comment. The next tutorial, "The Devcontainer Dockerfile," goes one level deeper and reads through the Dockerfile that actually builds the `ghcr.io/ppbds/devcontainer` image this `devcontainer.json` points at.
+This tutorial toured the `devcontainer.json` behind `codespace-starter` itself: its pinned custom PPBDS image, its VS Code extensions array, the settings that control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior, the `onCreateCommand` behind the ready banner, and why there is no `postCreateCommand` --- course packages ship baked into the image. The next tutorial, "The Devcontainer Dockerfile," goes one level deeper and reads through the Dockerfile that actually builds the `ghcr.io/ppbds/devcontainer` image this `devcontainer.json` points at.
 
 ### Exercise 1
 
@@ -754,7 +749,7 @@ learnr2::question(
 ###
 
 ```{.output}
-our-codespace-starter    ppbds-student/our-codespace-starter    main    Stopped
+congenial-space-broccoli    PPBDS/codespace-starter    main    Stopped
 ```
 
 ###

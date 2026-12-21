@@ -154,12 +154,16 @@ learnr2::question(
 
 ```{.output}
 dotfiles $ cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+# codespace-starter — written by connect-repo. A Codespace starts every terminal
+# with a built-in GITHUB_TOKEN that acts as the Codespace, not as you, and can
+# only read codespace-starter. Dropping it makes gh and git use your own sign-in.
 unset GITHUB_TOKEN
+dotfiles $
 ```
 
 ###
 
-`connect-repo` wrote this one-line file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. The GitHub Introduction tutorial had you write this file by hand.
+`connect-repo` wrote this short file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. The GitHub Introduction tutorial had you write the `unset GITHUB_TOKEN` line by hand.
 
 ### Exercise 3
 
