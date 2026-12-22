@@ -2,11 +2,16 @@
 
 ## techne.tutorials (development version)
 
+- Dotfiles gains two exercises: turn on Settings Sync for Codespaces,
+  and use it to switch off VS Code’s “Do you trust the authors?”
+  question in every later Codespace.
+
 - Antigravity returns from `misc.tutorials` at ordering 5.
 
-- The Devcontainer Dockerfile tutorial follows the image’s v1.4.1
-  Dockerfile (new tool versions; an SSH server; `easystats` and the
-  `quarto create` wrapper removed). Image pins read 1.4.1.
+- The Devcontainer Dockerfile tutorial follows the image’s v1.4.2
+  Dockerfile (new tool versions, with vscode-R at 3.6.0; an SSH server;
+  `easystats` and the `quarto create` wrapper removed). Image pins read
+  1.4.2.
 
 ## techne.tutorials 0.0.0.9000
 
