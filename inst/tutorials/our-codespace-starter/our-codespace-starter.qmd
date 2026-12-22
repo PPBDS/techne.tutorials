@@ -92,7 +92,7 @@ learnr2::question(
 ```{.output}
 our-codespace-starter $ cd ../codespace-starter
 codespace-starter $ ls .devcontainer
-connect-repo.sh  devcontainer.json  setup.sh  tests  welcome.sh
+connect-repo.sh  devcontainer.json  setup.sh  welcome.sh
 ```
 
 ###
