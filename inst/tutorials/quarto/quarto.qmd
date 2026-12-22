@@ -158,11 +158,10 @@ learnr2::question(
 
 ```{.output}
 quarto $ ls
-AGENTS.md
 quarto $
 ```
 
-The only file is `AGENTS.md`, which `connect-repo` copied in when it created the repo --- it holds guidance for AI assistants working with you. Since we have not saved the new document yet, it does not appear in this listing.
+Nothing was printed. The repo is empty apart from the hidden `.git` directory, which `ls` does not show. Since we have not saved the new document yet, it does not appear in this listing.
 
 The black dot next to the name indicates that the file has unsaved changes. The dot disappears when you save the file.
 
@@ -321,7 +320,7 @@ learnr2::question(
 
 ```{.output}
 quarto $ ls
-AGENTS.md  quarto-1.html  quarto-1.qmd  quarto-1_files
+quarto-1.html  quarto-1.qmd  quarto-1_files
 quarto $
 ```
 
@@ -558,7 +557,7 @@ The "Quarto Preview" pane is quick and lives inside the editor. Live Server give
 
 ### Exercise 9
 
-Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Code tutorial: review **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
+Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Code tutorial: review **Changes** --- you should see `.gitignore`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
 
 In the bash Terminal, run `git log -1`. CP/CR.
 
@@ -612,7 +611,7 @@ learnr2::question(
 
 ### 
 
-The listing should include `quarto-2.qmd`, `quarto-2.html`, and the `quarto-2_files` directory, alongside `AGENTS.md` and the `quarto-1` files from earlier.
+The listing should include `quarto-2.qmd`, `quarto-2.html`, and the `quarto-2_files` directory, alongside the `quarto-1` files from earlier.
 
 ### Exercise 2
 

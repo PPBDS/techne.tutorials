@@ -46,7 +46,7 @@ The tutorial itself runs in an R process displayed in a terminal whose tab is na
 VS Code is split into a few parts:
 
 * The **Activity Bar** is the row of small icons on the far left.
-* The **Side Bar** is the box next to those icons. Click the Explorer icon to see your files. (In `codespace-starter` the Explorer looks almost empty --- only files you made yourself, like `presidents.txt` from Orientation, show up --- because the folder's own plumbing is hidden on purpose.) Click the Source Control icon to work with Git.
+* The **Side Bar** is the box next to those icons. Click the Explorer icon to see your files. (In `codespace-starter` the Explorer shows two folders, `.devcontainer` and `.github`, which hold the setup for this Codespace, plus any files you made yourself, like `presidents.txt` from Orientation.) Click the Source Control icon to work with Git.
 * The **Editor** is the big space in the middle. This is where you read and change files.
 * The **Panel** is usually at the bottom. Its most important view is the **Terminal**, where you type commands.
 * The **Status Bar** is the thin bar across the very bottom.
@@ -287,7 +287,6 @@ Back in the bash Terminal, `connect-repo` finishes its work:
 → gh repo create workflow --public --clone
 ✓ Created repository davekane-student/workflow on github.com
   https://github.com/davekane-student/workflow
-→ cp codespace-starter/.devcontainer/AGENTS.md /workspaces/workflow/   (how AI assistants work with you in this course; --no-agents skips)
 
    ✅  Connected: /workspaces/workflow  →  https://github.com/davekane-student/workflow
 
@@ -306,7 +305,7 @@ What happens next takes one of two forms. Both are normal.
 
 ![](images/trust-after-connect-repo.png){width=90%}
 
-VS Code then rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows `AGENTS.md`. The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
+VS Code then rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows the `workflow` folder, with nothing in it yet. (The picture, from an older version of `connect-repo`, shows one file there.) The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
 
 ![](images/workflow-after-trust.png){width=90%}
 
@@ -332,11 +331,10 @@ learnr2::question(
 
 ```{.output}
 workflow $ ls
-AGENTS.md
-workflow $ 
+workflow $
 ```
 
-The result of `connect-repo` is a GitHub repository named `workflow` and a folder at `/workspaces/workflow`.
+`ls` prints nothing because the new folder holds no files yet. The result of `connect-repo` is a GitHub repository named `workflow` and a folder at `/workspaces/workflow`.
 
 ###
 
@@ -393,13 +391,11 @@ learnr2::question(
 
 ```{.output}
 workflow $ ls -a
-.  ..  AGENTS.md  .git
-workflow $ 
+.  ..  .git
+workflow $
 ```
 
 The hidden `.git` directory is what defines a Git repository. Git fills it with your work as you proceed. You never work directly in, or even examine, the `.git` folder.
-
-`AGENTS.md` is a plain-text file that `connect-repo` copies into every new repo. GitHub Copilot and the command-line agents (`agy`, `claude`, and the rest) read it from the repo root and follow its rules: take short, narrated steps, ask once for permission, and do not solve whole worksheets for you. Read it with `cat AGENTS.md` in the bash Terminal. If you would rather not have it, `connect-repo --no-agents <name>` skips it next time. Otherwise leave it alone. It goes into your first commit along with everything else.
 
 ### Exercise 4
 
@@ -457,15 +453,11 @@ On branch main
 
 No commits yet
 
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-        AGENTS.md
-
-nothing added to commit but untracked files present (use "git add" to track)
-workflow $ 
+nothing to commit (create/copy files and use "git add" to track)
+workflow $
 ```
 
-`On branch main` and `No commits yet` mean this repo has a branch called `main` but no history yet. `Untracked files` lists files that sit in the folder but that Git has not been told to watch --- right now, just `AGENTS.md`. Your first commit will change both.
+`On branch main` and `No commits yet` mean this repo has a branch called `main` but no history yet. `nothing to commit` means the folder holds no files for Git to record. Once you create files, `git status` lists them under `Untracked files`: files that sit in the folder but that Git has not been told to watch. Your first commit will change all of this.
 
 ## Script 1: GitHub Copilot
 
@@ -550,8 +542,8 @@ learnr2::question(
 
 ```{.output}
 workflow $ ls
-AGENTS.md  script-1.R
-workflow $ 
+script-1.R
+workflow $
 ```
 
 The file is saved, but Git will not track it until you commit it.
@@ -617,7 +609,7 @@ This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot t
 
 **Git** records a snapshot of your files, called a **commit**. A **push** sends your commits up to GitHub. Do both through the Source Control view.
 
-Click the Source Control icon (the branching icon) in the Activity Bar on the left. Your new files appear under **Changes**. (`AGENTS.md` is there too. It belongs in this first commit.) Each one has a `U`, which means **untracked**: Git can see the file, but it is not yet part of any commit.
+Click the Source Control icon (the branching icon) in the Activity Bar on the left. Your new files, `diamonds-1.png` and `script-1.R`, appear under **Changes**. (The picture, from an older version of the course, shows one more file.) Each one has a `U`, which means **untracked**: Git can see the file, but it is not yet part of any commit.
 
 ![](images/source-control.png){width=90%}
 
@@ -630,7 +622,7 @@ Now commit and push:
 
 ###
 
-When the push finishes, open your `workflow` repository on GitHub and refresh the page. It looks like this.
+When the push finishes, open your `workflow` repository on GitHub and refresh the page. It looks like this, except that yours lists only two files, `diamonds-1.png` and `script-1.R`.
 
 ![](images/github-repository.png){width=90%}
 

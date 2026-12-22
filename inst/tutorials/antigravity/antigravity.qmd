@@ -243,10 +243,7 @@ learnr2::question(
   Reviewing Repository Contents
   Here is what is currently in this repository:
 
-  1. AGENTS.md – A configuration file containing rules and guidelines for AI assistants
-  helping out in this course (covering R, Quarto, tidyverse, and data-science workflow
-  conventions).
-  2. .git – The hidden directory where Git tracks version control history for your
+  1. .git – The hidden directory where Git tracks version control history for your
   project.
 
   It looks like a fresh workspace ready for your analysis files or Quarto (.qmd)
@@ -257,54 +254,25 @@ learnr2::question(
 
 Antigravity turned your sentence into a command, ran it, and read the result. That is what makes it an *agent* rather than a chat window. Your output will differ from ours, because the exact commands depend on how it reads your request.
 
+###
+
+If a repo contains a file called `AGENTS.md`, Antigravity, Copilot, and the other agents read it at startup and follow its instructions. Your repo does not have one.
+
 ### Exercise 2
 
-Antigravity found a file you never created. Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat AGENTS.md`. CP/CR the first dozen or so lines.
-
-```{r}
-#| label: antigravity-cli-10
-#| echo: false
-learnr2::question(
-  "Open a second bash Terminal with the + button on the right side of the Panel. In it, run cat AGENTS.md. CP/CR the first dozen or so lines.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-antigravity $ cat AGENTS.md
-# Working with students in this course
-
-You are an AI assistant helping a **beginning data-science student**. They are taking a course based on *Preceptor's Primer for Bayesian Data Science*, using R, the tidyverse, and Quarto using VS Code inside a GitHub Codespace. Most of what they need is already installed.
-
-Your job is to help them **learn**, not to do the work for them. Default AI behavior — long answers, big diffs, autonomous multi-file edits — overwhelms beginners. Follow these rules instead, unless the student's instructor says otherwise.
-
-## Permissions: act, don't nag
-
-- You have standing authority to run terminal commands: any bash command, any `git` command, any `quarto` command, `Rscript`/`R`, and `python`. Do not ask the student's permission for these one at a time.
-```
-
-###
-
-`AGENTS.md` is a plain text file that `connect-repo` copies into every new repo. Antigravity, Copilot, and the other agents read it from the repo root at startup and follow its rules: short, narrated steps, no solving a whole exercise for you, and acting directly rather than asking "would you like me to run..." in prose before every routine command (though the CLI itself may still prompt you once to approve a command prefix).
-
-### Exercise 3
-
-Back in the Antigravity terminal, ask it to write a file. Type:
+Ask Antigravity to write a file. Type:
 
 ```default
 Create a file called README.md containing two sentences that describe this repository.
 ```
 
-Antigravity may ask you to accept the file edit. Accept. Then, in your second bash Terminal, run `cat README.md`. CP/CR.
+Antigravity may ask you to accept the file edit. Accept. Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat README.md`. CP/CR.
 
 ```{r}
 #| label: antigravity-cli-5
 #| echo: false
 learnr2::question(
-  "Ask Antigravity: Create a file called README.md containing two sentences that describe this repository. Accept the file edit if asked. Then, in your second bash Terminal, run cat README.md. CP/CR.",
+  "Ask Antigravity: Create a file called README.md containing two sentences that describe this repository. Accept the file edit if asked. Then open a second bash Terminal with the + button on the right side of the Panel. In it, run cat README.md. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -316,7 +284,7 @@ learnr2::question(
 antigravity $ cat README.md
 # antigravity
 
-This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and currently contains the course guidance file, AGENTS.md.
+This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and is empty apart from this README.
 antigravity $
 ```
 
@@ -324,12 +292,12 @@ antigravity $
 
 Your file will say something different. What matters is that a sentence you typed became a file on disk, with no editor involved. Describing what you want and then checking the result is the whole pattern.
 
-### Exercise 4
+### Exercise 3
 
-Now a job that needs a command and some arithmetic. Ask Antigravity:
+Now a job that needs a command. Ask Antigravity:
 
 ```default
-How many lines are in AGENTS.md? Use wc -l.
+How many lines are in README.md? Use wc -l.
 ```
 
 CP/CR its answer.
@@ -338,7 +306,7 @@ CP/CR its answer.
 #| label: antigravity-cli-6
 #| echo: false
 learnr2::question(
-  "Ask Antigravity: How many lines are in AGENTS.md? Use wc -l. CP/CR its answer.",
+  "Ask Antigravity: How many lines are in README.md? Use wc -l. CP/CR its answer.",
   type = "reflection",
   show_text = FALSE
 )
@@ -347,18 +315,18 @@ learnr2::question(
 ###
 
 ```{.output}
-> How many lines are in AGENTS.md? Use wc -l.
+> How many lines are in README.md? Use wc -l.
 
-● Bash(wc -l AGENTS.md) (ctrl+o to expand)
+● Bash(wc -l README.md) (ctrl+o to expand)
 
-  AGENTS.md has 46 lines.
+  README.md has 3 lines.
 ```
 
 ###
 
-Antigravity ran `wc -l AGENTS.md` and read the number from its output rather than guessing. (Choose `2` if the CLI prompts you to allow `wc`.) In the second bash Terminal, `wc -l AGENTS.md` gives you the same number, which is how you check an agent's claim.
+Antigravity ran `wc -l README.md` and read the number from its output rather than guessing. (Choose `2` if the CLI prompts you to allow `wc`.) In the second bash Terminal, `wc -l README.md` gives you the same number, which is how you check an agent's claim.
 
-### Exercise 5
+### Exercise 4
 
 Ask Antigravity to save your work:
 
@@ -391,8 +359,8 @@ learnr2::question(
 ● Bash(git commit -m "Add README describing the repository") (ctrl+o to expand)
 ● Bash(git push -u origin main) (ctrl+o to expand)
 
-  Done. I committed two files — AGENTS.md and README.md — as "Add README describing the
-  repository" and pushed main to https://github.com/your-username/antigravity. This was the
+  Done. I committed one file — README.md — as "Add README describing the repository"
+  and pushed main to https://github.com/your-username/antigravity. This was the
   repository's first commit.
 
 ───────────────────────────────────────────────────────────────────────────────────────────
@@ -405,7 +373,7 @@ learnr2::question(
 
 Antigravity issued separate commands for `git add`, `git commit`, and `git push`: staging, recording, and sharing. Those are the same three steps the Source Control pane performs when you press **Commit** and then **Publish Branch**.
 
-### Exercise 6
+### Exercise 5
 
 Check the agent's work yourself. In your second bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -431,7 +399,7 @@ antigravity $
 
 `origin/main` beside `HEAD -> main` means the push landed. Never take an agent's word for a commit or a push. `git log` takes two seconds and settles it.
 
-### Exercise 7
+### Exercise 6
 
 Quit Antigravity: in its terminal, type `/quit` and press `Enter`, or press `Ctrl + C` twice. Then, in that same terminal, run `agy --version`. CP/CR.
 
@@ -485,7 +453,7 @@ https://github.com/your-username/antigravity
 
 ###
 
-The page shows the two files Antigravity committed and the commit message it wrote.
+The page shows `README.md`, the file Antigravity committed, and the commit message it wrote.
 
 ## Download answers
 

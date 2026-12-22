@@ -94,13 +94,13 @@ learnr2::question(
 ```{.output}
 terminal-1 $ mkdir example
 terminal-1 $ ls
-AGENTS.md  example
+example
 terminal-1 $
 ```
 
 ###
 
-`mkdir` creates an empty directory. We --- and most other people --- use the terms "folder" and "directory" interchangeably. The other item `ls` listed, `AGENTS.md`, was placed in your repo by `connect-repo`.
+`mkdir` creates an empty directory. We --- and most other people --- use the terms "folder" and "directory" interchangeably.
 
 ### Exercise 3
 
@@ -291,11 +291,10 @@ learnr2::question(
 ```{.output}
 terminal-1 $ rm -r example
 terminal-1 $ ls
-AGENTS.md
 terminal-1 $
 ```
 
-`-r` is an **option** that allows us to delete a directory. The `r` stands for **r**ecursive because, in order to delete a directory, you must also (recursively) delete every directory and file within that directory.
+`ls` prints nothing, because `example` was the only thing in your repo. `-r` is an **option** that allows us to delete a directory. The `r` stands for **r**ecursive because, in order to delete a directory, you must also (recursively) delete every directory and file within that directory.
 
 Don't leave junk files lying around.
 
@@ -719,7 +718,7 @@ My answer looks like this:
 
 ```{.output}
 symbols $ ls ..
-AGENTS.md  symbols
+symbols
 symbols $ ls ../..
 codespace-starter  terminal-1
 symbols $
@@ -727,7 +726,7 @@ symbols $
 
 ###
 
-One level up is your repo, where `symbols` sits beside `AGENTS.md`, the plain-text file `connect-repo` copies into every new repo. AI assistants such as Copilot read it from the repo root to learn the rules for working with you in this course. (The repo also contains hidden files, like the `.git` directory, but plain `ls` does not show those.) Two levels up is `/workspaces`, where your repo sits beside `codespace-starter`, the folder that supplied this Codespace, plus the repos from earlier tutorials if you have reused this Codespace. `..` means one level up, `../..` two, and so on.
+One level up is your repo, where `symbols` is the only visible item. (The repo also contains a hidden directory, `.git`, but plain `ls` does not show it.) Two levels up is `/workspaces`, where your repo sits beside `codespace-starter`, the folder that supplied this Codespace, plus the repos from earlier tutorials if you have reused this Codespace. `..` means one level up, `../..` two, and so on.
 
 ### Exercise 4
 

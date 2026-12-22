@@ -467,11 +467,9 @@ learnr2::question(
 ```{.output}
 terminal-3 $ mkdir grepping
 terminal-3 $ ls
-AGENTS.md  grepping
+grepping
 terminal-3 $
 ```
-
-`AGENTS.md` is the file `connect-repo` placed in your repo for AI assistants.
 
 We call this folder `grepping` rather than `grep` because you should not name a file or directory after a command. The shell allows it, but it causes confusion later.
 

@@ -471,49 +471,15 @@ learnr2::question(
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  AGENTS.md  .git
+.  ..  .git
 github-introduction $
 ```
 
 ###
 
-The one difference is `AGENTS.md`. `connect-repo` copies it into every repo it creates. AI assistants read it from the root of the repo they run in, and it asks them for short, narrated steps. To Git it is an ordinary file, so it will be part of your first commit.
+Nothing but `.git`, as in `scratch-repo`: `connect-repo` puts nothing in the repo it creates. Creating the repo was the last of `connect-repo`'s four jobs: drop the built-in token, sign in, store the credential, create the repo. The raw Codespace now matches yours.
 
 ### Exercise 16
-
-In the raw Codespace, still in `scratch-repo`, run:
-
-```bash
-cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-ls -a
-```
-
-Copy the output and paste it here.
-
-```{r}
-#| label: using-git-36
-#| echo: false
-learnr2::question(
-  "In the raw Codespace, still in scratch-repo, run cp /workspaces/codespace-starter/.devcontainer/AGENTS.md . and then ls -a. Copy the output and paste it here.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-scratch-repo $ cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-scratch-repo $ ls -a
-.  ..  AGENTS.md  .git
-scratch-repo $
-```
-
-###
-
-That was the last of `connect-repo`'s five jobs: drop the built-in token, sign in, store the credential, create the repo, copy `AGENTS.md`. The raw Codespace now matches yours. `connect-repo --no-agents <name>` skips this last step if you ever want a repo without the file.
-
-### Exercise 17
 
 We do not need `scratch-repo`. In the raw Codespace, try to delete it from the command line. Run `gh repo delete scratch-repo`. Copy whatever happens, including a refusal, and paste it here.
 
@@ -545,7 +511,7 @@ scratch-repo $
 
 Look back at the token scopes from Exercise 7. `delete_repo` was not among them. Deleting a repository destroys its history, its issues, and its published site, so your everyday credentials deliberately lack the power. You could grant it with the `gh auth refresh` command shown. Don't. The normal way to delete a repo is the website, which forces you to slow down.
 
-### Exercise 18
+### Exercise 17
 
 Delete `scratch-repo` from the website. Go to its page on GitHub (`https://github.com/your-username/scratch-repo`), click **Settings** in the top menu, and scroll to the bottom, to the **Danger Zone**. Click **Delete this repository** and follow the prompts. GitHub makes you type the repository's full name to confirm.
 
@@ -586,7 +552,7 @@ workspaces $
 
 The Danger Zone's type-the-full-name step is friction by design. You will delete repos fairly often, and the control is always at **Settings**, bottom of the page. Deleting the repo on GitHub did not delete the local clone. The filing cabinet and the desk are separate, so you removed the folder yourself. The same is true in reverse: deleting a local folder never touches GitHub.
 
-### Exercise 19
+### Exercise 18
 
 The raw Codespace has done its job. Go to <https://github.com/codespaces>, find it, and delete it from the `...` menu.
 
@@ -612,7 +578,7 @@ Your screenshot should show the Codespace you are working in now, but no longer 
 
 Everything you set up by hand on that machine went with it: the login, the credential file, the snippet in `bashrc.d`. Your `github-introduction` repo on GitHub is untouched, because nothing in it lived there. The rest of this tutorial happens in this Codespace.
 
-### Exercise 20
+### Exercise 19
 
 Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select `File -> New File...`, then select `Quarto Document` from the drop-down menu. This opens the new file in the Editor.
 
@@ -659,13 +625,13 @@ github-introduction $
 
 The file is nothing but a YAML header. Quarto's template supplies a title, an author, and an output format, and you supplied the values.
 
-### Exercise 21
+### Exercise 20
 
 Click the Source Control button in the Activity Bar. This opens the Source Control pane, which is an interface to using Git and GitHub.
 
 ![](images/analysis-git.png){width=90%}
 
-The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the lines for `AGENTS.md` and `analysis-1.qmd` indicates that Git has noticed these files but that they are **U**ntracked.
+The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked.
 
 Render `analysis-1.qmd` with `Cmd/Ctrl + Shift + K`.
 
@@ -705,7 +671,7 @@ Listening on http://127.0.0.1:4676/
 
 The port number is different every time. The first line of that terminal shows the command the shortcut ran for you: `quarto preview /workspaces/github-introduction/analysis-1.qmd --no-browser --no-watch-inputs`.
 
-### Exercise 22
+### Exercise 21
 
 The Source Control pane now includes many new files. The Quarto Preview terminal is not showing a prompt, because `quarto preview` is still running, watching for changes.
 
@@ -729,13 +695,13 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls
-AGENTS.md  analysis-1_files  analysis-1.html  analysis-1.qmd
-github-introduction $ 
+analysis-1_files  analysis-1.html  analysis-1.qmd
+github-introduction $
 ```
 
 The bottom part of the Source Control pane shows the history of changes in this repo. It is empty, since you have not made a commit yet.
 
-### Exercise 23
+### Exercise 22
 
 Look more closely at the Source Control pane:
 
@@ -784,7 +750,7 @@ github-introduction $
 
 Whenever you render a document using Quarto, it creates a directory called `base-name-of-your-file_files`. Since the base name of `analysis-1.qmd` is `analysis-1`, the new directory is `analysis-1_files`. It holds the support files --- scripts, style sheets, fonts --- that `analysis-1.html` loads in the browser. We usually don't want it monitored by Git or stored on GitHub.
 
-### Exercise 24
+### Exercise 23
 
 From the three horizontal bar icon, `File -> New Text File`. Save this new file as `.gitignore`. (Don't forget the leading period.) 
 
@@ -806,13 +772,13 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  AGENTS.md  analysis-1_files  analysis-1.html  analysis-1.qmd  .git  .gitignore
+.  ..  analysis-1_files  analysis-1.html  analysis-1.qmd  .git  .gitignore
 github-introduction $ 
 ```
 
 Because `.gitignore` begins with a `.`, it is a hidden file. It would not appear with plain `ls`. The Source Control pane now lists `.gitignore` with a "U": it, too, is untracked.
 
-### Exercise 25
+### Exercise 24
 
 The purpose of the `.gitignore` file is to specify the files and directories that **Git** should **ignore**. Add a new line to the file, `analysis-1_files`, followed by an empty line. Save your changes.
 
@@ -844,12 +810,12 @@ The Source Control pane has changed:
 
 ![](images/analysis-git-3.png){width=90%}
 
-Git now reports four changes. Four files --- `analysis-1.qmd`, `analysis-1.html`, `.gitignore`, and `AGENTS.md` --- are untracked (U). Everything inside `analysis-1_files` is ignored.
+Git now reports three changes. Three files --- `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored.
 
 
-### Exercise 26
+### Exercise 25
 
-In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**. The Codespace stages everything for you, so no dialog appears and the four files vanish from the Changes list.
+In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**. The Codespace stages everything for you, so no dialog appears and the three files vanish from the Changes list.
 
 From the bash Terminal, run `git log`. CP/CR.
 
@@ -876,9 +842,9 @@ Date:   Tue Oct 13 00:05:06 2026 +0000
     initial version
 ```
 
-`git log` lists every commit in the repo. There is exactly one. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `analysis-1.qmd`, `analysis-1.html`, `.gitignore`, and `AGENTS.md`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
+`git log` lists every commit in the repo. There is exactly one. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `analysis-1.qmd`, `analysis-1.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
 
-### Exercise 27
+### Exercise 26
 
 Return to editing `analysis-1.qmd`. Add a line beginning with your actual name: "[Your name] is a data maestro!" Make sure there is a blank line at the end of the document, and save.
 
@@ -913,7 +879,7 @@ github-introduction $
 
 The file on disk has changed, but the commit you made still holds the old version. Git stores snapshots, not live files.
 
-### Exercise 28
+### Exercise 27
 
 Within the Source Control pane, press the "Open File" button for `analysis-1.qmd`, which is the first of the symbols that appear to the right of the file name when you hover over it. 
 
@@ -938,7 +904,7 @@ learnr2::question(
 
 Clicking this button throws away every change made since the last commit.
 
-### Exercise 29
+### Exercise 28
 
 Hold your cursor over the symbol --- `+`, a plus sign --- next to the "Discard Changes" button. What is the name for this button?
 
@@ -957,7 +923,7 @@ learnr2::question(
 
 Saving changes in Git is, strictly, a two-step process: first "stage" the changes, then "commit" them. We rarely stage by hand. Pressing **Commit** in the Codespace stages everything automatically.
 
-### Exercise 30
+### Exercise 29
 
 Commit the changes with a comment like "added sentence". 
 
@@ -988,7 +954,7 @@ Date:   Tue Oct 13 00:07:10 2026 +0000
 
 Still only `(HEAD -> main)`: two commits now, both of them local.
 
-### Exercise 31
+### Exercise 30
 
 The Source Control pane now looks like this:
 
@@ -1013,7 +979,7 @@ The button says **Publish Branch** rather than **Sync Changes** because this is 
 
 The bottom portion of the pane, the Source Control Graph, shows the Git history of this repo. It lists your commits, newest on top, each marked only with `main`. There is no cloud icon anywhere, because nothing has reached GitHub yet. (The picture was taken after a single commit. You have two.)
 
-### Exercise 32
+### Exercise 31
 
 Press the **Publish Branch** button.
 
@@ -1060,13 +1026,13 @@ The top line has changed from "(HEAD -> main)" to "(HEAD -> main, origin/main)".
 
 The long string after "commit" is the address of that commit. We can use it to revert to the codebase as it looked after that commit.
 
-### Exercise 33
+### Exercise 32
 
 Go to the GitHub page for `github-introduction`. The changes have been pushed. If your computer stops working, you won't lose any of your work.
 
 ![](images/analysis-1-gh-1.png){width=90%}
 
-This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
+This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
 
 ![](images/analysis-1-gh-2.png){width=90%}
 

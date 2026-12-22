@@ -92,7 +92,7 @@ learnr2::question(
 ```{.output}
 our-codespace-starter $ cd ../codespace-starter
 codespace-starter $ ls .devcontainer
-AGENTS.md  STUDENT_WORKFLOW.md  connect-repo.sh  devcontainer.json  setup.sh  tests  welcome.sh
+connect-repo.sh  devcontainer.json  setup.sh  tests  welcome.sh
 ```
 
 ###
@@ -105,7 +105,7 @@ This section walks through `codespace-starter`'s `.devcontainer/devcontainer.jso
 
 ### Exercise 1
  
-In the bash Terminal, run `cd /workspaces/codespace-starter`, then `code .devcontainer/devcontainer.json` to open the whole file in an editor tab. (The Explorer hides `.devcontainer` in `codespace-starter` to keep the starting view simple --- a setting in that repo's own `.vscode/settings.json`, not a VS Code default; your own repos hide nothing --- but `code` opens any file by its path.) Find the line beginning with `"name"`. Copy and paste it.
+In the bash Terminal, run `cd /workspaces/codespace-starter`, then `code .devcontainer/devcontainer.json` to open the whole file in an editor tab. (The Explorer is showing your `our-codespace-starter` repo, not `codespace-starter`, but `code` opens any file by its path.) Find the line beginning with `"name"`. Copy and paste it.
 
 ```{r}
 #| label: codespace-starter-1
@@ -144,7 +144,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.3",
+"image": "ghcr.io/ppbds/devcontainer:1.4.4",
 ```
 
 ###
@@ -173,7 +173,7 @@ learnr2::question(
 
 ###
 
-`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.6.0` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. Version 3.0 of this extension changed how it attaches to a running R session, which is what gets plots into the plot pane, and it needs a matching R package, `sess`, that the image bakes in alongside this exact version. An uninvited update would have broken plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
+`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.6.0` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. The image bakes in this exact version, together with the R package `sess` that the extension needs to attach to a running R session, which is what gets plots into the plot pane. Any other version would be installed over the baked one, and every student would be asked to install `sess`. An uninvited update could break plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
 
 ### Exercise 4
 
@@ -201,13 +201,13 @@ learnr2::question(
 
 ### Exercise 5
 
-One extension is missing from the `"extensions"` array: `PPBDS.vscode-r-tutorials`, the extension this tutorial is running in. In the `DELIBERATELY ABSENT` comment block just above `"extensions"`, find the bullet for `PPBDS.vscode-r-tutorials` and copy and paste its first two lines.
+One extension is missing from the `"extensions"` array: `PPBDS.vscode-r-tutorials`, the extension this tutorial is running in. The comment just above `"extensions"` says why. Copy and paste that three-line comment.
 
 ```{r}
 #| label: codespace-starter-5
 #| echo: false
 learnr2::question(
-  "One extension is missing from the \"extensions\" array: PPBDS.vscode-r-tutorials, the extension this tutorial is running in. In the DELIBERATELY ABSENT comment block just above \"extensions\", find the bullet for PPBDS.vscode-r-tutorials and copy and paste its first two lines.",
+  "One extension is missing from the \"extensions\" array: PPBDS.vscode-r-tutorials, the extension this tutorial is running in. The comment just above \"extensions\" says why. Copy and paste that three-line comment.",
   type = "reflection",
   show_text = FALSE
 )
@@ -216,23 +216,24 @@ learnr2::question(
 ###
 
 ```{.output}
-//  - PPBDS.vscode-r-tutorials. We publish it to Open VSX, and this
-//    list installs only from the Microsoft Marketplace. It is baked
+// All of these are already in the image, so nothing installs when the
+// editor opens. The R Tutorials extension is in the image only: it is
+// not on the Marketplace this list installs from.
 ```
 
 ###
 
-The `"extensions"` array can only install from the Microsoft Marketplace, and we publish `PPBDS.vscode-r-tutorials` to Open VSX. So it is baked into the image instead, through the `RT_EXT_VERSION` build argument in the PPBDS/devcontainers Dockerfile, pre-extracted so its Activity Bar icon exists from the first window paint.
+Every extension in the array is already baked into the image, so the list installs nothing when the editor opens. The `"extensions"` array can only install from the Microsoft Marketplace, and we publish `PPBDS.vscode-r-tutorials` to Open VSX. So it is baked into the image instead, through the `RT_EXT_VERSION` build argument in the PPBDS/devcontainers Dockerfile, pre-extracted so its Activity Bar icon exists from the first window paint.
 
 ### Exercise 6
 
-In that same `DELIBERATELY ABSENT` comment block, find the bullet for the Python extensions and copy and paste its first three lines.
+Scroll back up to the `"image"` line from Exercise 2. Copy and paste the three-line comment just above it.
 
 ```{r}
 #| label: codespace-starter-6
 #| echo: false
 learnr2::question(
-  "In that same DELIBERATELY ABSENT comment block, find the bullet for the Python extensions and copy and paste its first three lines.",
+  "Scroll back up to the \"image\" line from Exercise 2. Copy and paste the three-line comment just above it.",
   type = "reflection",
   show_text = FALSE
 )
@@ -241,14 +242,14 @@ learnr2::question(
 ###
 
 ```{.output}
-//  - The Python extensions (ms-python.python, ms-toolsai.jupyter).
-//    They add Activity Bar icons and walkthrough cards for tooling the
-//    course does not teach interactively. `quarto render` of .qmd
+// One image for everyone, pinned to an exact release, never `:latest`.
+// Its contents are in the PPBDS/devcontainers Dockerfile. The tests and
+// the banner read the tag from this line.
 ```
 
 ###
 
-Standard JSON does not allow comments, but `devcontainer.json` is **JSONC** (JSON with Comments), so a `//` note can record a decision next to the code it affects. The Python and Jupyter extensions used to be in the list and were removed to keep the Activity Bar down to the few icons the course uses. Python itself still works. `quarto render` runs the Python chunks in a `.qmd` through the image's Jupyter engine from the command line, with no editor extension involved. What went away is the in-editor layer: notebook tabs, run buttons, and code completion for Python.
+Standard JSON does not allow comments, but `devcontainer.json` is **JSONC** (JSON with Comments), so a `//` note can record a decision next to the code it affects. A `:latest` tag would hand each new Codespace whatever image was built most recently, so two students could get different setups. The banner reads the tag to print the image this Codespace runs, on the line just above the "✅ YOUR CODESPACE IS READY" box in your first terminal.
 
 ### Exercise 7
 
@@ -320,7 +321,7 @@ learnr2::question(
 
 ###
 
-`mechatroner.rainbow-csv` gives each column of a CSV file its own color, so you can follow one column down a file whose commas do not line up. No AI-assistant extensions appear anywhere in this array. Those tools run from the terminal, where they work on every device and display properly inside a browser-based Codespace.
+`mechatroner.rainbow-csv` gives each column of a CSV file its own color, so you can follow one column down a file whose commas do not line up. No AI-assistant extensions appear anywhere in this array. Those tools run from the terminal, where they work on every device and display properly inside a browser-based Codespace. The Python extensions are absent too, yet Python still works: `quarto render` runs the Python chunks in a `.qmd` through the image's Jupyter engine, with no editor extension involved.
 
 ### Exercise 10
 
@@ -516,13 +517,13 @@ This line is behind the "✅ YOUR CODESPACE IS READY" banner that greeted you in
 
 ### Exercise 18
 
-You might expect a `"postCreateCommand"` field --- a command that runs every time a Codespace is created. There isn't one. Find the three-line comment that begins `// NO postCreateCommand.` and copy and paste it.
+You might expect a `"postCreateCommand"` field --- a command that runs every time a Codespace is created. There isn't one. The last sentence of the three-line comment just above `"onCreateCommand"` is the reason. Copy and paste that comment.
 
 ```{r}
 #| label: codespace-starter-16
 #| echo: false
 learnr2::question(
-  "You might expect a \"postCreateCommand\" field --- a command that runs every time a Codespace is created. There isn't one. Find the three-line comment that begins // NO postCreateCommand. and copy and paste it.",
+  "You might expect a \"postCreateCommand\" field -- a command that runs every time a Codespace is created. There isn't one. The last sentence of the three-line comment just above \"onCreateCommand\" is the reason. Copy and paste that comment.",
   type = "reflection",
   show_text = FALSE
 )
@@ -531,9 +532,9 @@ learnr2::question(
 ###
 
 ```{.output}
-// NO postCreateCommand. All course packages ship at the versions the image
-// baked; nothing is refreshed when a Codespace is created, which keeps
-// creates fast and independent of GitHub.
+// Runs once, when the prebuild is made: installs the `connect-repo`
+// command, the short prompt and the banner. See setup.sh. Nothing is
+// downloaded when a Codespace starts.
 ```
 
 ###

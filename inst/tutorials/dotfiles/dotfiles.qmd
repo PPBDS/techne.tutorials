@@ -226,20 +226,13 @@ GitHub reads a dotfiles repo with your own permissions, so a private one works e
 
 ### Exercise 5
 
-`connect-repo` copied one file into this repo, `AGENTS.md`, its guidance for AI assistants working on course exercises. This repo holds settings, not exercises, so it does not belong. In the bash Terminal, run these commands, one at a time:
-
-```bash
-rm AGENTS.md
-ls -a
-```
-
-CP/CR.
+See what the new repo holds so far. In the bash Terminal, run `ls -a`. CP/CR.
 
 ```{r}
 #| label: repo-14
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run rm AGENTS.md, then ls -a. CP/CR.",
+  "See what the new repo holds so far. In the bash Terminal, run ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -248,14 +241,13 @@ learnr2::question(
 ###
 
 ```{.output}
-dotfiles $ rm AGENTS.md
 dotfiles $ ls -a
 .  ..  .git
 ```
 
 ###
 
-The repo is now empty apart from `.git`, which is how a dotfiles repo should start. Everything in it from here on is something you chose to keep forever. (`connect-repo --no-agents dotfiles` would have skipped the copy.)
+Nothing but `.git`. `connect-repo` creates the repo and puts no files in it, which is how a dotfiles repo should start. Everything in it from here on is something you chose to keep forever.
 
 ### Exercise 6
 
@@ -1030,7 +1022,7 @@ gh repo create whatever --public --clone
 cd whatever
 ```
 
-Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still works. It checks whether you are signed in, finds that you are, and goes straight to creating the repo, dropping in `AGENTS.md` on the way.
+Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still works. It checks whether you are signed in, finds that you are, and goes straight to creating the repo.
 
 ###
 

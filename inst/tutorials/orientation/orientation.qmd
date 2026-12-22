@@ -169,13 +169,13 @@ learnr2::question(
 
 ```{.output}
 codespace-starter $ ls -a
-.  ..  .devcontainer  .git  .github  .vscode
+.  ..  .devcontainer  .git  .github
 codespace-starter $
 ```
 
 ###
 
-The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other dot-folders hold settings for the Codespace, for GitHub and for VS Code. Any name that starts with a dot is left out of plain `ls`; that is a Unix convention for bookkeeping files, not anything special about these three. A "flag" like `-a` is an option that changes how a command behaves.
+The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other two dot-folders hold settings for the Codespace and for GitHub. Any name that starts with a dot is left out of plain `ls`; that is a Unix convention for bookkeeping files, not anything special about these folders. A "flag" like `-a` is an option that changes how a command behaves.
 
 ### Exercise 6
 
@@ -559,7 +559,7 @@ James Monroe
 
 ###
 
-The Explorer lists the files in your working directory. Normally it shows dot-folders too; VS Code hides only a few bookkeeping entries such as `.git`. But `codespace-starter` hides its own `.devcontainer`, `.github` and `.vscode` on purpose, through a setting inside that last folder, so that your first view of a Codespace is an empty tree and the terminal. That is why the Explorer looked empty until `presidents.txt` appeared. In a repo of your own, the Explorer shows everything `ls -a` shows, apart from `.git`. Click on `presidents.txt` to open the file in the Editor and see its contents directly.
+The Explorer lists the files in your working directory, dot-folders included; VS Code hides only a few bookkeeping entries such as `.git`. So next to `presidents.txt` you also see `.devcontainer` and `.github`, the same folders `ls -a` showed you, apart from `.git`. Click on `presidents.txt` to open the file in the Editor and see its contents directly.
 
 The Explorer icon is marked with a red square below.
 

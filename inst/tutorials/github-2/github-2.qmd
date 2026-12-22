@@ -159,20 +159,13 @@ Same wiring you inspected in the GitHub Introduction tutorial: `origin` is the n
 
 Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/github-advanced` in the box, and press **OK**. The window reloads, and VS Code asks whether you trust the authors of the files in this folder --- click **Trust Folder & Continue**. The reload may stop this tutorial. If it does, restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
 
-Then, in the bash Terminal (the reload opens a fresh one, already in `/workspaces/github-advanced`), run these two commands, one at a time:
-
-```bash
-cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-ls
-```
-
-CP/CR.
+Then, in the bash Terminal (the reload opens a fresh one, already in `/workspaces/github-advanced`), run `ls -a`. CP/CR.
 
 ```{r}
 #| label: a-repo-by-hand-4
 #| echo: false
 learnr2::question(
-  "Point VS Code at your new repo: File -> Open Folder..., type /workspaces/github-advanced in the box, and press OK. The window reloads, and VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. The reload may stop this tutorial. If it does, restart it the same way you started it: click R Tutorials in the Activity Bar, find this tutorial under techne.tutorials, and click the arrow to launch it. All of your saved answers will still be there. Then, in the bash Terminal (the reload opens a fresh one, already in /workspaces/github-advanced), run these two commands, one at a time: cp /workspaces/codespace-starter/.devcontainer/AGENTS.md . (with the trailing dot), and then ls. CP/CR.",
+  "Point VS Code at your new repo: File -> Open Folder..., type /workspaces/github-advanced in the box, and press OK. The window reloads, and VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. The reload may stop this tutorial. If it does, restart it the same way you started it: click R Tutorials in the Activity Bar, find this tutorial under techne.tutorials, and click the arrow to launch it. All of your saved answers will still be there. Then, in the bash Terminal (the reload opens a fresh one, already in /workspaces/github-advanced), run ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -181,15 +174,14 @@ learnr2::question(
 ###
 
 ```{.output}
-github-advanced $ cp /workspaces/codespace-starter/.devcontainer/AGENTS.md .
-github-advanced $ ls
-AGENTS.md
+github-advanced $ ls -a
+.  ..  .git
 github-advanced $
 ```
 
 ###
 
-`AGENTS.md` is just a file that `connect-repo` copies into every new repo. It tells AI assistants how to work with you. With it in place, you have done by hand everything the script does that matters: the sign-in, the credential store that makes it last, the repo creation, the clone, and the window switch. The script's remaining conveniences --- opening new terminals in your repo, dropping the terminal that ran it into the repo, silencing the READY banner --- are cosmetic.
+Nothing but `.git`: a new repo is empty, whether `gh repo create` or `connect-repo` makes it. You have now done by hand everything the script does that matters: the sign-in, the credential store that makes it last, the repo creation, the clone, and the window switch. The script's remaining conveniences --- opening new terminals in your repo, dropping the terminal that ran it into the repo, silencing the READY banner --- are cosmetic.
 
 ### Exercise 5
 
@@ -251,7 +243,6 @@ No commits yet
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         .gitignore
-        AGENTS.md
         analysis.html
         analysis.qmd
 
@@ -290,14 +281,13 @@ learnr2::question(
 github-advanced $ git add -A
 github-advanced $ git commit -m "First analysis"
 [main (root-commit) 1a2b3c4] First analysis
- 4 files changed, 152 insertions(+)
+ 3 files changed, 106 insertions(+)
  create mode 100644 .gitignore
- create mode 100644 AGENTS.md
  create mode 100644 analysis.html
  create mode 100644 analysis.qmd
 github-advanced $ git push -u origin main
-Enumerating objects: 6, done.
-Writing objects: 100% (6/6), 24.31 KiB | 8.10 MiB/s, done.
+Enumerating objects: 5, done.
+Writing objects: 100% (5/5), 21.81 KiB | 7.27 MiB/s, done.
 To https://github.com/your-username/github-advanced.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
@@ -310,13 +300,13 @@ The new piece is `-u` (for `--set-upstream`). A brand-new repo's `main` branch d
 
 ### Exercise 8
 
-In your browser, go to your `github-advanced` repository page and confirm all four files are there. Copy and paste the URL.
+In your browser, go to your `github-advanced` repository page and confirm all three files are there. Copy and paste the URL.
 
 ```{r}
 #| label: a-repo-by-hand-8
 #| echo: false
 learnr2::question(
-  "In your browser, go to your github-advanced repository page and confirm all four files are there. Copy and paste the URL.",
+  "In your browser, go to your github-advanced repository page and confirm all three files are there. Copy and paste the URL.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -362,7 +352,7 @@ https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/
 
 ###
 
-While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.3`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
+While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.4`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
 
 ### Exercise 2
 
@@ -456,12 +446,12 @@ learnr2::question(
 codespace-starter $ cd /workspaces
 workspaces $ gh repo clone github-advanced
 Cloning into 'github-advanced'...
-remote: Enumerating objects: 6, done.
-remote: Counting objects: 100% (6/6), done.
-Receiving objects: 100% (6/6), 24.31 KiB | 3.04 MiB/s, done.
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+Receiving objects: 100% (5/5), 21.81 KiB | 2.73 MiB/s, done.
 workspaces $ cd github-advanced
 github-advanced $ ls
-AGENTS.md  analysis.html  analysis.qmd
+analysis.html  analysis.qmd
 github-advanced $
 ```
 
