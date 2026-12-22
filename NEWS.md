@@ -1,5 +1,9 @@
 # techne.tutorials (development version)
 
+* Dotfiles gains two exercises: turn on Settings Sync for Codespaces, and
+  use it to switch off VS Code's "Do you trust the authors?" question in
+  every later Codespace.
+
 * Antigravity returns from `misc.tutorials` at ordering 5.
 
 * The Devcontainer Dockerfile tutorial follows the image's v1.4.1 Dockerfile

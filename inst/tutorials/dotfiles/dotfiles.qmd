@@ -32,7 +32,7 @@ The plan, in four parts:
 1. Look at two settings a fresh Codespace lacks.
 2. Make your `dotfiles` repo private, put three small files in it, and push.
 3. Store two secrets, your GitHub token and your Census API key, where GitHub keeps secrets.
-4. Turn dotfiles on, build a new Codespace, and check that everything arrived.
+4. Turn dotfiles and Settings Sync on, build a new Codespace, and check that everything arrived.
 
 The repo for this tutorial is **permanent**. Every other repo in this course is scratch work. This one you keep.
 
@@ -717,6 +717,34 @@ Dotfiles and secrets are **account** settings. From now on they apply to every C
 
 ### Exercise 2
 
+One more switch on the same page. Under **Settings Sync**, select **Enable**. Under **Trusted repositories**, choose **Selected repositories** and add `PPBDS/codespace-starter`.
+
+Take a screenshot of the **Settings Sync** and **Trusted repositories** sections and paste it below.
+
+```{r}
+#| label: switch-11
+#| echo: false
+learnr2::question(
+  "One more switch on the same page. Under Settings Sync, select Enable. Under Trusted repositories, choose Selected repositories and add PPBDS/codespace-starter. Take a screenshot of the Settings Sync and Trusted repositories sections and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+<!-- TODO: images/settings-sync.png — Settings Sync enabled, with PPBDS/codespace-starter under Selected repositories. -->
+
+Settings Sync is enabled, and `PPBDS/codespace-starter` is a trusted repository.
+
+###
+
+Dotfiles carry your **shell** settings. Settings Sync carries your **VS Code** settings: GitHub keeps a copy and hands it to each new Codespace. A Codespace built from a trusted repository also sends changes back, so a setting you change there reaches every Codespace after it. If you use VS Code with Settings Sync on your own computer, these are the same settings, extensions included.
+
+### Exercise 3
+
 Open a new bash Terminal with the `+` button on the right side of the Panel. In it, run `echo $COOLEST_TEACHER`. CP/CR.
 
 ```{r}
@@ -740,7 +768,7 @@ dotfiles $ echo $COOLEST_TEACHER
 
 Still empty, and it will stay empty here. Dotfiles and secrets are delivered when a Codespace is **created**. This one was created before you had either, and nothing goes back to revisit it. **Settings that apply at creation do not reach a machine that already exists.**
 
-### Exercise 3
+### Exercise 4
 
 Open a **second browser tab** and go to <https://github.com/codespaces>. Click **New codespace**, choose repository `PPBDS/codespace-starter` and branch `main`, and create it. Wait for it to start.
 
@@ -769,7 +797,7 @@ Preceptor
 
 GitHub built the container, cloned your private `dotfiles` repo onto it, found `install.sh`, saw that it was executable, and ran it. The script appended your two lines to `~/.bashrc`.
 
-### Exercise 4
+### Exercise 5
 
 Still in the **new** Codespace, in its bash Terminal, run `gh auth status`. Copy the output and paste it here.
 
@@ -799,7 +827,7 @@ github.com
 
 Signed in as yourself on a brand new machine, and the parentheses say how: `(GH_TOKEN)`, the secret. Not `hosts.yml`, which does not exist here, and not the built-in `(GITHUB_TOKEN)`. The once-per-machine login just happened with nobody running it.
 
-### Exercise 5
+### Exercise 6
 
 Still in the new Codespace, run `git config --get user.name`. Copy the output and paste it here.
 
@@ -824,7 +852,7 @@ David Kane
 
 Git knows your name because `install.sh` appended your `gitconfig` to `~/.gitconfig`. You can create a repo and commit to it without Git stopping to ask who you are.
 
-### Exercise 6
+### Exercise 7
 
 Still in the new Codespace, run `alias agyd`. Copy the output and paste it here.
 
@@ -849,7 +877,7 @@ alias agyd='agy --dangerously-skip-permissions'
 
 The alias exists in every terminal on this machine. An agent that never asks permission is fine in a disposable Codespace whose work is already on GitHub. Do not use it on a machine you care about.
 
-### Exercise 7
+### Exercise 8
 
 Still in the new Codespace, run `tail -2 ~/.bashrc`. Copy the output and paste it here.
 
@@ -875,7 +903,7 @@ alias agyd='agy --dangerously-skip-permissions'
 
 The last two lines of `.bashrc` are yours, and everything the starter put there is still above them. That is appending at work, and it is why your prompt still reads `codespace-starter $`. More aliases, a `.gitignore_global`, R options: anything you would otherwise redo on every machine belongs in the same fragment.
 
-### Exercise 8
+### Exercise 9
 
 Still in the new Codespace, open an R Terminal and run these two lines:
 
@@ -910,7 +938,49 @@ R 4.6.1>
 
 R has your Census key and there is no `.Renviron` to hold it. The key came through the environment, from the secret, the same way `GH_TOKEN` reached `gh`. Every `get_acs()` call on this machine will work.
 
-### Exercise 9
+### Exercise 10
+
+When the new Codespace started, VS Code asked "Do you trust the authors of the files in this folder?", as it has in every Codespace so far. You can turn the question off.
+
+Still in the new Codespace, open the Command Palette with `Cmd/Ctrl + Shift + P`, type `>user settings json`, and select **"Preferences: Open User Settings (JSON)"**. Add this line between the braces, then save the file:
+
+```json
+"security.workspace.trust.enabled": false
+```
+
+Copy the contents of the file and paste them here.
+
+```{r}
+#| label: switch-12
+#| echo: false
+learnr2::question(
+  "Still in the new Codespace, open the Command Palette with Cmd/Ctrl + Shift + P, type >user settings json, and select Preferences: Open User Settings (JSON). Add the line \"security.workspace.trust.enabled\": false between the braces, then save the file. Copy the contents of the file and paste them here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+{
+    "security.workspace.trust.enabled": false
+}
+```
+
+###
+
+Your file may hold other settings as well. If it does, separate them with commas.
+
+###
+
+This is a **user** setting, the kind Settings Sync carries. It cannot come from `codespace-starter`, because VS Code does not let a repo declare itself trusted. Settings Sync now sends it to GitHub, and every Codespace you create from here on opens without the question.
+
+###
+
+The setting follows you to any VS Code where you turn on Settings Sync, your own computer included. A Codespace is disposable, so trusting everything in it costs little. On a computer you care about, think before you open a folder you did not write.
+
+### Exercise 11
 
 Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub Advanced.
 
@@ -945,6 +1015,10 @@ You started with `echo $COOLEST_TEACHER` printing nothing. You finished with it 
 ###
 
 You made your `dotfiles` repo private and filled it with `install.sh` and two fragments, `bashrc` and `gitconfig`, which the script **appends** to the real files. You put the two things that must not live in a repo, your GitHub token and your Census API key, in the Codespaces secrets `GH_TOKEN` and `CENSUS_API_KEY`. And you turned on the switch that delivers the repo to every Codespace you create.
+
+###
+
+You also turned on Settings Sync and used it to switch off VS Code's "Do you trust the authors?" question, so a new Codespace opens straight into your work.
 
 ###
 
