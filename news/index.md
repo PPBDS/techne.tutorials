@@ -4,6 +4,10 @@
 
 - Antigravity returns from `misc.tutorials` at ordering 5.
 
+- The Devcontainer Dockerfile tutorial follows the image’s v1.4.1
+  Dockerfile (new tool versions; an SSH server; `easystats` and the
+  `quarto create` wrapper removed). Image pins read 1.4.1.
+
 ## techne.tutorials 0.0.0.9000
 
 - The Devcontainer Dockerfile tutorial follows the simplified
