@@ -2,16 +2,22 @@
 
 ## techne.tutorials (development version)
 
+- Tutorials follow launcher 1.4.4: `connect-repo` no longer copies
+  `AGENTS.md` into a new repo, so a new repo starts empty, and
+  `codespace-starter` no longer hides folders from the Explorer.
+  Exercises that copied, listed, deleted or counted that file are
+  changed or removed. Several screenshots still show the old file.
+
 - Dotfiles gains two exercises: turn on Settings Sync for Codespaces,
   and use it to switch off VS Code’s “Do you trust the authors?”
   question in every later Codespace.
 
 - Antigravity returns from `misc.tutorials` at ordering 5.
 
-- The Devcontainer Dockerfile tutorial follows the image’s v1.4.3
+- The Devcontainer Dockerfile tutorial follows the image’s v1.4.4
   Dockerfile (new tool versions, with a vscode-R build newer than 3.6.0;
   an SSH server; `easystats` and the `quarto create` wrapper removed).
-  Image pins read 1.4.3.
+  Image pins read 1.4.4.
 
 ## techne.tutorials 0.0.0.9000
 
