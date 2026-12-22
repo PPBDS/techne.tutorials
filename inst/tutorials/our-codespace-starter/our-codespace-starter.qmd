@@ -144,7 +144,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.1",
+"image": "ghcr.io/ppbds/devcontainer:1.4.2",
 ```
 
 ###
@@ -168,12 +168,12 @@ learnr2::question(
 ###
 
 ```{.output}
-"reditorsupport.r@3.2.2",
+"reditorsupport.r@3.6.0",
 ```
 
 ###
 
-`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.2.2` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. Version 3.0 of this extension changed how it attaches to a running R session, which is what gets plots into the plot pane, and it needs a matching R package, `sess`, that the image bakes in alongside this exact version. An uninvited update would have broken plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
+`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.6.0` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. Version 3.0 of this extension changed how it attaches to a running R session, which is what gets plots into the plot pane, and it needs a matching R package, `sess`, that the image bakes in alongside this exact version. An uninvited update would have broken plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
 
 ### Exercise 4
 
