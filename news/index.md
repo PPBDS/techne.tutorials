@@ -2,6 +2,10 @@
 
 ## techne.tutorials (development version)
 
+- Every `gh auth login` command gains `--no-expiring`, following
+  `connect-repo`: newer versions of `gh` otherwise stop to ask about
+  expiring tokens.
+
 - Tutorials follow launcher 1.4.4: `connect-repo` no longer copies
   `AGENTS.md` into a new repo, so a new repo starts empty, and
   `codespace-starter` no longer hides folders from the Explorer.
