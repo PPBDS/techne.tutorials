@@ -248,7 +248,7 @@ This is the command the READY banner has been suggesting since the Codespace sta
 ```{.output}
 codespace-starter $ connect-repo workflow
 → unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
-→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
    Authorize in the browser/code prompt, then come back here.
 ? Authenticate Git with your GitHub credentials? (Y/n) 
 ```

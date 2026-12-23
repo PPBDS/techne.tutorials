@@ -233,7 +233,7 @@ In the raw Codespace, run these three commands, one at a time:
 ```bash
 unset GITHUB_TOKEN
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
-gh auth login --hostname github.com --git-protocol https --web --clipboard=false
+gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
 ```
 
 For the login, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter`. It then shows a one-time code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste the code into the GitHub tab that opens, and come back to the Terminal.
@@ -244,7 +244,7 @@ Then run `gh auth status`. Copy the output and paste it here.
 #| label: using-git-29
 #| echo: false
 learnr2::question(
-  "In the raw Codespace, run unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false, following the prompts. Then run gh auth status. Copy the output and paste it here.",
+  "In the raw Codespace, run unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring, following the prompts. Then run gh auth status. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -264,7 +264,7 @@ github.com
 
 ###
 
-The first command removes the built-in token from this terminal, so `gh` looks for a real login. The second writes a one-line file into the starter's `bashrc.d` folder, which every new terminal reads, so the token stays gone. The third signs you in. On this setting, the raw Codespace now matches yours.
+The first command removes the built-in token from this terminal, so `gh` looks for a real login. The second writes a one-line file into the starter's `bashrc.d` folder, which every new terminal reads, so the token stays gone. The third signs you in; its last option, `--no-expiring`, asks for a token that stays valid, because a later step saves that token in a file. On this setting, the raw Codespace now matches yours.
 
 ### Exercise 9
 
