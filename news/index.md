@@ -3,7 +3,8 @@
 ## techne.tutorials (development version)
 
 - Orientation and Workflow say that the Explorer hides `.github`,
-  following the launcher.
+  following the launcher. Your Starter explains why the `.github` folder
+  a student creates does not appear there.
 
 - Every `gh auth login` command gains `--no-expiring`, following
   `connect-repo`: newer versions of `gh` otherwise stop to ask about
