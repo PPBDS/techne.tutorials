@@ -1,5 +1,8 @@
 # techne.tutorials (development version)
 
+* Orientation and Workflow say that the Explorer hides `.github`, following
+  the launcher.
+
 * Every `gh auth login` command gains `--no-expiring`, following
   `connect-repo`: newer versions of `gh` otherwise stop to ask about
   expiring tokens.

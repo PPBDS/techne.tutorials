@@ -46,7 +46,7 @@ The tutorial itself runs in an R process displayed in a terminal whose tab is na
 VS Code is split into a few parts:
 
 * The **Activity Bar** is the row of small icons on the far left.
-* The **Side Bar** is the box next to those icons. Click the Explorer icon to see your files. (In `codespace-starter` the Explorer shows two folders, `.devcontainer` and `.github`, which hold the setup for this Codespace, plus any files you made yourself, like `presidents.txt` from Orientation.) Click the Source Control icon to work with Git.
+* The **Side Bar** is the box next to those icons. Click the Explorer icon to see your files. (In `codespace-starter` the Explorer shows one folder, `.devcontainer`, which holds the setup for this Codespace, plus any files you made yourself, like `presidents.txt` from Orientation.) Click the Source Control icon to work with Git.
 * The **Editor** is the big space in the middle. This is where you read and change files.
 * The **Panel** is usually at the bottom. Its most important view is the **Terminal**, where you type commands.
 * The **Status Bar** is the thin bar across the very bottom.

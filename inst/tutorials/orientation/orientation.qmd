@@ -559,7 +559,7 @@ James Monroe
 
 ###
 
-The Explorer lists the files in your working directory, dot-folders included; VS Code hides only a few bookkeeping entries such as `.git`. So next to `presidents.txt` you also see `.devcontainer` and `.github`, the same folders `ls -a` showed you, apart from `.git`. Click on `presidents.txt` to open the file in the Editor and see its contents directly.
+The Explorer lists the files in your working directory, dot-folders included, with two exceptions: VS Code hides `.git`, and this Codespace is set up to hide `.github` as well. So next to `presidents.txt` you also see `.devcontainer`, one of the three folders `ls -a` showed you. Click on `presidents.txt` to open the file in the Editor and see its contents directly.
 
 The Explorer icon is marked with a red square below.
 
