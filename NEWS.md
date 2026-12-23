@@ -20,9 +20,9 @@
 
 * Antigravity returns from `misc.tutorials` at ordering 5.
 
-* The Devcontainer Dockerfile tutorial follows the image's v1.4.4 Dockerfile
+* The Devcontainer Dockerfile tutorial follows the image's v1.4.5 Dockerfile
   (new tool versions, with a vscode-R build newer than 3.6.0; an SSH server; `easystats`
-  and the `quarto create` wrapper removed). Image pins read 1.4.4.
+  and the `quarto create` wrapper removed). Image pins read 1.4.5.
 
 # techne.tutorials 0.0.0.9000
 
