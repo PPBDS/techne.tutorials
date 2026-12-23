@@ -170,6 +170,8 @@ on:
 
 This is a shortened copy of the workflow you read in the previous tutorial: the same actions at the same versions, minus the caching. It checks out your repo, logs in to GHCR with the temporary `GITHUB_TOKEN` (which is what `permissions: packages: write` allows), computes the image tags, then builds and pushes. There are two triggers. Every push to `main` refreshes `latest`. A tag like `v1.0.0` publishes `1.0.0`, which is the version your `devcontainer.json` will pin.
 
+Look at the Explorer: there is no `.github` folder in it, even though `cat` just printed a file from inside one. The folder is there. This Codespace's `devcontainer.json` has a setting, `"files.exclude": { "**/.github": true }`, which tells the Explorer not to list any folder with that name, in the same way that VS Code never lists `.git`. The setting belongs to the Codespace, not to a repo, so it also applies to `your-starter`. Hidden from the Explorer does not mean hidden from anything else: `ls -a`, `cat`, `code .github/workflows/build.yml` and Git all work as usual. The Codespace you create later from your own `devcontainer.json` will show `.github`, because you will not have set this.
+
 ### Exercise 3
 
 Commit and push. Then, in the bash Terminal, run `gh run list --limit 1`. CP/CR.
