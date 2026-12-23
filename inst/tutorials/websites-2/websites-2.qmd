@@ -1386,6 +1386,7 @@ Your file listing should look something like:
 
 ```{.output}
 .gitignore      initial version           2 days ago
+AGENTS.md       initial version           2 days ago
 _quarto.yml     Added source pages        2 hours ago
 about.qmd       Added plot to home page   3 hours ago
 billboard.png   Use saved plot on home... 1 hour ago

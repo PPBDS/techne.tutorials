@@ -724,7 +724,7 @@ When you run out, requests fail with `HTTP 429 Too Many Requests`. You then have
 
 ### Exercise 9
 
-Commit and push your work --- `hello.R` and `.gitignore`.
+Commit and push your work --- `hello.R`, `.gitignore`, and the `AGENTS.md` that `connect-repo` added.
 
 In the bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -732,7 +732,7 @@ In the bash Terminal, run `git log --oneline`. CP/CR.
 #| label: aider-9
 #| echo: false
 learnr2::question(
-  "Commit and push your work --- hello.R and .gitignore. In the bash Terminal, run git log --oneline. CP/CR.",
+  "Commit and push your work --- hello.R, .gitignore, and the AGENTS.md that connect-repo added. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

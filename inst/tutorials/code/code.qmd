@@ -546,7 +546,7 @@ Typing an object's name at the R Terminal prints its value.
 
 ### Exercise 8
 
-`script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `script-1.R` listed under **Changes**. Type a commit message, such as "Add script-1," and click to commit. 
+`script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `AGENTS.md` and `script-1.R` listed under **Changes**. (`AGENTS.md` is the file `connect-repo` added when it created this repo, as in the Workflow tutorial. Commit it along with your script.) Type a commit message, such as "Add script-1," and click to commit. 
 
 ![](images/git-1.png){width=90%}
 
@@ -627,7 +627,7 @@ learnr2::question(
 
 ```{.output}
 code $ ls
-script-1.R  script-2.R
+AGENTS.md  script-1.R  script-2.R
 code $
 ```
 
@@ -653,11 +653,11 @@ learnr2::question(
 
 ```{.output}
 code $ ls
-script-1.R  script-2.R
+AGENTS.md  script-1.R  script-2.R
 code $
 ```
 
-The two files are still there. Saved files survive a restart of R, or of the whole Codespace.
+Both scripts are still there. Saved files survive a restart of R, or of the whole Codespace.
 
 ### Exercise 3
 
@@ -910,7 +910,7 @@ learnr2::question(
 
 ```{.output}
 code $ ls
-diamonds.png  script-1.R  script-2.R
+AGENTS.md  diamonds.png  script-1.R  script-2.R
 code $
 ```
 

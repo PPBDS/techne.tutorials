@@ -29,7 +29,7 @@ You never run `docker` yourself. A machine does, exactly as in the previous tuto
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `your-starter`. If you are not, create one and then connect to it.
+You should be doing this tutorial in a repo named `your-starter`. If you are not, create one and connect to it with `connect-repo --clean your-starter`. The `--clean` option skips the `AGENTS.md` that `connect-repo` adds to every new repo. A starter is a tool you keep and hand to future projects, so it should hold only what you put there. (If you made the repo without `--clean`, delete its `AGENTS.md`.)
 
 Copy and paste the URL for your `your-starter` repository.
 

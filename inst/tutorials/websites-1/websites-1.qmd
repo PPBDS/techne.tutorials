@@ -118,11 +118,11 @@ learnr2::question(
 
 ```{.output}
 websites-1 $ ls
-_quarto.yml     about.qmd       index.qmd       styles.css
+AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
-These are the basic files needed to build a Quarto website. Note that `ls` does not show "hidden" files — those beginning with a `.`.
+Apart from `AGENTS.md`, these are the basic files needed to build a Quarto website. `AGENTS.md` came from `connect-repo`, not Quarto: AI tools such as Copilot and Antigravity read it before they do anything, and this one tells them how to work with a beginner. Note that `ls` does not show "hidden" files — those beginning with a `.`.
 
 ### Exercise 4
 
@@ -142,8 +142,7 @@ learnr2::question(
 
 ```{.output}
 websites-1 $ ls -a
-.               .git            about.qmd       styles.css
-..              .gitignore      _quarto.yml     index.qmd
+.  ..  .git  .gitignore  AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
@@ -448,8 +447,7 @@ learnr2::question(
 
 ```{.output}
 websites-1 $ ls
-_site           index.qmd
-_quarto.yml     about.qmd       styles.css
+AGENTS.md  _quarto.yml  _site  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 

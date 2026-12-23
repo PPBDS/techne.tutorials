@@ -1,7 +1,7 @@
 ---
 title: "GitHub Introduction"
 author: David Kane
-description: Introduction to Git and GitHub. Compares a raw Codespace with one where connect-repo has run, reproduces each of its steps by hand with the gh command-line program, walks through the commit/push cycle, and publishes a Quarto document with GitHub Pages.
+description: Introduction to Git and GitHub. Compares a raw Codespace with one where connect-repo has run, reproduces each of its GitHub steps by hand with the gh command-line program, walks through the commit/push cycle, and publishes a Quarto document with GitHub Pages.
 format: live-html
 engine: knitr
 toc: true
@@ -471,13 +471,13 @@ learnr2::question(
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  .git
+.  ..  .git  AGENTS.md
 github-introduction $
 ```
 
 ###
 
-Nothing but `.git`, as in `scratch-repo`: `connect-repo` puts nothing in the repo it creates. Creating the repo was the last of `connect-repo`'s four jobs: drop the built-in token, sign in, store the credential, create the repo. The raw Codespace now matches yours.
+One more entry than in `scratch-repo`: `AGENTS.md`. When `connect-repo` creates a repo, it copies this file in, and that copy is its fifth and last job: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything, and this one tells them how to work with a beginner. It is your file to edit or delete, and `connect-repo --clean` skips it. Apart from that file, the raw Codespace now matches yours.
 
 ### Exercise 16
 
@@ -631,7 +631,7 @@ Click the Source Control button in the Activity Bar. This opens the Source Contr
 
 ![](images/analysis-git.png){width=90%}
 
-The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked.
+The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it. (The picture was taken before `connect-repo` added `AGENTS.md`, so it does not show that file.)
 
 Render `analysis-1.qmd` with `Cmd/Ctrl + Shift + K`.
 
@@ -695,7 +695,7 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls
-analysis-1_files  analysis-1.html  analysis-1.qmd
+AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
 github-introduction $
 ```
 
@@ -707,7 +707,7 @@ Look more closely at the Source Control pane:
 
 ![](images/analysis-git-2.png){width=90%}
 
-Rendering `analysis-1.qmd` created many new files, like `analysis-1.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `analysis-1_files` directory.
+Rendering `analysis-1.qmd` created many new files, like `analysis-1.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `analysis-1_files` directory. (Again, the picture predates `AGENTS.md`.)
 
 From the bash Terminal, run `ls -R analysis-1_files`. The `-R` option means **r**ecursive. CP/CR.
 
@@ -772,7 +772,7 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  analysis-1_files  analysis-1.html  analysis-1.qmd  .git  .gitignore
+.  ..  .git  .gitignore  AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
 github-introduction $ 
 ```
 
@@ -810,12 +810,12 @@ The Source Control pane has changed:
 
 ![](images/analysis-git-3.png){width=90%}
 
-Git now reports three changes. Three files --- `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored.
+Git now reports four changes. Four files --- `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored. (The picture predates `AGENTS.md`, so it shows three.)
 
 
 ### Exercise 25
 
-In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**. The Codespace stages everything for you, so no dialog appears and the three files vanish from the Changes list.
+In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**. The Codespace stages everything for you, so no dialog appears and the four files vanish from the Changes list.
 
 From the bash Terminal, run `git log`. CP/CR.
 
@@ -842,7 +842,7 @@ Date:   Tue Oct 13 00:05:06 2026 +0000
     initial version
 ```
 
-`git log` lists every commit in the repo. There is exactly one. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `analysis-1.qmd`, `analysis-1.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
+`git log` lists every commit in the repo. There is exactly one. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
 
 ### Exercise 26
 
@@ -1032,7 +1032,7 @@ Go to the GitHub page for `github-introduction`. The changes have been pushed. I
 
 ![](images/analysis-1-gh-1.png){width=90%}
 
-This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
+This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. (The picture predates `AGENTS.md`.) Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
 
 ![](images/analysis-1-gh-2.png){width=90%}
 

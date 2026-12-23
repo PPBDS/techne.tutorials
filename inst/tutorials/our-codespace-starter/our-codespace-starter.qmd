@@ -92,12 +92,14 @@ learnr2::question(
 ```{.output}
 our-codespace-starter $ cd ../codespace-starter
 codespace-starter $ ls .devcontainer
-connect-repo.sh  devcontainer.json  setup.sh  welcome.sh
+connect-repo.sh  devcontainer.json  setup.sh  student-AGENTS.md  welcome.sh
 ```
 
 ###
 
 Your new repo and `codespace-starter` sit side by side under `/workspaces` in this same Codespace. `codespace-starter` is the checkout GitHub read to build this machine, and its `.devcontainer/devcontainer.json` is the file that configured it.
+
+`student-AGENTS.md` is the file `connect-repo` copies into each new repo as `AGENTS.md`, like the one in your `our-codespace-starter` repo: a few lines telling AI tools how to work with a beginner. It has a different name here so that AI tools working on `codespace-starter` itself do not take it as their own instructions.
 
 ## Codespace Starter Devcontainer
 
@@ -144,7 +146,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.5",
+"image": "ghcr.io/ppbds/devcontainer:1.4.6",
 ```
 
 ###
@@ -701,13 +703,20 @@ learnr2::question(
 ```{.output}
 our-codespace-starter $ git status
 On branch main
-nothing to commit, working tree clean
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AGENTS.md
+
+nothing added to commit but untracked files present (use "git add" to track)
 our-codespace-starter $
 ```
 
 ###
 
-A clean `git status` is expected. This tutorial never asked you to change files in your own repo, only to read `codespace-starter`'s.
+The only file is the untracked `AGENTS.md` that `connect-repo` added, and there are no commits yet. That is expected. This tutorial never asked you to change files in your own repo, only to read `codespace-starter`'s.
 
 ### Exercise 2
 

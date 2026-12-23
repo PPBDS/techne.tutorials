@@ -245,9 +245,10 @@ learnr2::question(
 
   1. .git – The hidden directory where Git tracks version control history for your
   project.
+  2. AGENTS.md – Instructions for AI tools like me: use R, Quarto, and GitHub Pages,
+  show you the commands I run, and keep explanations short.
 
-  It looks like a fresh workspace ready for your analysis files or Quarto (.qmd)
-  documents! What are you working on today?
+  Nothing else yet. The repository is ready for your R and Quarto work.
 ```
 
 ###
@@ -256,7 +257,7 @@ Antigravity turned your sentence into a command, ran it, and read the result. Th
 
 ###
 
-If a repo contains a file called `AGENTS.md`, Antigravity, Copilot, and the other agents read it at startup and follow its instructions. Your repo does not have one.
+`connect-repo` put `AGENTS.md` in your repo when it created it. Antigravity, Copilot, and the other AI tools read a file named `AGENTS.md` before they do anything, and follow its instructions. This one tells them how to work with a beginner: use R, Quarto, and GitHub Pages, show you the commands they run, and do only what you ask. It is your file to edit or delete.
 
 ### Exercise 2
 
@@ -284,7 +285,7 @@ learnr2::question(
 antigravity $ cat README.md
 # antigravity
 
-This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and is empty apart from this README.
+This repository is a workspace for the Antigravity tutorial in a data science course. It is set up for R and Quarto work and holds only this README and an AGENTS.md file of instructions for AI tools.
 antigravity $
 ```
 
@@ -359,7 +360,7 @@ learnr2::question(
 ● Bash(git commit -m "Add README describing the repository") (ctrl+o to expand)
 ● Bash(git push -u origin main) (ctrl+o to expand)
 
-  Done. I committed one file — README.md — as "Add README describing the repository"
+  Done. I committed two files — AGENTS.md and README.md — as "Add README describing the repository"
   and pushed main to https://github.com/your-username/antigravity. This was the
   repository's first commit.
 
@@ -453,7 +454,7 @@ https://github.com/your-username/antigravity
 
 ###
 
-The page shows `README.md`, the file Antigravity committed, and the commit message it wrote.
+The page shows `AGENTS.md` and `README.md`, the files Antigravity committed, and the commit message it wrote.
 
 ## Download answers
 

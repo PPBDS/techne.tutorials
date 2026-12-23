@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-In the GitHub Introduction tutorial, you compared a raw Codespace with your own and reproduced each of `connect-repo`'s steps by hand, against a throwaway repo. `connect-repo` is a convenience script that lives in `codespace-starter` --- a repo you do not control, and a script that might change or disappear. By the end of this tutorial, that will not matter: you will have run the entire repo lifecycle --- create, connect, work, push, clone onto a fresh machine, pull, and dispose --- with your own hands.
+In the GitHub Introduction tutorial, you compared a raw Codespace with your own and reproduced each of `connect-repo`'s GitHub steps by hand, against a throwaway repo. `connect-repo` is a convenience script that lives in `codespace-starter` --- a repo you do not control, and a script that might change or disappear. By the end of this tutorial, that will not matter: you will have run the entire repo lifecycle --- create, connect, work, push, clone onto a fresh machine, pull, and dispose --- with your own hands.
 
 So, unlike every other tutorial: **do not run `connect-repo` today.**
 
@@ -181,7 +181,7 @@ github-advanced $
 
 ###
 
-Nothing but `.git`: a new repo is empty, whether `gh repo create` or `connect-repo` makes it. You have now done by hand everything the script does that matters: the sign-in, the credential store that makes it last, the repo creation, the clone, and the window switch. The script's remaining conveniences --- opening new terminals in your repo, dropping the terminal that ran it into the repo, silencing the READY banner --- are cosmetic.
+Nothing but `.git`: a repo made by `gh repo create` is empty. A repo made by `connect-repo` also holds the `AGENTS.md` it copies in, unless you run `connect-repo --clean`. You have now done by hand everything the script does that matters: the sign-in, the credential store that makes it last, the repo creation, the clone, and the window switch. The script's remaining conveniences --- the `AGENTS.md` copy (by hand, `cp /workspaces/codespace-starter/.devcontainer/student-AGENTS.md AGENTS.md`), opening new terminals in your repo, dropping the terminal that ran it into the repo, silencing the READY banner --- are optional.
 
 ### Exercise 5
 
@@ -352,7 +352,7 @@ https://zany-computing-machine-vpvrv9p59jxpc66v6.github.dev/
 
 ###
 
-While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.5`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
+While you waited, GitHub built a computer from the instructions in `.devcontainer/devcontainer.json` inside `codespace-starter`. The key line there names a pre-built image, `ghcr.io/ppbds/devcontainer:1.4.6`, with R, the tidyverse, Quarto, and the rest already inside. The file then adds the editor extensions and settings on top. Nothing is installed at startup --- the image is downloaded and switched on --- which is why every Codespace boots quickly and arrives identical to every other.
 
 ### Exercise 2
 

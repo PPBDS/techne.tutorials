@@ -1,5 +1,11 @@
 # techne.tutorials (development version)
 
+* Tutorials follow launcher 1.4.6: `connect-repo` adds a short `AGENTS.md`
+  to each repo it creates, so listings, `git status` outputs and first
+  commits in fifteen tutorials now include it. Dotfiles and Your Starter
+  create their repos with `connect-repo --clean`, which skips the file.
+  Image pins read 1.4.6.
+
 * Orientation and Workflow say that the Explorer hides `.github`, following
   the launcher. Your Starter explains why the `.github` folder a student
   creates does not appear there.

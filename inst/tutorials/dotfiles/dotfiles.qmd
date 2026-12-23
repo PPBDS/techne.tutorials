@@ -38,7 +38,7 @@ The repo for this tutorial is **permanent**. Every other repo in this course is 
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `dotfiles`. If you are not, create one and then connect to it.
+You should be doing this tutorial in a repo named `dotfiles`. If you are not, create one and connect to it with `connect-repo --clean dotfiles`. The `--clean` option skips the `AGENTS.md` file that `connect-repo` usually adds to a new repo. This repo goes onto every Codespace you create, so it should hold only files you chose.
 
 In the bash Terminal, run:
 
@@ -52,7 +52,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named dotfiles. If you are not, create one and then connect to it. In the bash Terminal, run echo $COOLEST_TEACHER. CP/CR.",
+  "You should be doing this tutorial in a repo named dotfiles. If you are not, create one and connect to it with connect-repo --clean dotfiles. In the bash Terminal, run echo $COOLEST_TEACHER. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -247,7 +247,7 @@ dotfiles $ ls -a
 
 ###
 
-Nothing but `.git`. `connect-repo` creates the repo and puts no files in it, which is how a dotfiles repo should start. Everything in it from here on is something you chose to keep forever.
+Nothing but `.git`. With `--clean`, `connect-repo` creates the repo and puts no files in it, which is how a dotfiles repo should start. (If yours also lists `AGENTS.md`, you connected without `--clean`. Run `rm AGENTS.md`.) Everything in it from here on is something you chose to keep forever.
 
 ### Exercise 6
 
@@ -1022,7 +1022,7 @@ gh repo create whatever --public --clone
 cd whatever
 ```
 
-Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still works. It checks whether you are signed in, finds that you are, and goes straight to creating the repo.
+Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still works. It checks whether you are signed in, finds that you are, and goes straight to creating the repo, adding `AGENTS.md` unless you use `--clean`.
 
 ###
 

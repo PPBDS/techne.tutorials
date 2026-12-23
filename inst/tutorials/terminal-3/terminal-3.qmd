@@ -467,7 +467,7 @@ learnr2::question(
 ```{.output}
 terminal-3 $ mkdir grepping
 terminal-3 $ ls
-grepping
+AGENTS.md  grepping
 terminal-3 $
 ```
 

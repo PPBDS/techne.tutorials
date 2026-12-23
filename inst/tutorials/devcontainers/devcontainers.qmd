@@ -94,13 +94,13 @@ learnr2::question(
 devcontainers $ pwd
 /workspaces/devcontainers
 devcontainers $ ls -a
-.  ..  .git
+.  ..  .git  AGENTS.md
 devcontainers $
 ```
 
 ###
 
-Your `devcontainers` repo starts empty --- just `.git`. In particular, there is no `.devcontainer` directory here, even though this Codespace clearly has one configured.
+Your `devcontainers` repo starts almost empty --- just `.git` and the `AGENTS.md` that `connect-repo` adds for AI tools. In particular, there is no `.devcontainer` directory here, even though this Codespace clearly has one configured.
 
 ### Exercise 4
 
