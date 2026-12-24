@@ -399,7 +399,7 @@ Click the "Download raw file" symbol --- the down-arrow icon just to the right o
 
 Then, back in your Codespace, right-click the `options` directory in the Explorer. Near the bottom of the menu that appears are two entries, **Download...** and **Upload...**. (The screenshot below was taken in a different repo, but the menu is the same.)
 
-![](images/explorer-upload-menu.png){width=90%}
+![](images/explorer-upload-menu.png){width=45%}
 
 Select **Upload...**, then pick `TODO.txt` from the file selection window that opens. Run `ls` to confirm that it arrived. CP/CR.
 

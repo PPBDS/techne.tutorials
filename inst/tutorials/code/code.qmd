@@ -115,7 +115,7 @@ The terminal that started this tutorial is "busy" running it. Its tab, on the ri
 
 To run R commands while the tutorial is open, open a second R Terminal. Click the small down arrow in the top right of the Panel, next to the `+` button. From the drop-down menu, select **R Terminal**.
 
-![](images/new-r-terminal.png){width=90%}
+![](images/new-r-terminal.png){width=70%}
 
 You can switch between terminals by clicking their tabs on the right side of the Panel, such as **bash** or **R Tutorial**, to bring a different terminal into view. (The tab for the R Terminal you just opened is labeled **R Interactive**.)
 

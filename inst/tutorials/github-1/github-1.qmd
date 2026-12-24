@@ -631,11 +631,11 @@ Click the Source Control button in the Activity Bar. This opens the Source Contr
 
 ![](images/analysis-git.png){width=90%}
 
-The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it. (The picture was taken before `connect-repo` added `AGENTS.md`, so it does not show that file.)
+The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it.
 
 Render `analysis-1.qmd` with `Cmd/Ctrl + Shift + K`.
 
-Three things happen. A new terminal named **Quarto Preview** appears in the Panel and fills with output. A **Quarto Preview** tab opens in the Editor beside your file, showing the rendered HTML. And VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore the notice.
+Three things happen. A new terminal named **Quarto Preview** appears in the Panel and fills with output. A **Quarto Preview** tab opens in the Editor beside your file, showing the rendered HTML. And VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore the notice. The Panel should look something like this:
 
 ![](images/analysis-preview.png){width=90%}
 
@@ -705,9 +705,9 @@ The bottom part of the Source Control pane shows the history of changes in this 
 
 Look more closely at the Source Control pane:
 
-![](images/analysis-git-2.png){width=90%}
+![](images/analysis-git-2.png){width=45%}
 
-Rendering `analysis-1.qmd` created many new files, like `analysis-1.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `analysis-1_files` directory. (Again, the picture predates `AGENTS.md`.)
+Rendering `analysis-1.qmd` created many new files, like `analysis-1.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `analysis-1_files` directory.
 
 From the bash Terminal, run `ls -R analysis-1_files`. The `-R` option means **r**ecursive. CP/CR.
 
@@ -808,9 +808,9 @@ The `analysis-1_files` line in `.gitignore` tells Git to ignore the `analysis-1_
 
 The Source Control pane has changed:
 
-![](images/analysis-git-3.png){width=90%}
+![](images/analysis-git-3.png){width=45%}
 
-Git now reports four changes. Four files --- `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored. (The picture predates `AGENTS.md`, so it shows three.)
+Git now reports four changes. Four files --- `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored.
 
 
 ### Exercise 25
@@ -883,7 +883,7 @@ The file on disk has changed, but the commit you made still holds the old versio
 
 Within the Source Control pane, press the "Open File" button for `analysis-1.qmd`, which is the first of the symbols that appear to the right of the file name when you hover over it. 
 
-![](images/analysis-git-4.png){width=90%}
+![](images/analysis-git-4.png){width=45%}
 
 There is now an orange "M" next to the file name. Git is tracking the file, and it has been **M**odified since the last commit.
 
@@ -958,7 +958,7 @@ Still only `(HEAD -> main)`: two commits now, both of them local.
 
 The Source Control pane now looks like this:
 
-![](images/analysis-1-post-commit.png){width=90%}
+![](images/analysis-1-post-commit.png){width=45%}
 
 Although you have committed your changes to Git --- i.e., the changes have been made locally --- you still need to "push" the changes to GitHub. Hover your cursor over the **Publish Branch** button. What does the pop-up say?
 
@@ -977,7 +977,7 @@ learnr2::question(
 
 The button says **Publish Branch** rather than **Sync Changes** because this is the repo's very first push: GitHub does not yet have a `main` branch to sync with. After this one push the button will read **Sync Changes** with a count of the commits waiting to go out.
 
-The bottom portion of the pane, the Source Control Graph, shows the Git history of this repo. It lists your commits, newest on top, each marked only with `main`. There is no cloud icon anywhere, because nothing has reached GitHub yet. (The picture was taken after a single commit. You have two.)
+The bottom portion of the pane, the Source Control Graph, shows the Git history of this repo. It lists your commits, newest on top, each marked only with `main`. There is no cloud icon anywhere, because nothing has reached GitHub yet.
 
 ### Exercise 31
 
@@ -987,7 +987,7 @@ Press the **Publish Branch** button.
 
 The Source Control View should now look like this:
 
-![](images/analysis-1-post-sync.png){width=90%}
+![](images/analysis-1-post-sync.png){width=45%}
 
 The button is gone, and a purple cloud icon has appeared on the most recent commit, beside the local `main` branch. The cloud represents the remote tracking branch on GitHub, called `origin/main`: the `main` branch on the `origin` repo, which is the GitHub repo. Until now there was no such thing.
 
@@ -1032,7 +1032,7 @@ Go to the GitHub page for `github-introduction`. The changes have been pushed. I
 
 ![](images/analysis-1-gh-1.png){width=90%}
 
-This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. (The picture predates `AGENTS.md`.) Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
+This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
 
 ![](images/analysis-1-gh-2.png){width=90%}
 

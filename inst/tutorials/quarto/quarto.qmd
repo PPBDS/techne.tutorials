@@ -269,11 +269,11 @@ The [YAML header](https://bookdown.org/yihui/rmarkdown-cookbook/rmarkdown-anatom
 
 ### Exercise 3
 
-To "render" our Quarto document, use the shortcut `Cmd/Ctrl + Shift + K`. Your screen should look something like this:
+To "render" our Quarto document, use the shortcut `Cmd/Ctrl + Shift + K`. This command splits the Editor and opens a new tab titled "Quarto Preview" on the right. The tab displays the rendered document, which should look something like this:
 
 ![](images/q-5.png){width=90%}
 
-This command splits the Editor and opens a new tab titled "Quarto Preview" on the right. This displays the rendered document. It's often better to preview the document in a separate browser window. VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore it for now.
+It's often better to preview the document in a separate browser window. VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore it for now.
 
 ###
 
@@ -518,7 +518,7 @@ So far you have viewed your rendered document in the "Quarto Preview" pane insid
 
 In the Explorer (the file tree on the left side of VS Code), find `quarto-1.html`. Right-click it and select **"Open with Live Server"**.
 
-![](images/live-server.png){width=90%}
+![](images/live-server.png){width=60%}
 
 **Port : 5500** appears in the Status Bar at the bottom of the window (`codespace-starter` silences Live Server's pop-up notifications so they do not clutter your screen, though on a local setup you may also see a port notice).
 
