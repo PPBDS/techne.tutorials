@@ -1,5 +1,8 @@
 # techne.tutorials (development version)
 
+* Antigravity, Code, GitHub Introduction and Devcontainers: the item in
+  GitHub's profile menu is called **Repositories**, as Workflow already says.
+
 * Terminal 1, Terminal 2, Terminal 3, Code, Quarto, GitHub Introduction and
   Devcontainers: twenty-six outdated screenshots are retaken in a launcher 1.4.6
   Codespace, or cropped to the part that matters. GitHub Introduction loses

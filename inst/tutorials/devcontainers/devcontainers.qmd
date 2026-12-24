@@ -573,14 +573,14 @@ Also notice how the Graph section of the Source Control side bar shows the same 
 
 ### Exercise 14
 
-Go to GitHub. In the upper-right corner, click your profile picture, then select "Your repositories". Click the repository named `codespaces-jupyter`. Paste the URL of the repo.
+Go to GitHub. In the upper-right corner, click your profile picture, then select "Repositories". Click the repository named `codespaces-jupyter`. Paste the URL of the repo.
 
 
 ```{r}
 #| label: devcontainers-13
 #| echo: false
 learnr2::question(
-  "Go to GitHub. In the upper-right corner, click your profile picture, then select \"Your repositories\". Click the repository named codespaces-jupyter. Paste the URL of the repo.",
+  "Go to GitHub. In the upper-right corner, click your profile picture, then select \"Repositories\". Click the repository named codespaces-jupyter. Paste the URL of the repo.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -915,13 +915,13 @@ def5678 Initial commit
 
 ### Exercise 10
 
-Go to GitHub. In the upper-right corner, click your profile picture, then select **"Your repositories"**. Click the repository named `r-devcontainer`. Paste the URL of the repo.
+Go to GitHub. In the upper-right corner, click your profile picture, then select **"Repositories"**. Click the repository named `r-devcontainer`. Paste the URL of the repo.
 
 ```{r}
 #| label: new-devcontainer-10
 #| echo: false
 learnr2::question(
-  "Go to GitHub. In the upper-right corner, click your profile picture, then select \"Your repositories\". Click the repository named r-devcontainer. Paste the URL of the repo.",
+  "Go to GitHub. In the upper-right corner, click your profile picture, then select \"Repositories\". Click the repository named r-devcontainer. Paste the URL of the repo.",
   type = "reflection_editable",
   show_text = FALSE
 )
