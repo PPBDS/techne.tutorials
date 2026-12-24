@@ -2,6 +2,10 @@
 
 ## techne.tutorials (development version)
 
+- Orientation: the two Copilot Chat screenshots (`gs-5` and
+  `cs-copilot-keep-summary`) are retaken, and the text gives the correct
+  Mac shortcut for opening Chat, `Ctrl + Cmd + I`.
+
 - Orientation: five screenshots (`gs-1`, `gs-2`, `gs-4`, `gs-6`, `pres`)
   are retaken in a launcher 1.4.6 Codespace. They show
   `techne.tutorials` rather than `vscode.tutorials`, and `.devcontainer`
