@@ -434,13 +434,13 @@ Later tutorials start the real workflow: ask an agent to change `analysis.qmd`, 
 
 ### Exercise 1
 
-Copy and paste the URL of your `antigravity` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Your repositories**, and click `antigravity`.
+Copy and paste the URL of your `antigravity` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `antigravity`.
 
 ```{r}
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL of your antigravity repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Your repositories, and click antigravity.",
+  "Copy and paste the URL of your antigravity repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Repositories, and click antigravity.",
   type = "reflection_editable",
   show_text = FALSE
 )

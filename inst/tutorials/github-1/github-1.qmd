@@ -43,13 +43,13 @@ Until now, `connect-repo` has done the GitHub setup for you. This section shows 
 
 You should be doing this tutorial in a repo named `github-introduction`. If you are not, create one and then connect to it.
 
-Copy and paste the URL of your `github-introduction` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Your repositories**, and click `github-introduction`, as in the Workflow tutorial.
+Copy and paste the URL of your `github-introduction` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `github-introduction`, as in the Workflow tutorial.
 
 ```{r}
 #| label: using-git-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named github-introduction. If you are not, create one and then connect to it. Copy and paste the URL of your github-introduction repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Your repositories, and click github-introduction.",
+  "You should be doing this tutorial in a repo named github-introduction. If you are not, create one and then connect to it. Copy and paste the URL of your github-introduction repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Repositories, and click github-introduction.",
   type = "reflection_editable",
   show_text = FALSE
 )
