@@ -2,11 +2,15 @@
 
 ## techne.tutorials (development version)
 
-- Workflow: fourteen screenshots are retaken in a launcher 1.4.6
-  Codespace. `connect-repo` no longer asks “Authenticate Git with your
-  GitHub credentials?”, so that step and its picture are gone. The text
-  names the menu button and GitHub’s **Repositories** item as they now
-  appear.
+- Terminal 1, Terminal 2, Terminal 3, Code, Quarto, GitHub Introduction
+  and Devcontainers: twenty-six outdated screenshots are retaken in a
+  launcher 1.4.6 Codespace, or cropped to the part that matters. GitHub
+  Introduction loses its notes that some pictures predate `AGENTS.md`,
+  because they no longer do.
+
+- Workflow: fifteen screenshots are retaken in a launcher 1.4.6
+  Codespace. The text names the menu button and GitHub’s
+  **Repositories** item as they now appear.
 
 - Orientation: the two Copilot Chat screenshots (`gs-5` and
   `cs-copilot-keep-summary`) are retaken, and the text gives the correct
