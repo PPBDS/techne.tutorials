@@ -2,6 +2,12 @@
 
 ## techne.tutorials (development version)
 
+- Workflow: fourteen screenshots are retaken in a launcher 1.4.6
+  Codespace. `connect-repo` no longer asks “Authenticate Git with your
+  GitHub credentials?”, so that step and its picture are gone. The text
+  names the menu button and GitHub’s **Repositories** item as they now
+  appear.
+
 - Orientation: the two Copilot Chat screenshots (`gs-5` and
   `cs-copilot-keep-summary`) are retaken, and the text gives the correct
   Mac shortcut for opening Chat, `Ctrl + Cmd + I`.
