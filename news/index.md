@@ -2,6 +2,11 @@
 
 ## techne.tutorials (development version)
 
+- Orientation: five screenshots (`gs-1`, `gs-2`, `gs-4`, `gs-6`, `pres`)
+  are retaken in a launcher 1.4.6 Codespace. They show
+  `techne.tutorials` rather than `vscode.tutorials`, and `.devcontainer`
+  in the Explorer.
+
 - Tutorials follow launcher 1.4.6: `connect-repo` adds a short
   `AGENTS.md` to each repo it creates, so listings, `git status` outputs
   and first commits in fifteen tutorials now include it. Dotfiles and
