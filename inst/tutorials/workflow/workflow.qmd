@@ -241,14 +241,24 @@ This is the command the READY banner has been suggesting since the Codespace sta
 
 ###
 
-`connect-repo` prints each command it runs, after an arrow. The first drops the Codespace's built-in GitHub token. The second signs you in, using a one-time code. You should see:
+`connect-repo` prints each command it runs, after an arrow. The first drops the Codespace's built-in GitHub token. The second signs you in. You should see:
 
 ```{.output}
 codespace-starter $ connect-repo workflow
 → unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
 → gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
    Authorize in the browser/code prompt, then come back here.
-! First copy your one-time code: FDAB-9A8B
+? Authenticate Git with your GitHub credentials? (Y/n) 
+```
+
+![](images/connect-repo-prompt-1.png){width=90%}
+
+Press `Enter` to answer `Y`. A one-time code appears:
+
+```{.output}
+? Authenticate Git with your GitHub credentials? Yes
+
+! First copy your one-time code: F16C-23FE
 Press Enter to open https://github.com/login/device in your browser... 
 ```
 
@@ -310,7 +320,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: git-and-github-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run connect-repo workflow. Copy the one-time code that appears, dash and all, then press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, authorize if GitHub asks, and return to the VS Code tab. connect-repo creates the repo on GitHub, makes a folder for it at /workspaces/workflow, copies a file named AGENTS.md into that folder, and restarts the shell in that folder, so the prompt changes from codespace-starter $ to workflow $. Most of the time the window then switches to the new folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: from the Application Menu choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then run ls. CP/CR.",
+  "In the bash Terminal, run connect-repo workflow. When asked whether to authenticate Git with your GitHub credentials, press Enter to answer Y. Copy the one-time code that appears, dash and all, then press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, authorize if GitHub asks, and return to the VS Code tab. connect-repo creates the repo on GitHub, makes a folder for it at /workspaces/workflow, copies a file named AGENTS.md into that folder, and restarts the shell in that folder, so the prompt changes from codespace-starter $ to workflow $. Most of the time the window then switches to the new folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: from the Application Menu choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
