@@ -6,12 +6,10 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 12
+  ordering: 14
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
-
-
 
 ## Information
 
@@ -21,20 +19,9 @@ learnr2:
 learnr2::student_info()
 ```
 
-<!-- Explain more often that these are all programs that spit out stuff, which can often be chained together or just allowed to dump. -->
-
-<!-- Mention Rscript and python -e. -->
-
-<!-- Add a brief discussion of environment variables? -->
-
-<!-- Could have test cases which confirm that these commands match what I think they should, I think. -->
-
-
 ## Introduction
 
 This tutorial builds on Terminal 1 and Terminal 2. You know the core bash commands, paths, options, and how programs run. Here we cover three final topics. **Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together. These are the grammar of the compound commands you will constantly read --- and approve or reject --- when AI agents work on your behalf.
-
-Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
 
 ###
 
@@ -46,13 +33,13 @@ You will learn how to search for files by using **wildcards** to form **wildcard
 
 ### Exercise 1
 
-In a bash Terminal, use `pwd` to confirm that you are in your default working directory, `/workspaces/terminal-3`. Use `mkdir` to create a directory named `wildcards`. CP/CR.
+In the bash Terminal, use `pwd` to confirm that you are in your default working directory, `/workspaces/terminal-3`. Use `mkdir` to create a directory named `wildcards`. CP/CR.
 
 ```{r}
 #| label: wildcards-1
 #| echo: false
 learnr2::question(
-  "In a bash Terminal, use pwd to confirm that you are in your default working directory, /workspaces/terminal-3. Use mkdir to create a directory named wildcards. CP/CR.",
+  "In the bash Terminal, use pwd to confirm that you are in your default working directory, /workspaces/terminal-3. Use mkdir to create a directory named wildcards. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -67,7 +54,7 @@ terminal-3 $ mkdir wildcards
 terminal-3 $
 ```
 
-The `mkdir` command does not produce any output. To confirm that it had the desired effect, you could run `ls`.
+As usual, `mkdir` prints nothing when it works. To confirm that it had the desired effect, you could run `ls`.
 
 ### Exercise 2
 
@@ -112,7 +99,7 @@ CP/CR.
 #| label: wildcards-3
 #| echo: false
 learnr2::question(
-  "Confirm that you have done so by running ls. (If you misname a file, remove it with rm and try again.) CP/CR.",
+  "Using echo, make three text files named hat.txt, cat.txt, and ate.txt by running: echo \"\" > hat.txt; echo \"\" > cat.txt; echo \"\" > ate.txt. The semicolons let you put three commands on one line. Confirm that you have done so by running ls. (If you misname a file, remove it with rm and try again.) CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -127,7 +114,7 @@ ate.txt cat.txt hat.txt
 wildcards $
 ```
 
-`echo ""` prints an empty line. The `>` sends that line into a file instead of to the screen, creating the file if it does not exist.
+As in Terminal 1, `echo ""` prints an empty line, and `>` sends that line into a file instead of to the screen, creating the file if it does not exist. So each file holds one newline character, not nothing at all.
 
 ### Exercise 4
 
@@ -231,7 +218,7 @@ Read this wildcard pattern --- `*t.*` --- as matching any string that includes a
 
 ### Exercise 8
 
-Save the output of our list of all the file names that contain `a` to a new file named `afiles.txt`. Keep pressing the **up** arrow key to navigate through your previous commands until you get to the command you used above: `ls *a*`. Then add `> afiles.txt` afterward and run the command. That is, you are running `ls *a* > afiles.txt`.
+Save the output of our list of all the file names that contain `a` to a new file named `afiles.txt`. As in the Files tutorial, use the **up** arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: `ls *a*`. Then add `> afiles.txt` afterward and run the command. That is, you are running `ls *a* > afiles.txt`.
 
 Then, run `ls` to confirm that it worked.
 
@@ -241,7 +228,7 @@ CP/CR.
 #| label: wildcards-8
 #| echo: false
 learnr2::question(
-  "Then, run ls to confirm that it worked. CP/CR.",
+  "Save the output of our list of all the file names that contain a to a new file named afiles.txt. As in the Files tutorial, use the up arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: ls *a*. Then add > afiles.txt afterward and run the command. That is, you are running ls *a* > afiles.txt. Then, run ls to confirm that it worked. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -256,7 +243,7 @@ afiles.txt      ate.txt         cat.txt         hat.txt
 wildcards $
 ```
 
-The `up` and `down` arrow keys move through your command history. The `>` symbol redirects the output of the left-hand command into the named file.
+Bringing back an old command and adding to it is quicker, and less error-prone, than typing it again. As in Terminal 1, `>` redirects the output of the left-hand command into the named file.
 
 ### Exercise 9
 
@@ -316,7 +303,7 @@ drwxrwxrwx 2 rstudio rstudio 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 
-The `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory.
+As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory.
 
 ### Exercise 11
 
@@ -421,13 +408,13 @@ You cannot delete a directory while you are inside it. We are about to remove `w
 
 ### Exercise 15
 
-Run `rm wildcards`. That command will fail because `wildcards` is a directory. Instead, you need to use `rm -r`, where the `-r` indicates **r**ecursive. Run `rm -r wildcards`. CP/CR.
+Run `rm wildcards`. That command will fail because, as in the Files tutorial, plain `rm` refuses to remove a directory. Then run `rm -r wildcards`. CP/CR.
 
 ```{r}
 #| label: wildcards-15
 #| echo: false
 learnr2::question(
-  "Run rm wildcards. That command will fail because wildcards is a directory. Instead, you need to use rm -r, where the -r indicates recursive. Run rm -r wildcards. CP/CR.",
+  "Run rm wildcards. That command will fail because, as in the Files tutorial, plain rm refuses to remove a directory. Then run rm -r wildcards. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -481,7 +468,7 @@ We call this folder `grepping` rather than `grep` because you should not name a 
 echo hat.txt > files.txt && echo cat.txt >> files.txt && echo ate.txt >> files.txt && echo "" >> files.txt
 ```
 
-`>` redirects the output into a file, deleting anything already in the file. `>>` appends to an existing file. So we are creating `files.txt` line by line. `&&` runs the commands in order, like `;`, but stops if one of them fails. That matters here, because the `>` must come before the `>>`s.
+As in Terminal 1, `>` redirects the output into a file, deleting anything already in the file, and `>>` appends to an existing file. So we are creating `files.txt` line by line. `&&` runs the commands in order, like `;`, but stops if one of them fails. That matters here, because the `>` must come before the `>>`s.
 
 Run `cat files.txt`. CP/CR.
 
@@ -489,7 +476,7 @@ Run `cat files.txt`. CP/CR.
 #| label: grep-2
 #| echo: false
 learnr2::question(
-  "> redirects the output into a file, deleting anything already in the file. >> appends to an existing file. So we are creating files.txt line by line. && runs the commands in order, like ;, but stops if one of them fails. That matters here, because the > must come before the >>s. Run cat files.txt. CP/CR.",
+  "cd into the grepping directory. Run this command: echo hat.txt > files.txt && echo cat.txt >> files.txt && echo ate.txt >> files.txt && echo \"\" >> files.txt. Then run cat files.txt. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -497,7 +484,7 @@ learnr2::question(
 
 ###
 
-When I run this, I see:
+Your answer should look like:
 
 ```{.output}
 terminal-3 $ cd grepping
@@ -540,17 +527,17 @@ Use the *tab* key to complete file names like `files.txt`.
 
 The blank line is not returned because it does not include an `a`.
 
-`grep` is used to search for a string of characters within a text file. When it finds a match, it prints the line. You can put the regular expression, in this case `a`, in quotes, but that is not required.
+`grep` is used to search for a string of characters within a text file. When it finds a match, it prints the line. You can put the regular expression, in this case `a`, in quotes, but that is not required for a plain letter.
 
 ### Exercise 4
 
-Let's search through `files.txt` for lines that begin with the letter "a". Run `grep ^a files.txt`. CP/CR.
+Let's search through `files.txt` for lines that begin with the letter "a". Run `grep '^a' files.txt`. CP/CR.
 
 ```{r}
 #| label: grep-4
 #| echo: false
 learnr2::question(
-  "Let's search through files.txt for lines that begin with the letter \"a\". Run grep ^a files.txt. CP/CR.",
+  "Let's search through files.txt for lines that begin with the letter \"a\". Run grep '^a' files.txt. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -559,7 +546,7 @@ learnr2::question(
 ###
 
 ```{.output}
-grepping $ grep ^a files.txt
+grepping $ grep '^a' files.txt
 ate.txt
 grepping $
 ```
@@ -573,6 +560,7 @@ Now, we'll download another text file. You can view the file on the following we
 ```default
 https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/grepping.txt
 ```
+
 Then click the **Raw** button at the top right of the file box to open the raw text file.
 
 ![](images/grepping-gh-webpage.png){width=90%}
@@ -601,7 +589,7 @@ learnr2::question(
 
 ###
 
-My answer looks like:
+Your answer should look something like:
 
 ```{.output}
 terminal-3 $ curl -o grepping/grepping.txt https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/inst/extdata/grepping.txt
@@ -615,7 +603,7 @@ terminal-3 $
 
 ###
 
-The `-o` (lowercase "o") option lets you specify the **o**utput name. By renaming, we can place the downloaded file in any file path. In this case, we rename the downloaded file to `grepping.txt` and place it in the `grepping` directory.
+As in Terminal 2, the `-o` (lowercase "o") option lets you specify the **o**utput name. By renaming, we can place the downloaded file in any file path. In this case, we rename the downloaded file to `grepping.txt` and place it in the `grepping` directory.
 
 ### Exercise 6
 
@@ -676,7 +664,7 @@ grepping $
 
 Use `grep` and `^` to search `grepping.txt` for lines that **begin** with `R`. That is, run:
 
-`grep ^R grepping.txt`
+`grep '^R' grepping.txt`
 
 CP/CR.
 
@@ -684,7 +672,7 @@ CP/CR.
 #| label: grep-8
 #| echo: false
 learnr2::question(
-  "Use grep and ^ to search grepping.txt for lines that begin with R. That is, run grep ^R grepping.txt. CP/CR.",
+  "Use grep and ^ to search grepping.txt for lines that begin with R. That is, run grep '^R' grepping.txt. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -693,19 +681,19 @@ learnr2::question(
 ###
 
 ```{.output}
-grepping $ grep ^R grepping.txt
+grepping $ grep '^R' grepping.txt
 R
 Robert
 grepping $
 ```
 
-`^` and `$` are called metacharacters. Put quotes around a regular expression that includes metacharacters, since the shell may otherwise interpret them itself.
+`^` and `$` are called metacharacters. Put quotes around a regular expression that includes metacharacters, as we do here, since the shell may otherwise interpret them itself. The quotes are for the shell. `grep` never sees them.
 
 ### Exercise 9
 
 Use `grep` and `$` to search `grepping.txt` for lines that end with `e`. That is, run:
 
-`grep e$ grepping.txt`
+`grep 'e$' grepping.txt`
 
 CP/CR.
 
@@ -713,7 +701,7 @@ CP/CR.
 #| label: grep-9
 #| echo: false
 learnr2::question(
-  "Use grep and $ to search grepping.txt for lines that end with e. That is, run grep e$ grepping.txt. CP/CR.",
+  "Use grep and $ to search grepping.txt for lines that end with e. That is, run grep 'e$' grepping.txt. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -722,14 +710,14 @@ learnr2::question(
 ###
 
 ```{.output}
-grepping $ grep e$ grepping.txt
+grepping $ grep 'e$' grepping.txt
 whose
 these
 aRe
 grepping $
 ```
 
-`grep -E` turns on *extended* regular expressions, which add more metacharacters.
+You will also see agents run `grep -E`, which turns on *extended* regular expressions. These add more metacharacters, such as `|` for "or": `grep -E '^R|e$' grepping.txt` would find lines that begin with `R` or end with `e`.
 
 ### Exercise 10
 
@@ -799,13 +787,13 @@ grepping $
 
 ### Exercise 2
 
-Run `grep t.txt$ files.txt | wc -l`. CP/CR.
+Run `grep 't.txt$' files.txt | wc -l`. CP/CR.
 
 ```{r}
 #| label: pipes-2
 #| echo: false
 learnr2::question(
-  "Run grep t.txt$ files.txt | wc -l. CP/CR.",
+  "Run grep 't.txt$' files.txt | wc -l. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -814,7 +802,7 @@ learnr2::question(
 ###
 
 ```{.output}
-grepping $ grep t.txt$ files.txt | wc -l
+grepping $ grep 't.txt$' files.txt | wc -l
 2
 grepping $
 ```
@@ -825,13 +813,13 @@ A filter feeding a counter: `grep` kept only the lines ending in `t.txt` (`hat.t
 
 ### Exercise 3
 
-Pipelines can be as long as you like. Run `cat files.txt | grep ^a | wc -l`. CP/CR.
+Pipelines can be as long as you like. Run `cat files.txt | grep '^a' | wc -l`. CP/CR.
 
 ```{r}
 #| label: pipes-3
 #| echo: false
 learnr2::question(
-  "Pipelines can be as long as you like. Run cat files.txt | grep ^a | wc -l. CP/CR.",
+  "Pipelines can be as long as you like. Run cat files.txt | grep '^a' | wc -l. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -840,7 +828,7 @@ learnr2::question(
 ###
 
 ```{.output}
-grepping $ cat files.txt | grep ^a | wc -l
+grepping $ cat files.txt | grep '^a' | wc -l
 1
 grepping $
 ```
@@ -849,7 +837,7 @@ grepping $
 
 Print the file, keep lines starting with `a` (just `ate.txt`), count them. In the OpenRouter tutorial, you will run `aider --list-models openrouter/ | grep ':free'`, a program that lists hundreds of AI models, piped through `grep` to keep only the free ones.
 
-A related symbol is `&&`, which chains commands *sequentially*. `mkdir data && cd data` means "make the directory **and then**, if that worked, move into it." Pipes pass text between programs. `&&` just runs one program after another.
+Compare the pipe with `&&`, which chains commands *sequentially*. `mkdir data && cd data` means "make the directory **and then**, if that worked, move into it." Pipes pass text between programs. `&&` just runs one program after another.
 
 ### Exercise 4
 
@@ -875,7 +863,7 @@ grepping $
 
 ###
 
-`--help` printed `rm`'s documentation, and `grep` pulled out the one line you cared about. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
+You ran `ls --help` in the Files tutorial and got pages of text. Here `rm --help` printed `rm`'s documentation, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
 
 ### Exercise 5
 
@@ -925,11 +913,9 @@ terminal-3 $
 
 Clean up temporary files and directories when you are done with them.
 
-
-
 ## Summary
 
-This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which the shell expands into file names, and your first **regular expressions**, which `grep` matches against text --- both built from metacharacters like `*`, `^`, and `$`. You will rarely type these yourself in the age of AI, but you will constantly *read* them in the commands your AI agents run, and knowing what they mean is how you audit that work before approving it. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which the shell expands into file names, and your first **regular expressions**, which `grep` matches against text --- both built from metacharacters like `*`, `^`, and `$`. You will rarely type these yourself in the age of AI, but you will constantly *read* them in the commands your AI agents run, and knowing what they mean is how you audit that work before approving it.
 
 Learn more about the command line and related topics by reading [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
 

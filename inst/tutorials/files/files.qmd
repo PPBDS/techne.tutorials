@@ -1,0 +1,694 @@
+---
+title: "Files"
+author: David Kane
+description: "A first look at moving around and managing files in the bash Terminal: ls, mkdir, cd, cat, cp, mv, and rm, with paths, options, tab completion, and command history."
+format: live-html
+engine: knitr
+toc: true
+learnr2:
+  ordering: 3
+---
+
+{{< include _extensions/r-wasm/live/_knitr.qmd >}}
+
+## Information
+
+```{r}
+#| label: information-1
+#| echo: false
+learnr2::student_info()
+```
+
+## Introduction
+
+Every project is a directory full of files: data, scripts, plots, documents. This tutorial teaches the handful of bash commands you need to move around those directories and keep the files in order. It assumes that you have completed the Orientation and Workflow tutorials.
+
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
+###
+
+You will:
+
+* Find out where you are and what is there, with `pwd` and `ls`.
+* Make directories with `mkdir` and move between them with `cd`.
+* Look at a file with `cat`, copy it with `cp`, move or rename it with `mv`, and delete it with `rm`.
+* Commit your work and push it to GitHub.
+
+"Folder" and "directory" mean the same thing. We use both words, and so does everyone else.
+
+### Exercise 1
+
+You should be doing this tutorial in a repo named `files`. In the bash Terminal, run `pwd`. If the answer is `/workspaces/files`, you are already there. If it is anything else, run:
+
+```bash
+connect-repo files
+```
+
+This works just as it did in the Workflow tutorial. If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. If the Explorer still says `CODESPACE-STARTER` afterward, use `File -> Open Folder...` to open `/workspaces/files`.
+
+In the bash Terminal, run `pwd`. CP/CR.
+
+```{r}
+#| label: introduction-1
+#| echo: false
+learnr2::question(
+  "You should be doing this tutorial in a repo named files. In the bash Terminal, run pwd. If the answer is anything other than /workspaces/files, run connect-repo files. If you are asked to sign in, press Enter, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. If the Explorer still says CODESPACE-STARTER afterward, use File -> Open Folder... to open /workspaces/files. In the bash Terminal, run pwd. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ pwd
+/workspaces/files
+files $
+```
+
+`pwd` **p**rints the **w**orking **d**irectory, the directory you are in right now. The prompt gives you the short version: `files $` means that you are in a directory called `files`.
+
+## Where am I?
+
+Two questions come up all day long: Where am I? What is here? `pwd` answers the first. `ls` answers the second.
+
+### Exercise 1
+
+In the bash Terminal, run `ls`. CP/CR.
+
+```{r}
+#| label: where-am-i-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ ls
+AGENTS.md
+files $
+```
+
+`connect-repo` put `AGENTS.md` in your new repo, as it did in the Workflow tutorial.
+
+###
+
+Click the Explorer icon in the Activity Bar. The Explorer shows `AGENTS.md` too. The Explorer and `ls` are two views of the same directory: one you click, one you type. A change made in either place shows up in the other.
+
+### Exercise 2
+
+In the bash Terminal, run `ls -a`. CP/CR.
+
+```{r}
+#| label: where-am-i-2
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run ls -a. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ ls -a
+.  ..  .git  AGENTS.md
+files $
+```
+
+`-a` is an **option**. An option starts with a dash and changes what a command does. Here it tells `ls` to list **a**ll the items, including the hidden ones.
+
+### Exercise 3
+
+Describe what the output of `ls -a` shows.
+
+```{r}
+#| label: where-am-i-3
+#| echo: false
+learnr2::question(
+  "Describe what the output of ls -a shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The listing shows the four items in my `files` directory: dot, dot-dot, `.git`, and `AGENTS.md`. Three of the four names begin with a dot, and only `AGENTS.md` does not. That means `AGENTS.md` is the only ordinary file here, and the rest are items which plain `ls` hides.
+
+### Exercise 4
+
+Most commands have a `--help` option, which explains the command without doing anything. In the bash Terminal, run:
+
+```bash
+ls --help
+```
+
+CP/CR. The response is long, so paste just the first several lines.
+
+```{r}
+#| label: where-am-i-4
+#| echo: false
+learnr2::question(
+  "Most commands have a --help option, which explains the command without doing anything. In the bash Terminal, run ls --help. CP/CR. The response is long, so paste just the first several lines.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+The beginning should look like:
+
+```{.output}
+files $ ls --help
+Usage: ls [OPTION]... [FILE]...
+List information about the FILEs (the current directory by default).
+Sort entries alphabetically if none of -cftuvSUX nor --sort is specified.
+```
+
+Scroll up in the bash Terminal and you will find `-a` near the top of the list of options. Nobody memorizes the rest. They look them up, or ask AI.
+
+## Directories
+
+A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`.
+
+### Exercise 1
+
+`mkdir` **m**a**k**es a **dir**ectory. In the bash Terminal, run `mkdir data`. Then run `ls`. CP/CR.
+
+```{r}
+#| label: directories-1
+#| echo: false
+learnr2::question(
+  "mkdir makes a directory. In the bash Terminal, run mkdir data. Then run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ mkdir data
+files $ ls
+AGENTS.md  data
+files $
+```
+
+`mkdir` prints nothing when it works. Most bash commands are like that: silence means success.
+
+### Exercise 2
+
+Make a second directory, for things you do not plan to keep. In the bash Terminal, run `mkdir scratch`.
+
+Now run `ls` again, but do not type it. Press the up-arrow key twice. The first press brings back `mkdir scratch`. The second brings back `ls`. Press `Enter`. CP/CR.
+
+```{r}
+#| label: directories-2
+#| echo: false
+learnr2::question(
+  "Make a second directory, for things you do not plan to keep. In the bash Terminal, run mkdir scratch. Now run ls again, but do not type it. Press the up-arrow key twice, which brings back ls, and then press Enter. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ mkdir scratch
+files $ ls
+AGENTS.md  data  scratch
+files $
+```
+
+bash remembers the commands you run. The up-arrow walks backward through them, and the down-arrow walks forward again. This is handy when a long command has one typo: bring it back, fix the typo, and press `Enter`.
+
+### Exercise 3
+
+Look at the Explorer. Describe what it shows.
+
+```{r}
+#| label: directories-3
+#| echo: false
+learnr2::question(
+  "Look at the Explorer. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The Explorer shows my `files` repo, which holds two directories, `data` and `scratch`, and one file, `AGENTS.md`. The directories come first, each with a small arrow beside it, and the file comes last. These are the same three items that `ls` listed, so the Explorer and the bash Terminal agree.
+
+### Exercise 4
+
+`cd` **c**hanges the working **d**irectory. In the bash Terminal, run `cd data`. Then run `pwd`. CP/CR.
+
+```{r}
+#| label: directories-4
+#| echo: false
+learnr2::question(
+  "cd changes the working directory. In the bash Terminal, run cd data. Then run pwd. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ cd data
+data $ pwd
+/workspaces/files/data
+data $
+```
+
+The prompt changed from `files $` to `data $` because you moved. Glance at the prompt before you run a command. It tells you where that command will act.
+
+### Exercise 5
+
+Two dots, `..`, stand for the directory one level up. In the bash Terminal, run `cd ..`, with a space before the dots. Then run `pwd`. CP/CR.
+
+```{r}
+#| label: directories-5
+#| echo: false
+learnr2::question(
+  "Two dots stand for the directory one level up. In the bash Terminal, run cd .. (cd, a space, and two dots). Then run pwd. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+data $ cd ..
+files $ pwd
+/workspaces/files
+files $
+```
+
+You are back where you started. `cd data` goes down one level, and `cd ..` comes back up.
+
+### Exercise 6
+
+Now get lost, and find your way back. In the bash Terminal, run these three commands, one at a time:
+
+```bash
+cd
+pwd
+cd /workspaces/files
+```
+
+The first is `cd` with nothing after it. CP/CR.
+
+```{r}
+#| label: directories-6
+#| echo: false
+learnr2::question(
+  "Now get lost, and find your way back. In the bash Terminal, run these three commands, one at a time: cd (with nothing after it), then pwd, then cd /workspaces/files. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ cd
+~ $ pwd
+/home/rstudio
+~ $ cd /workspaces/files
+files $
+```
+
+`cd` by itself takes you to your **home directory**, which the prompt writes as `~`. Your work is not kept there, so you rarely go on purpose. Many people go by accident.
+
+###
+
+`/workspaces/files` and `data` are both **paths**: directions to a file or directory. `/workspaces/files` starts with a slash, so it is an **absolute path**, and it works from anywhere. `data` does not, so it is a **relative path**, and it starts from wherever you are. If you ever get lost, run `cd` with an absolute path.
+
+## Files
+
+You will now make one small file and then copy, rename, move, and delete.
+
+### Exercise 1
+
+Make a file by hand. Open the Application Menu from the three horizontal bars at the top left of the VS Code window. Choose `File -> New File...`.
+
+![](images/create-new-file.png){width=90%}
+
+When VS Code asks what kind of file to make, choose **Text File**.
+
+###
+
+Type these three lines into the new file. Press `Enter` after the last one, so that the file ends with a blank line.
+
+```default
+Lagos
+Lima
+Tokyo
+```
+
+Press `Cmd/Ctrl + S` to save. VS Code suggests a name. Replace it, so that the full path in the box is `/workspaces/files/cities.txt`, and press **OK**.
+
+In the bash Terminal, run `ls`. CP/CR.
+
+```{r}
+#| label: files-1
+#| echo: false
+learnr2::question(
+  "Make a file by hand. Open the Application Menu from the three horizontal bars at the top left of the VS Code window. Choose File -> New File... and then choose Text File. Type three lines into the new file: Lagos, Lima, and Tokyo. Press Enter after the last one, so that the file ends with a blank line. Press Cmd/Ctrl + S to save. Replace the name VS Code suggests, so that the full path in the box is /workspaces/files/cities.txt, and press OK. In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ ls
+AGENTS.md  cities.txt  data  scratch
+files $
+```
+
+You made the file in the Editor, and `ls` sees it at once. If `cities.txt` is missing from your list, it was probably saved in a different directory. Save it again with `File -> Save As...`.
+
+### Exercise 2
+
+`cat` prints the contents of a file. In the bash Terminal, type `cat ci` and then press the `Tab` key. bash finishes the file name for you. Press `Enter`. CP/CR.
+
+```{r}
+#| label: files-2
+#| echo: false
+learnr2::question(
+  "cat prints the contents of a file. In the bash Terminal, type cat ci and then press the Tab key. bash finishes the file name for you. Press Enter. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ cat cities.txt
+Lagos
+Lima
+Tokyo
+files $
+```
+
+This is **tab completion**. Use it constantly. It saves typing and prevents spelling mistakes. If you press `Tab` and nothing happens, either no name starts that way or more than one does.
+
+### Exercise 3
+
+`cp` **c**o**p**ies a file. Give it the name of the file and then the name of the copy. In the bash Terminal, run `cp cities.txt backup.txt`. Then run `ls`. CP/CR.
+
+```{r}
+#| label: files-3
+#| echo: false
+learnr2::question(
+  "cp copies a file. Give it the name of the file and then the name of the copy. In the bash Terminal, run cp cities.txt backup.txt. Then run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ cp cities.txt backup.txt
+files $ ls
+AGENTS.md  backup.txt  cities.txt  data  scratch
+files $
+```
+
+You now have two separate files with the same contents. Changing one does not change the other.
+
+### Exercise 4
+
+`mv` renames a file. Give it the old name and then the new name. In the bash Terminal, run `mv backup.txt extra.txt`. Then run `ls`. CP/CR.
+
+```{r}
+#| label: files-4
+#| echo: false
+learnr2::question(
+  "mv renames a file. Give it the old name and then the new name. In the bash Terminal, run mv backup.txt extra.txt. Then run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ mv backup.txt extra.txt
+files $ ls
+AGENTS.md  cities.txt  data  extra.txt  scratch
+files $
+```
+
+`backup.txt` is gone, and `extra.txt` has taken its place. Be careful with both `cp` and `mv`: if a file with the new name already exists, they replace it without asking.
+
+### Exercise 5
+
+`mv` is short for **m**o**v**e. When the second name is a directory, `mv` moves the file into it. In the bash Terminal, run `mv cities.txt data`. Then run `ls data`. CP/CR.
+
+```{r}
+#| label: files-5
+#| echo: false
+learnr2::question(
+  "mv is short for move. When the second name is a directory, mv moves the file into it. In the bash Terminal, run mv cities.txt data. Then run ls data. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ mv cities.txt data
+files $ ls data
+cities.txt
+files $
+```
+
+`ls data` lists the contents of `data` without going there. You are still in `files`, as the prompt shows. From here, the relative path to your file is `data/cities.txt`. You will write paths like that whenever you read data from a `data` directory.
+
+### Exercise 6
+
+`rm` **r**e**m**oves a file. This is permanent. The bash Terminal has no trash can, and there is no undo.
+
+In the bash Terminal, run `rm extra.txt`. Then run `ls`. CP/CR.
+
+```{r}
+#| label: files-6
+#| echo: false
+learnr2::question(
+  "rm removes a file. This is permanent. The bash Terminal has no trash can, and there is no undo. In the bash Terminal, run rm extra.txt. Then run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ rm extra.txt
+files $ ls
+AGENTS.md  data  scratch
+files $
+```
+
+`rm` did not ask whether you were sure. Read the file name once more before you press `Enter`. When an AI asks permission to run `rm`, read the name even more carefully.
+
+### Exercise 7
+
+Plain `rm` refuses to remove a directory. The `-r` option tells it to remove the directory and everything inside. In the bash Terminal, run `rm -r scratch`. Then run `ls`. CP/CR.
+
+```{r}
+#| label: files-7
+#| echo: false
+learnr2::question(
+  "Plain rm refuses to remove a directory. The -r option tells it to remove the directory and everything inside. In the bash Terminal, run rm -r scratch. Then run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ rm -r scratch
+files $ ls
+AGENTS.md  data
+files $
+```
+
+The `r` stands for **r**ecursive: `rm` works its way down through every directory inside the one you name. `scratch` was empty, so nothing was lost. With a full directory, everything in it would be gone just as fast.
+
+## Save your work
+
+The repo is tidy: one file from `connect-repo` and one directory of data. Send it to GitHub, as you did in the Workflow tutorial.
+
+### Exercise 1
+
+In the bash Terminal, run `git status`. CP/CR.
+
+```{r}
+#| label: save-your-work-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run git status. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	AGENTS.md
+	data/
+
+nothing added to commit but untracked files present (use "git add" to track)
+files $
+```
+
+The slash at the end of `data/` marks it as a directory. Git lists the directory once, rather than listing each file inside.
+
+### Exercise 2
+
+Describe what the output of `git status` shows.
+
+```{r}
+#| label: save-your-work-2
+#| echo: false
+learnr2::question(
+  "Describe what the output of git status shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The output shows that I am on the `main` branch, that there are no commits yet, and that two items are untracked: `AGENTS.md` and the `data` directory. Everything in the repo is on the untracked list. That means Git can see my work but has not saved any of it.
+
+### Exercise 3
+
+Commit and push. Use the commit message `Add data directory`. (In the Source Control view, type the message, press **Commit**, and then press **Publish Branch**.)
+
+In the bash Terminal, run `git log -1`. CP/CR.
+
+```{r}
+#| label: save-your-work-3
+#| echo: false
+learnr2::question(
+  "Commit and push. Use the commit message Add data directory. (In the Source Control view, type the message, press Commit, and then press Publish Branch.) In the bash Terminal, run git log -1. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+Your answer should look something like:
+
+```{.output}
+files $ git log -1
+commit 3f9c1e7a5b2d48060c7e91fa4d83b652e0a71c94 (HEAD -> main, origin/main)
+Author: davekane-student <dave.kane+student@gmail.com>
+Date:   Mon Dec 28 15:12:40 2026 +0000
+
+    Add data directory
+files $
+```
+
+Your commit code, name, and date will differ. `main` and `origin/main` on the same line mean that your Codespace and GitHub agree, so the push worked.
+
+### Exercise 4
+
+Copy and paste the URL for your `files` repository on GitHub. This is the last question in the tutorial.
+
+```{r}
+#| label: save-your-work-4
+#| echo: false
+learnr2::question(
+  "Copy and paste the URL for your files repository on GitHub. This is the last question in the tutorial.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://github.com/davekane-student/files
+```
+
+Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `cities.txt`. GitHub keeps the same directories you made in the bash Terminal.
+
+## Summary
+
+You can now find your way around a project from the bash Terminal:
+
+| Command | What it does |
+|---|---|
+| `pwd` | Print the working directory |
+| `ls`, `ls -a`, `ls data` | List what is here, everything that is here, or what is in `data` |
+| `mkdir data` | Make a directory |
+| `cd data`, `cd ..`, `cd` | Go into a directory, up one level, or home |
+| `cat cities.txt` | Print a file |
+| `cp`, `mv` | Copy a file; move or rename it |
+| `rm`, `rm -r` | Remove a file or a directory, permanently |
+
+Press `Tab` to finish a name and the up-arrow to bring back a command.
+
+This is all you need for now. Three later tutorials, "Terminal 1," "Terminal 2," and "Terminal 3," return to all of this in depth. The next tutorial, "Code," is about writing and running R scripts.
+
+## Download answers
+
+```{r}
+#| label: download-answers-1
+#| echo: false
+learnr2::question(
+  "How many minutes, approximately, did it take you to complete this
+  tutorial? For example, an hour and a half would be 90 minutes.",
+  type = "reflection_editable",
+  validate = "integer"
+)
+```
+
+###
+
+```{r}
+#| label: download-answers-2
+#| echo: false
+learnr2::download_answers_button(filename_prefix = "files")
+```

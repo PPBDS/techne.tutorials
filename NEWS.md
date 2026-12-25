@@ -1,5 +1,33 @@
 # techne.tutorials (development version)
 
+* The early sequence is re-cut from five tutorials to seven, each with one
+  subject and about twenty exercises: Orientation, Workflow, Files, Code,
+  Quarto, Publishing, Antigravity. Files is new: the working minimum of the
+  bash Terminal (`cd`, `mkdir`, `cp`, `mv`, `rm`, paths), long before
+  Terminal 1 through 3 return to it in depth. Publishing is new: it teaches,
+  once and slowly, the `work.qmd` routine that Analysis 1 through 5 assume
+  (render from the bash Terminal, Live Server, `.gitignore`, cache, commit
+  and push, `quarto publish gh-pages`), built from what was the last section
+  of Quarto. The ways to run R code move from Orientation to Code; Workflow
+  loses its Terminal section to Files and its `connect-repo` exercise is
+  split into several; Antigravity gains a section in which the agent builds
+  and publishes a `work.qmd`. Every later tutorial's ordering moves up two.
+
+* A fix pass over the later tutorials. GitHub Introduction's working file is
+  `work.qmd` (its screenshots still show the old name, `analysis-1.qmd`, and
+  need retaking). Terminal 1 through 3, GitHub Introduction and Websites 1
+  and 2 no longer present as new what the early tutorials taught. OpenRouter
+  says which terminal each step uses while `aider` is running. Websites 2
+  tells students to download their answers before deleting the Codespace.
+  Our Codespace Starter's stopped-Codespace question is a screenshot. Many
+  question copies that lacked their instruction now carry it. *R for Data
+  Science* credits are gone outside Analysis 1 through 5.
+
+* Voice questions. Each of the first seven tutorials has about three
+  exercises in which the student records a spoken description of what is on
+  their screen (`allow_audio = TRUE, allow_text = FALSE`). Orientation
+  teaches how to record.
+
 * Analysis 1 through 5 arrive: copies of R4DS 1 through 5 from
   `misc.tutorials`, renamed because their job here is practice with the basic
   tools and some first data analysis. With them this package holds, in order,

@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 13
+  ordering: 15
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -27,13 +27,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Git](https://git-scm.com/), a program for keeping track of changes in your code, and [GitHub](https://github.com/), the leading platform for storing your code in the cloud. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. 
+This tutorial covers [Git](https://git-scm.com/), a program for keeping track of changes in your code, and [GitHub](https://github.com/), the leading platform for storing your code in the cloud.
+
+You have used both many times by now. You have created a repo for each tutorial, written `.gitignore` files, committed and pushed from the Source Control view, and published pages with `quarto publish gh-pages`, mostly by following the same steps in the same order. This tutorial goes through those steps once more, slowly, to look at what each one does.
 
 The most useful references for Git/GitHub are [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) and [*Pro Git*](https://git-scm.com/book/en/v2). Refer to these for questions and further learning. Or use AI!
 
 ## Using Git
-
-GitHub is an online drive for all your R code and projects. In the professional world, what you have in your GitHub account is often more important than what you have on your resume.
 
 Until now, `connect-repo` has done the GitHub setup for you. This section shows what it did, one setting at a time, by comparing two Codespaces. In one, your usual one, `connect-repo` has run. In the other, it has not. For each setting you will look at the raw Codespace, look at your usual one, and then make the raw one match by hand.
 
@@ -99,7 +99,7 @@ Copy and paste the URL of this second Codespace.
 #| label: using-git-26
 #| echo: false
 learnr2::question(
-  "Open a second browser tab and go to github.com/codespaces. Click New codespace, choose repository PPBDS/codespace-starter and branch main, and create it. Do not run connect-repo in it. Copy and paste the URL of this second Codespace.",
+  "Open a second browser tab and go to github.com/codespaces. Click New codespace, choose repository PPBDS/codespace-starter and branch main, and create it. Wait for it to start. Do not run connect-repo in it. Copy and paste the URL of this second Codespace.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -244,7 +244,7 @@ Then run `gh auth status`. Copy the output and paste it here.
 #| label: using-git-29
 #| echo: false
 learnr2::question(
-  "In the raw Codespace, run unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring, following the prompts. Then run gh auth status. Copy the output and paste it here.",
+  "In the raw Codespace, run unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring. For the login, press Enter when gh asks Authenticate Git with your GitHub credentials?, press Enter again when it shows a one-time code, paste the code into the GitHub tab that opens, and come back to the Terminal. Then run gh auth status. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -530,7 +530,7 @@ Copy the output and paste it here.
 #| label: using-git-10
 #| echo: false
 learnr2::question(
-  "Delete scratch-repo from its Settings page on GitHub (Danger Zone, Delete this repository). Then, in the raw Codespace, run cd /workspaces, then gh repo view scratch-repo, then rm -rf scratch-repo, then ls. Copy the output and paste it here.",
+  "Delete scratch-repo from its Settings page on GitHub (Danger Zone, Delete this repository), typing the full name of the repository to confirm. Then, in the raw Codespace, run cd /workspaces, then gh repo view scratch-repo, then rm -rf scratch-repo, then ls. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -580,21 +580,23 @@ Everything you set up by hand on that machine went with it: the login, the crede
 
 ### Exercise 19
 
+Now the everyday cycle, which you know well: make a document, render it, commit, push. This time, watch what Git does at each step.
+
 Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select `File -> New File...`, then select `Quarto Document` from the drop-down menu. This opens the new file in the Editor.
 
 ![](images/create-analysis.png){width=90%}
 
 The new file has no name yet, so its Editor tab reads `Untitled-1`, with a black dot showing that it has never been saved.
 
-Change the title to "Analysis 1" and add your name as the author. Save the file with `Cmd/Ctrl + S`. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in `github-introduction/analysis-1.qmd` and press **OK**.
+Change the title to "GitHub Practice" and add your name as the author. Save the file with `Cmd/Ctrl + S`. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in `github-introduction/work.qmd` and press **OK**. (The pictures in this tutorial show a file named `analysis-1.qmd`, with the title "Analysis 1," where yours says `work.qmd`.)
 
 ![](images/save-as-dialog.png){width=90%}
 
 ![](images/save-analysis.png){width=90%}
 
-After saving, the tab reads `analysis-1.qmd` and is green with a "U": the file is saved, but **U**ntracked by Git. (The Codespace auto-saves after a short delay, so from now on the black dot appears only briefly as you type.)
+After saving, the tab reads `work.qmd` and is green with a "U." You have seen that badge on every new file: the file is saved, but **U**ntracked by Git. (The Codespace auto-saves after a short delay, so from now on the black dot appears only briefly as you type.)
 
-Then run `cat analysis-1.qmd`.
+Then run `cat work.qmd`.
 
 CP/CR.
 
@@ -602,7 +604,7 @@ CP/CR.
 #| label: using-git-11
 #| echo: false
 learnr2::question(
-  "Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select File -> New File..., then select Quarto Document from the drop-down menu. This opens the new file in the Editor. Change the title to \"Analysis 1\" and add your name as the author. Save the file with Cmd/Ctrl + S. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in github-introduction/analysis-1.qmd and press OK. Then run cat analysis-1.qmd. CP/CR.",
+  "Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select File -> New File..., then select Quarto Document from the drop-down menu. This opens the new file in the Editor. Change the title to \"GitHub Practice\" and add your name as the author. Save the file with Cmd/Ctrl + S. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in github-introduction/work.qmd and press OK. Then run cat work.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -613,9 +615,9 @@ learnr2::question(
 You should have something like this:
 
 ```{.output}
-github-introduction $ cat analysis-1.qmd 
+github-introduction $ cat work.qmd
 ---
-title: "Analysis 1"
+title: "GitHub Practice"
 author: "PPBDS Student"
 format: html
 ---
@@ -623,19 +625,19 @@ format: html
 github-introduction $
 ```
 
-The file is nothing but a YAML header. Quarto's template supplies a title, an author, and an output format, and you supplied the values.
+The file is nothing but a YAML header, the same start as every `work.qmd` you have made. It exists on disk, in this Codespace. Git has noticed it but has not saved a copy of it, and GitHub knows nothing about it.
 
 ### Exercise 20
 
-Click the Source Control button in the Activity Bar. This opens the Source Control pane, which is an interface to using Git and GitHub.
+Click the Source Control button in the Activity Bar. This opens the Source Control pane, where you have been committing and pushing. Every button in it runs a Git command for you.
 
 ![](images/analysis-git.png){width=90%}
 
-The top part of the pane shows the files that have been added or modified. Again, the "U" at the end of the line for `analysis-1.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it.
+The top part of the pane shows the files that have been added or modified. The "U" at the end of the line for `work.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it.
 
-Render `analysis-1.qmd` with `Cmd/Ctrl + Shift + K`.
+Render `work.qmd` with `Cmd/Ctrl + Shift + K`. You usually run `quarto render work.qmd` in the bash Terminal, but use the shortcut in this tutorial.
 
-Three things happen. A new terminal named **Quarto Preview** appears in the Panel and fills with output. A **Quarto Preview** tab opens in the Editor beside your file, showing the rendered HTML. And VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore the notice. The Panel should look something like this:
+As in the Quarto tutorial, three things happen. A new terminal named **Quarto Preview** appears in the Panel and fills with output. A **Quarto Preview** tab opens in the Editor beside your file, showing the rendered HTML. And VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore the notice. The Panel should look something like this:
 
 ![](images/analysis-preview.png){width=90%}
 
@@ -645,7 +647,7 @@ Copy/paste the last few lines from the Quarto Preview terminal.
 #| label: using-git-12
 #| echo: false
 learnr2::question(
-  "Render analysis-1.qmd with Cmd/Ctrl + Shift + K. Copy/paste the last few lines from the Quarto Preview terminal.",
+  "Click the Source Control button in the Activity Bar and look at the files listed. Render work.qmd with Cmd/Ctrl + Shift + K, using the shortcut rather than quarto render. Copy/paste the last few lines from the Quarto Preview terminal.",
   type = "reflection",
   show_text = FALSE
 )
@@ -661,15 +663,15 @@ metadata
   link-citations: true
   date-format: long
   lang: en
-  
-Output created: analysis-1.html
+
+Output created: work.html
 
 Watching files for changes
 Browse at http://localhost:4676/
 Listening on http://127.0.0.1:4676/
 ```
 
-The port number is different every time. The first line of that terminal shows the command the shortcut ran for you: `quarto preview /workspaces/github-introduction/analysis-1.qmd --no-browser --no-watch-inputs`.
+The port number is different every time. The first line of that terminal shows the command the shortcut ran for you: `quarto preview /workspaces/github-introduction/work.qmd --no-browser --no-watch-inputs`.
 
 ### Exercise 21
 
@@ -695,7 +697,7 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls
-AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
+AGENTS.md  work_files  work.html  work.qmd
 github-introduction $
 ```
 
@@ -707,16 +709,16 @@ Look more closely at the Source Control pane:
 
 ![](images/analysis-git-2.png){width=45%}
 
-Rendering `analysis-1.qmd` created many new files, like `analysis-1.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `analysis-1_files` directory.
+Rendering `work.qmd` created many new files, like `work.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `work_files` directory.
 
-From the bash Terminal, run `ls -R analysis-1_files`. The `-R` option means **r**ecursive. CP/CR.
+From the bash Terminal, run `ls -R work_files`. The `-R` option means **r**ecursive. CP/CR.
 
 
 ```{r}
 #| label: using-git-14
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run ls -R analysis-1_files. The -R option means recursive. CP/CR.",
+  "From the bash Terminal, run ls -R work_files. The -R option means recursive. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -727,32 +729,32 @@ learnr2::question(
 Your answer should look like:
 
 ```{.output}
-github-introduction $ ls -R analysis-1_files
-analysis-1_files:
+github-introduction $ ls -R work_files
+work_files:
 libs
 
-analysis-1_files/libs:
+work_files/libs:
 bootstrap  clipboard  quarto-html
 
-analysis-1_files/libs/bootstrap:
+work_files/libs/bootstrap:
 bootstrap-f65e53b6545a1399d813d8896c6052b8.min.css  bootstrap-icons.css  bootstrap-icons.woff  bootstrap.min.js
 
-analysis-1_files/libs/clipboard:
+work_files/libs/clipboard:
 clipboard.min.js
 
-analysis-1_files/libs/quarto-html:
+work_files/libs/quarto-html:
 anchor.min.js  popper.min.js  quarto.js  quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css  tabsets  tippy.css  tippy.umd.min.js
 
-analysis-1_files/libs/quarto-html/tabsets:
+work_files/libs/quarto-html/tabsets:
 tabsets.js
-github-introduction $ 
+github-introduction $
 ```
 
-Whenever you render a document using Quarto, it creates a directory called `base-name-of-your-file_files`. Since the base name of `analysis-1.qmd` is `analysis-1`, the new directory is `analysis-1_files`. It holds the support files --- scripts, style sheets, fonts --- that `analysis-1.html` loads in the browser. We usually don't want it monitored by Git or stored on GitHub.
+This is the directory you have been listing in `.gitignore` since the Quarto tutorial. Its name comes from the document: `work.qmd` gives `work_files`. It holds the support files --- scripts, style sheets, fonts --- that `work.html` loads in the browser. Every render makes it again, so Git has no reason to track it.
 
 ### Exercise 23
 
-From the three horizontal bar icon, `File -> New Text File`. Save this new file as `.gitignore`. (Don't forget the leading period.) 
+Make the same `.gitignore` you make in every repo, but in two steps, so that you can see what each one changes. From the three horizontal bar icon, `File -> New Text File`. Save this new, empty file as `.gitignore`. (Don't forget the leading period.)
 
 From the bash Terminal, run `ls -a`. CP/CR.
 
@@ -760,7 +762,7 @@ From the bash Terminal, run `ls -a`. CP/CR.
 #| label: using-git-15
 #| echo: false
 learnr2::question(
-  "From the three horizontal bar icon, File -> New Text File. Save this new file as .gitignore. (Don't forget the leading period.) From the bash Terminal, run ls -a. CP/CR.",
+  "From the three horizontal bar icon, File -> New Text File. Save this new, empty file as .gitignore. (Don't forget the leading period.) From the bash Terminal, run ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -772,15 +774,15 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ ls -a
-.  ..  .git  .gitignore  AGENTS.md  analysis-1.html  analysis-1.qmd  analysis-1_files
-github-introduction $ 
+.  ..  .git  .gitignore  AGENTS.md  work_files  work.html  work.qmd
+github-introduction $
 ```
 
-Because `.gitignore` begins with a `.`, it is a hidden file. It would not appear with plain `ls`. The Source Control pane now lists `.gitignore` with a "U": it, too, is untracked.
+Because `.gitignore` begins with a `.`, it is a hidden file. It would not appear with plain `ls`. The Source Control pane now lists `.gitignore` with a "U": it, too, is untracked. An empty `.gitignore` ignores nothing, so all the files in `work_files` are still listed.
 
 ### Exercise 24
 
-The purpose of the `.gitignore` file is to specify the files and directories that **Git** should **ignore**. Add a new line to the file, `analysis-1_files`, followed by an empty line. Save your changes.
+Add the usual line to `.gitignore`: `work_files`, followed by an empty line. Save your changes, and watch the Source Control pane as you do.
 
 From the bash Terminal, run `cat .gitignore`. CP/CR.
 
@@ -788,7 +790,7 @@ From the bash Terminal, run `cat .gitignore`. CP/CR.
 #| label: using-git-16
 #| echo: false
 learnr2::question(
-  "Add a new line to the .gitignore file, analysis-1_files, followed by an empty line. Save your changes. From the bash Terminal, run cat .gitignore. CP/CR.",
+  "Add the usual line to .gitignore: work_files, followed by an empty line. Save your changes, and watch the Source Control pane as you do. From the bash Terminal, run cat .gitignore. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -800,22 +802,20 @@ Your answer should look like:
 
 ```{.output}
 github-introduction $ cat .gitignore
-analysis-1_files
-github-introduction $ 
+work_files
+github-introduction $
 ```
 
-The `analysis-1_files` line in `.gitignore` tells Git to ignore the `analysis-1_files` directory and everything in it.
-
-The Source Control pane has changed:
+That one line covers the directory and everything inside it. The Source Control pane has changed:
 
 ![](images/analysis-git-3.png){width=45%}
 
-Git now reports four changes. Four files --- `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore` --- are untracked (U). Everything inside `analysis-1_files` is ignored.
+Git now reports four changes. Four files --- `AGENTS.md`, `work.qmd`, `work.html`, and `.gitignore` --- are untracked (U). Everything inside `work_files` is ignored.
 
 
 ### Exercise 25
 
-In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**. The Codespace stages everything for you, so no dialog appears and the four files vanish from the Changes list.
+In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**, as you have in earlier repos, but do not push yet. The four files vanish from the Changes list.
 
 From the bash Terminal, run `git log`. CP/CR.
 
@@ -823,7 +823,7 @@ From the bash Terminal, run `git log`. CP/CR.
 #| label: using-git-17
 #| echo: false
 learnr2::question(
-  "In the box above the Commit button, add \"initial version\" as your commit comment. Press Commit. From the bash Terminal, run git log. CP/CR.",
+  "In the box above the Commit button, add \"initial version\" as your commit comment. Press Commit, but do not push yet. From the bash Terminal, run git log. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -842,19 +842,19 @@ Date:   Tue Oct 13 00:05:06 2026 +0000
     initial version
 ```
 
-`git log` lists every commit in the repo. There is exactly one. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `AGENTS.md`, `analysis-1.qmd`, `analysis-1.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
+`git log` lists every commit in the repo. There is exactly one. The words in parentheses say where things stand: `main` is here, and there is no `origin/main`, because nothing has been pushed. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `AGENTS.md`, `work.qmd`, `work.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
 
 ### Exercise 26
 
-Return to editing `analysis-1.qmd`. Add a line beginning with your actual name: "[Your name] is a data maestro!" Make sure there is a blank line at the end of the document, and save.
+Return to editing `work.qmd`. Add a line beginning with your actual name: "[Your name] is a data maestro!" Make sure there is a blank line at the end of the document, and save.
 
-Run `cat analysis-1.qmd`. CP/CR.
+Run `cat work.qmd`. CP/CR.
 
 ```{r}
 #| label: using-git-18
 #| echo: false
 learnr2::question(
-  "Return to editing analysis-1.qmd. Add a line beginning with your actual name: \"[Your name] is a data maestro!\" Make sure there is a blank line at the end of the document, and save. Run cat analysis-1.qmd. CP/CR.",
+  "Return to editing work.qmd. Add a line beginning with your actual name: \"[Your name] is a data maestro!\" Make sure there is a blank line at the end of the document, and save. Run cat work.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -866,22 +866,22 @@ learnr2::question(
 Your answer should look something like this:
 
 ```{.output}
-github-introduction $ cat analysis-1.qmd
+github-introduction $ cat work.qmd
 ---
-title: "Analysis 1"
+title: "GitHub Practice"
 author: "PPBDS Student"
 format: html
 ---
 
 PPBDS student is a data maestro!
-github-introduction $ 
+github-introduction $
 ```
 
 The file on disk has changed, but the commit you made still holds the old version. Git stores snapshots, not live files.
 
 ### Exercise 27
 
-Within the Source Control pane, press the "Open File" button for `analysis-1.qmd`, which is the first of the symbols that appear to the right of the file name when you hover over it. 
+Within the Source Control pane, press the "Open File" button for `work.qmd`, which is the first of the symbols that appear to the right of the file name when you hover over it. 
 
 ![](images/analysis-git-4.png){width=45%}
 
@@ -893,7 +893,7 @@ Hold your cursor over the symbol (a curved arrow) next to the "Open File" button
 #| label: using-git-19
 #| echo: false
 learnr2::question(
-  "Hold your cursor over the symbol (a curved arrow) next to the \"Open File\" button. What is the name for this button?",
+  "Within the Source Control pane, hover over work.qmd and press the \"Open File\" button, the first of the symbols that appear to the right of the file name. Hold your cursor over the symbol (a curved arrow) next to the \"Open File\" button. What is the name for this button?",
   learnr2::answer("Discard Changes", correct = TRUE),
   type = "reflection",
   show_text = FALSE
@@ -921,11 +921,11 @@ learnr2::question(
 
 ###
 
-Saving changes in Git is, strictly, a two-step process: first "stage" the changes, then "commit" them. We rarely stage by hand. Pressing **Commit** in the Codespace stages everything automatically.
+Every commit you have made was really two steps. First you "stage" the changes, which picks the ones that go into the next commit. Then you "commit" them. You have never seen the first step because pressing **Commit** in the Codespace stages everything automatically. The `+` button is for when you want only some of your changed files in a commit.
 
 ### Exercise 29
 
-Commit the changes with a comment like "added sentence". 
+Commit the changes with a comment like "added sentence". Again, do not push yet.
 
 Run `git log`. CP/CR the latest entry.
 
@@ -933,7 +933,7 @@ Run `git log`. CP/CR the latest entry.
 #| label: using-git-21
 #| echo: false
 learnr2::question(
-  "Commit the changes with a comment like \"added sentence\". Run git log. CP/CR the latest entry.",
+  "Commit the changes with a comment like \"added sentence\". Again, do not push yet. Run git log. CP/CR the latest entry.",
   type = "reflection",
   show_text = FALSE
 )
@@ -960,13 +960,13 @@ The Source Control pane now looks like this:
 
 ![](images/analysis-1-post-commit.png){width=45%}
 
-Although you have committed your changes to Git --- i.e., the changes have been made locally --- you still need to "push" the changes to GitHub. Hover your cursor over the **Publish Branch** button. What does the pop-up say?
+Your two commits exist only in this Codespace until you "push" them to GitHub. Hover your cursor over the **Publish Branch** button. What does the pop-up say?
 
 ```{r}
 #| label: using-git-22
 #| echo: false
 learnr2::question(
-  "Although you have committed your changes to Git -- i.e., the changes have been made locally -- you still need to \"push\" the changes to GitHub. Hover your cursor over the \"Publish Branch\" button. What does the pop-up say?",
+  "Your two commits exist only in this Codespace until you \"push\" them to GitHub. Hover your cursor over the \"Publish Branch\" button. What does the pop-up say?",
   learnr2::answer("Publish Branch \"main\"", correct = TRUE),
   type = "reflection",
   show_text = FALSE
@@ -975,7 +975,7 @@ learnr2::question(
 
 ###
 
-The button says **Publish Branch** rather than **Sync Changes** because this is the repo's very first push: GitHub does not yet have a `main` branch to sync with. After this one push the button will read **Sync Changes** with a count of the commits waiting to go out.
+You have pressed this button once in every repo. It says **Publish Branch** rather than **Sync Changes** because this is the repo's very first push: GitHub does not yet have a `main` branch to sync with. After this one push the button will read **Sync Changes** with a count of the commits waiting to go out.
 
 The bottom portion of the pane, the Source Control Graph, shows the Git history of this repo. It lists your commits, newest on top, each marked only with `main`. There is no cloud icon anywhere, because nothing has reached GitHub yet.
 
@@ -1032,7 +1032,7 @@ Go to the GitHub page for `github-introduction`. The changes have been pushed. I
 
 ![](images/analysis-1-gh-1.png){width=90%}
 
-This page shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `analysis-1.html`, and `analysis-1.qmd` --- and no `analysis-1_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
+You have seen this page for every repo you have pushed. It shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `work.html`, and `work.qmd` --- and no `work_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
 
 ![](images/analysis-1-gh-2.png){width=90%}
 
@@ -1069,17 +1069,15 @@ Two commits, newest first, matching your `git log`. GitHub has exactly the histo
 
 ###
 
-As AI writes more and more of our code, it's becoming increasingly important to get good at managing this code with Git and GitHub.
+Click the title of either commit on that page, and GitHub shows which lines it added and which it removed. When an AI agent commits to your repo, that is the page to read to see what it changed.
 
 ## Publishing with GitHub Pages
 
-An HTML file rendered by Quarto only lives on your computer (or Codespace) — it isn't accessible to anyone else. [GitHub Pages](https://pages.github.com/) solves this by serving the static files from your GitHub repository as a public website, giving you a real URL you can share with anyone.
-
-GitHub Pages isn't the only option. [Netlify](https://www.netlify.com/), [Quarto Pub](https://quartopub.com/), and [Posit Connect](https://posit.co/products/enterprise/connect/) are some popular alternatives for hosting HTML files and websites.
+You have put pages on the web with `quarto publish gh-pages` since the Publishing tutorial. The command does its work through Git: it makes a branch, commits your rendered page to it, and pushes it. [GitHub Pages](https://pages.github.com/) then serves the files on that branch as a public website. In this section you will publish again, and look at what changes on GitHub when you do.
 
 ### Exercise 1
 
-Let's make `analysis-1.qmd` worth publishing. Set it up as you learned in the Quarto tutorial:
+Let's make `work.qmd` worth publishing. Set it up with the YAML header and code chunks you learned in the Quarto tutorial:
 
 * Change the title to "A Beautiful Graphic" and add your name as the author.
 
@@ -1095,7 +1093,7 @@ Paste a screenshot of the rendered document.
 #| label: publishing-with-github-pages-1
 #| echo: false
 learnr2::question(
-  "Set up analysis-1.qmd as you learned in the Quarto tutorial: change the title to \"A Beautiful Graphic\" and add your name as the author, add execute: echo: false to the YAML header, add a code chunk which loads tidyverse with #| message: false, and add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with Cmd/Ctrl + Shift + K and iterate with your AI until you have a graphic of which you are proud. Paste a screenshot of the rendered document.",
+  "Set up work.qmd as you learned in the Quarto tutorial: change the title to \"A Beautiful Graphic\" and add your name as the author, add execute: echo: false to the YAML header, add a code chunk which loads tidyverse with #| message: false, and add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with Cmd/Ctrl + Shift + K and iterate with your AI until you have a graphic of which you are proud. Paste a screenshot of the rendered document.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1111,14 +1109,12 @@ Your screenshot should show the title, your name, and the graphic, with no code.
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
   geom_point(alpha = 0.7) +
   scale_color_brewer(palette = "Set2") +
-  scale_size_continuous(range = c(2, 8)) +
   labs(
     title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Larger points indicate higher city MPG",
+    subtitle = "Bigger engines generally get fewer miles per gallon",
     x = "Engine Displacement (L)",
     y = "Highway MPG",
-    color = "Vehicle Class",
-    size = "City MPG"
+    color = "Vehicle Class"
   ) +
   theme_minimal() +
   theme(
@@ -1141,14 +1137,12 @@ My image looks like:
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
   geom_point(alpha = 0.7) +
   scale_color_brewer(palette = "Set2") +
-  scale_size_continuous(range = c(2, 8)) +
   labs(
     title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Larger points indicate higher city MPG",
+    subtitle = "Bigger engines generally get fewer miles per gallon",
     x = "Engine Displacement (L)",
     y = "Highway MPG",
-    color = "Vehicle Class",
-    size = "City MPG"
+    color = "Vehicle Class"
   ) +
   theme_minimal() +
   theme(
@@ -1173,7 +1167,7 @@ Commit your files with a message like "beautiful graphic". Once you do, the butt
 
 ![](images/analysis-1-post-commit-sync-changes.png){width=90%}
 
-Press **Sync Changes** to push. Don't forget that "push" means the same thing as "sync."
+Press **Sync Changes**.
 
 Click the **Quarto Preview** tab in the Panel and use `Ctrl + c` to stop the Quarto watching process. From the bash Terminal, run `git log -n 1`. CP/CR.
 
@@ -1181,7 +1175,7 @@ Click the **Quarto Preview** tab in the Panel and use `Ctrl + c` to stop the Qua
 #| label: publishing-with-github-pages-2
 #| echo: false
 learnr2::question(
-  "Use Ctrl + c to stop the Quarto watching process. From the bash Terminal, run git log -n 1. CP/CR.",
+  "Commit your files with a message like \"beautiful graphic\". Press Sync Changes. Click the Quarto Preview tab in the Panel and use Ctrl + c to stop the Quarto watching process. From the bash Terminal, run git log -n 1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1199,17 +1193,17 @@ Date:   Tue Oct 13 00:10:30 2026 +0000
 github-introduction $
 ```
 
-We are being a little sloppy to equate "pushing" with "syncing." Strictly speaking, "syncing" does two things: it "pushes" your changes to GitHub *and* it "pulls" any changes made on GitHub to your local computer. But, in this case, because no one else but you can change the GitHub repo, there is nothing to "pull." 
+`origin/main` has caught up with `main`, so the push worked. **Sync Changes** does two things: it "pulls" any commits on GitHub that you do not have, and then it "pushes" yours. Here nobody else has changed the repo, so there was nothing to pull, and syncing came to the same thing as pushing.
 
 ### Exercise 3
 
-Let's publish our results to [GitHub Pages](https://pages.github.com/). Before we do, go to the GitHub repo for `github-introduction`, click on the "Settings" top menu item, and then click on the "Pages" side menu item.
+Publish this document the way you have published the others. Before you do, look at the setting behind it: go to the GitHub repo for `github-introduction`, click on the "Settings" top menu item, and then click on the "Pages" side menu item.
 
 ![](images/repo-settings-pages.png){width=90%}
 
 We won't modify these options by hand. `quarto publish` sets them for us.
 
-From the bash Terminal, run `quarto publish gh-pages analysis-1.qmd`. Respond with "Y" when it asks whether you want to publish. (This might take a minute to run.) 
+From the bash Terminal, run `quarto publish gh-pages work.qmd`. Respond with "Y" when it asks whether you want to publish. (This might take a minute to run.) 
 
 CP/CR just the first 10 or so lines of the output.
 
@@ -1218,7 +1212,7 @@ CP/CR just the first 10 or so lines of the output.
 #| label: publishing-with-github-pages-3
 #| echo: false
 learnr2::question(
-  "Go to the GitHub repo for github-introduction, click on the Settings top menu item, and then click on the Pages side menu item. We won't modify these options by hand. From the bash Terminal, run quarto publish gh-pages analysis-1.qmd. Respond with \"Y\" when it asks whether you want to publish. CP/CR just the first 10 or so lines of the output.",
+  "Go to the GitHub repo for github-introduction, click on the Settings top menu item, and then click on the Pages side menu item. We won't modify these options by hand. From the bash Terminal, run quarto publish gh-pages work.qmd. Respond with \"Y\" when it asks whether you want to publish. CP/CR just the first 10 or so lines of the output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1229,24 +1223,24 @@ learnr2::question(
 Here is what I see, broken up to allow for comments:
 
 ```{.output}
-github-introduction $ quarto publish gh-pages analysis-1.qmd
+github-introduction $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/github-introduction/ using gh-pages? (Y/n) › Yes
 ```
 
-Quarto asks this question on every publish. There is a setting that turns it off.
+You have answered a question like this on every publish. Below it is the part you have probably scrolled past.
 
 ```{.output}
 Switched to a new branch 'gh-pages'
 [gh-pages (root-commit) 08825ec] Initializing gh-pages branch
-remote: 
-remote: Create a pull request for 'gh-pages' on GitHub by visiting:        
-remote:      https://github.com/your-username/github-introduction/pull/new/gh-pages        
-remote: 
+remote:
+remote: Create a pull request for 'gh-pages' on GitHub by visiting:
+remote:      https://github.com/your-username/github-introduction/pull/new/gh-pages
+remote:
 To https://github.com/your-username/github-introduction.git
  * [new branch]      HEAD -> gh-pages
 ```
 
-By default, `quarto publish` follows the standard GitHub Pages approach of creating a new Git "branch" called `gh-pages`. Branches are lightweight pointers to specific commits. They allow you to isolate work in progress, experiment with new features, and collaborate effectively without affecting the main codebase. Note the `.git` on the end of the address, as in `git remote -v`: this is Git talking to GitHub, not a web page.
+Here is the branch being created. By default, `quarto publish` follows the standard GitHub Pages approach of creating a new Git "branch" called `gh-pages`. Branches are lightweight pointers to specific commits. They allow you to isolate work in progress, experiment with new features, and collaborate effectively without affecting the main codebase. Note the `.git` on the end of the address, as in `git remote -v`: this is Git talking to GitHub, not a web page.
 
 ```{.output}
 Switched to branch 'main'
@@ -1257,16 +1251,16 @@ Rendering for publish:
 
 
 
-processing file: analysis-1.qmd
-1/5                  
+processing file: work.qmd
+1/5
 2/5 [unnamed-chunk-1]
-3/5                  
+3/5
 4/5 [unnamed-chunk-2]
-5/5                  
-output file: analysis-1.knit.md
+5/5
+output file: work.knit.md
 ```
 
-`quarto publish` processes `analysis-1.qmd` in the same way that `quarto preview` or `quarto render` does. Further down, after the `pandoc` and `metadata` blocks, you will see a line reading `fatal: pathspec '.' did not match any files`. It is harmless. The fresh `gh-pages` branch has nothing in it yet for Git to tidy away, and the output carries on to `[✓] Published to https://your-username.github.io/github-introduction/`.
+`quarto publish` processes `work.qmd` in the same way that `quarto preview` or `quarto render` does. Further down, after the `pandoc` and `metadata` blocks, you will see a line reading `fatal: pathspec '.' did not match any files`. You have seen it before, and it is harmless. The fresh `gh-pages` branch has nothing in it yet for Git to tidy away, and the output carries on to `[✓] Published to https://your-username.github.io/github-introduction/`.
 
 ### Exercise 4
 
@@ -1301,16 +1295,24 @@ Last deployed 2 minutes ago
 https://your-username.github.io/github-introduction/
 ```
 
-Visit that address: your graphic is live, on a real URL you can send to anyone. The pattern is always `https://<your-username>.github.io/<repo-name>/`.
+Visit that address: your graphic is live. The second branch is `gh-pages`, and it holds only the published page. The pattern of the address is always `https://<your-username>.github.io/<repo-name>/`.
 
 Publishing to GitHub Pages has not changed any of the files on `main`, so the Source Control button shows no changes. Your local repo matches `github-introduction` on GitHub.
 
 
 ## Summary
 
-This tutorial covered [Git](https://git-scm.com/), a program for keeping track of changes in your code, and [GitHub](https://github.com/), the leading platform for storing your code in the cloud. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+You took apart the steps you had been following by rote.
+
+You did `connect-repo`'s GitHub work by hand: `gh auth login` signs you in as yourself, `~/.git-credentials` stores the token that `git push` uses, and `gh repo create --public --clone` makes the repo and the folder wired to it. `git remote -v` shows that wiring, with `origin` as the name for the copy on GitHub.
+
+You watched a file go from **U**ntracked, to committed, to **M**odified, and to committed again. A commit has two steps, staging and committing, and it stays in your Codespace until you push. The first push is **Publish Branch**, because GitHub has no `main` branch yet. Every later one is **Sync Changes**, which pulls and then pushes. When `git log` shows `main` and `origin/main` on the same commit, GitHub has everything you have committed.
+
+You also saw what `quarto publish gh-pages` does: it puts the rendered page on a separate branch, `gh-pages`, and leaves your files on `main` alone.
 
 The most useful reference for Git/GitHub is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/). Refer to that book whenever you have a question.
+
+The next tutorial about GitHub, "GitHub Advanced," leaves `connect-repo` behind. You will run the whole life of a repo by hand, including cloning it onto a second machine and pulling changes back.
 
 ## Download answers
 

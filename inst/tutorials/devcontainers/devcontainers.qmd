@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 19
+  ordering: 21
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -33,7 +33,7 @@ Copy and paste the URL for your `devcontainers` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your devcontainers repository.",
+  "You should be doing this tutorial in a repo named devcontainers. If you are not, create one and then connect to it. Copy and paste the URL for your devcontainers repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -129,7 +129,7 @@ codespace-starter $
 
 ###
 
-Both repos live side by side under `/workspaces`: your own `devcontainers` and the `codespace-starter` you launched from. The `..` in `cd ../codespace-starter` means "the parent directory," so the command moves up to `/workspaces`, then down into `codespace-starter`. The `devcontainer.json` that configured this machine lives here, not in your work repo. The prompt changed from `devcontainers $` to `codespace-starter $` because it always shows the name of the directory you are in.
+Both repos live side by side under `/workspaces`: your own `devcontainers` and the `codespace-starter` you launched from. Remember from the Files tutorial that `..` is the directory one level up, so `cd ../codespace-starter` moves up to `/workspaces`, then down into `codespace-starter`. The `devcontainer.json` that configured this machine lives here, not in your work repo. The prompt changed from `devcontainers $` to `codespace-starter $` because, as always, it shows the name of the directory you are in.
 
 ### Exercise 5
 
@@ -334,7 +334,7 @@ Copy and paste your new `devcontainer.json`.
 #| label: devcontainers-6
 #| echo: false
 learnr2::question(
-  "Copy and paste your new devcontainer.json.",
+  "Tell AI to edit devcontainer.json so it installs and configures the environment for using R instead of Python. Copy and paste your new devcontainer.json.",
   type = "reflection",
   show_text = FALSE
 )
@@ -342,7 +342,7 @@ learnr2::question(
 
 ###
 
-My new file looks like this:
+Here is what the AI gave us. Yours will differ.
 
 ```{.output}
 {
@@ -369,7 +369,7 @@ My new file looks like this:
 
 ###
 
-Describing what you want in plain English works just as well for configuration files like `devcontainer.json` as it does for analysis code. You can also publish your own repo as a template and reuse it for future projects.
+You can describe what you want from a configuration file in plain English, just as you can for analysis code, but read what comes back. Our AI left `"ms-toolsai.jupyter"` in the `extensions` list. That is the Jupyter notebook extension from the Python setup, and it does not belong in a Codespace meant for R. You can also publish your own repo as a template and reuse it for future projects.
 
 ### Exercise 8
 
@@ -383,7 +383,7 @@ Run `git status` in a bash Terminal. CP/CR.
 #| label: devcontainers-7
 #| echo: false
 learnr2::question(
-  "Run git status in a bash Terminal. CP/CR.",
+  "Revert the changes to devcontainer.json. Go to the Source Control side bar and press the revert button on the right. Run git status in a bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -419,13 +419,13 @@ Save the changes. In the Source Control side bar, write a commit message like "U
 
 Press "Yes".
 
-Run `git log --oneline` to view the Git history. CP/CR.
+In the bash Terminal, run `git log --oneline` to view the Git history. CP/CR.
 
 ```{r}
 #| label: devcontainers-8
 #| echo: false
 learnr2::question(
-  "Run git log --oneline to view the Git history. CP/CR.",
+  "Replace the first paragraph of README.md with: This is YOUR NAME's new Python Codespace! Save the changes. In the Source Control side bar, write a commit message like \"Updated README\". Then press the Commit button, and press Yes in the pop-up. In the bash Terminal, run git log --oneline to view the Git history. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -540,14 +540,14 @@ Now you can name the GitHub repository and then select if you'd like to make it 
 
 ![](images/publish-cs.png){width=90%}
 
-Run `git log --oneline`. CP/CR.
+In the bash Terminal, run `git log --oneline`. CP/CR.
 
 
 ```{r}
 #| label: devcontainers-12
 #| echo: false
 learnr2::question(
-  "Run git log --oneline. CP/CR.",
+  "Go to the Source Control side bar and press the \"Publish Branch\" button. If asked to sign into GitHub, select Allow, then your GitHub account, and press \"Publish Branch\" again. Name the repository codespaces-jupyter and choose public. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -591,6 +591,7 @@ learnr2::question(
 ```{.output}
 https://github.com/ppbds-student/codespaces-jupyter
 ```
+
 ###
 
 Codespaces started from `codespace-starter` are backed by an existing GitHub repo, so pushing just sends commits to a remote that already exists. This Codespace was created directly from a template, so there was no GitHub repo yet. "Publish Branch" is what creates it.
@@ -621,7 +622,7 @@ codespaces-jupyter    ppbds-student/codespaces-jupyter    main    Stopped
 
 ###
 
-Stopped Codespaces don't use compute hours but still occupy storage --- they can be restarted at any time. Deleting a codespace frees the storage entirely but cannot be undone.
+Stopped Codespaces don't use compute hours but still occupy storage --- they can be restarted at any time. Deleting a codespace frees the storage entirely but cannot be undone. The Command Palette is one of two ways to stop a Codespace. The other is the three-dot menu beside its row at https://github.com/codespaces.
 
 ## New Devcontainer
 
@@ -637,7 +638,7 @@ Copy and paste the URL of the new blank codespace.
 #| label: new-devcontainer-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL of the new blank codespace.",
+  "Go to https://github.com/codespaces/templates. Click \"Use This Template\" for the Blank template. This will open a new blank codespace. Copy and paste the URL of the new blank codespace.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -790,6 +791,7 @@ Your output should begin with something like:
 ```{.output}
 R version 4.6.1 (2026-06-13) -- "Reassured Reassurer"
 ```
+
 Note that your R version may differ as R releases new versions regularly.
 
 ###
@@ -886,13 +888,13 @@ In the blank Codespace, go to the Source Control sidebar. Write a commit message
 
 ![](images/publish-cs.png){width=90%}
 
-Run `git log --oneline`. CP/CR.
+In the bash Terminal, run `git log --oneline`. CP/CR.
 
 ```{r}
 #| label: new-devcontainer-9
 #| echo: false
 learnr2::question(
-  "Run git log --oneline. CP/CR.",
+  "In the blank Codespace, go to the Source Control sidebar. Write a commit message like \"add R devcontainer\" and press the Commit button. Then press \"Publish Branch\". Name the repository r-devcontainer and choose public. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -967,13 +969,15 @@ This tutorial introduced devcontainers as a way to define and share consistent c
 
 ### Exercise 1
 
-Go to https://github.com/codespaces. Stop any Codespaces you are no longer using by clicking the three-dot menu next to each one and selecting "Stop codespace". Paste the URL of your `codespaces-jupyter` GitHub repository below.
+Go to https://github.com/codespaces. Stop any Codespaces you are no longer using by clicking the three-dot menu next to each one and selecting "Stop codespace". This does the same thing as "Codespaces: Stop Current Codespace" in the Command Palette, which you used earlier.
+
+As a final check that your work is on GitHub, paste the URL of your `codespaces-jupyter` GitHub repository again below.
 
 ```{r}
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Go to https://github.com/codespaces. Stop any Codespaces you are no longer using by clicking the three-dot menu next to each one and selecting \"Stop codespace\". Paste the URL of your codespaces-jupyter GitHub repository below.",
+  "Go to https://github.com/codespaces. Stop any Codespaces you are no longer using by clicking the three-dot menu next to each one and selecting \"Stop codespace\". This does the same thing as \"Codespaces: Stop Current Codespace\" in the Command Palette. As a final check that your work is on GitHub, paste the URL of your codespaces-jupyter GitHub repository again below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -993,13 +997,13 @@ Stopping codespaces when you are done with them conserves your free monthly comp
 
 ### Exercise 2
 
-Paste the URL of the `r-devcontainer` GitHub repository you created in the New Devcontainer section.
+One more final check. Paste again the URL of the `r-devcontainer` GitHub repository you created in the New Devcontainer section.
 
 ```{r}
 #| label: summary-2
 #| echo: false
 learnr2::question(
-  "Paste the URL of the r-devcontainer GitHub repository you created in the New Devcontainer section.",
+  "One more final check. Paste again the URL of the r-devcontainer GitHub repository you created in the New Devcontainer section.",
   type = "reflection_editable",
   show_text = FALSE
 )

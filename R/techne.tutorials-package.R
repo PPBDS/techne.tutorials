@@ -12,10 +12,12 @@
 #' @section VS Code and Development Tools Tutorials:
 #' The package includes tutorials focused on VS Code and modern R development:
 #' \itemize{
-#'   \item \strong{Orientation} (orientation): A tour of the workspace --- the bash and R Terminals, GitHub Copilot, and the ways to run R code
-#'   \item \strong{Workflow} (workflow): First tutorial after Orientation --- VS Code, the Terminal, repos, R scripts, plots, and Git
-#'   \item \strong{Code} (code): Introduction to VS Code and writing R code in simple scripts
-#'   \item \strong{Quarto} (quarto): Advanced R coding tricks in VS Code and Quarto document creation
+#'   \item \strong{Orientation} (orientation): A tour of the workspace --- the bash and R Terminals, how to answer questions, and a first taste of GitHub Copilot
+#'   \item \strong{Workflow} (workflow): First tutorial after Orientation --- VS Code, repos, R scripts and plots made with AI, and Git
+#'   \item \strong{Files} (files): The working minimum of the bash Terminal --- directories, paths, and copying, moving and deleting files
+#'   \item \strong{Code} (code): R packages, R scripts, the ways to run code, and objects
+#'   \item \strong{Quarto} (quarto): Quarto documents --- YAML, Markdown, code chunks and their options
+#'   \item \strong{Publishing} (publishing): The routine every later analysis uses --- work.qmd, rendering, Live Server, .gitignore, commit and push, and GitHub Pages
 #'   \item \strong{Antigravity} (antigravity): Sign in to the Antigravity CLI (agy) and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub
 #'   \item \strong{Analysis 1} (analysis-1): Read a CSV of the Billboard Hot 100, reshape it, and plot every song's run on the chart
 #'   \item \strong{Analysis 2} (analysis-2): Explore a 10,000-song sample of the Million Song Dataset, find the zeros that stand in for missing values, and map where the artists come from
@@ -42,8 +44,8 @@
 #' To run a tutorial, use:
 #' \code{learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")}
 #'
-#' Available tutorial names include: orientation, workflow, code, quarto,
-#' antigravity, analysis-1, analysis-2, analysis-3, terminal-1, analysis-4, terminal-2,
+#' Available tutorial names include: orientation, workflow, files, code, quarto,
+#' publishing, antigravity, analysis-1, analysis-2, analysis-3, terminal-1, analysis-4, terminal-2,
 #' terminal-3, github-1, analysis-5, github-2, dotfiles, websites-1, websites-2, devcontainers,
 #' our-codespace-starter, docker, your-starter,
 #' openrouter, and models.

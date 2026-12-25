@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 24
+  ordering: 26
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -59,7 +59,7 @@ Copy and paste the URL for your `models-and-money` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your models-and-money repository.",
+  "You should be doing this tutorial in a repo named models-and-money. If you are not, create one and then connect to it. Copy and paste the URL for your models-and-money repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -326,7 +326,15 @@ So run it yourself. Every time. A cheap model is a fine way to get `count(cut)` 
 
 ### Exercise 2
 
-Run the same request against `anthropic/claude-opus-4.8`, piping through `python -m json.tool` this time rather than pulling out the content.
+In the bash Terminal, run the same request against `anthropic/claude-opus-4.8`, piping through `python -m json.tool` this time rather than pulling out the content:
+
+```bash
+curl -s https://openrouter.ai/api/v1/chat/completions \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "anthropic/claude-opus-4.8", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+  | python -m json.tool
+```
 
 This one is **not** free, and your account has no credits, so it will fail. Copy and paste the error.
 
@@ -334,7 +342,7 @@ This one is **not** free, and your account has no credits, so it will fail. Copy
 #| label: weights-2
 #| echo: false
 learnr2::question(
-  "This one is not free, and your account has no credits, so it will fail. Copy and paste the error.",
+  "In the bash Terminal, run the same request against anthropic/claude-opus-4.8: curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"anthropic/claude-opus-4.8\", \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -m json.tool. This one is not free, and your account has no credits, so it will fail. Copy and paste the error.",
   type = "reflection",
   show_text = FALSE
 )
@@ -541,7 +549,7 @@ Run it. CP/CR.
 #| label: cheap-1
 #| echo: false
 learnr2::question(
-  "Have AI write you a command that reads <https://openrouter.ai/api/v1/models> and prints the ten cheapest models that are not free, sorted by output price, showing input and output price per million tokens. Run it. CP/CR.",
+  "Have AI write you a command that reads https://openrouter.ai/api/v1/models and prints the ten cheapest models that are not free, sorted by output price, showing input and output price per million tokens. Run it. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -570,7 +578,7 @@ Yours will differ from ours --- prices move and models come and go:
 
 Llama, Gemma, Qwen, Mistral, Nemotron, DeepSeek, `gpt-oss`: every one of them is open weights. The cheap end of this market is entirely made of models that more than one company is allowed to sell.
 
-Output costs roughly three or four times input, at every price level. Models read cheaply and write expensively.
+Output costs more than input on every line, usually two to four times as much. On Opus it is five times. Models read cheaply and write expensively.
 
 ### Exercise 2
 
@@ -723,6 +731,8 @@ learnr2::question(
 ```{.output}
 > library(ellmer)
 ```
+
+Nothing is printed below the command, and that is the expected result. No message means the package loaded.
 
 ###
 
@@ -880,7 +890,7 @@ Take a screenshot of the keys page showing the `codespace` key and its new limit
 #| label: paying-2
 #| echo: false
 learnr2::question(
-  "Take a screenshot of the keys page showing the codespace key and its new limit, and paste it below.",
+  "Go back to https://openrouter.ai/workspaces/default/keys, edit your codespace key, and set a credit limit of $2. Take a screenshot of the keys page showing the codespace key and its new limit, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -930,7 +940,13 @@ models-and-money $ git log --oneline
 
 ###
 
-Nothing you committed contains your key. Check that rather than assume it. The key lived in an environment variable and in GitHub's encrypted store, never in a file. Copy that arrangement on every project you ever work on.
+Nothing you committed should contain your key. Check that rather than assume it. In the bash Terminal, run:
+
+```bash
+git grep -n "sk-or-"
+```
+
+It searches every file Git tracks in this repo for the start of an OpenRouter key. It should print nothing. The key lived in an environment variable and in GitHub's encrypted store, never in a file in your repo. Copy that arrangement on every project you ever work on.
 
 ## Summary
 

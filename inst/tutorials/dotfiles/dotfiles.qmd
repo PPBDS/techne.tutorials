@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 16
+  ordering: 18
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -341,7 +341,21 @@ In the bash Terminal, run `cat gitconfig`. CP/CR.
 #| label: repo-7
 #| echo: false
 learnr2::question(
-  "Create gitconfig in the dotfiles repo with the contents shown, with your real name after name = and your GitHub username in the email address. In the bash Terminal, run cat gitconfig. CP/CR.",
+  "Create a file called gitconfig in the dotfiles repo with these contents, putting your real name after name = and your GitHub username in the email address:
+
+[user]
+    name = Your Name
+    email = YOUR-USERNAME@users.noreply.github.com
+[init]
+    defaultBranch = main
+[alias]
+    s = status --short --branch
+    l = log --oneline --graph --decorate -20
+[credential]
+    helper =
+    helper = !gh auth git-credential
+
+In the bash Terminal, run cat gitconfig. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -424,7 +438,16 @@ In the bash Terminal, run `cat install.sh`. CP/CR.
 #| label: repo-9
 #| echo: false
 learnr2::question(
-  "Create install.sh in the dotfiles repo with the contents shown. In the bash Terminal, run cat install.sh. CP/CR.",
+  "Create a file called install.sh in the dotfiles repo with these contents:
+
+#!/bin/bash
+set -e
+cd \"$(dirname \"$0\")\"
+
+printf '\\n%s\\n' \"$(cat bashrc)\" >> ~/.bashrc
+printf '\\n%s\\n' \"$(cat gitconfig)\" >> ~/.gitconfig
+
+In the bash Terminal, run cat install.sh. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -471,11 +494,9 @@ dotfiles $ ls -l install.sh
 -rw-rw-rw- 1 rstudio rstudio 137 Oct 23 14:22 install.sh
 ```
 
-If yours already begins `-rwxrwxrwx`, the AI made the file executable for you. Carry on.
-
 ###
 
-The ten characters at the left are the file's permissions. The first is `-` for a plain file. Then come three groups of three: what the owner may do, what the owner's group may do, and what everyone else may do. `r` is read, `w` is write, and `x` is execute. `-rw-rw-rw-` means anyone may read or write this file and nobody may run it.
+The ten characters at the left are the file's permissions. The first is `-` for a plain file. Then come three groups of three: what the owner may do, what the owner's group may do, and what everyone else may do. `r` is read, `w` is write, and `x` is execute. `-rw-rw-rw-` means anyone may read or write this file and nobody may run it. If yours already begins `-rwxrwxrwx`, the AI made the file executable for you. Carry on.
 
 ### Exercise 12
 
@@ -573,7 +594,7 @@ Then go back to <https://github.com/settings/tokens>, take a screenshot of the l
 #| label: secrets-1
 #| echo: false
 learnr2::question(
-  "Create a classic personal access token at github.com/settings/tokens/new with the repo, read:org, and workflow scopes and an expiration after the end of the course. Copy it somewhere safe. Then take a screenshot of the token list at github.com/settings/tokens and paste it below.",
+  "Create a classic personal access token at https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&description=Codespaces. Set Expiration to a date after the end of this course and click Generate token. Copy the token somewhere safe, but never paste it into this tutorial. Then take a screenshot of the token list at github.com/settings/tokens and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -766,13 +787,13 @@ Open a **second browser tab** and go to <https://github.com/codespaces>. Click *
 
 **Leave this tab open.** The tutorial and your answers live in this Codespace.
 
-In the new Codespace, open a bash Terminal and run `echo $COOLEST_TEACHER`. Copy the output, come back to this tab, and paste it.
+In the new Codespace, open a bash Terminal and run `echo $COOLEST_TEACHER`. CP/CR, coming back to this tab to paste.
 
 ```{r}
 #| label: switch-2
 #| echo: false
 learnr2::question(
-  "Create a new Codespace from PPBDS/codespace-starter on main in a second browser tab. In the new Codespace, open a bash Terminal and run echo $COOLEST_TEACHER. Copy the output, come back to this tab, and paste it.",
+  "Open a second browser tab and go to https://github.com/codespaces. Click New codespace, choose repository PPBDS/codespace-starter and branch main, and create it. Leave this tab open. In the new Codespace, open a bash Terminal and run echo $COOLEST_TEACHER. CP/CR, coming back to this tab to paste.",
   type = "reflection",
   show_text = FALSE
 )
@@ -791,13 +812,13 @@ GitHub built the container, cloned your private `dotfiles` repo onto it, found `
 
 ### Exercise 5
 
-Still in the **new** Codespace, in its bash Terminal, run `gh auth status`. Copy the output and paste it here.
+Still in the **new** Codespace, in its bash Terminal, run `gh auth status`. CP/CR.
 
 ```{r}
 #| label: switch-3
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, in its bash Terminal, run gh auth status. Copy the output and paste it here.",
+  "Still in the new Codespace, in its bash Terminal, run gh auth status. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -821,13 +842,13 @@ Signed in as yourself on a brand new machine, and the parentheses say how: `(GH_
 
 ### Exercise 6
 
-Still in the new Codespace, run `git config --get user.name`. Copy the output and paste it here.
+Still in the new Codespace, in its bash Terminal, run `git config --get user.name`. CP/CR.
 
 ```{r}
 #| label: switch-8
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, run git config --get user.name. Copy the output and paste it here.",
+  "Still in the new Codespace, in its bash Terminal, run git config --get user.name. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -846,13 +867,13 @@ Git knows your name because `install.sh` appended your `gitconfig` to `~/.gitcon
 
 ### Exercise 7
 
-Still in the new Codespace, run `alias agyd`. Copy the output and paste it here.
+Still in the new Codespace, in its bash Terminal, run `alias agyd`. CP/CR.
 
 ```{r}
 #| label: switch-9
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, run alias agyd. Copy the output and paste it here.",
+  "Still in the new Codespace, in its bash Terminal, run alias agyd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -871,13 +892,13 @@ The alias exists in every terminal on this machine. An agent that never asks per
 
 ### Exercise 8
 
-Still in the new Codespace, run `tail -2 ~/.bashrc`. Copy the output and paste it here.
+Still in the new Codespace, in its bash Terminal, run `tail -2 ~/.bashrc`. CP/CR.
 
 ```{r}
 #| label: switch-10
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, run tail -2 ~/.bashrc. Copy the output and paste it here.",
+  "Still in the new Codespace, in its bash Terminal, run tail -2 ~/.bashrc. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -904,13 +925,13 @@ nzchar(Sys.getenv("CENSUS_API_KEY"))
 file.exists("~/.Renviron")
 ```
 
-Copy the output and paste it here.
+CP/CR.
 
 ```{r}
 #| label: switch-5
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, open an R Terminal and run nzchar(Sys.getenv(\"CENSUS_API_KEY\")), then file.exists(\"~/.Renviron\"). Copy the output and paste it here.",
+  "Still in the new Codespace, open an R Terminal and run nzchar(Sys.getenv(\"CENSUS_API_KEY\")), then file.exists(\"~/.Renviron\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1027,6 +1048,10 @@ Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still 
 ###
 
 One rule to carry forward: **settings that apply at creation do not reach a machine that already exists.** Dotfiles and secrets alike.
+
+###
+
+The next tutorial, "Websites 1," builds a website of several pages with Quarto and publishes it to GitHub Pages.
 
 ## Download answers
 

@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 18
+  ordering: 20
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -21,11 +21,9 @@ learnr2:
 learnr2::student_info()
 ```
 
-<!-- For later websites, show how to add a link to the website to the GitHub repo. -->
-
 ## Introduction
 
-This tutorial practices creating and organizing [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface). You will learn some new skills: adding a visualization, creating new pages, building navigation menus, and --- most importantly --- organizing a site like a real project, with analysis code split into scripts that save their results as RDS and PNG files. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This tutorial practices creating and organizing [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface). You will learn some new skills: adding a visualization, creating new pages, building navigation menus, and --- most importantly --- organizing a site like a real project, with analysis code split into scripts that save their results as RDS and PNG files.
 
 ### 
 
@@ -52,7 +50,7 @@ learnr2::question(
 ### 
 
 ```{.output}
-https://github.com/ppbds-student/websites-2
+https://github.com/your-username/websites-2
 ```
 
 ###
@@ -93,7 +91,7 @@ Recall from the Websites 1 tutorial why we add `--no-open`: without it, Quarto a
 
 ### Exercise 3
 
-Add `_site` to the `.gitignore` files. Save it.
+Add `_site` to the `.gitignore` file. Save it.
 
 In the bash Terminal, run `cat .gitignore`. CP/CR.
 
@@ -101,7 +99,7 @@ In the bash Terminal, run `cat .gitignore`. CP/CR.
 #| label: the-website-3
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat .gitignore. CP/CR.",
+  "Add _site to the .gitignore file. Save it. In the bash Terminal, run cat .gitignore. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -129,7 +127,7 @@ In the bash Terminal, run `cat index.qmd`. CP/CR.
 #| label: the-website-4
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat index.qmd. CP/CR.",
+  "In index.qmd, delete everything outside the YAML header. Change title to \"Billboard Graphic\". In the bash Terminal, run cat index.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -163,7 +161,7 @@ CP/CR. (Did you remember to `library(learnr2)` in the R Terminal so that this fu
 #| label: the-website-5
 #| echo: false
 learnr2::question(
-  "CP/CR. (Did you remember to library(learnr2) in the R Terminal so that this function is available?)",
+  "Create a new code chunk in index.qmd which loads the tidyverse package, with #| message: false. Save the file. In the R Terminal, run show_file(\"index.qmd\"). CP/CR. (Did you remember to library(learnr2) in the R Terminal so that this function is available?)",
   type = "reflection",
   show_text = FALSE
 )
@@ -171,10 +169,16 @@ learnr2::question(
 
 ###
 
-```{.output}
+````{verbatim}
+---
+title: "Billboard Graphic"
+---
+
+```{r}
 #| message: false
 library(tidyverse)
 ```
+````
 
 ###
 
@@ -190,7 +194,7 @@ Paste a screenshot of the home page, leaving out the menu items.
 #| label: the-website-6
 #| echo: false
 learnr2::question(
-  "Paste a screenshot of the home page, leaving out the menu items.",
+  "From the bash Terminal, run quarto preview. Paste a screenshot of the home page, leaving out the menu items.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -220,9 +224,9 @@ Because `quarto preview` is running, saving `index.qmd` re-renders `index.html` 
 
 Create another code chunk. Create a cool-looking plot using the `billboard` tibble from the **tidyr** package and `ggplot()`. Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on.
 
-You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand, the way we did in the earlier tutorials. Or you can let an AI command-line assistant like Antigravity (`agy --dangerously-skip-permissions`) read and edit `index.qmd` for you directly. Use whichever you prefer.
+You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand. Or you can let an AI command-line assistant like Antigravity (`agy --dangerously-skip-permissions`), from the "Antigravity" tutorial, read and edit `index.qmd` for you directly. Use whichever you prefer.
 
-`Cmd/Ctrl + Shift + K` to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things.
+Render the document with `Cmd/Ctrl + Shift + K` to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things.
 
 Paste a screenshot of the home page, showing the plot.
 
@@ -230,7 +234,7 @@ Paste a screenshot of the home page, showing the plot.
 #| label: the-website-7
 #| echo: false
 learnr2::question(
-  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like Antigravity (agy --dangerously-skip-permissions) read and edit index.qmd for you directly. Use whichever you prefer. Press Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. Paste a screenshot of the home page, showing the plot.",
+  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like Antigravity (agy --dangerously-skip-permissions) read and edit index.qmd for you directly. Use whichever you prefer. Render the document with Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. Paste a screenshot of the home page, showing the plot.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -240,7 +244,7 @@ learnr2::question(
 
 ### 
 
-What [Grok gave me](https://grok.com/chat/4cc49023-df73-4d2c-ad16-49cb52be7559) after 20 minutes of back-and-forth conversation:
+Our code came from an AI. Yours will differ:
 
 ```r
 data("billboard", package = "tidyr")
@@ -347,7 +351,7 @@ Copy/paste the URL below:
 #| label: the-website-8
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run quarto publish gh-pages. You may need to hit Enter once. Copy/paste the URL below:",
+  "Go to the Source Control pane. Commit and push your new changes to GitHub. Include a descriptive commit message, e.g. \"Added plot to home page\". In the bash Terminal, run quarto publish gh-pages. You may need to hit Enter once. Copy/paste the URL below:",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -358,7 +362,7 @@ learnr2::question(
 Your answer should look like this, but with your username instead of mine.
 
 ```{.output}
-https://ppbds-student.github.io/websites-2/
+https://your-username.github.io/websites-2/
 ```
 
 Keep track of the three versions of the website. The QMD files in the project directory are the source — always make changes here. The rendered HTML files in `_site` are what you preview locally. Never edit them directly. The published website on GitHub is what the world sees.
@@ -449,7 +453,7 @@ Let's bold your name and italicize your school's name. In the description you ha
 My name is **David Kane**, and I graduated from *Williams College*.
 ```
 
-`Cmd/Ctrl + Shift + K`
+Render the document with `Cmd/Ctrl + Shift + K`.
 
 In the bash Terminal, run:
 
@@ -463,7 +467,7 @@ CP/CR.
 #| label: the-website-11
 #| echo: false
 learnr2::question(
-  "Let's bold your name and italicize your school's name. In the description you have already written in about.qmd, surround your name with two asterisks, **, on both sides, and put a single asterisk, *, around both sides of your school. Example: My name is **David Kane**, and I graduated from *Williams College*. Press Cmd/Ctrl + Shift + K. In the bash Terminal, run cat about.qmd. CP/CR.",
+  "Let's bold your name and italicize your school's name. In the description you have already written in about.qmd, surround your name with two asterisks, **, on both sides, and put a single asterisk, *, around both sides of your school. Example: My name is **David Kane**, and I graduated from *Williams College*. Render the document with Cmd/Ctrl + Shift + K. In the bash Terminal, run cat about.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -495,8 +499,6 @@ superscript^2^ subscript~2~
 [underline]{.underline} [small caps]{.smallcaps}
 ```
 
-<!-- Can we make the format of the above look like the below? Like put them both in boxes? Right now, only the raw text is in a box, because of the four backticks. -->
-
 These look like:
 
 **bold** *italic* ~~strikeout~~ `code`
@@ -515,7 +517,7 @@ It should look like:
 [Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info)
 ```
 
-`Cmd/Ctrl + Shift + K`. (Recall that rendering automatically saves the file first.)
+Render the document with `Cmd/Ctrl + Shift + K`. (Recall that rendering automatically saves the file first.)
 
 Paste a screenshot of the rendered About page.
 
@@ -523,7 +525,7 @@ Paste a screenshot of the rendered About page.
 #| label: the-website-12
 #| echo: false
 learnr2::question(
-  "At the bottom of about.qmd, create text which is also a hyperlink to a website. Enclose the text \"Kane's Free Data Science Bootcamp\" in brackets []. Then, without a space intervening, add parentheses () which enclose a link to the relevant website: https://bootcamp.davidkane.info. It should look like: [Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info). Press Cmd/Ctrl + Shift + K. (Recall that rendering automatically saves the file first.) Paste a screenshot of the rendered About page.",
+  "At the bottom of about.qmd, create text which is also a hyperlink to a website. Enclose the text \"Kane's Free Data Science Bootcamp\" in brackets []. Then, without a space intervening, add parentheses () which enclose a link to the relevant website: https://bootcamp.davidkane.info. It should look like: [Kane's Free Data Science Bootcamp](https://bootcamp.davidkane.info). Render the document with Cmd/Ctrl + Shift + K. (Recall that rendering automatically saves the file first.) Paste a screenshot of the rendered About page.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -557,17 +559,17 @@ learnr2::question(
 
 ```{.output}
 websites-2 $ quarto publish gh-pages
-? Publish site to https://ppbds-student.github.io/websites-2/ using gh-pages? (Y/n) › Yes
+? Publish site to https://your-username.github.io/websites-2/ using gh-pages? (Y/n) › Yes
 Rendering for publish:
 
 ...
 
 [gh-pages 7c2e1a9] Built site for gh-pages
-To https://github.com/ppbds-student/websites-2.git
+To https://github.com/your-username/websites-2.git
    3f9c2a1..7c2e1a9  gh-pages -> gh-pages
 
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-2/
+[✓] Published to https://your-username.github.io/websites-2/
 ```
 
 If the render inside `quarto publish` fails, the problem is in a QMD or in the R code it runs, not in Git. Run `quarto render` by itself first. It shows the same error without the publishing steps, so you can fix it and then publish.
@@ -590,7 +592,7 @@ In the bash Terminal, run `ls *qmd`. CP/CR.
 #| label: the-website-14
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run ls *qmd. CP/CR.",
+  "Go to File -> New File... and select Quarto Document. Title it \"Sources\". Save the file as sources.qmd. In the bash Terminal, run ls *qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -610,13 +612,13 @@ If `sources.qmd` is missing, make sure you are in the `websites-2` directory. Th
 
 In the `sources.qmd` file, below the YAML header, add the text `An overview of sources used in my project.` Save the file.
 
-`Cmd/Ctrl + Shift + K`. Paste a screenshot of the rendered Sources page.
+Render the document with `Cmd/Ctrl + Shift + K`. Paste a screenshot of the rendered Sources page.
 
 ```{r}
 #| label: the-website-15
 #| echo: false
 learnr2::question(
-  "In the sources.qmd file, below the YAML header, add the text: An overview of sources used in my project. Save the file. Press Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered Sources page.",
+  "In the sources.qmd file, below the YAML header, add the text: An overview of sources used in my project. Save the file. Render the document with Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered Sources page.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -771,7 +773,7 @@ Run `ls _site/*html` in the bash Terminal. CP/CR.
 #| label: the-website-18
 #| echo: false
 learnr2::question(
-  "Run ls _site/*html in the bash Terminal. CP/CR.",
+  "Run quarto preview from the bash Terminal. (You may need to first use Ctrl + c to end whatever program is currently running.) You will need to hit Enter once. \"Sources\" now appears on the navigation toolbar. Click on it to see the text you added to sources.qmd. Run ls _site/*html in the bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -798,7 +800,7 @@ In the bash Terminal, stop the preview with `Ctrl + c`. Then, use `rm` to remove
 #| label: the-website-19
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, stop the preview with Ctrl + c. Then, use rm to remove sources.qmd. Run ls *qmd in the bash Terminal. CP/CR.",
+  "In the _quarto.yml file, delete the two lines of code that create the link and header for the \"Sources\" page. In the bash Terminal, stop the preview with Ctrl + c. Then, use rm to remove sources.qmd. Run ls *qmd in the bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -828,7 +830,7 @@ In the bash Terminal, run the command `head source-1.qmd source-2.qmd`. CP/CR.
 #| label: the-websites-20
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run the command head source-1.qmd source-2.qmd. CP/CR.",
+  "Make two more empty Quarto documents, in the same way as you did above, with titles \"Source 1\" and \"Source 2\". Name them source-1.qmd and source-2.qmd. In the bash Terminal, run the command head source-1.qmd source-2.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -937,7 +939,7 @@ From the bash Terminal, run `git log -n 1`. CP/CR.
 #| label: the-websites-22
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run git log -n 1. CP/CR.",
+  "Go to the Source Control pane. Commit and push your new changes to GitHub. Include a descriptive commit message, e.g. \"Added source pages\". From the bash Terminal, run git log -n 1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -948,7 +950,7 @@ learnr2::question(
 ```{.output}
 websites-2 $ git log -n 1
 commit f0973447485da8bb8e8e36f65e39b5640519dccc (HEAD -> main, origin/main, origin/HEAD)
-Author: David Kane <dave.kane@gmail.com>
+Author: Your Name <your-username@users.noreply.github.com>
 Date:   Mon Mar 17 18:03:23 2025 -0400
 
     Added source pages
@@ -977,7 +979,7 @@ In the bash Terminal, run `cat process_data.R`. CP/CR.
 #| label: the-websites-23
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat process_data.R. CP/CR.",
+  "Close your R Terminal and open a new one to start fresh. Use File -> New File... to create a new file. Save it as process_data.R. In this script, add library(tidyverse) and then, after a blank line, the billboard wrangling code from index.qmd (everything except the final ggplot() pipe), ending by assigning the result to an object named top_songs. Save the file. In the bash Terminal, run cat process_data.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1032,7 +1034,7 @@ top_songs <- billboard_filtered |>
 websites-2 $
 ```
 
-Because this is a script, not a Quarto document, there are no code chunks and you do not need `suppressPackageStartupMessages()`. We put `library(tidyverse)` at the top so the script runs correctly even in a freshly restarted R session.
+Because this is a script, not a Quarto document, there are no code chunks and no chunk options like `#| message: false`. We put `library(tidyverse)` at the top so the script runs correctly even in a freshly restarted R session.
 
 ### Exercise 24
 
@@ -1053,9 +1055,9 @@ learnr2::question(
 Your answer should look something like:
 
 ```{.output}
-> source("/workspaces/websites-2/process_data.R", echo = TRUE)
+R 4.6.1> source("/workspaces/websites-2/process_data.R", echo = TRUE)
 
-> library(tidyverse)
+R 4.6.1> library(tidyverse)
 ── Attaching core tidyverse packages ──────────────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.1.4     ✔ readr     2.1.5
 ✔ forcats   1.0.0     ✔ stringr   1.5.1
@@ -1067,9 +1069,9 @@ Your answer should look something like:
 ✖ dplyr::lag()    masks stats::lag()
 ℹ Use the conflicted package to force all conflicts to become errors
 
-> billboard <- billboard |>
+R 4.6.1> billboard <- billboard |>
 +   mutate(date.entered = as.Date(date.entered), .... [TRUNCATED]
->
+R 4.6.1>
 ```
 
 The final line of the script assigns its result to `top_songs` rather than printing it, so no tibble appears. Assignment does not produce output.
@@ -1091,7 +1093,7 @@ learnr2::question(
 ###
 
 ```{.output}
-> ls()
+R 4.6.1> ls()
 [1] "billboard"          "billboard_filtered" "billboard_jul"
 [4] "col_name"           "i"                  "jul_week"
 [7] "top_5_songs"        "top_songs"          "wk_idx"
@@ -1116,7 +1118,7 @@ learnr2::question(
 ###
 
 ```{.output}
-> ls()
+R 4.6.1> ls()
 character(0)
 ```
 
@@ -1132,7 +1134,7 @@ In the bash Terminal, run `ls clean*`. CP/CR.
 #| label: the-websites-27
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run ls clean*. CP/CR.",
+  "Source process_data.R again to recreate top_songs (click the Run button ▷). Then, from the R Terminal, run write_rds(top_songs, file = \"clean_data.rds\"). In the bash Terminal, run ls clean*. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1162,7 +1164,7 @@ In the bash Terminal, run `tail -n 3 process_data.R`. CP/CR.
 #| label: the-websites-28
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run tail -n 3 process_data.R. CP/CR.",
+  "So that the script itself saves its result, open process_data.R and, at the bottom after a blank line, add write_rds(top_songs, file = \"clean_data.rds\"). In the bash Terminal, run tail -n 3 process_data.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1197,7 +1199,7 @@ learnr2::question(
 ###
 
 ```{.output}
-> read_rds("clean_data.rds")
+R 4.6.1> read_rds("clean_data.rds")
 # A tibble: 158 × 6
    artist  track     week_num  rank week_offset song_artist
    <chr>   <chr>        <dbl> <dbl>       <dbl> <chr>
@@ -1226,7 +1228,7 @@ In the bash Terminal, run `cat make_plot.R`. CP/CR.
 #| label: the-website-30
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat make_plot.R. CP/CR.",
+  "Use File -> New File... to create make_plot.R. Add library(tidyverse), read the saved tibble, build the billboard plot (the ggplot() pipe from index.qmd) assigned to an object named billboard_plot, and save it with ggsave(). Save the file. In the bash Terminal, run cat make_plot.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1299,7 +1301,7 @@ In the bash Terminal, run `cat index.qmd`. CP/CR.
 #| label: the-website-32
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat index.qmd. CP/CR.",
+  "Now make index.qmd simply display the finished image. In its setup code chunk, add library(knitr). In the second code chunk, delete all of the billboard code and replace it with include_graphics(\"billboard.png\"). Save the file. In the bash Terminal, run cat index.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1315,7 +1317,8 @@ execute:
 ---
 
 ```{r}
-suppressPackageStartupMessages(library(tidyverse))
+#| message: false
+library(tidyverse)
 library(knitr)
 ```
 
@@ -1330,7 +1333,7 @@ The plotting code in `index.qmd` was not wrong. The trouble was that it re-ran o
 
 ### Exercise 33
 
-From the bash Terminal, run `quarto publish gh-pages`. You will need to hit `Enter` at least once. Then commit and push all the files, with a message like `"Use saved plot on home page"`.
+Commit and push all the files, with a message like `"Use saved plot on home page"`. Then, from the bash Terminal, run `quarto publish gh-pages`. You will need to hit `Enter` at least once.
 
 From the bash Terminal, run `git show --name-status HEAD`. CP/CR.
 
@@ -1338,7 +1341,7 @@ From the bash Terminal, run `git show --name-status HEAD`. CP/CR.
 #| label: the-website-33
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run git show --name-status HEAD. CP/CR.",
+  "Commit and push all the files, with a message like \"Use saved plot on home page\". Then, from the bash Terminal, run quarto publish gh-pages. You will need to hit Enter at least once. From the bash Terminal, run git show --name-status HEAD. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1349,7 +1352,7 @@ learnr2::question(
 ```{.output}
 websites-2 $ git show --name-status HEAD
 commit 5ff52befc37ba1a3ac87dac781f48d6c6251c225 (HEAD -> main, origin/main, origin/HEAD)
-Author: David Kane <dave.kane@gmail.com>
+Author: Your Name <your-username@users.noreply.github.com>
 Date:   Mon Mar 17 20:08:52 2025 -0400
 
     Use saved plot on home page
@@ -1399,15 +1402,23 @@ source-2.qmd    Added source pages        2 hours ago
 styles.css      initial version           2 days ago
 ```
 
-Once you have confirmed your files are on GitHub, delete your Codespace. Click the green **Code** button on the repo page, go to the **Codespaces** tab, click **...** next to your Codespace, and select **Delete**.
+Your work is safe on GitHub, but do not delete your Codespace yet. You still have to download your answers.
 
 ###
 
-Each time you ran `quarto publish gh-pages`, Quarto created (or updated) a separate `gh-pages` branch in your repo containing only the rendered HTML files from `_site`. Your `main` branch holds just the source files. This is why you added `_site` to `.gitignore`. The rendered files do live on GitHub, but in a different branch that GitHub Pages serves automatically. If you visit your repo on GitHub and click the branch dropdown, you will see both `main` and `gh-pages`.
+As with Websites 1, each time you ran `quarto publish gh-pages`, Quarto created (or updated) a separate `gh-pages` branch in your repo containing only the rendered HTML files from `_site`. Your `main` branch holds just the source files. This is why you added `_site` to `.gitignore`. The rendered files do live on GitHub, but in a different branch that GitHub Pages serves automatically. If you visit your repo on GitHub and click the branch dropdown, you will see both `main` and `gh-pages`.
 
 ## Summary
 
-This tutorial practiced the process of creating and organizing the [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface). You learned some new skills, such as how to add a visualization, edit text, and create new pages. You also learned how to save the results of your data-manipulation code in an RDS file and how to save your plots as PNG files. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+You built a second [Quarto website](https://quarto.org/docs/websites/) and organized it like a real project:
+
+- You put a graphic on the home page and wrote an About page with bold text, italics, and a link.
+- You added pages to the navigation bar by editing `_quarto.yml`, first as a single link and then as a drop-down `menu:`. You removed a page by deleting both its file and its entry.
+- You moved the data cleaning into `process_data.R`, which saves its result with `write_rds()`.
+- You moved the plotting into `make_plot.R`, which reads that result with `read_rds()` and saves the plot with `ggsave()`.
+- You left `index.qmd` with one job, showing the saved image, so the site renders quickly.
+
+Each time, you committed and pushed your source files to `main` and then ran `quarto publish gh-pages`.
 
 ## Download answers
 
@@ -1429,3 +1440,5 @@ learnr2::question(
 #| echo: false
 learnr2::download_answers_button(filename_prefix = "websites-2")
 ```
+
+After you have downloaded your answers, and checked that the file is on your own computer, delete your Codespace. Go to your `websites-2` repo on GitHub, click the green **Code** button, go to the **Codespaces** tab, click **...** next to your Codespace, and select **Delete**. Do not do this first: your answers are saved in the browser under this Codespace's address.

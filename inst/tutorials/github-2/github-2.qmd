@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 15
+  ordering: 17
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -23,9 +23,9 @@ learnr2::student_info()
 
 In the GitHub Introduction tutorial, you compared a raw Codespace with your own and reproduced each of `connect-repo`'s GitHub steps by hand, against a throwaway repo. `connect-repo` is a convenience script that lives in `codespace-starter` --- a repo you do not control, and a script that might change or disappear. By the end of this tutorial, that will not matter: you will have run the entire repo lifecycle --- create, connect, work, push, clone onto a fresh machine, pull, and dispose --- with your own hands.
 
-So, unlike every other tutorial: **do not run `connect-repo` today.**
+So, unlike in earlier tutorials, **do not run `connect-repo` today**, even though the READY banner in a new Codespace tells you to. You will create this tutorial's repo, `github-advanced`, by hand in the next section.
 
-Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. The most useful reference for Git/GitHub is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/).
+The most useful reference for Git/GitHub is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/).
 
 ## A repo by hand
 
@@ -87,6 +87,14 @@ github.com
 ###
 
 You were probably already signed in --- `connect-repo` did that once, in some earlier session, and `gh` keeps the login in the file named in parentheses, `~/.config/gh/hosts.yml`. That file lives in *this* Codespace only. A fresh Codespace has only the built-in token, which acts as the Codespace rather than as you. Every `git` and `gh` command you run --- and every AI agent that pushes code on your behalf --- uses exactly these credentials.
+
+###
+
+Here is what the seven commands are for, whether or not you had to run them just now.
+
+The first two deal with the built-in token, which can read `codespace-starter` and nothing more. `unset` clears it from this terminal, and the `echo` line clears it from every new one, which forces `gh` to use your real login. `gh auth login` is that login.
+
+The last four make `git` use the login too. Every Codespace comes with a credential helper, set in `/etc/gitconfig`, that hands Git the built-in token, and VS Code's Source Control view still carries that token in its own environment. `--replace-all credential.helper ""` clears the inherited helper, `--add credential.helper store` makes `~/.git-credentials` the only place Git looks, `printf` writes your token (`gh auth token`) into that file, and `chmod 600` makes it readable by you alone. From then on every push --- from the bash Terminal or from the Source Control Sync button --- goes out as you.
 
 ### Exercise 2
 
@@ -157,7 +165,7 @@ Same wiring you inspected in the GitHub Introduction tutorial: `origin` is the n
 
 ### Exercise 4
 
-Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/github-advanced` in the box, and press **OK**. The window reloads, and VS Code asks whether you trust the authors of the files in this folder --- click **Trust Folder & Continue**. The reload may stop this tutorial. If it does, restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
+Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/github-advanced` in the box, and press **OK**. The window reloads, and VS Code asks whether you trust the authors of the files in this folder --- click **Trust Folder & Continue**. This tutorial is in its own browser tab and keeps working, just as it does when `connect-repo` switches folders. If it ever stops responding, reload the tab. Your answers are saved in your browser.
 
 Then, in the bash Terminal (the reload opens a fresh one, already in `/workspaces/github-advanced`), run `ls -a`. CP/CR.
 
@@ -165,7 +173,7 @@ Then, in the bash Terminal (the reload opens a fresh one, already in `/workspace
 #| label: a-repo-by-hand-4
 #| echo: false
 learnr2::question(
-  "Point VS Code at your new repo: File -> Open Folder..., type /workspaces/github-advanced in the box, and press OK. The window reloads, and VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. The reload may stop this tutorial. If it does, restart it the same way you started it: click R Tutorials in the Activity Bar, find this tutorial under techne.tutorials, and click the arrow to launch it. All of your saved answers will still be there. Then, in the bash Terminal (the reload opens a fresh one, already in /workspaces/github-advanced), run ls -a. CP/CR.",
+  "Point VS Code at your new repo: File -> Open Folder..., type /workspaces/github-advanced in the box, and press OK. The window reloads, and VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. Then, in the bash Terminal (the reload opens a fresh one, already in /workspaces/github-advanced), run ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -185,7 +193,7 @@ Nothing but `.git`: a repo made by `gh repo create` is empty. A repo made by `co
 
 ### Exercise 5
 
-Give the repo something worth keeping, set up the way you learned in the Quarto tutorial: create `work.qmd` with the title "GitHub Advanced", your name as author, `execute: echo: false` in the YAML, a setup chunk loading **tidyverse** with `#| message: false`, and a second chunk holding an AI-generated plot using a built-in data set. Also create a `.gitignore` containing `work_files`. Render with `Cmd/Ctrl + Shift + K`.
+Give the repo something worth keeping, set up the way you learned in the Quarto and Publishing tutorials: create `work.qmd` with the title "GitHub Advanced", your name as author, `execute: echo: false` in the YAML, a setup chunk loading **tidyverse** with `#| message: false`, and a second chunk holding an AI-generated plot using a built-in data set. Also create a `.gitignore` containing `work_files`. Render with `Cmd/Ctrl + Shift + K`.
 
 Paste a screenshot of the rendered document.
 
@@ -216,7 +224,7 @@ ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
 
 ###
 
-Nothing in this exercise was new. The YAML header, setup chunk, `.gitignore`, and AI plot are the same steps as in the Quarto tutorial, and repetition is what makes them automatic.
+Nothing in this exercise was new. The YAML header, setup chunk, `.gitignore`, and AI plot are the same steps as in the Quarto and Publishing tutorials, and repetition is what makes them automatic.
 
 ### Exercise 6
 
@@ -356,7 +364,7 @@ While you waited, GitHub built a computer from the instructions in `.devcontaine
 
 ### Exercise 2
 
-In the **new** Codespace, use the bash Terminal that is already open --- it has the short prompt, `codespace-starter $` --- and run the sign-in ritual by hand. This machine has never met you, so this time the sign-in is needed. Run these commands, one at a time:
+In the **new** Codespace, use the bash Terminal that is already open --- it has the short prompt, `codespace-starter $` --- and sign in. This machine has never met you, so this time you do need the seven commands from the first exercise of "A repo by hand." Run them again here, one at a time, and then check:
 
 ```bash
 unset GITHUB_TOKEN
@@ -369,13 +377,13 @@ chmod 600 ~/.git-credentials
 gh auth status
 ```
 
-For the login, follow the prompts in order: press `Enter` at `Authenticate Git with your GitHub credentials? (Y/n)`, copy the one-time code, press `Enter` at `Press Enter to open https://github.com/login/device in your browser...`, paste the code into the GitHub tab that opens, and return. CP/CR the final `gh auth status` output.
+The login asks the same questions as before: press `Enter`, copy the one-time code, press `Enter` again, paste the code into the GitHub tab that opens, and return. CP/CR the final `gh auth status` output.
 
 ```{r}
 #| label: a-second-desk-2
 #| echo: false
 learnr2::question(
-  "In the new Codespace, use the bash Terminal that is already open, it has the short prompt, codespace-starter $, and run the sign-in ritual by hand. This machine has never met you, so this time the sign-in is needed. Run these commands, one at a time: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring, then git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then chmod 600 ~/.git-credentials, then gh auth status. For the login, follow the prompts in order: press Enter at Authenticate Git with your GitHub credentials? (Y/n), copy the one-time code, press Enter at Press Enter to open https://github.com/login/device in your browser..., paste the code into the GitHub tab that opens, and return. CP/CR the final gh auth status output.",
+  "In the new Codespace, use the bash Terminal that is already open, it has the short prompt, codespace-starter $, and sign in. This machine has never met you, so this time you do need the seven commands from the first exercise of A repo by hand. Run them again here, one at a time, and then check: unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring, then git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then chmod 600 ~/.git-credentials, then gh auth status. The login asks the same questions as before: press Enter, copy the one-time code, press Enter again, paste the code into the GitHub tab that opens, and return. CP/CR the final gh auth status output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -390,7 +398,7 @@ codespace-starter $ gh auth login --hostname github.com --git-protocol https --w
 ? Authenticate Git with your GitHub credentials? Yes
 
 ! First copy your one-time code: 5076-D3B6
-Press Enter to open https://github.com/login/device in your browser... 
+Press Enter to open https://github.com/login/device in your browser...
 ✓ Authentication complete.
 - gh config set -h github.com git_protocol https
 ✓ Configured git protocol
@@ -413,9 +421,7 @@ github.com
 
 ###
 
-Why the `unset`? A Codespace starts with a built-in token that acts as the *Codespace*, not as *you* --- it can read `codespace-starter` and nothing more. Clearing it forces `gh` to use your real login instead. This whole ritual happens once per machine. On your own laptop, the equivalent is installing `gh` and running `gh auth login` --- same command, no `unset` needed.
-
-Why the credential-helper lines after `gh auth login`? Every Codespace comes pre-configured in `/etc/gitconfig` with a system credential helper that hands Git the Codespace's built-in `GITHUB_TOKEN`. In the bash Terminal you cleared `GITHUB_TOKEN`, so `gh` uses your own login --- but VS Code's Source Control view still carries `GITHUB_TOKEN` in its own environment, and Git consults system helpers *before* global ones unless an empty entry resets the list. `--replace-all credential.helper ""` clears that inherited helper, `--add credential.helper store` makes `~/.git-credentials` the only place Git looks, `printf` writes your token (`gh auth token`) into that file, and `chmod 600` makes it readable by you alone. From then on every push --- from the bash Terminal or from the Source Control Sync button --- goes out as you.
+This is the state your original Codespace was already in: `hosts.yml` in the parentheses, and the `repo` scope in the last line. The seven commands did the jobs described in the first exercise of "A repo by hand." They are needed once per machine. On your own laptop, the equivalent is installing `gh` and running `gh auth login` --- same command, no `unset` needed.
 
 ### Exercise 3
 
@@ -644,7 +650,7 @@ The machine that wrote the second commit no longer exists, and the commit surviv
 
 ## Summary
 
-You ran the entire repo lifecycle without `connect-repo`: signed in with `gh auth login` and made it stick everywhere by resetting `credential.helper` to `store` and saving your token to `~/.git-credentials`, created a repo with `gh repo create --public --clone`, inspected its wiring with `git remote -v`, pushed a first commit with `git push -u origin main`, cloned onto a brand-new machine with `gh repo clone`, pushed from there with plain `git push`, brought the change home with `git pull`, and deleted a Codespace without losing a byte.
+You ran the entire repo lifecycle without `connect-repo`: signed in and stored your credentials, created a repo with `gh repo create --public --clone`, inspected its wiring with `git remote -v`, pushed a first commit with `git push -u origin main`, cloned onto a brand-new machine with `gh repo clone`, pushed from there with plain `git push`, brought the change home with `git pull`, and deleted a Codespace without losing a byte.
 
 These are the commands you now own:
 
@@ -674,13 +680,13 @@ The "once per machine" sign-in and credential lines are the only part of this th
 
 ### Exercise 1
 
-Copy and paste the URL for your `github-advanced` repository. This is the last question in the tutorial.
+Copy and paste the URL for your `github-advanced` repository. This is the last exercise in the tutorial.
 
 ```{r}
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your github-advanced repository. This is the last question in the tutorial.",
+  "Copy and paste the URL for your github-advanced repository. This is the last exercise in the tutorial.",
   type = "reflection_editable",
   show_text = FALSE
 )

@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 23
+  ordering: 25
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -47,7 +47,7 @@ Copy and paste the URL for your `openrouter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your openrouter repository.",
+  "You should be doing this tutorial in a repo named openrouter. If you are not, create one and then connect to it. Copy and paste the URL for your openrouter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -129,7 +129,7 @@ Once you are signed in, copy and paste the URL of the page you land on.
 #| label: key-1
 #| echo: false
 learnr2::question(
-  "Once you are signed in, copy and paste the URL of the page you land on.",
+  "Go to https://openrouter.ai/ and sign in, using the Sign in with GitHub option. Once you are signed in, copy and paste the URL of the page you land on.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -157,7 +157,7 @@ Take a screenshot of the **Data Training** section showing the two settings turn
 #| label: key-2
 #| echo: false
 learnr2::question(
-  "Take a screenshot of the Data Training section showing the two settings turned on, and paste it below.",
+  "Go to https://openrouter.ai/settings/privacy and find the Data Training section. Turn on the two settings that mention free endpoints. Leave the two about paid endpoints and the data discount alone. Take a screenshot of the Data Training section showing the two settings turned on, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -187,7 +187,7 @@ Copy the key when it is shown --- this is the only time you will see it --- and 
 #| label: key-3
 #| echo: false
 learnr2::question(
-  "Do not paste the key into this tutorial. Copy and paste only the name you gave the key.",
+  "Go to https://openrouter.ai/workspaces/default/keys, the API Keys page of your default workspace, and create a key named codespace. Copy the key when it is shown, since this is the only time you will see it, and paste it somewhere you can get at it for the next exercise. Do not paste the key into this tutorial. Copy and paste only the name you gave the key.",
   type = "reflection",
   show_text = FALSE
 )
@@ -244,11 +244,11 @@ sk-or-v1
 
 `export` stores a name and a value in the shell's **environment**. Every program you start from that bash Terminal can read it. That is how `aider` will find your key in a minute. You never hand it over. `aider` looks up `OPENROUTER_API_KEY` by itself.
 
-Printing the whole key would put it in your shell history and in the answers file this tutorial saves. That is how most secrets leak.
+Printing the whole key would show it on your screen, and pasting that output here would put it in the answers file you submit. Many secrets leak that way. (The `export` line you typed does contain the whole key, so do not copy that line anywhere either.)
 
 ### Exercise 5
 
-Use the key to ask OpenRouter what it knows about your account:
+In the bash Terminal, use the key to ask OpenRouter what it knows about your account:
 
 ```bash
 curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -m json.tool | grep -E '"label"|"usage"|"is_free_tier"'
@@ -332,7 +332,7 @@ Take a screenshot of the **Codespaces secrets** list showing the new secret and 
 #| label: key-7
 #| echo: false
 learnr2::question(
-  "Take a screenshot of the Codespaces secrets list showing the new secret and the repository it can reach, and paste it below.",
+  "Go to https://github.com/settings/codespaces. Under Codespaces secrets, click New secret. Name it OPENROUTER_API_KEY, paste your key as the value, and under Repository access select PPBDS/codespace-starter. Save it. Take a screenshot of the Codespaces secrets list showing the new secret and the repository it can reach, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -384,15 +384,7 @@ learnr2::question(
 
 `.env` is the usual name for a file that holds keys, so it is the first thing to hide from Git. You have used `.gitignore` before to keep clutter out of a repo. Here it is doing security work.
 
-You have now used three places a value like this could live.
-
-- **A file in the repo, hidden by `.gitignore`.** What most projects do, because the file has to sit next to the code that reads it. It holds only as long as everybody remembers. One `git add -f`, one teammate who never got told, one careless AI agent, and it is public.
-- **Your private `dotfiles` repo.** This works, and plenty of professionals do it. But the key is plaintext in Git history forever, so changing it means a commit and the old one stays in the log. It lands on the disk of every machine you open. Anyone you ever add as a collaborator gets it.
-- **A Codespaces secret.** Encrypted, injected into the environment when a machine is built, never written to a file. Replacing the key is one edit in one place, with no history to rewrite.
-
-We use the secret because of that last line. A key is not a setting. It is something you will one day need to revoke in a hurry, and a Git history that keeps everything forever is exactly the property you do not want in a password.
-
-**Settings in a repo, secrets in a secret store.** Your name and your aliases on one side, anything that can spend money on the other.
+This file is a safety net. Your key is not in the repo at all, because you put it where the Dotfiles tutorial put your GitHub token. The rule from that tutorial still holds: **settings in a repo, secrets in a secret store.** A key is something you may need to revoke in a hurry, and Git history keeps everything forever.
 
 Bots scan new public commits within minutes looking for keys, and a key that reaches a public repo should be treated as stolen. GitHub tries to catch this and often blocks the push, but do not count on it.
 
@@ -436,7 +428,7 @@ openrouter $ aider --list-models openrouter/ | grep ':free'
 
 Four models. **Every one of them is dead.**
 
-`aider` never asked OpenRouter anything. It printed a list that was built into the program when it was released. Those four models were free once. They have all been shut down since, and starting `aider` with one gets you an error.
+`aider` never asked OpenRouter anything. It printed a list that was built into the program when it was released. Those four models were free once. They have all been shut down since, and starting `aider` with one gets you an error. (This describes the version of `aider` installed in the course image. A newer version may carry a newer list.)
 
 A tool answered instantly, confidently, and wrongly, and nothing in the output warned you.
 
@@ -490,7 +482,9 @@ In `google/gemma-4-31b-it:free`, `google` is the company that made it, `gemma-4-
 
 ### Exercise 3
 
-Pick any model from the list you just printed and start `aider` with it. We used `nvidia/nemotron-3-ultra-550b-a55b:free` (earlier runs used `openai/gpt-oss-20b:free`). If yours is gone, substitute one from your Exercise 2 list. Note the `openrouter/` on the front --- that part tells `aider` which service to route through.
+Pick any model from the list you just printed and start `aider` with it. We used `nvidia/nemotron-3-ultra-550b-a55b:free`. If it is gone, substitute one from your Exercise 2 list. Note the `openrouter/` on the front --- that part tells `aider` which service to route through.
+
+Run this in your first bash Terminal, the one where you typed the `export` line. The second one, which you opened to see that the key was missing, still has no key.
 
 ```bash
 aider --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --no-auto-commits
@@ -504,7 +498,7 @@ Copy and paste the banner `aider` prints when it starts.
 #| label: aider-3
 #| echo: false
 learnr2::question(
-  "Copy and paste the banner aider prints when it starts.",
+  "In your first bash Terminal, the one where you typed the export line, start aider with any model from the list you just printed: run aider --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --no-auto-commits (substituting another model from your list if that one is gone). Answer Yes if it offers to add .aider* to your .gitignore. Copy and paste the banner aider prints when it starts.",
   type = "reflection",
   show_text = FALSE
 )
@@ -515,7 +509,7 @@ learnr2::question(
 ```{.output}
 Added .aider* to .gitignore
 Aider v0.86.2
-Model: openrouter/openai/gpt-oss-20b:free with whole edit format
+Model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free with whole edit format
 Git repo: .git with 0 files
 Repo-map: using 4096 tokens, auto refresh
 >
@@ -527,7 +521,7 @@ Repo-map: using 4096 tokens, auto refresh
 
 Without `--no-auto-commits`, `aider` commits every change it makes for you. That is a reasonable default but a confusing one to learn with, so we turned it off. You will commit by hand at the end.
 
-The `>` at the bottom is a prompt. `aider` is now waiting for you inside your bash Terminal. The slash commands you are about to type belong to `aider`, not to bash.
+The `>` at the bottom is a prompt. `aider` is now waiting for you inside your first bash Terminal. The slash commands you are about to type belong to `aider`, not to bash.
 
 ### Exercise 4
 
@@ -537,13 +531,13 @@ At the `aider` prompt, ask for a script:
 Create hello.R which prints the number of rows in the diamonds data set from ggplot2.
 ```
 
-When it finishes, in the bash Terminal run `cat hello.R`. CP/CR.
+`aider` is occupying your first bash Terminal, so leave it running there. When it finishes, switch to your second bash Terminal by clicking its tab on the right side of the Panel. (If you closed it, open another with the `+` button.) In that bash Terminal, run `cat hello.R`. CP/CR.
 
 ```{r}
 #| label: aider-4
 #| echo: false
 learnr2::question(
-  "When it finishes, in the bash Terminal run cat hello.R. CP/CR.",
+  "At the aider prompt, type: Create hello.R which prints the number of rows in the diamonds data set from ggplot2. When it finishes, leave aider running and switch to your second bash Terminal by clicking its tab on the right side of the Panel (or open another with the + button). In that bash Terminal, run cat hello.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -565,13 +559,13 @@ A free model handles a two-line script easily and struggles badly with a big cha
 
 ### Exercise 5
 
-At the `aider` prompt, run `/tokens`. CP/CR.
+Go back to your first bash Terminal, where `aider` is running. At the `aider` prompt, run `/tokens`. CP/CR.
 
 ```{r}
 #| label: aider-5
 #| echo: false
 learnr2::question(
-  "At the aider prompt, run /tokens. CP/CR.",
+  "Go back to your first bash Terminal, where aider is running. At the aider prompt, run /tokens. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -582,15 +576,15 @@ learnr2::question(
 ```{.output}
 > /tokens
 
-Approximate context window usage for openrouter/openai/gpt-oss-20b:free, in
-tokens:
+Approximate context window usage for
+openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, in tokens:
 
 $ 0.0000      471 system messages
 $ 0.0000       24 hello.R         /drop to remove
 ==================
 $ 0.0000      495 tokens total
-          130,577 tokens remaining in context window
-          131,072 tokens max context window size
+          999,505 tokens remaining in context window
+         1,000,000 tokens max context window size
 ```
 
 ###
@@ -629,7 +623,7 @@ learnr2::question(
 > /model openrouter/google/gemma-4-31b-it:free
 Aider v0.86.2
 Main model: openrouter/google/gemma-4-31b-it:free with whole edit format
-Weak model: openrouter/openai/gpt-oss-20b:free
+Weak model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 Git repo: .git with 1 files
 Repo-map: using 4096 tokens, auto refresh
 Added hello.R to the chat.
@@ -637,17 +631,17 @@ Added hello.R to the chat.
 
 ###
 
-One line, typed in the middle of a conversation, and you are now talking to a completely different AI from a different company. `hello.R` is still there. Google's model picked up exactly where OpenAI's left off.
+One line, typed in the middle of a conversation, and you are now talking to a completely different AI from a different company. `hello.R` is still there. Google's model picked up exactly where NVIDIA's left off.
 
 The banner now shows **two** models: a *main model*, which you just changed, and a *weak model*, still the one you started with. `aider` sends the small jobs --- summarising the chat, writing a commit message --- to the cheap model, and your real questions to the main one. Using a cheap model for easy work and an expensive one for hard work is what professionals do, and here it happened automatically.
 
 **The tool stays, the model is a part you swap.** That is why a router is worth having. Without one, trying another company's model means a new account, a new key, and a new bill.
 
-One warning. `aider` has a `/models` command for searching model names, and it reads the same out-of-date built-in list that fooled you in Exercise 1. Use your Exercise 2 list instead.
+One warning. `aider` has a `/models` command for searching model names, and in the version installed here it reads the same out-of-date built-in list that fooled you in Exercise 1. Use your Exercise 2 list instead.
 
 ### Exercise 7
 
-Ask the new model a question about the code, without letting it edit anything. At the `aider` prompt:
+Ask the new model a question about the code, without letting it edit anything. Still at the `aider` prompt:
 
 ```default
 /ask What would break in hello.R if ggplot2 were not installed?
@@ -659,7 +653,7 @@ CP/CR.
 #| label: aider-7
 #| echo: false
 learnr2::question(
-  "At the aider prompt, run /ask What would break in hello.R if ggplot2 were not installed? CP/CR.",
+  "Still at the aider prompt, run /ask What would break in hello.R if ggplot2 were not installed? CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -688,7 +682,7 @@ That last one is the money-saving trick. Thinking is the part worth paying for. 
 
 ### Exercise 8
 
-Leave `aider` by typing `/quit`. Then, back in the bash Terminal, check what all that cost you:
+Leave `aider` by typing `/quit`. That gives you back your first bash Terminal, the one that has the key. There, check what all that cost you:
 
 ```bash
 curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -m json.tool | grep '"usage"'
@@ -700,7 +694,7 @@ CP/CR.
 #| label: aider-8
 #| echo: false
 learnr2::question(
-  "Leave aider by typing /quit. Then, back in the bash Terminal, check what all that cost you: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep '\"usage\"'. CP/CR.",
+  "Leave aider by typing /quit. That gives you back your first bash Terminal, the one that has the key. There, check what all that cost you: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep '\"usage\"'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -747,7 +741,7 @@ a3f9c21 (HEAD -> main, origin/main) Add hello.R and .gitignore
 
 ###
 
-One commit, and you wrote it. Without `--no-auto-commits`, `aider` would have made its own commit the moment it created `hello.R`, and your history would record the assistant's work instead of yours. Teams disagree about which they prefer.
+One commit, and you wrote it. `connect-repo` makes no commits of its own. Yours may show more lines if you also committed along the way. Without `--no-auto-commits`, `aider` would have made its own commit the moment it created `hello.R`, and your history would record the assistant's work instead of yours. Teams disagree about which they prefer.
 
 ## Summary
 

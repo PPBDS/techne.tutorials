@@ -1,7 +1,7 @@
 ---
 title: "Workflow"
 author: David Kane
-description: "A self-contained introduction to VS Code, the Terminal, R scripts, AI coding agents, Git, and GitHub."
+description: "The layout of VS Code, creating your own GitHub repository, making R scripts with AI, and committing and pushing your work."
 format: live-html
 engine: knitr
 toc: true
@@ -21,15 +21,16 @@ learnr2::student_info()
 
 ## Introduction
 
-This is the first tutorial you should complete after **Orientation**. It builds directly on that tutorial and repeats its most important ideas. Repetition is how these habits stick.
+This is the first tutorial you should complete after **Orientation**. It builds directly on that tutorial and repeats its most important ideas. Repetition is how these habits stick. Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 You will:
 
-* Move around VS Code and work in its Terminal.
-* Create your own GitHub repository.
-* Create and run R scripts by hand and with AI.
+* Learn the parts of the VS Code window.
+* Create your own GitHub repository and connect to it.
+* Create and run R scripts with AI.
 * Make two plots using the `diamonds` data.
 * Commit your files with Git and push them to GitHub.
+* Describe, out loud, what you see on your screen.
 
 ###
 
@@ -61,17 +62,7 @@ You can make a part bigger or smaller by dragging its edge. If you close somethi
 
 ###
 
-Most questions ask for you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse --- as you have seen in earlier tutorials.
-
-Your answer may look a little different from ours. Usernames and version numbers vary. The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
-
-## The Terminal
-
-The Terminal is a place where you type commands and the computer answers. You ran several of this section's commands --- `pwd`, `ls`, `ls -a` --- in Orientation. Running them again puts them in your fingers, not your notes.
-
-###
-
-First, make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**.
+Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**.
 
 ![](images/open-terminal-menu.png){width=90%}
 
@@ -85,153 +76,23 @@ You want a **bash** Terminal. The Codespace already opened one for you: the term
 
 Once this tutorial is running, the Panel shows two terminal tabs: **bash**, where you will work, and **R Tutorial**, which is busy running this tutorial. Leave the **R Tutorial** tab alone.
 
-### Exercise 1
-
-In the bash Terminal, type `pwd` and press `Enter`. You should see something like the picture below. Then CP/CR.
-
-![](images/pwd-example.png){width=90%}
-
-```{r}
-#| label: the-terminal-1
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, type pwd and press Enter. You should see something like the picture below. Then CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
 ###
 
-```{.output}
-codespace-starter $ pwd
-/workspaces/codespace-starter
-codespace-starter $
-```
+Most questions ask you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse --- as you did in Orientation.
 
-`pwd` means **print working directory**. It tells you which folder you are in. Right now, you should be in the `codespace-starter` folder.
-
-
-### Exercise 2
-
-Options change what a command does. Many commands also have a `--help` option that explains how they work without doing anything.
-
-In the bash Terminal, run:
-
-```bash
-ls --help
-```
-
-CP/CR. The response is long, so paste just the first several lines.
-
-```{r}
-#| label: the-terminal-2
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run ls --help. CP/CR. The response is long, so paste just the first several lines.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-The beginning should look like:
-
-```{.output}
-codespace-starter $ ls --help
-Usage: ls [OPTION]... [FILE]...
-List information about the FILEs (the current directory by default).
-Sort entries alphabetically if none of -cftuvSUX nor --sort is specified.
-```
-
-`--help` prints a description and never changes your files. Almost every command you meet has a `--help` option.
-
-### Exercise 3
-
-Let's make a file by hand. Open the Application Menu from the three horizontal bars at the top left of the VS Code window. Choose `File -> New File...`.
-
-![](images/create-new-file.png){width=90%}
-
-When VS Code asks what kind of file to make, choose **R Document**.
-
-![](images/select-new-r-file.png){width=90%}
-
-Type this single line into the new file:
-
-```r
-1 + 2
-```
-
-Add a blank line after it.
-
-Save the file as `warmup.R` at the top level of `codespace-starter`. Press `Cmd/Ctrl + S`. In the Save dialog, make sure the path ends in `codespace-starter/warmup.R`, then press **OK**. A black dot on an Editor tab means the file has unsaved changes. Saving makes the dot disappear. (The Codespace also saves files by itself after a short pause, so the dot may vanish before you press anything.) `warmup.R` now appears in the Explorer.
-
-![](images/save-warmup.png){width=90%}
-
-VS Code sometimes suggests a lowercase `.r` suffix. R accepts either, but the next step needs the file named exactly `warmup.R`, with a capital `R`.
-
-In the bash Terminal, run `Rscript warmup.R`. CP/CR.
-
-```{r}
-#| label: the-terminal-3
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run Rscript warmup.R. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-codespace-starter $ Rscript warmup.R
-[1] 3
-codespace-starter $
-```
-
-An R script is a text file containing R commands. `Rscript warmup.R` asks R to run every command in the file. The code stays in the script after it runs, so you can look at it, change it, and run it again.
-
-### Exercise 4
-
-In the bash Terminal, run `ls`. (Again, this is the lowercase letter `L` followed by the lowercase letter `S`.)
-
-CP/CR.
-
-```{r}
-#| label: the-terminal-4
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run ls. (Again, this is the lowercase letter L followed by the lowercase letter S.) CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-codespace-starter $ ls
-warmup.R
-codespace-starter $
-```
-
-`warmup.R` lives inside the `PPBDS/codespace-starter` working copy, which you do **not** own. You cannot save your work to that repository on GitHub. Closing the browser does not erase the file, but deleting the Codespace will. You need a repository that belongs to you.
+Your answer may look a little different from ours. Usernames and version numbers vary. The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
 
 ## Git and GitHub
 
 **Git** is a tool that keeps a history of your files. A **repository**, or **repo**, is a folder that Git is watching. **GitHub** is a website that keeps a copy of your repo online, so your work is safe and shareable.
 
-The `codespace-starter` folder you have been working in is one repo, but it belongs to the course, not to you. In this section you will create your own repo, named `workflow`, and connect to it.
+The `codespace-starter` folder you have been working in is one repo, but it belongs to the course, not to you. You cannot save your work to that repo on GitHub. Closing the browser does not erase the files you made there, but deleting the Codespace will. In this section you will create your own repo, named `workflow`, and connect to it.
 
 We give you a shortcut for this called `connect-repo`. It signs you in to GitHub, creates (or finds) a repo with the name you give it, and opens that repo's folder.
 
 ### Exercise 1
 
-<!-- DK: Split this up into several questions? Add an image for every step, including messages from GitHub? -->
-
-In the bash Terminal, run:
+The sign-in takes a few steps, so we spread it over the next few exercises. In the bash Terminal, run:
 
 ```bash
 connect-repo workflow
@@ -264,11 +125,39 @@ Press Enter to open https://github.com/login/device in your browser...
 
 ![](images/connect-repo-prompt-2-code.png){width=90%}
 
-Your code will be different from this one, and different each time. Copy the entire code, dash and all. You will paste the whole thing in at once when GitHub asks for it. (Some junk characters may appear after the "Press Enter" line. Ignore them.)
+Stop there for a moment. Do not press `Enter` again yet. CP/CR everything from your `connect-repo workflow` command through the line with the one-time code.
+
+```{r}
+#| label: git-and-github-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run connect-repo workflow. When asked whether to authenticate Git with your GitHub credentials, press Enter to answer Y. A one-time code appears. Stop there, without pressing Enter again. CP/CR everything from your connect-repo workflow command through the line with the one-time code.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
 
 ###
 
-Press `Enter`. A new browser tab opens on GitHub's device page.
+```{.output}
+codespace-starter $ connect-repo workflow
+→ unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
+→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
+   Authorize in the browser/code prompt, then come back here.
+? Authenticate Git with your GitHub credentials? Yes
+
+! First copy your one-time code: F16C-23FE
+```
+
+The code lets GitHub match the sign-in you are about to do in the browser with the command waiting in your bash Terminal. It works once, and only for a few minutes. If it expires, or if you cancel the command by accident, run `connect-repo workflow` again to get a new one.
+
+### Exercise 2
+
+Your code will be different from ours, and different each time. Copy the entire code, dash and all. You will paste the whole thing in at once when GitHub asks for it. (Some junk characters may appear after the "Press Enter" line. Ignore them.)
+
+###
+
+In the bash Terminal, press `Enter`. A new browser tab opens on GitHub's device page.
 
 ![](images/github-device-page.png){width=90%}
 
@@ -278,7 +167,58 @@ Paste your code into the boxes and press **Continue**. If GitHub asks you to aut
 
 ###
 
-Back in the bash Terminal, `connect-repo` finishes its work:
+Back in VS Code, `connect-repo` finishes its work in a few seconds. What happens next takes one of two forms. Both are normal.
+
+**Most of the time, the window switches to the new folder by itself.** A "Restricted Mode" bar appears at the top, and VS Code asks, "Do you trust the authors of the files in this folder?" Click **Trust Folder & Continue**.
+
+![](images/trust-after-connect-repo.png){width=90%}
+
+VS Code then rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows the `workflow` folder, with one file in it, `AGENTS.md`. The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
+
+![](images/workflow-after-trust.png){width=90%}
+
+**Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`. Open the folder yourself: from the Application Menu choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
+
+![](images/open-folder-dialog.png){width=90%}
+
+###
+
+Check that the sign-in worked. In the bash Terminal, at the `workflow $` prompt, run:
+
+```bash
+gh auth status
+```
+
+CP/CR.
+
+```{r}
+#| label: git-and-github-6
+#| echo: false
+learnr2::question(
+  "Copy your one-time code, dash and all. In the bash Terminal, press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, authorize if GitHub asks, and return to the VS Code tab. Most of the time the window then switches to the workflow folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: from the Application Menu choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, at the workflow $ prompt, run gh auth status. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+workflow $ gh auth status
+github.com
+  ✓ Logged in to github.com account davekane-student (/home/rstudio/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+workflow $
+```
+
+`gh` is GitHub's own command-line tool. The line with the check mark names the account you are signed in to, so it should show your username. You sign in once per Codespace. The next time you run `connect-repo` in this one, it skips this step.
+
+### Exercise 3
+
+After you signed in, `connect-repo` printed a few more lines. If your window switched by itself, they vanished with the old terminal, so here they are:
 
 ```{.output}
 → git config --global credential.helper store   (saves your token in ~/.git-credentials so the Sync button pushes as you; see --help)
@@ -298,29 +238,44 @@ The prompt on the last line has changed from `codespace-starter $` to `workflow 
 
 ###
 
-What happens next takes one of two forms. Both are normal.
+In the bash Terminal, run:
 
-**Most of the time, the window switches to the new folder by itself.** A "Restricted Mode" bar appears at the top, and VS Code asks, "Do you trust the authors of the files in this folder?" Click **Trust Folder & Continue**.
+```bash
+git remote -v
+```
 
-![](images/trust-after-connect-repo.png){width=90%}
+CP/CR.
 
-VS Code then rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows the `workflow` folder, with one file in it, `AGENTS.md`. The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
-
-![](images/workflow-after-trust.png){width=90%}
-
-**Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`. Open the folder yourself: from the Application Menu choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
-
-![](images/open-folder-dialog.png){width=90%}
+```{r}
+#| label: git-and-github-7
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run git remote -v. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
 
 ###
+
+```{.output}
+workflow $ git remote -v
+origin  https://github.com/davekane-student/workflow.git (fetch)
+origin  https://github.com/davekane-student/workflow.git (push)
+workflow $
+```
+
+A **remote** is a copy of your repo that lives somewhere else, in this case on GitHub. `origin` is the name Git gives to that copy. The address has your username in it, so your folder is connected to a repo that belongs to you.
+
+### Exercise 4
 
 In the bash Terminal, run `ls`. CP/CR.
 
 ```{r}
-#| label: git-and-github-1
+#| label: git-and-github-8
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run connect-repo workflow. When asked whether to authenticate Git with your GitHub credentials, press Enter to answer Y. Copy the one-time code that appears, dash and all, then press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, authorize if GitHub asks, and return to the VS Code tab. connect-repo creates the repo on GitHub, makes a folder for it at /workspaces/workflow, copies a file named AGENTS.md into that folder, and restarts the shell in that folder, so the prompt changes from codespace-starter $ to workflow $. Most of the time the window then switches to the new folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: from the Application Menu choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then run ls. CP/CR.",
+  "In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -345,9 +300,9 @@ The two folders now sit beside each other:
 /workspaces/workflow
 ```
 
-The first supplied the Codespace and the tutorial. The second is yours and will hold your work. 
+The first supplied the Codespace and the tutorial. The second is yours and will hold your work.
 
-### Exercise 2
+### Exercise 5
 
 If you need a new bash Terminal, click the `+` at the right of the Panel. Because the Explorer is now open on `workflow`, every new terminal starts in `/workspaces/workflow`, not in `codespace-starter`. In the bash Terminal, run `pwd`. CP/CR.
 
@@ -373,7 +328,7 @@ workflow $
 
 If your result still ends in `codespace-starter` even though the Explorer shows `WORKFLOW`, that terminal was opened before the switch --- run `cd /workspaces/workflow` or open a new bash Terminal with `+`. If the Explorer itself still shows `CODESPACE-STARTER`, open the folder first: use `File -> Open Folder...` to open `/workspaces/workflow`, as described above, then click **Trust Folder & Continue**. The reload may stop this tutorial. Restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
 
-### Exercise 3
+### Exercise 6
 
 In the bash Terminal, run `ls -a`. CP/CR.
 
@@ -397,7 +352,7 @@ workflow $
 
 The hidden `.git` directory is what defines a Git repository. Git fills it with your work as you proceed. You never work directly in, or even examine, the `.git` folder.
 
-### Exercise 4
+### Exercise 7
 
 Check your repository on GitHub.
 
@@ -419,7 +374,7 @@ Take a screenshot of the page, from the repository name at the top down through 
 #| label: git-and-github-4
 #| echo: false
 learnr2::question(
-  "Take a screenshot of your workflow repository's page on GitHub, from the repository name at the top down through the blue \"Quick setup\" box, and paste it below.",
+  "Open a new browser tab and go to github.com. Click your profile picture in the top-right corner, choose Repositories, and click the repo named workflow. Take a screenshot of the page, from the repository name at the top down through the blue \"Quick setup\" box, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -431,7 +386,7 @@ learnr2::question(
 
 Your screenshot should show `your-username / workflow` at the top and the "Quick setup" box, which GitHub shows only on a repository with no commits. Once you push, a list of files takes its place.
 
-### Exercise 5
+### Exercise 8
 
 Go back to the bash Terminal in your Codespace and run `git status`. CP/CR.
 
@@ -461,7 +416,32 @@ nothing added to commit but untracked files present (use "git add" to track)
 workflow $
 ```
 
-`On branch main` and `No commits yet` mean this repo has a branch called `main` but no history yet. `AGENTS.md` is listed under `Untracked files`: files that sit in the folder but that Git has not been told to watch. `connect-repo` did not commit it, so it will go in with your first commit, along with the files you create. Your first commit will change all of this.
+This report is short, and you will read many like it.
+
+### Exercise 9
+
+Describe what the output of `git status` shows.
+
+```{r}
+#| label: git-and-github-9
+#| echo: false
+learnr2::question(
+  "Describe what the output of git status shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The report shows a repo on a branch called `main`, with no commits yet and one untracked file, `AGENTS.md`. This means the file is in the folder, but Git has not saved it to the repo's history.
+
+###
+
+**Untracked files** sit in the folder, but Git has not been told to watch them. `connect-repo` did not commit `AGENTS.md`, so it will go in with your first commit, along with the files you create. Your first commit will change all of this.
 
 ## Script 1: GitHub Copilot
 
@@ -513,6 +493,8 @@ total <- sum(numbers)
 print(total)
 ```
 
+An R script is a text file containing R commands. `Rscript script-1.R` asks R to run every command in the file. The code stays in the script after it runs, so you can look at it, change it, and run it again.
+
 ### Exercise 2
 
 The Copilot interface changes all the time, so these images may be out of date. The Explorer probably shows something like this:
@@ -536,7 +518,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: script-1-github-copilot-2
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run ls. CP/CR.",
+  "If a black dot surrounded by a square appears next to script-1.R in the Explorer, select Keep to save the file. Then, in the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -607,11 +589,36 @@ diamonds_plot <- diamonds |>
 ggsave("diamonds-1.png", diamonds_plot, width = 8, height = 5)
 ```
 
-This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot to an object, and saves a PNG. Click `diamonds-1.png` in Explorer to inspect your own result.
+This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot to an object, and saves a PNG.
 
 ### Exercise 4
 
-**Git** records a snapshot of your files, called a **commit**. A **push** sends your commits up to GitHub. Do both through the Source Control view.
+Click `diamonds-1.png` in the Explorer to open your plot in the Editor. Explain what this graphic shows.
+
+```{r}
+#| label: script-1-github-copilot-5
+#| echo: false
+learnr2::question(
+  "Click diamonds-1.png in the Explorer to open your plot in the Editor. Explain what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the number of diamonds at each of five levels of cut. The bars get taller as the cut gets better, from about 1,600 Fair diamonds to more than 21,000 Ideal ones. This means that most of the diamonds in this data set are well cut.
+
+###
+
+Your plot is probably different from ours, so your explanation will be too. The shape of a good answer stays the same: what is shown, the pattern in it, and what that means.
+
+### Exercise 5
+
+A **commit** is a snapshot of your files that Git saves in your repo's history, with a short message describing it. A **push** sends your commits up to GitHub. You will do both all the time, so from now on tutorials will just say "Commit and push." Do both now through the Source Control view.
 
 Click the Source Control icon (the branching icon) in the Activity Bar on the left. Three files appear under **Changes**: `AGENTS.md` and your new files, `diamonds-1.png` and `script-1.R`. Each one has a `U`, which means **untracked**: Git can see the file, but it is not yet part of any commit.
 
@@ -632,13 +639,13 @@ When the push finishes, open your `workflow` repository on GitHub and refresh th
 
 ###
 
-From the bash Terminal, run `git log`. CP/CR.    
+In the bash Terminal, run `git log`. CP/CR.
 
 ```{r}
 #| label: script-1-github-copilot-4
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run git log. CP/CR.",
+  "Click the Source Control icon in the Activity Bar. Review the files under Changes, type Add script-1 and diamonds plot as the commit message, press Commit, and then press Publish Branch to push the commit to GitHub. When the push finishes, open your workflow repository on GitHub and refresh the page. Then, in the bash Terminal, run git log. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -658,7 +665,30 @@ Date:   Thu Aug 13 05:44:10 2026 +0000
 workflow $ 
 ```
 
+Look at the end of the line that begins with `commit`. `HEAD -> main` marks the latest commit in your Codespace, and `origin/main` marks the latest commit on GitHub. When both are on the same line, as in `(HEAD -> main, origin/main)`, GitHub has the commit.
+
 The Codespace is where you work. The GitHub repo is where you keep and share it. If your computer stopped working right now, your commit would still be safe on GitHub.
+
+### Exercise 6
+
+Go back to your `workflow` repository's page on GitHub. Describe what this page shows.
+
+```{r}
+#| label: script-1-github-copilot-6
+#| echo: false
+learnr2::question(
+  "Go back to your workflow repository's page on GitHub. Describe what this page shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The page shows the `workflow` repo, which has three files: `AGENTS.md`, `diamonds-1.png`, and `script-1.R`. Next to each file is the same message, "Add script-1 and diamonds plot," because all three went in with the same commit. This means that all the work so far is on GitHub.
 
 ###
 
@@ -672,7 +702,7 @@ Copilot is only one option. The Codespace may also provide command-line agents f
 
 ## Script 2: AI agnostic
 
-From this point forward, we are **AI agnostic**. "Ask AI" means use whichever AI you prefer — Copilot, Antigravity, or any other agent the Codespace provides.
+From this point forward, we are **AI agnostic**. "Ask AI" means use whichever AI you prefer --- Copilot, Antigravity, or any other agent the Codespace provides.
 
 ### Exercise 1
 
@@ -688,7 +718,7 @@ In the bash Terminal, run `cat script-2.R`. CP/CR.
 #| label: script-2-ai-agnostic-1
 #| echo: false
 learnr2::question(
-  "Use any AI to create script-2.R (choose ten positive numbers, store them in a vector, print their sum and mean, run with Rscript, do not install packages). Then, in the bash Terminal, run cat script-2.R. CP/CR.",
+  "Use any AI to complete this task: Create script-2.R. Choose ten positive numbers, store them in a vector, and print their sum and mean. Run the script with Rscript and fix any errors. Do not install packages. Then, in the bash Terminal, run cat script-2.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -743,7 +773,7 @@ In the bash Terminal, run `cat script-2.R`. CP/CR.
 #| label: script-2-ai-agnostic-2
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cat script-2.R. CP/CR.",
+  "Ask your AI: Update script-2.R so that it deletes the number example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Make a different kind of plot from the one in script-1.R, save it as diamonds-2.png, run the script, and fix any errors. Do not install packages. Click Keep to save the file. Then, in the bash Terminal, run cat script-2.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -751,7 +781,7 @@ learnr2::question(
 
 ###
 
-Here is one possible plot:
+Here is one possible script:
 
 ```{.output}
 library(tidyverse)
@@ -796,7 +826,7 @@ In the bash Terminal, run `git log -1`. CP/CR.
 #| label: script-2-ai-agnostic-3
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run git log -1. CP/CR.",
+  "Through the Source Control view, commit your new files with the message Add script-2 and second diamonds plot. Then press Sync Changes 1 to push. In the bash Terminal, run git log -1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -820,7 +850,7 @@ workflow $
 
 ## Summary
 
-You used the major parts of VS Code, practiced bash commands, created and connected a repository, ran R scripts, directed AI agents, inspected their work, made plots, and used Git and GitHub.
+You learned the parts of the VS Code window, created your own repository with `connect-repo`, directed AI agents to write R scripts, inspected their work, made two plots, and committed and pushed everything to GitHub. You also described, out loud, what was on your screen.
 
 From now on, begin course work with the same routine:
 
@@ -852,6 +882,8 @@ https://github.com/davekane-student/workflow
 ```
 
 The `github.com/...` URL is the repository. A `github.dev` or `githubpreview.dev` URL points to a temporary working interface, not the repository page you should submit.
+
+The next tutorial, "Files," teaches you to move around the folders in your Codespace, and to create and manage files, from the bash Terminal.
 
 ## Download answers
 

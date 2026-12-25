@@ -10,7 +10,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 14
+  ordering: 16
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -57,7 +57,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (databases, logical vectors, and numbers) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved are databases, logical vectors, and numbers.
 
 You will use the **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** packages to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*: reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
 
@@ -195,7 +195,7 @@ learnr2::question(
 
 ```{.output}
 total 27M
--rw-r--r-- 1 codespace codespace 27M Nov  1 14:02 seda_2025.duckdb
+-rw-r--r-- 1 rstudio rstudio 27M Nov  1 14:02 seda_2025.duckdb
 ```
 
 ###
@@ -252,6 +252,10 @@ learnr2::question(
 ```{r}
 #| label: us-education-2-answer
 #| echo: true
+con_seda <- dbConnect(duckdb::duckdb(),
+                      dbdir = "data/seda_2025.duckdb",
+                      read_only = TRUE)
+
 dbListTables(con_seda)
 ```
 
@@ -449,6 +453,18 @@ learnr2::question(
 
 ###
 
+The connection chunk:
+
+```{.output}
+con_seda <- dbConnect(duckdb::duckdb(),
+                      dbdir = "data/seda_2025.duckdb",
+                      read_only = TRUE)
+
+dbplyr_dist <- tbl(con_seda, "district_scores")
+```
+
+The last chunk:
+
 ```{.output}
 score_change <- dbplyr_dist |>
   filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
@@ -630,7 +646,7 @@ state_change |>
 
 ### Exercise 14
 
-Commit `work.qmd` with the message `"Add SEDA district reading analysis"` and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal.
+Commit `work.qmd` with the message `"Add SEDA district reading analysis"` and push to GitHub. You may use your AI agent, the VS Code Source Control view, or the bash Terminal.
 
 In the bash Terminal, run:
 
@@ -644,7 +660,7 @@ CP/CR.
 #| label: us-education-17
 #| echo: false
 learnr2::question(
-  "Commit work.qmd with the message \"Add SEDA district reading analysis\" and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal. In the bash Terminal, run git log --oneline -3. CP/CR.",
+  "Commit work.qmd with the message \"Add SEDA district reading analysis\" and push to GitHub. You may use your AI agent, the VS Code Source Control view, or the bash Terminal. In the bash Terminal, run git log --oneline -3. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -653,7 +669,7 @@ learnr2::question(
 ###
 
 ```{.output}
-abc1234 Add SEDA district reading analysis
+abc1234 (HEAD -> main, origin/main) Add SEDA district reading analysis
 def5678 Add .gitignore
 ```
 
@@ -684,7 +700,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/<your-github-username>/analysis-5/blob/main/work.qmd
+https://github.com/your-username/analysis-5/blob/main/work.qmd
 ```
 
 ###
@@ -714,7 +730,7 @@ learnr2::question(
 ###
 
 ```{.output}
-? Publish site to https://<your-github-username>.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
+? Publish site to https://your-username.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
 Rendering for publish:
@@ -723,10 +739,10 @@ Output created: work.html
 ...
 [gh-pages abc1234] Built site for gh-pages
 ...
-To https://github.com/<your-github-username>/analysis-5.git
+To https://github.com/your-username/analysis-5.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://<your-github-username>.github.io/analysis-5/
+[✓] Published to https://your-username.github.io/analysis-5/
 ```
 
 ###

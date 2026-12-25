@@ -1,12 +1,12 @@
 ---
 title: Code
 author: David Kane
-description: Introduction to using Codespaces with R scripts. Walks through writing your first script, sourcing it from a second window, and using show_file() to share output with the tutorial.
+description: Introduction to R code. Load packages, write R scripts, run them in several ways, create objects, and save a plot to a file.
 format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 3
+  ordering: 4
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -27,69 +27,27 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial teaches you how to use [**Codespaces**](https://github.com/features/codespaces) with [**R**](https://www.r-project.org/about.html) scripts. It assumes that you have completed the Orientation and Workflow tutorials.
+This tutorial teaches you how to work with [**R**](https://www.r-project.org/about.html) code: loading packages, writing scripts, running them, and creating objects. It assumes that you have completed the Orientation, Workflow, and Files tutorials.
 
-This tutorial includes some information from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
-
-###
-
-You should be doing this tutorial in a repo called `code`. Recall from the Workflow tutorial: a repo is a folder that Git watches, with a copy kept on GitHub. If the Explorer header already says CODE, you are all set. If it says CODESPACE-STARTER (its file list looks empty), the next two exercises will get you connected.
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 ### Exercise 1
 
-Open a new bash Terminal. Run `pwd`. CP/CR.
-
-```{r}
-#| label: introduction-1
-#| echo: false
-learnr2::question(
-  "Open a new bash Terminal. Run pwd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-You will see one of two answers. Either you are already in your repo:
-
-```{.output}
-code $ pwd
-/workspaces/code
-code $
-```
-
-or you are still in the course's folder:
-
-```{.output}
-codespace-starter $ pwd
-/workspaces/codespace-starter
-codespace-starter $
-```
-
-###
-
-If your result ends in `code`, **do not run the connect-repo command in the next exercise**. Just do its last step. If it ends in `codespace-starter`, the next exercise connects you.
-
-### Exercise 2
-
-**Skip this paragraph --- do not run this command --- if `pwd` showed `/workspaces/code`.** Otherwise, run:
+You should be doing this tutorial in a repo called `code`. In the bash Terminal, run `pwd`. If the answer is not `/workspaces/code`, run:
 
 ```bash
 connect-repo code
 ```
 
-If a sign-in message appears, follow it as you did in the Workflow tutorial: press Enter at the `Authenticate Git with your GitHub credentials?` prompt, copy the one-time code, press Enter again, and paste the code into the GitHub tab that opens. (If you signed in during the Workflow tutorial, you probably will not be asked.) The command finishes with a line like `✅  Connected: /workspaces/code  →  https://github.com/your-username/code`, and the prompt becomes `code $`.
+If a sign-in message appears, follow it as you did in the Workflow tutorial. The VS Code window usually switches to the new folder by itself. Click **Trust Folder & Continue** if VS Code asks. If the window does not switch, use `File -> Open Folder...`, type `/workspaces/code`, and press **OK**. This tutorial keeps running in your browser tab either way.
 
-Then one of two things happens. Usually the VS Code window switches to the new folder by itself: VS Code asks "Do you trust the authors of the files in this folder?" --- click **Trust Folder & Continue** --- your old terminals disappear from the Panel, and a fresh bash terminal opens already at `code $`. (The `✅  Connected:` line vanishes with the old terminal.) If the window does not switch and the Explorer still shows `codespace-starter`, use `File -> Open Folder...`, type `/workspaces/code`, press **OK**, and then click **Trust Folder & Continue**. Either way, this tutorial keeps running in your browser tab. If it ever stops responding, reload the tab. If that does not help, restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
-
-**Everyone**: open a new bash Terminal (or use the fresh one that appeared after the switch) and run `pwd`. CP/CR.
+In a bash Terminal, run `pwd` again. CP/CR.
 
 ```{r}
 #| label: introduction-2
 #| echo: false
 learnr2::question(
-  "Everyone: open a new bash Terminal (or use the fresh one that appeared after the switch) and run pwd. CP/CR.",
+  "You should be doing this tutorial in a repo called code. In the bash Terminal, run pwd. If the answer is not /workspaces/code, run connect-repo code. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder..., type /workspaces/code, and press OK. In a bash Terminal, run pwd again. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -184,53 +142,23 @@ The string "package:learnr2" should be in the output. The rest of your list may 
 
 ### Exercise 3
 
-At the R Terminal, run:
+To restart R, close the current R Terminal: hover over the **R Interactive** tab on the right side of the Panel and click its trash icon. Then, open a new R Terminal.
+
+![](images/delete-r-terminal.png){width=90%}
+
+In the new R Terminal, run:
 
 ```r
 show_file(file.path(R.home(), "COPYING"), end = 7)
 ```
 
-CP/CR.
-
-```{r}
-#| label: packages-3
-#| echo: false
-learnr2::question(
-  "At the R Terminal, run show_file(file.path(R.home(), \"COPYING\"), end = 7). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-                    GNU GENERAL PUBLIC LICENSE
-                       Version 2, June 1991
-
- Copyright (C) 1989, 1991 Free Software Foundation, Inc.
-                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
-```
-
-###
-
-This command would have failed if we had not loaded the **learnr2** package already.
-
-### Exercise 4
-
-To restart R, close the current R Terminal: hover over the **R Interactive** tab on the right side of the Panel and click its trash icon. Then, open a new R Terminal.
-
-![](images/delete-r-terminal.png){width=90%}
-
-Run the `show_file()` command from the previous exercise again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.
+It fails. Run `library(learnr2)`, and then run the `show_file()` command again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.
 
 ```{r}
 #| label: packages-4
 #| echo: false
 learnr2::question(
-  "Run the show_file() command from the previous exercise again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.",
+  "To restart R, close the current R Terminal: hover over the R Interactive tab on the right side of the Panel and click its trash icon. Then, open a new R Terminal. In the new R Terminal, run show_file(file.path(R.home(), \"COPYING\"), end = 7). It fails. Run library(learnr2), and then run the show_file() command again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -242,36 +170,23 @@ learnr2::question(
 R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
 Error in show_file(file.path(R.home(), "COPYING"), end = 7) :
   could not find function "show_file"
-```
-
-###
-
-The command that worked a minute ago now fails. Restarting R gives you a "clean slate," with nothing but the default packages loaded.
-
-### Exercise 5
-
-In the R Terminal, run `library(learnr2)` again. CP/CR.
-
-```{r}
-#| label: packages-5
-#| echo: false
-learnr2::question(
-  "In the R Terminal, run library(learnr2) again. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
 R 4.6.1> library(learnr2)
+R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
 R 4.6.1>
 ```
 
-Loading some packages prints a bunch of messages to the R Terminal. But most packages, like **learnr2**, print nothing.
+###
 
-### Exercise 6
+You loaded **learnr2** in the previous exercise, but restarting R gives you a "clean slate," with nothing but the default packages loaded. Each new R session must load the packages it needs.
+
+### Exercise 4
 
 Load the **tidyverse** package into your R Terminal using the `library()` function.
 
@@ -304,15 +219,36 @@ R 4.6.1> library(tidyverse)
 R 4.6.1> 
 ```
 
-The Conflicts section names functions that exist in more than one package. The last-loaded package wins, so `filter()` now means `dplyr::filter()`.
+Most packages, like **learnr2**, print nothing when they load. The **tidyverse** prints a message because it is a family of packages: one `library()` command loads them all.
+
+### Exercise 5
+
+Describe what the message from `library(tidyverse)` shows.
+
+```{r}
+#| label: packages-7
+#| echo: false
+learnr2::question(
+  "Describe what the message from library(tidyverse) shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The message lists the nine core packages that were just loaded, each with its version number, and then two conflicts. Each conflict is a function name that exists in two packages, like `filter()` in **dplyr** and **stats**. The last-loaded package wins, so `filter()` now means `dplyr::filter()`.
 
 ## Script 1
 
-It is difficult to type more than a few lines of code into the R Terminal at once. One solution is to use [R scripts](https://r4ds.hadley.nz/workflow-scripts.html#scripts), files that contain a permanent copy of our code.
+It is difficult to type more than a few lines of code into the R Terminal at once. One solution is to use **R scripts**, plain-text files that contain a permanent copy of our code. Creating or opening a script does not run it.
 
 ### Exercise 1
 
-Create a new R script, as you learned in the Workflow tutorial: `File -> New File ...` from the Application Menu (see red arrow).
+Create a new R script, as you learned in the Files tutorial: `File -> New File ...` from the Application Menu (see red arrow).
 
 ![](images/create.png){width=90%}
 
@@ -341,7 +277,7 @@ CP/CR.
 #| label: script-1-1
 #| echo: false
 learnr2::question(
-  "Create a new R script, as you learned in the Workflow tutorial: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one; check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
+  "Create a new R script, as you learned in the Files tutorial: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one; check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -372,13 +308,13 @@ Press the **Run Source** button in the top-right corner of the Editor. (We will 
 
 ![](images/source-button.png){width=90%}
 
-CP/CR.
+Then click anywhere in `script-1.R` and source it again, this time with the keyboard shortcut `Cmd/Ctrl + Shift + S`. Look in the R Terminal: both runs look the same. CP/CR the second one.
 
 ```{r}
 #| label: script-1-2
 #| echo: false
 learnr2::question(
-  "Press the Run Source button in the top-right corner of the Editor. (We will often shorten \"press the Run Source button\" to \"source the script.\") CP/CR.",
+  "Press the Run Source button in the top-right corner of the Editor. (We will often shorten \"press the Run Source button\" to \"source the script.\") Then click anywhere in script-1.R and source it again, this time with the keyboard shortcut Cmd/Ctrl + Shift + S. Look in the R Terminal: both runs look the same. CP/CR the second one.",
   type = "reflection",
   show_text = FALSE
 )
@@ -399,40 +335,9 @@ R 4.6.1>
 
 ###
 
-Sourcing sends every line of the file to the R Terminal. Without the `echo = TRUE` argument, the code runs silently and you see only the results. With `echo = TRUE`, you see both the code and its results, exactly as if you had typed each line into the R Terminal yourself.
+Sourcing sends every line of the file to the R Terminal. Without the `echo = TRUE` argument, the code runs silently and you see only the results. With `echo = TRUE`, you see both the code and its results, exactly as if you had typed each line into the R Terminal yourself. The button and the shortcut run the same `source()` command.
 
 ### Exercise 3
-
-Source `script-1.R` again, this time with the keyboard shortcut `Cmd/Ctrl + Shift + S`. CP/CR.
-
-```{r}
-#| label: script-1-7
-#| echo: false
-learnr2::question(
-  "Source script-1.R again, this time with the keyboard shortcut Cmd/Ctrl + Shift + S. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
-
-> 5 + 5
-[1] 10
-
-> 6 * 3
-[1] 18
-R 4.6.1>
-```
-
-###
-
-The shortcut and the button run the same `source()` command, as the first line of the output shows. Keyboard shortcuts are quicker than clicking buttons.
-
-### Exercise 4
 
 Instead of sourcing the entire file, we can execute (or "run") just part of it. In `script-1.R`, place your cursor on the same line as `6 * 3` and press `Cmd/Ctrl + Enter`. Then highlight both lines and press `Cmd/Ctrl + Enter` again. CP/CR.
 
@@ -462,15 +367,17 @@ R 4.6.1>
 
 **Run is not the same thing as Source.** With Run, you are just copying and pasting some of the lines from the script to the R Terminal. With Source, you are copying and pasting *all* the lines. `Cmd/Ctrl + Enter` is "smart" in two ways. First, if you highlight more than one line of code, it will execute all the code in that area. Second, even if nothing is highlighted, if the line with the cursor is part of a block of code that extends over multiple lines --- like creating a plot --- it will execute all the code in that block.
 
-### Exercise 5
+### Exercise 4
 
-Go back to the first line in your R script. Change `5 + 5` to `x <- 5 + 5`, thereby creating an object named `x` with a value of 10. Save the file. Source the file, either by pressing the **Run Source** button or with `Cmd/Ctrl + Shift + S`. CP/CR.
+An **object** is a name used to store a value so that you can use it again. Go back to the first line in your R script. Change `5 + 5` to `x <- 5 + 5`, thereby creating an object named `x` with a value of 10. Save the file and source it.
+
+In the R Terminal, run `ls()`. Then type `x` and press `Enter`. CP/CR.
 
 ```{r}
 #| label: script-1-4
 #| echo: false
 learnr2::question(
-  "Go back to the first line in your R script. Change 5 + 5 to x <- 5 + 5, thereby creating an object named x with a value of 10. Save the file. Source the file, either by pressing the Run Source button or with Cmd/Ctrl + Shift + S. CP/CR.",
+  "An object is a name used to store a value so that you can use it again. Go back to the first line in your R script. Change 5 + 5 to x <- 5 + 5, thereby creating an object named x with a value of 10. Save the file and source it. In the R Terminal, run ls(). Then type x and press Enter. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -485,56 +392,8 @@ R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
 
 > 6 * 3
 [1] 18
-R 4.6.1> 
-```
-
-###
-
-`x <- 5 + 5` is echoed, but nothing is printed. The assignment operator, `<-`, returns its value invisibly.
-
-### Exercise 6
-
-In the R Terminal, run `ls()`. CP/CR.
-
-```{r}
-#| label: script-1-5
-#| echo: false
-learnr2::question(
-  "In the R Terminal, run ls(). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
 R 4.6.1> ls()
 [1] "x"
-R 4.6.1> 
-```
-
-###
-
-`ls()` lists the objects in your environment. Sourcing the script created `x`.
-
-### Exercise 7
-
-In the R Terminal, type `x` and press `Enter`. CP/CR.
-
-```{r}
-#| label: script-1-8
-#| echo: false
-learnr2::question(
-  "In the R Terminal, type x and press Enter. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
 R 4.6.1> x
 [1] 10
 R 4.6.1>
@@ -542,9 +401,62 @@ R 4.6.1>
 
 ###
 
-Typing an object's name at the R Terminal prints its value.
+`x <- 5 + 5` is echoed, but no result is printed below it. The assignment operator, `<-`, stores the value without displaying it. `ls()` lists the objects in your environment, and typing an object's name prints its value.
 
-### Exercise 8
+### Exercise 5
+
+Describe what the output of `ls()` and `x` shows.
+
+```{r}
+#| label: script-1-9
+#| echo: false
+learnr2::question(
+  "Describe what the output of ls() and x shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The output of `ls()` shows one name, `"x"`, and the output of `x` shows one number, 10. There is only one object in this R session, and it holds the sum from the first line of the script. The result of `6 * 3` is not listed, because the script never gave it a name.
+
+### Exercise 6
+
+You can also run a script without using the R Terminal at all. In the bash Terminal, run:
+
+```bash
+Rscript script-1.R
+```
+
+CP/CR.
+
+```{r}
+#| label: script-1-10
+#| echo: false
+learnr2::question(
+  "You can also run a script without using the R Terminal at all. In the bash Terminal, run Rscript script-1.R. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+code $ Rscript script-1.R
+[1] 18
+code $
+```
+
+###
+
+`Rscript` starts a new R session, runs every line of the file, and closes that session when the script finishes. This run created its own `x`, which disappeared when its session closed. Objects made by `Rscript` never appear in your R Terminal. The `x` you see there came from sourcing the script.
+
+### Exercise 7
 
 `script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `AGENTS.md` and `script-1.R` listed under **Changes**. (`AGENTS.md` is the file `connect-repo` added when it created this repo, as in the Workflow tutorial. Commit it along with your script.) Type a commit message, such as "Add script-1," and click to commit. 
 
@@ -582,6 +494,10 @@ Date:   Thu Aug 13 14:40:51 2026 +0000
 code $
 ```
 
+###
+
+Commit whenever a piece of work reaches a state worth keeping --- a script that runs, a document that renders. Small, frequent commits make your history easy to read and your work hard to lose.
+
 ## Script 2
 
 Let's create a plot like this one:
@@ -605,69 +521,13 @@ hist_p
 
 ### Exercise 1
 
-Click `File -> New File ... -> R Document`. At the top of the Editor, the file will be called *`Untitled-1`* (or something similar) by default.
-
-###
-
-Use the shortcut `Cmd/Ctrl + S` to save the script. Let's call this file `script-2.R`. The `.R` suffix is not always added automatically. Make sure it is there.
-
-In the bash Terminal, run `ls`. CP/CR.
-
-```{r}
-#| label: script-2-1
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run ls. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-code $ ls
-AGENTS.md  script-1.R  script-2.R
-code $
-```
-
-Both scripts sit in the repo folder. Restart R frequently to check that your scripts contain everything they need.
-
-### Exercise 2
-
-Restart your R session: hover over the **R Interactive** tab on the right side of the Panel, click its trash icon, and then open a new R Terminal.
-
-From the bash Terminal, run `ls`. CP/CR.
-
-```{r}
-#| label: script-2-2
-#| echo: false
-learnr2::question(
-  "From the bash Terminal, run ls. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-code $ ls
-AGENTS.md  script-1.R  script-2.R
-code $
-```
-
-Both scripts are still there. Saved files survive a restart of R, or of the whole Codespace.
-
-### Exercise 3
-
-From the R Terminal, run `ls()`. CP/CR.
+Start with a clean slate. Restart R: click the trash icon on the **R Interactive** tab, and then open a new R Terminal. In the new R Terminal, run `ls()`. CP/CR.
 
 ```{r}
 #| label: script-2-3
 #| echo: false
 learnr2::question(
-  "From the R Terminal, run ls(). CP/CR.",
+  "Start with a clean slate. Restart R: click the trash icon on the R Interactive tab, and then open a new R Terminal. In the new R Terminal, run ls(). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -681,13 +541,15 @@ character(0)
 R 4.6.1>
 ```
 
-Do not confuse R's `ls()` with the bash `ls` you just ran: same name, different worlds. Bash's `ls` lists files on disk. R's `ls()` lists objects in R's memory.
+###
 
-`x` is gone! The environment --- the place in the computer where R creates and uses objects --- is cleaned, by default, each time R restarts. That is what makes work "reproducible": it starts from nothing except code and raw data.
+`x` is gone! The environment --- the place in the computer where R creates and uses objects --- is cleaned, by default, each time R restarts. That is what makes work "reproducible": it starts from nothing except code and raw data. Your script is still there, because files survive a restart.
 
-You first saw this in Orientation, when the `x` created by Copilot's `Rscript` never appeared in your open R session. Every R process has its own environment, and a restarted R Terminal is a new process.
+Do not confuse R's `ls()` with the bash `ls`: same name, different worlds. Bash's `ls` lists files on disk. R's `ls()` lists objects in R's memory.
 
-### Exercise 4
+### Exercise 2
+
+Create a second R script, just as you created the first: `File -> New File ... -> R Document`. Save it with `Cmd/Ctrl + S` as `script-2.R`, inside the `code` repo. The `.R` suffix is not always added automatically. Make sure it is there.
 
 At the top of `script-2.R`, type
 
@@ -709,7 +571,7 @@ Run `search()` in the R Terminal. CP/CR.
 #| label: script-2-4
 #| echo: false
 learnr2::question(
-  "Run search() in the R Terminal. CP/CR.",
+  "Create a second R script with File -> New File ... -> R Document. Save it with Cmd/Ctrl + S as script-2.R, inside the code repo. At the top of script-2.R, type library(tidyverse). Run the entire file with Cmd/Ctrl + Shift + S. Run search() in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -719,7 +581,7 @@ learnr2::question(
 
 `search()` lists the loaded packages. The string `package:tidyverse` should be among them.
 
-### Exercise 5
+### Exercise 3
 
 Skip a line and add a comment to the file: a one-sentence description of one of your recent meals, preceded by a hash (`#`). For example:
 
@@ -774,39 +636,7 @@ x <- x + 1    # Increment x
 x <- x + 1    # Account for borders
 ```
 
-### Exercise 6
-
-Commit `script-2.R`. As before: click the Source Control icon, check that `script-2.R` is listed under **Changes**, type `Add script-2` as the commit message, press **Commit**, then press **Sync Changes**.
-
-In the bash Terminal, run `git log -1`. CP/CR.
-
-```{r}
-#| label: script-2-6
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run git log -1. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-code $ git log -1
-commit 8c41f7b2a9e05d3c6f1b8e2d4a7c9f0e1b3d5a68 (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Fri Aug 14 15:03:41 2026 +0000
-
-    Add script-2
-code $
-```
-
-###
-
-Commit whenever a piece of work reaches a state worth keeping --- a script that runs, a document that renders. Small, frequent commits make your history easy to read and your work hard to lose.
-
-### Exercise 7
+### Exercise 4
 
 In the Workflow tutorial, you asked AI for any nice plot. This time, match this exact one, and run the code yourself, line by line.
 
@@ -868,31 +698,30 @@ code $
 
 Your AI's code will differ from ours. What matters is the plot. The `subtitle` is the most important part of any graphic. People are busy and will not study your plot closely. The subtitle hands them the one fact you want them to remember.
 
-### Exercise 8
+### Exercise 5
 
-Right now, the plot exists only while `script-2.R` runs. `ggsave()` saves it to a file. Type `?ggsave` in the R Terminal. This will open the help page for `ggsave()` in a new tab. Take a screenshot of the **Description** section of the help page and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
+Explain what your histogram of `carat` shows.
 
 ```{r}
-#| label: script-2-8
+#| label: script-2-10
 #| echo: false
 learnr2::question(
-  "Right now, the plot exists only while script-2.R runs. ggsave() saves it to a file. Type ?ggsave in the R Terminal. This will open the help page for ggsave() in a new tab. Take a screenshot of the Description section of the help page and paste it below.",
+  "Explain what your histogram of carat shows.",
   type = "reflection",
-  allow_image = TRUE,
+  allow_audio = TRUE,
   allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
 ###
 
-Your screenshot should show the paragraph beginning "`ggsave()` is a convenient function for saving a plot. It defaults to saving the last plot that you displayed, using the size of the current graphics device."
+The histogram shows the weights, in carats, of more than 50,000 diamonds. Most weigh about one carat or less, and the counts jump at round numbers like 1 and 1.5. Small diamonds are far more common than large ones, and there are many more diamonds just at or above a round weight than just below it.
 
-`ggsave()` writes a plot to a file, separate from the code that created it. We will use the PNG format.
+### Exercise 6
 
-### Exercise 9
-
-Tell AI to save your plot as an image file: assign the plot to an object named `hist_p`, and then use `ggsave()`, setting `plot` to `hist_p` and `file` to `"diamonds.png"`. Run the script.
+Right now, the plot is not saved anywhere on disk. `ggsave()` writes a plot to a file. Tell AI to save your plot as an image file: assign the plot to an object named `hist_p`, and then use `ggsave()`, setting `plot` to `hist_p` and `file` to `"diamonds.png"`. Source the script.
 
 In the bash Terminal, run `ls`. CP/CR.
 
@@ -900,7 +729,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: script-2-9
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run ls. CP/CR.",
+  "Right now, the plot is not saved anywhere on disk. ggsave() writes a plot to a file. Tell AI to save your plot as an image file: assign the plot to an object named hist_p, and then use ggsave(), setting plot to hist_p and file to \"diamonds.png\". Source the script. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -920,11 +749,19 @@ Click `diamonds.png` in the Explorer to open it in the Editor. If the title text
 
 ## Summary
 
-This tutorial taught you how to use [**Codespaces**](https://github.com/features/codespaces) with [**R**](https://www.r-project.org/about.html) scripts. It included some information from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This tutorial taught you how to load packages, write R scripts, create objects, and save a plot to a file. You also ran R code in several ways, which do not all use the same R session:
+
+| Method | What runs | R session used |
+|---|---|---|
+| Click the **Run Source** button | The entire file | Your open R Terminal |
+| `Cmd/Ctrl + Shift + S` | The entire file | Your open R Terminal |
+| `Cmd/Ctrl + Enter` | The current line or highlighted code | Your open R Terminal |
+| `Rscript script-1.R` in the bash Terminal | The entire file | A new session that closes afterward |
+| Ask AI to run the script | The entire file | Usually `Rscript`, so a new session that closes afterward |
 
 ### Exercise 1
 
-You have made more files since your last commit --- the plot code in `script-2.R` and `diamonds.png`. Commit and push. Use the commit message `Finish code tutorial`.
+You have made two files since your last commit: `script-2.R` and `diamonds.png`. As before, click the Source Control icon, check that both are listed under **Changes**, type `Finish code tutorial` as the commit message, press **Commit**, and then press **Sync Changes**.
 
 Then, in the bash Terminal, run `git log -1`. CP/CR.
 
@@ -932,7 +769,7 @@ Then, in the bash Terminal, run `git log -1`. CP/CR.
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Commit and push your new changes with the commit message Finish code tutorial. Then, in the bash Terminal, run git log -1. CP/CR.",
+  "You have made two files since your last commit: script-2.R and diamonds.png. As before, click the Source Control icon, check that both are listed under Changes, type Finish code tutorial as the commit message, press Commit, and then press Sync Changes. Then, in the bash Terminal, run git log -1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -977,6 +814,10 @@ https://github.com/your-username/code
 ###
 
 This URL outlives the Codespace. The Commits link near the top of the file listing shows every commit you made in this tutorial.
+
+###
+
+An R script holds only code. The next tutorial, "Quarto," teaches you to combine code, its results, and your own words in one document.
 
 ## Download answers
 

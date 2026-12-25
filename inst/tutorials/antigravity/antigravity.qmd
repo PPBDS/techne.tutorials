@@ -1,12 +1,12 @@
 ---
 title: "Antigravity"
 author: David Kane
-description: "Sign in to the Antigravity CLI, Google's terminal-based AI agent, and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub."
+description: "Sign in to the Antigravity CLI, Google's terminal-based AI agent, and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub. Then direct it through a first analysis: a Quarto document with a plot, published to the web."
 format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 5
+  ordering: 7
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -21,9 +21,41 @@ learnr2::student_info()
 
 ## Introduction
 
-You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files, asking your permission at each step. This tutorial gets you signed in and has you use it for a few small jobs.
+You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files, asking your permission at each step. This tutorial gets you signed in, has you use it for a few small jobs, and then has you direct it as it builds and saves a document with a plot, which you publish.
 
-You should be doing this tutorial in a repo named `antigravity`. If you are not, create one and then connect to it.
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
+### Exercise 1
+
+This tutorial uses a repo named `antigravity`. In the bash Terminal, run `pwd`. If the result is not `/workspaces/antigravity`, run:
+
+```bash
+connect-repo antigravity
+```
+
+If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. Then, in a bash Terminal, run `pwd` again. CP/CR.
+
+```{r}
+#| label: introduction-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run pwd. If the result is not /workspaces/antigravity, run connect-repo antigravity. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. Then, in a bash Terminal, run pwd again. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+antigravity $ pwd
+/workspaces/antigravity
+antigravity $
+```
+
+###
+
+An agent works in the folder where you start it. Starting in `antigravity` means that the files it writes, and the commits it makes, go into this repo.
 
 ## Signing in
 
@@ -271,6 +303,27 @@ Antigravity turned your sentence into a command, ran it, and read the result. Th
 
 ### Exercise 2
 
+Describe what Antigravity's answer shows about your repository.
+
+```{r}
+#| label: using-antigravity-2
+#| echo: false
+learnr2::question(
+  "Describe what Antigravity's answer shows about your repository.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The answer lists each item in the repository, with a short description beside it. There are only two: `.git`, where Git keeps its records, and `AGENTS.md`, the instructions for AI tools. The repository is nearly empty, because we have not made anything in it yet.
+
+### Exercise 3
+
 Ask Antigravity to write a file. Type:
 
 ```default
@@ -301,7 +354,7 @@ antigravity $
 
 Your file will say something different. What matters is that a sentence you typed became a file on disk, with no editor involved. Describing what you want and then checking the result is the whole pattern.
 
-### Exercise 3
+### Exercise 4
 
 Now a job that needs a command. Ask Antigravity:
 
@@ -340,7 +393,7 @@ learnr2::question(
 
 Antigravity ran `wc -l README.md` and read the number from its output rather than guessing. Our two sentences count as one line because `wc -l` counts line breaks, not sentences; your number may differ. In the second bash Terminal, `wc -l README.md` gives you the same number, which is how you check an agent's claim.
 
-### Exercise 4
+### Exercise 5
 
 Ask Antigravity to save your work:
 
@@ -385,7 +438,7 @@ learnr2::question(
 
 Antigravity ran `git add`, `git commit`, and `git push`: staging, recording, and sharing. The `&&` between them means "run the next command only if the last one worked." Those are the same three steps the Source Control pane performs when you press **Commit** and then **Publish Branch**.
 
-### Exercise 5
+### Exercise 6
 
 Check the agent's work yourself. In your second bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -411,7 +464,7 @@ antigravity $
 
 `origin/main` beside `HEAD -> main` means the push landed. Never take an agent's word for a commit or a push. `git log` takes two seconds and settles it.
 
-### Exercise 6
+### Exercise 7
 
 Quit Antigravity: in its terminal, type `/quit` and press `Enter`, or press `Ctrl + C` twice. Then, in that same terminal, run `agy --version`. CP/CR.
 
@@ -437,7 +490,7 @@ antigravity $
 
 This number may be higher than the one in the banner from Exercise 1, because Antigravity updates itself. It also remembers your sign-in on this machine, so the next `agy` goes straight to the `>` prompt. A new Codespace asks you to sign in again, with the same steps as Exercise 1.
 
-### Exercise 7
+### Exercise 8
 
 So far, Antigravity has asked before each new kind of action. You can also start it in a mode that does not ask. In that same terminal, run:
 
@@ -486,11 +539,287 @@ It edited a file, made a commit, and pushed to GitHub without asking once. This 
 
 The word "dangerously" is there for a reason. In this mode, Antigravity can delete files or push a mistake to GitHub before you notice. A Codespace limits the damage, because it is a separate machine and holds none of the files on your own computer. Your GitHub repositories are still within reach, so check the work with `git log` and `cat`, as you did above. Do not use this mode on your own computer, or in a folder whose contents you do not trust. Type `/quit` to leave Antigravity.
 
+## A first analysis
+
+In the Publishing tutorial, you built `work.qmd` by hand. Now you will ask Antigravity to do the typing, and check each result yourself.
+
+### Exercise 1
+
+If you left Antigravity, start it again in the same terminal:
+
+```bash
+agy --dangerously-skip-permissions
+```
+
+At the `>` prompt, type the following, with your own name in place of `Your Name`:
+
+```default
+Create a file called work.qmd with the title "Diamonds" and the author "Your Name". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else.
+```
+
+When it finishes, run `cat work.qmd` in your second bash Terminal. CP/CR.
+
+```{r}
+#| label: a-first-analysis-1
+#| echo: false
+learnr2::question(
+  "If you left Antigravity, start it again in the same terminal with agy --dangerously-skip-permissions. At the > prompt, type, with your own name in place of Your Name: Create a file called work.qmd with the title \"Diamonds\" and the author \"Your Name\". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else. When it finishes, run cat work.qmd in your second bash Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+````{verbatim}
+antigravity $ cat work.qmd
+---
+title: "Diamonds"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+```
+antigravity $
+````
+
+Yours will differ in small ways.
+
+###
+
+You know what each of these lines does, because you have typed them yourself. That is what lets you check an agent's work: read the file, and look for the title, your name, `echo: false`, and `library(tidyverse)`. If something is missing, tell Antigravity what to fix.
+
+### Exercise 2
+
+Ask Antigravity for a plot. We will use `diamonds`, a dataset that comes with the tidyverse. Type:
+
+```default
+Add a new code chunk to work.qmd that makes a bar chart of the number of diamonds of each cut, using the diamonds dataset. Then run quarto render work.qmd.
+```
+
+When it finishes, run `ls` in your second bash Terminal. CP/CR.
+
+```{r}
+#| label: a-first-analysis-2
+#| echo: false
+learnr2::question(
+  "Ask Antigravity: Add a new code chunk to work.qmd that makes a bar chart of the number of diamonds of each cut, using the diamonds dataset. Then run quarto render work.qmd. When it finishes, run ls in your second bash Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+antigravity $ ls
+AGENTS.md  README.md  work_files  work.html  work.qmd
+antigravity $
+```
+
+###
+
+`work.html` is the proof that the render worked. If it is missing, tell Antigravity so, and ask it to render again.
+
+### Exercise 3
+
+A file that exists can still be wrong, so look at the page. In the Explorer, right-click `work.html` and choose **Open with Live Server**. Keep that tab open.
+
+The plot has no title, and its labels are just the names from the code. Ask Antigravity to improve it:
+
+```default
+Give the plot in work.qmd a title and clear axis labels. Then run quarto render work.qmd.
+```
+
+The Live Server tab refreshes when the render finishes. Take a screenshot of the plot in that tab and paste it below.
+
+```{r}
+#| label: a-first-analysis-3
+#| echo: false
+learnr2::question(
+  "In the Explorer, right-click work.html and choose Open with Live Server. Keep that tab open. Then ask Antigravity: Give the plot in work.qmd a title and clear axis labels. Then run quarto render work.qmd. The Live Server tab refreshes when the render finishes. Take a screenshot of the plot in that tab and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: a-first-analysis-3-answer
+#| echo: false
+ggplot2::ggplot(ggplot2::diamonds, ggplot2::aes(x = cut)) +
+  ggplot2::geom_bar() +
+  ggplot2::labs(
+    title = "Number of Diamonds by Cut",
+    x = "Quality of cut",
+    y = "Number of diamonds"
+  )
+```
+
+Yours will differ, because Antigravity chooses the words and perhaps the colors.
+
+###
+
+Ask for one change, render, look, and then ask for the next. When a request is small, you can see at once whether you got what you wanted.
+
+### Exercise 4
+
+Explain what your bar chart shows.
+
+```{r}
+#| label: a-first-analysis-4
+#| echo: false
+learnr2::question(
+  "Explain what your bar chart shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The bar chart shows the number of diamonds of each cut, from Fair, the worst, to Ideal, the best. The bars get taller as the cut gets better, from fewer than 2,000 Fair diamonds to more than 20,000 Ideal ones. Most of the diamonds in this dataset are well cut.
+
+### Exercise 5
+
+Rendering created `work_files`, which does not belong on GitHub. Ask Antigravity:
+
+```default
+Create a .gitignore file that lists work_files. Do not add anything else to it.
+```
+
+When it finishes, run `cat .gitignore` in your second bash Terminal. CP/CR.
+
+```{r}
+#| label: a-first-analysis-5
+#| echo: false
+learnr2::question(
+  "Ask Antigravity: Create a .gitignore file that lists work_files. Do not add anything else to it. When it finishes, run cat .gitignore in your second bash Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+antigravity $ cat .gitignore
+work_files
+antigravity $
+```
+
+Yours may say `work_files/`, with a slash at the end. Both work.
+
+###
+
+Agents like to do more than you ask. "Do not add anything else" keeps the result small enough to check in one glance.
+
+### Exercise 6
+
+Ask Antigravity to save your work:
+
+```default
+Commit everything with a good message, and push to GitHub.
+```
+
+When it finishes, run `git log --oneline -3` in your second bash Terminal. CP/CR.
+
+```{r}
+#| label: a-first-analysis-6
+#| echo: false
+learnr2::question(
+  "Ask Antigravity: Commit everything with a good message, and push to GitHub. When it finishes, run git log --oneline -3 in your second bash Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+antigravity $ git log --oneline -3
+b72c4d9 (HEAD -> main, origin/main, origin/HEAD) Add diamonds analysis and .gitignore
+5e01a3f Add third sentence to README.md
+368fa1e Initial commit: add AGENTS.md and README.md
+antigravity $
+```
+
+Your codes and messages will differ.
+
+###
+
+The `-3` shows only the three most recent commits. As before, look for `origin/main` on the top line: it means that your newest commit is on GitHub, whatever Antigravity said.
+
+### Exercise 7
+
+Publish the page yourself. In your second bash Terminal, run:
+
+```bash
+quarto publish gh-pages work.qmd
+```
+
+Answer `Y` when it asks whether to publish. The last line of the output gives the address of your page, which can take a minute or two to appear. Open it in your browser, then copy and paste the URL.
+
+```{r}
+#| label: a-first-analysis-7
+#| echo: false
+learnr2::question(
+  "In your second bash Terminal, run quarto publish gh-pages work.qmd. Answer Y when it asks whether to publish. The last line of the output gives the address of your page, which can take a minute or two to appear. Open it in your browser, then copy and paste the URL.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://your-username.github.io/antigravity/
+```
+
+###
+
+Publishing puts your work in front of other people, so it is a good step to take with your own hands, after you have looked at the page.
+
+### Exercise 8
+
+Describe what your published page shows.
+
+```{r}
+#| label: a-first-analysis-8
+#| echo: false
+learnr2::question(
+  "Describe what your published page shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The page shows the title "Diamonds," my name, and one bar chart of the number of diamonds of each cut. The bars rise from Fair to Ideal, and none of the code appears. A reader sees only the finished result: most of these diamonds are well cut.
+
 ## Summary
 
-You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and then started it with `agy --dangerously-skip-permissions`, which does not stop to ask.
+You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and then started it with `agy --dangerously-skip-permissions`, which does not stop to ask.
 
-Later tutorials start the real workflow: ask an agent to change `work.qmd`, render, and look at the result.
+Then you directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub. You published the page yourself. At each step you checked the result with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
+
+The next tutorial, "Analysis 1," uses the same workflow on a larger question: ask an agent to change `work.qmd`, render, and look at the result.
 
 ### Exercise 1
 
@@ -514,7 +843,7 @@ https://github.com/your-username/antigravity
 
 ###
 
-The page shows `AGENTS.md` and `README.md`, the files Antigravity committed, and the commit messages it wrote.
+The page shows the files Antigravity committed, including `README.md`, `work.qmd`, and `work.html`, and the commit messages it wrote. `work_files` is not there, because `.gitignore` lists it.
 
 ## Download answers
 

@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 11
+  ordering: 13
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1. There you learned the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs --- both R scripts and Python scripts.
+This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs --- both R scripts and Python scripts.
 
 In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and your job is to understand what you are approving.
 
@@ -31,7 +31,7 @@ You should be doing this tutorial in a repo named `terminal-2`. If you are not, 
 
 ## Options
 
-Options modify the behavior of command-line programs, as you saw with `ls -a` and `rm -r` in Terminal 1.
+Options modify the behavior of command-line programs, as you saw with `ls -a` and `rm -r` in the Files tutorial and Terminal 1.
 
 ### Exercise 1
 
@@ -307,7 +307,7 @@ learnr2::question(
 
 ###
 
-`cat` prints an entire file. The `-n` option adds line numbers. (`cat` stands for con**cat**enate --- given two files, it prints them together.) For a short file, `cat` beats opening an editor. For a long one, `head` and `tail` are kinder to your screen.
+As in the Files tutorial, `cat` prints an entire file. The new part is the `-n` option, which adds line numbers. (`cat` stands for con**cat**enate --- given two files, it prints them together.) For a short file, `cat` beats opening an editor. For a long one, `head` and `tail` are kinder to your screen.
 
 You will also see agents use `sed` (edit text in a stream) and `awk` (slice columns from text). You do not need to write those. If one matters, ask AI or `--help` what it does.
 
@@ -407,7 +407,7 @@ Select **Upload...**, then pick `TODO.txt` from the file selection window that o
 #| label: files-in-and-out-1
 #| echo: false
 learnr2::question(
-  "Download TODO.txt from GitHub, right-click the options directory in the Explorer, select Upload..., pick TODO.txt, and then run ls to confirm that it arrived. CP/CR.",
+  "In the bash Terminal, confirm your location with pwd. You should still be in options. If not, cd there. In your browser, go to https://github.com/PPBDS/techne.tutorials/blob/main/TODO.txt and click the Download raw file symbol to download TODO.txt to your computer's Downloads folder. Then, back in your Codespace, right-click the options directory in the Explorer, select Upload..., and pick TODO.txt from the file selection window that opens. Run ls to confirm that it arrived. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -551,7 +551,7 @@ You have been running programs all along --- `ls`, `curl`, and `git` are program
 
 ### Exercise 1
 
-Make a one-line R script and run it, as you did back in the Orientation tutorial. In the bash Terminal, from the root of your repo (`cd /workspaces/terminal-2` if you are elsewhere), run these commands, one at a time:
+Make a one-line R script and run it, as you did back in the Code tutorial. In the bash Terminal, from the root of your repo (`cd /workspaces/terminal-2` if you are elsewhere), run these commands, one at a time:
 
 ```bash
 echo 'print(2 + 2)' > add.R
@@ -581,7 +581,7 @@ terminal-2 $
 
 ###
 
-`Rscript` starts a fresh R process, runs the file, prints the result, and exits. Nothing is left running, and nothing you define in the script exists afterward, as you saw with the vanishing `x` in Orientation.
+`Rscript` starts a fresh R process, runs the file, prints the result, and exits. Nothing is left running, and nothing you define in the script exists afterward, as you saw in the Code tutorial.
 
 ### Exercise 2
 
@@ -833,7 +833,7 @@ The version numbers of the dependencies may differ.
 
 ###
 
-`quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. The Websites tutorials will drive it directly, with `quarto create`, `quarto preview`, and `quarto publish`.
+`quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. You already drove it directly in the Publishing tutorial, with `quarto render` and `quarto publish`. The Websites tutorials add `quarto create` and `quarto preview`.
 
 ### Exercise 10
 
@@ -876,7 +876,7 @@ terminal-2 $
 
 The `./` prefix is needed because your current directory is deliberately *not* on `$PATH`, a security choice (imagine a malicious `ls` planted in a folder you `cd` into). You must point at the script explicitly.
 
-Clean up: run `rm hello.sh`.
+Clean up: run `rm hello.sh`, and then `rm -r options` to remove that directory and the practice files in it. Keep `data`, which holds a real data file.
 
 ## Summary
 

@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 22
+  ordering: 24
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -21,11 +21,11 @@ learnr2::student_info()
 
 ## Introduction
 
-In the last three tutorials you read a real `devcontainer.json`, a real Dockerfile, and the workflow that turns that Dockerfile into a published image. Now you build the whole chain yourself, in miniature: a repo called `your-starter` that you can launch a Codespace from --- your own `codespace-starter`, without the teaching material you no longer need.
+In the Devcontainers and Our Codespace Starter tutorials you worked with `devcontainer.json` files. In The Devcontainer Dockerfile tutorial you read a real Dockerfile and the workflow that turns it into a published image. Now you build the whole chain yourself, in miniature: a repo called `your-starter` that you can launch a Codespace from --- your own `codespace-starter`, without the teaching material you no longer need.
 
 "Miniature" means one base image, one extra R package, one extension, and three settings. But every piece is real, and the shape is identical to the PPBDS version: a Dockerfile describes the image, a GitHub Actions workflow builds and publishes it, and a `devcontainer.json` pins it by exact version.
 
-You never run `docker` yourself. A machine does, exactly as in the previous tutorial. And you keep this repo. Every other tutorial repo was disposable. This one is a tool you will use.
+You never run `docker` yourself. A machine does, exactly as in The Devcontainer Dockerfile tutorial. And you keep this repo. Most tutorial repos are finished when the tutorial is. This one, like your `dotfiles` repo, is a tool you will go on using.
 
 ### Exercise 1
 
@@ -37,7 +37,7 @@ Copy and paste the URL for your `your-starter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your your-starter repository.",
+  "You should be doing this tutorial in a repo named your-starter. If you are not, create one and connect to it with connect-repo --clean your-starter. Copy and paste the URL for your your-starter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -59,7 +59,7 @@ The pieces are built in the order they depend on each other: the Dockerfile firs
 
 ### Exercise 1
 
-In the bash Terminal, at the top level of your `your-starter` repo, create a file called `Dockerfile` (no extension) with exactly this content:
+In the Editor, create a new file with `File -> New File...` and save it as `Dockerfile` (no extension) at the top level of your `your-starter` repo, with exactly this content:
 
 ```dockerfile
 FROM ghcr.io/rocker-org/devcontainer/tidyverse:4.5
@@ -71,13 +71,13 @@ RUN R -q -e 'install.packages("praise")'
 RUN R -q -e 'stopifnot(requireNamespace("praise"))'
 ```
 
-Then run `cat Dockerfile`. CP/CR.
+Then, in the bash Terminal, run `cat Dockerfile`. CP/CR.
 
 ```{r}
 #| label: your-starter-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, at the top level of your your-starter repo, create a file called Dockerfile (no extension) with exactly this content: a FROM line for ghcr.io/rocker-org/devcontainer/tidyverse:4.5; a RUN line that installs one package of your own, so this is provably your image (R -q -e 'install.packages(\"praise\")'); and a RUN line that is a smoke test, failing the build if the package did not install (R -q -e 'stopifnot(requireNamespace(\"praise\"))'). Then run cat Dockerfile. CP/CR.",
+  "In the Editor, create a new file with File -> New File... and save it as Dockerfile (no extension) at the top level of your your-starter repo, with exactly this content: a FROM line for ghcr.io/rocker-org/devcontainer/tidyverse:4.5; a RUN line that installs one package of your own, so this is provably your image (R -q -e 'install.packages(\"praise\")'); and a RUN line that is a smoke test, failing the build if the package did not install (R -q -e 'stopifnot(requireNamespace(\"praise\"))'). Then, in the bash Terminal, run cat Dockerfile. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -98,13 +98,19 @@ RUN R -q -e 'stopifnot(requireNamespace("praise"))'
 
 ###
 
-The `FROM` line starts from the same Rocker family as the PPBDS image, pinned to a specific minor series (`:4.5`) rather than floating `:4`. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade you read about in the previous tutorial.
+The `FROM` line starts from the same Rocker family as the PPBDS image, pinned to a specific minor series (`:4.5`) rather than floating `:4`. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade you read about in The Devcontainer Dockerfile tutorial.
 
 The two `RUN` lines are the PPBDS discipline in miniature: install something, then **test** that it installed, so a broken build fails loudly instead of shipping a broken image.
 
 ### Exercise 2
 
-Now the workflow. Create the folders and file `.github/workflows/build.yml` with this content, **replacing `YOUR_USERNAME` with your GitHub username in lowercase** (registry names must be lowercase):
+Now the workflow. In the bash Terminal, at the top level of your repo, create the folders it lives in:
+
+```bash
+mkdir -p .github/workflows
+```
+
+Then, in the Editor, create a new file with `File -> New File...` and save it as `/workspaces/your-starter/.github/workflows/build.yml` with this content, **replacing `YOUR_USERNAME` with your GitHub username in lowercase** (registry names must be lowercase):
 
 ```yaml
 name: build-and-push
@@ -142,13 +148,13 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
 ```
 
-Run `cat .github/workflows/build.yml`. CP/CR.
+In the bash Terminal, run `cat .github/workflows/build.yml`. CP/CR.
 
 ```{r}
 #| label: your-starter-2
 #| echo: false
 learnr2::question(
-  "Now the workflow. Create the folders and file .github/workflows/build.yml with this content, replacing YOUR_USERNAME with your GitHub username in lowercase (registry names must be lowercase): a workflow named build-and-push that runs on pushes to main and on tags matching v*, with one job, build, on ubuntu-latest, with permissions contents: read and packages: write, whose steps check out the repo (actions/checkout@v5), set up buildx (docker/setup-buildx-action@v4), log in to the ghcr.io registry (docker/login-action@v4, username github.actor, password secrets.GITHUB_TOKEN), compute tags with docker/metadata-action@v6 (id meta) for images ghcr.io/YOUR_USERNAME/your-starter (type=raw latest enabled on the default branch, plus type=semver pattern version), and build and push with docker/build-push-action@v7 (context ., push true, tags from steps.meta.outputs.tags). Run cat .github/workflows/build.yml. CP/CR.",
+  "Now the workflow. In the bash Terminal, at the top level of your repo, run mkdir -p .github/workflows. Then, in the Editor, create a new file with File -> New File... and save it as /workspaces/your-starter/.github/workflows/build.yml with this content, replacing YOUR_USERNAME with your GitHub username in lowercase (registry names must be lowercase): a workflow named build-and-push that runs on pushes to main and on tags matching v*, with one job, build, on ubuntu-latest, with permissions contents: read and packages: write, whose steps check out the repo (actions/checkout@v5), set up buildx (docker/setup-buildx-action@v4), log in to the ghcr.io registry (docker/login-action@v4, username github.actor, password secrets.GITHUB_TOKEN), compute tags with docker/metadata-action@v6 (id meta) for images ghcr.io/YOUR_USERNAME/your-starter (type=raw latest enabled on the default branch, plus type=semver pattern version), and build and push with docker/build-push-action@v7 (context ., push true, tags from steps.meta.outputs.tags). In the bash Terminal, run cat .github/workflows/build.yml. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -168,7 +174,7 @@ on:
 
 ###
 
-This is a shortened copy of the workflow you read in the previous tutorial: the same actions at the same versions, minus the caching. It checks out your repo, logs in to GHCR with the temporary `GITHUB_TOKEN` (which is what `permissions: packages: write` allows), computes the image tags, then builds and pushes. There are two triggers. Every push to `main` refreshes `latest`. A tag like `v1.0.0` publishes `1.0.0`, which is the version your `devcontainer.json` will pin.
+This is a shortened copy of the workflow you read in The Devcontainer Dockerfile tutorial: the same actions at the same versions, minus the caching. It checks out your repo, logs in to GHCR with the temporary `GITHUB_TOKEN` (which is what `permissions: packages: write` allows), computes the image tags, then builds and pushes. There are two triggers. Every push to `main` refreshes `latest`. A tag like `v1.0.0` publishes `1.0.0`, which is the version your `devcontainer.json` will pin.
 
 Look at the Explorer: there is no `.github` folder in it, even though `cat` just printed a file from inside one. The folder is there. This Codespace's `devcontainer.json` has a setting, `"files.exclude": { "**/.github": true }`, which tells the Explorer not to list any folder with that name, in the same way that VS Code never lists `.git`. The setting belongs to the Codespace, not to a repo, so it also applies to `your-starter`. Hidden from the Explorer does not mean hidden from anything else: `ls -a`, `cat`, `code .github/workflows/build.yml` and Git all work as usual. The Codespace you create later from your own `devcontainer.json` will show `.github`, because you will not have set this.
 
@@ -250,7 +256,13 @@ The package page lists two tags: `latest` from the push build and `1.0.0` from t
 
 ### Exercise 6
 
-Now the file that ties it together. Create `.devcontainer/devcontainer.json` with this content, again **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
+Now the file that ties it together. In the bash Terminal, at the top level of your repo, create its folder:
+
+```bash
+mkdir -p .devcontainer
+```
+
+Then, in the Editor, create a new file with `File -> New File...` and save it as `/workspaces/your-starter/.devcontainer/devcontainer.json` with this content, again **replacing `YOUR_USERNAME` with your lowercase GitHub username**:
 
 ```json
 {
@@ -272,13 +284,13 @@ Now the file that ties it together. Create `.devcontainer/devcontainer.json` wit
 }
 ```
 
-Run `cat .devcontainer/devcontainer.json`. CP/CR.
+In the bash Terminal, run `cat .devcontainer/devcontainer.json`. CP/CR.
 
 ```{r}
 #| label: your-starter-6
 #| echo: false
 learnr2::question(
-  "Now the file that ties it together. Create .devcontainer/devcontainer.json with this content, again replacing YOUR_USERNAME with your lowercase GitHub username: name your-starter; image ghcr.io/YOUR_USERNAME/your-starter:1.0.0; under customizations, vscode, the extension reditorsupport.r@2.8.8 and the settings r.plot.useHttpgd true, files.autoSave afterDelay, and editor.wordWrap on; and postAttachCommand echo 'your-starter is ready'. Run cat .devcontainer/devcontainer.json. CP/CR.",
+  "Now the file that ties it together. In the bash Terminal, at the top level of your repo, run mkdir -p .devcontainer. Then, in the Editor, create a new file with File -> New File... and save it as /workspaces/your-starter/.devcontainer/devcontainer.json with this content, again replacing YOUR_USERNAME with your lowercase GitHub username: name your-starter; image ghcr.io/YOUR_USERNAME/your-starter:1.0.0; under customizations, vscode, the extension reditorsupport.r@2.8.8 and the settings r.plot.useHttpgd true, files.autoSave afterDelay, and editor.wordWrap on; and postAttachCommand echo 'your-starter is ready'. In the bash Terminal, run cat .devcontainer/devcontainer.json. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -299,13 +311,13 @@ your-starter $ cat .devcontainer/devcontainer.json
 
 ### Exercise 7
 
-Commit and push. Then run `git log --oneline -n 3`. CP/CR.
+Commit and push. Then, in the bash Terminal, run `git log --oneline -n 3`. CP/CR.
 
 ```{r}
 #| label: your-starter-7
 #| echo: false
 learnr2::question(
-  "Commit and push. Then run git log --oneline -n 3. CP/CR.",
+  "Commit and push. Then, in the bash Terminal, run git log --oneline -n 3. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -317,12 +329,11 @@ learnr2::question(
 your-starter $ git log --oneline -n 3
 a1b2c3d Add devcontainer.json
 e4f5a6b Add Dockerfile and build workflow
-0f1e2d3 Initial commit
 ```
 
 ###
 
-The three commits are the three layers: what the image contains, how it gets built, and how a Codespace uses it. This push triggered one more `latest` build. It is harmless, since `devcontainer.json` is not part of the image and nothing in the Dockerfile changed.
+The older commit says what the image contains and how it gets built. The newer one says how a Codespace uses it. (Yours may show more lines if you committed more often.) This push triggered one more `latest` build. It is harmless, since `devcontainer.json` is not part of the image and nothing in the Dockerfile changed.
 
 ### Exercise 8
 
@@ -426,13 +437,13 @@ A template repo gains a green **Use this template** button. Each project you sta
 
 ### Exercise 12
 
-Run `gh release list`. CP/CR.
+In the bash Terminal of your original Codespace, run `gh release list`. CP/CR.
 
 ```{r}
 #| label: your-starter-12
 #| echo: false
 learnr2::question(
-  "Run gh release list. CP/CR.",
+  "In the bash Terminal of your original Codespace, run gh release list. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -448,11 +459,13 @@ v1.0.0  Latest  v1.0.0    about 20 minutes ago
 
 ###
 
-The release is the durable record of what you published, and every future change runs through it: edit the Dockerfile, push, `gh release create v1.0.1`, wait for the build, change the `1.0.0` in your `devcontainer.json` to `1.0.1`, push again. The test Codespace you launched in Exercise 8 is still running. Go to https://github.com/codespaces, find the one on `your-starter`, and stop or delete it. You will start fresh ones from your template projects.
+The release is the durable record of what you published, and every future change runs through it: edit the Dockerfile, push, `gh release create v1.0.1`, wait for the build, change the `1.0.0` in your `devcontainer.json` to `1.0.1`, push again.
+
+The test Codespace you launched in Exercise 8 is still running. **Go to <https://github.com/codespaces>, find the Codespace on `your-starter`, and stop or delete it now.** You will start fresh ones from your template projects.
 
 ## Summary
 
-You built the entire chain you spent three tutorials reading. A Dockerfile adds one package to a pinned base and tests it. A GitHub Actions workflow builds and publishes the image on every push and every `v*` release, tagged by pattern and logged in with a token no human handles. A `devcontainer.json` pins the published image at an exact version and configures the editor. A Codespace launched from all of it has your package inside. Turning the repo into a template makes it your `codespace-starter` from here on. To change the environment, edit the Dockerfile, push, release `v1.0.1`, and repin. That is the same loop PPBDS runs for every version you have used in this course.
+You built the entire chain you studied in the Devcontainers, Our Codespace Starter, and The Devcontainer Dockerfile tutorials. A Dockerfile adds one package to a pinned base and tests it. A GitHub Actions workflow builds and publishes the image on every push and every `v*` release, tagged by pattern and logged in with a token no human handles. A `devcontainer.json` pins the published image at an exact version and configures the editor. A Codespace launched from all of it has your package inside. Turning the repo into a template makes it your `codespace-starter` from here on. To change the environment, edit the Dockerfile, push, release `v1.0.1`, and repin. That is the same loop PPBDS runs for every version you have used in this course.
 
 ### Exercise 1
 

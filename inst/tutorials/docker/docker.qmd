@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 21
+  ordering: 23
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-In a previous tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS. This tutorial reads through that real, current Dockerfile, section by section, to understand what it does and why it is written the way it is.
+In the Our Codespace Starter tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS. This tutorial reads through that real, current Dockerfile, section by section, to understand what it does and why it is written the way it is.
 
 ###
 
@@ -344,20 +344,20 @@ The base is Rocker's `r-ver` image: R, a compiler toolchain, and little else. It
 
 ### Exercise 2
 
-In the bash Terminal, create a new file called `Dockerfile` (no extension) at the top level of your `the-devcontainer-dockerfile` repo, and write a simple Dockerfile that starts from a small base image and runs one command. For example:
+In the Editor, create a new file with `File -> New File...` and save it as `Dockerfile` (no extension) at the top level of your `the-devcontainer-dockerfile` repo. In it, write a simple Dockerfile that starts from a small base image and runs one command. For example:
 
 ```dockerfile
 FROM alpine:3.20
 CMD ["echo", "Hello from my first Docker image!"]
 ```
 
-Feel free to use a different base image or command, as long as it is your own short, working Dockerfile. Paste the full contents of your `Dockerfile` below.
+Feel free to use a different base image or command, as long as it is your own short, working Dockerfile. Save the file. Then, in the bash Terminal, run `cat Dockerfile`. CP/CR.
 
 ```{r}
 #| label: the-devcontainer-image-2
 #| echo: false
 learnr2::question(
-  "Feel free to use a different base image or command, as long as it is your own short, working Dockerfile. Paste the full contents of your Dockerfile below.",
+  "In the Editor, create a new file with File -> New File... and save it as Dockerfile (no extension) at the top level of your the-devcontainer-dockerfile repo. In it, write a simple Dockerfile that starts from a small base image and runs one command. For example: FROM alpine:3.20 on the first line and CMD [\"echo\", \"Hello from my first Docker image!\"] on the second. Feel free to use a different base image or command, as long as it is your own short, working Dockerfile. Save the file. Then, in the bash Terminal, run cat Dockerfile. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -885,13 +885,13 @@ The `&& observable --version` is the smoke test. If the CLI did not install, the
 
 ### Exercise 20
 
-When does a student actually need the `observable` CLI, and when does Quarto already have them covered?
+When does a student actually need the `observable` CLI, and when is Quarto enough by itself?
 
 ```{r}
 #| label: the-devcontainer-image-21
 #| echo: false
 learnr2::question(
-  "When does a student actually need the observable CLI, and when does Quarto already have them covered?",
+  "When does a student actually need the observable CLI, and when is Quarto enough by itself?",
   type = "reflection",
   show_text = FALSE
 )
@@ -953,7 +953,21 @@ This is not a hypothetical. Version 1.3.7 of this image was 8.2 GB to download, 
 
 ## Summary
 
-This tutorial read through the real Dockerfile behind `ghcr.io/ppbds/devcontainer`, the image `codespace-starter`'s `devcontainer.json` points at. You saw why the base image is pinned by digest rather than a floating tag, why every R package comes from one dated snapshot, why layer order matters for Docker's build cache, and how `ARG` version pins keep builds reproducible. You also traced the permissions story that runs through the R package installs: system libraries baked in as root, `PKG_SYSREQS=false` to stop `pak` from trying to `sudo`, and the `chmod` that lets the `rstudio` user install packages later. The Python venv and the smoke tests each guard against a specific class of failure at build time, before a student ever opens a Codespace. The image-size guard does the same for size, because a layer, once written, cannot be shrunk by a later one. Finally, you read the GitHub Actions workflow that builds and publishes the image: `docker build` and `docker push` run by a machine on every push and every release, published first under a candidate name and promoted to its real tags only after its checks pass, logged in with a token no human ever handles.
+You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer`, the image that `codespace-starter`'s `devcontainer.json` points at.
+
+**The same build every time.** The base image is pinned by digest because a tag can move. Every R package comes from one dated snapshot. Each command-line tool has its version in an `ARG`, and the `agy` download is checked against a checksum.
+
+**A fast build and a small image.** Docker reuses every layer above the first one that changed, so the stable pieces come first and the course packages last. A later layer cannot shrink an earlier one, so each `RUN` deletes its own debris.
+
+**Permissions.** The build runs as `root`, but a student is `rstudio`. The `chmod` line lets `rstudio` install R packages, and `PKG_SYSREQS=false` stops `pak` from trying a `sudo` that would fail.
+
+**Failing early.** The smoke tests and the image-size guard stop a bad build before a student ever opens a Codespace.
+
+###
+
+You also wrote a small Dockerfile of your own and read the GitHub Actions workflow that builds and publishes the real one. A machine runs `docker build` and `docker push` on every push to `main` and every release. It publishes the image under a candidate name first, and gives it the real tags only after its checks pass.
+
+In the next tutorial, "Your Starter," you build the whole chain yourself: your own Dockerfile, your own workflow, and a `devcontainer.json` that uses the image they produce.
 
 ## Download answers
 

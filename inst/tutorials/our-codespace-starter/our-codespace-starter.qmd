@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 20
+  ordering: 22
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -33,7 +33,7 @@ Copy and paste the URL for your `our-codespace-starter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Copy and paste the URL for your our-codespace-starter repository.",
+  "You should be doing this tutorial in a repo named our-codespace-starter. If you are not, create one and then connect to it. Copy and paste the URL for your our-codespace-starter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -75,13 +75,13 @@ Every Codespace runs on its own remote machine that GitHub provisions for you. T
 
 ### Exercise 3
 
-In the bash Terminal, run `cd ../codespace-starter`, then `ls .devcontainer`. CP/CR.
+Go to the `codespace-starter` directory, as you did in the Devcontainers tutorial. In the bash Terminal, run `cd ../codespace-starter`, then `ls .devcontainer`. CP/CR.
 
 ```{r}
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cd ../codespace-starter, then ls .devcontainer. CP/CR.",
+  "Go to the codespace-starter directory, as you did in the Devcontainers tutorial. In the bash Terminal, run cd ../codespace-starter, then ls .devcontainer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -104,6 +104,8 @@ Your new repo and `codespace-starter` sit side by side under `/workspaces` in th
 ## Codespace Starter Devcontainer
 
 This section walks through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: the custom image, the VS Code extensions, the settings, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand`. Unlike the minimal configurations from the Devcontainers tutorial, this one customizes almost everything so that every student gets an identical setup. The last few exercises install packages by hand, since everything the course itself needs is already baked into the image.
+
+Exercise 1 opens `devcontainer.json` in an editor tab. Keep that tab open, because Exercises 2 through 18 all read from the same file. If you close it, run `code /workspaces/codespace-starter/.devcontainer/devcontainer.json` in the bash Terminal to reopen it.
 
 ### Exercise 1
  
@@ -562,8 +564,8 @@ learnr2::question(
 ###
 
 ```{.output}
-> install.packages("praise")
-Installing package into '/home/ppbds-student/R/library'
+R 4.6.1> install.packages("praise")
+Installing package into '/home/rstudio/R/library'
 (as 'lib' is unspecified)
 trying URL 'https://cloud.r-project.org/src/contrib/praise_1.0.0.tar.gz'
 Content type 'application/x-gzip' length 6431 bytes
@@ -631,8 +633,8 @@ learnr2::question(
 ###
 
 ```{.output}
-> install.packages("cowsay")
-Installing package into '/home/ppbds-student/R/library'
+R 4.6.1> install.packages("cowsay")
+Installing package into '/home/rstudio/R/library'
 (as 'lib' is unspecified)
 trying URL 'https://cloud.r-project.org/src/contrib/cowsay_0.9.0.tar.gz'
 downloaded 22 KB
@@ -744,23 +746,25 @@ This repo now exists on GitHub independent of any one Codespace --- you or a gra
 
 ### Exercise 3
 
-Stop this Codespace: open the Command Palette with `Ctrl+Shift+P` (or `Cmd+Shift+P` on Mac), type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Then go to https://github.com/codespaces and paste the row for it, showing its "Stopped" status.
+Stop this Codespace: open the Command Palette with `Ctrl+Shift+P` (or `Cmd+Shift+P` on Mac), type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Then go to https://github.com/codespaces and take a screenshot of the row for it, showing its "Stopped" status.
+
+This tutorial runs in the same Codespace, so it stops too. Once you have the screenshot, click the Codespace's name to start it again, reopen this tutorial, and paste the screenshot below.
 
 ```{r}
 #| label: summary-3
 #| echo: false
 learnr2::question(
-  "Stop this Codespace: open the Command Palette with Ctrl+Shift+P (or Cmd+Shift+P on Mac), type >stop, and select \"Codespaces: Stop Current Codespace\". Then go to https://github.com/codespaces and paste the row for it, showing its \"Stopped\" status.",
+  "Stop this Codespace: open the Command Palette with Ctrl+Shift+P (or Cmd+Shift+P on Mac), type >stop, and select \"Codespaces: Stop Current Codespace\". Then go to https://github.com/codespaces and take a screenshot of the row for it, showing its \"Stopped\" status. This tutorial runs in the same Codespace, so once you have the screenshot, click the Codespace's name to start it again, reopen this tutorial, and paste the screenshot below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-congenial-space-broccoli    PPBDS/codespace-starter    main    Stopped
-```
+Your screenshot should show one row: the name of your Codespace, the repository it was built from, `PPBDS/codespace-starter`, the branch `main`, and the status "Stopped."
 
 ###
 

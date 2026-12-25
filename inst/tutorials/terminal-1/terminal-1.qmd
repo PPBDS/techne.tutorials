@@ -6,12 +6,10 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 9
+  ordering: 11
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
-
-
 
 ## Information
 
@@ -21,15 +19,11 @@ learnr2:
 learnr2::student_info()
 ```
 
-<!-- Some diagrams which show directory structure would be nice. -->
-
 ## Introduction
 
-This tutorial introduces the structure and uses of the bash Terminal from within VS Code running on GitHub Codespaces. When most people use the word "terminal," they are referring to something like the bash Terminal, or some other shell which allows us to "talk" with the computer directly.
+You have used the bash Terminal since the Orientation tutorial, and you met `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` in the Files tutorial. This tutorial goes over the same ground more thoroughly, because these commands only stick with practice. It then goes further, with more on paths, the symbols `.`, `..`, and `~`, and redirection: sending a command's output into a file. (People often call all of this working at the "command line," an older and more general term for the terminal.)
 
-The older, more general term for the terminal is the "command line." All modern operating systems provide a command line, which sophisticated users can use to modify files and directories with commands like `pwd`, `ls`, `echo`, `mkdir`, `mv`, `rm`, and `cd`. This is the first of three Terminal tutorials. This one covers the core commands, paths, and redirection. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
-
-Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This is the first of three Terminal tutorials. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
 
 ###
 
@@ -37,15 +31,13 @@ You should be doing this tutorial in a repo named `terminal-1`. If you are not, 
 
 ## Terminal
 
-The lower section of the VS Code window is the "Panel," which is composed of a collection of "views," including Output, Problems, Ports, and Terminal. (Their labels appear in capitals --- **TERMINAL** --- across the top of the Panel.)
+A brief reminder from Orientation: a terminal is a window for typing text to a program and reading the program's replies. In a bash Terminal, that program is the bash **shell**, whose whole job is to interpret your commands. In an R Terminal, it is R. Each terminal has its own tab on the right side of the Panel.
 
-The Terminal view is, by far, the part of the Panel which we use most often. Within it you can run several *terminals* at once, each with its own tab on the right side of the Panel. A terminal is just a window for typing text to a program and reading the program's replies. The program is usually the bash **shell** --- a program whose whole job is to interpret your commands --- and that combination is what we call a bash Terminal. But a terminal can host other programs instead: an R Terminal is the same kind of window running R.
+The icons above those tabs manage terminals: `+` opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**), the split icon puts two terminals side by side, and the trash can closes the selected terminal.
 
-The icons on the right side of the Panel manage terminals: `+` opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**), the split icon puts two terminals side by side, and the trash can closes the selected terminal. The first terminal's tab may carry a small warning triangle (⚠), which just means an extension activated after that terminal started. It is harmless.
+The picture below comes from a different folder. It shows a fresh Codespace, before any repo was connected, so its prompt reads `codespace-starter $`. You have connected to `terminal-1`, so your prompt reads `terminal-1 $` instead.
 
 ![](images/terminal-on-open.png){width=90%}
-
-This is a fresh Codespace, before any repo has been connected. The Panel holds one `bash` terminal showing the "YOUR CODESPACE IS READY" banner and, below it, the prompt: `codespace-starter $`. In your Codespace, now that you have connected to `terminal-1`, the prompt reads `terminal-1 $` instead.
 
 ### Exercise 1
 
@@ -73,7 +65,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-The prompt is the name of the directory you are currently in --- `terminal-1` --- followed by a space and a dollar sign. The dollar sign marks the end of the prompt. You type commands after it. `pwd` prints the full path to that directory. (If you are working on your own computer rather than in a Codespace, your prompt will look different. Default prompts vary from computer to computer.) Every bash Terminal in a Codespace started from `codespace-starter` shows this short prompt, because `codespace-starter` set it up that way.
+As in the Files tutorial, the prompt gives the short name of the directory you are in, and `pwd` prints the full path to it. The dollar sign marks the end of the prompt. You type commands after it. (If you are working on your own computer rather than in a Codespace, your prompt will look different. Default prompts vary from computer to computer.) Every bash Terminal in a Codespace started from `codespace-starter` shows this short prompt, because `codespace-starter` set it up that way.
 
 ### Exercise 2
 
@@ -100,7 +92,7 @@ terminal-1 $
 
 ###
 
-`mkdir` creates an empty directory. We --- and most other people --- use the terms "folder" and "directory" interchangeably. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you.
+As in the Files tutorial, `mkdir` prints nothing when it works. It can also make several directories at once: `mkdir one two` would make both `one` and `two`. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you.
 
 ### Exercise 3
 
@@ -128,7 +120,7 @@ example $ pwd
 example $
 ```
 
-The `example` directory is one level below the directory in which you started.
+As in the Files tutorial, the prompt changes because you moved. The `example` directory is one level below the directory in which you started.
 
 ### Exercise 4
 
@@ -155,8 +147,7 @@ my.txt
 example $
 ```
 
-`echo "" > my.txt` creates an empty file. `echo` just repeats whatever follows, which is an empty quote in this case. `>` redirects whatever comes before it into whatever comes after it.
-
+`echo` just repeats whatever follows, which is an empty quote in this case, and then ends the line. `>` redirects that output into the file named after it. So `echo "" > my.txt` creates a file which looks empty but holds one blank line: a single newline character, one byte long.
 
 ### Exercise 5
 
@@ -183,11 +174,11 @@ my_2.txt  my.txt
 example $
 ```
 
-`cp` takes two arguments: the file to copy and the name of the copy. The original is left untouched.
+As in the Files tutorial, `cp` takes two arguments, the file to copy and the name of the copy, and leaves the original untouched. To copy a directory and everything inside it, use `cp -r`.
 
 ### Exercise 6
 
-We rename files with the `mv` command, which is derived from **m**o**v**e. The first argument is the file we want to rename, and the second argument is the new name.
+As in the Files tutorial, we rename files with `mv`, which is short for **m**o**v**e. The first argument is the file we want to rename, and the second argument is the new name.
 
 Rename `my.txt` to `fake.txt` by running `mv my.txt fake.txt`. Run `ls` to confirm. CP/CR.
 
@@ -214,7 +205,7 @@ example $
 
 ###
 
-From the computer's point of view, **renaming** a file is the same thing as **moving** a file. In fact, moving is more general since it allows us to change both the name *and* the location of a file.
+From the computer's point of view, **renaming** a file is the same thing as **moving** a file. In fact, moving is more general since it allows us to change both the name *and* the location of a file. For example, `mv my.txt ../fake.txt` would do both at once.
 
 ### Exercise 7
 
@@ -241,7 +232,7 @@ my_2.txt
 example $
 ```
 
-Be careful with the `rm` command in the bash Terminal. Unlike moving files to Trash on your computer, it is (usually) irreversible.
+Recall the warning from the Files tutorial: `rm` is permanent, unlike moving a file to the Trash on your computer. If you want a safety check, `rm -i` asks before it removes each file.
 
 ### Exercise 8
 
@@ -270,7 +261,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-The prompt changed because we moved directories. The `..` symbol --- two periods --- always means the directory one level up, here the directory in which `example` is located.
+As in the Files tutorial, `..` means the directory one level up, here the directory in which `example` is located. The only directory with nothing above it is `/`, the top of the file system. Running `cd ..` there leaves you where you are.
 
 ### Exercise 9
 
@@ -295,7 +286,7 @@ AGENTS.md
 terminal-1 $
 ```
 
-`ls` now shows only `AGENTS.md`, because `example` is gone. `-r` is an **option** that allows us to delete a directory. The `r` stands for **r**ecursive because, in order to delete a directory, you must also (recursively) delete every directory and file within that directory.
+`ls` now shows only `AGENTS.md`, because `example` is gone. As in the Files tutorial, the `-r` option, for **r**ecursive, tells `rm` to delete a directory along with every directory and file within it. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
 
 Don't leave junk files lying around.
 
@@ -321,9 +312,13 @@ learnr2::question(
 
 ###
 
-The Activity Bar on the left side of VS Code includes several buttons. When you click one of these buttons, a view opens next to the Activity Bar. Pressing the button again closes that view.
+```{.output}
+terminal-1 $ pwd
+/workspaces/terminal-1
+terminal-1 $
+```
 
-The top button is the Explorer. Pressing it opens the Explorer pane, also called Project Explorer. This functions like the Mac Finder or the Windows Explorer.
+The path starts with a slash, so it is an absolute path, as in the Files tutorial. The Explorer shows the contents of this same directory.
 
 ### Exercise 2
 
@@ -422,13 +417,13 @@ paths $
 
 ###
 
-We could not, as before, simply give `fruits` as an argument to `mkdir` because then the directory would be created directly inside `paths`, the current working directory, rather than within `lessons`. To refer to a location other than the working directory, we need to use a **path**, which describes the location directory by directory. The path above is called a **relative path** because it uses the working directory as its starting point.
+We could not, as before, simply give `fruits` as an argument to `mkdir` because then the directory would be created directly inside `paths`, the current working directory, rather than within `lessons`. To refer to a location other than the working directory, we need to use a **path**, which describes the location directory by directory. As in the Files tutorial, `lessons/fruits` is a **relative path**, because it uses the working directory as its starting point.
 
 ### Exercise 6
 
 Let's change our working directory to `fruits`. Run `cd lessons/fruits`.
 
-As you are typing this command, type only the `f` in `fruits` and then press the tab key (twice may be necessary on some computers). Pressing tab autocompletes the name of a file or directory.
+As you are typing this command, type only the `f` in `fruits` and then press the tab key (twice may be necessary on some computers). This is the tab completion you used in the Files tutorial. It works on each part of a path.
 
 CP/CR.
 
@@ -444,7 +439,7 @@ learnr2::question(
 
 ###
 
-Get in the habit of using the tab key. It saves typing and prevents misspelled file names.
+Get in the habit of using the tab key. If nothing happens because more than one name matches, press it a second time and bash lists all the candidates.
 
 ### Exercise 7
 
@@ -468,6 +463,7 @@ fruits $ ls
 pineapple.txt
 fruits $
 ```
+
 ###
 
 `pineapple.txt` is still a relative path. Since the file is directly inside the working directory, the name of the file is all we need. `lessons/fruits/pineapple.txt`, which is what we would need if our working directory were `paths`, would produce an error. Those directories do not exist inside our actual starting point, `fruits`.
@@ -495,7 +491,7 @@ does-not-belong  pear.txt  pineapple.txt
 fruits $
 ```
 
-`&&` joins two commands on one line: the shell runs the first, and then runs the second only if the first succeeded. (A single `&` means something quite different --- it sends the command before it to the background --- so be careful to type both ampersands.)
+As you saw in the Antigravity tutorial, `&&` joins two commands on one line: the shell runs the first, and then runs the second only if the first succeeded. (A single `&` means something quite different --- it sends the command before it to the background --- so be careful to type both ampersands.)
 
 ### Exercise 9
 
@@ -524,7 +520,7 @@ lessons $
 
 ###
 
-`..` is shorthand for the directory immediately above the current working directory.
+Each `cd ..` moves you up exactly one level. You are now in `lessons`, not all the way back in `paths`.
 
 ### Exercise 10
 
@@ -636,11 +632,9 @@ terminal-1 $
 
 In olden times, professional programmers would spend a lot of time learning the various options for commands like `rm`. Now, we just ask an AI assistant.
 
-<!-- Could have them ask an AI assistant to do something and then do it. -->
-
 ## Important symbols
 
-We have seen two important symbols --- `..` and `.` --- already. This section will explore those along with `~`. The most common English terms for these symbols are "dot" for `.`, "dot dot" for `..`, and "tilde" for `~`. The `.` symbol indicates the current directory. The `..` symbol is for the directory one level above the current directory. The `~` symbol is for your "home" directory.
+You have used `..` and `.` already, and you saw `~` in the prompt when you visited your home directory in the Files tutorial. This section explores all three. The most common English terms for these symbols are "dot" for `.`, "dot dot" for `..`, and "tilde" for `~`. The `.` symbol indicates the current directory. The `..` symbol is for the directory one level above the current directory. The `~` symbol is for your "home" directory.
 
 ### Exercise 1
 
@@ -673,7 +667,7 @@ Command-line commands are often called "shell" commands, because the bash shell 
 
 ### Exercise 2
 
-But is the `symbols` directory really empty? Run `ls -a` to check. The `-` indicates an option to the `ls` command. The `a` option tells `ls` to return *a*ll the members of the directory.
+But is the `symbols` directory really empty? Run `ls -a` to check. As in the Files tutorial, the `-a` option tells `ls` to list **a**ll the members of the directory, including the hidden ones.
 
 CP/CR.
 
@@ -681,7 +675,7 @@ CP/CR.
 #| label: important-symbols-2
 #| echo: false
 learnr2::question(
-  "But is the symbols directory really empty? Run ls -a to check. The - indicates an option to the ls command. The a option tells ls to return *a*ll the members of the directory. CP/CR.",
+  "But is the symbols directory really empty? Run ls -a to check. As in the Files tutorial, the -a option tells ls to list all the members of the directory, including the hidden ones. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -697,7 +691,7 @@ symbols $ ls -a
 symbols $
 ```
 
-Every directory, even an "empty" one, includes `.` and `..`. The `.` is a link to the current directory, i.e., to the `symbols` directory in which we are currently located. The `..` is a link to the directory one level up, which is `/workspaces/terminal-1` in my case.
+Every directory, even an "empty" one, includes `.` and `..`. The `.` is a link to the current directory, i.e., to the `symbols` directory in which we are currently located. The `..` is a link to the directory one level up, which is `/workspaces/terminal-1` here.
 
 ### Exercise 3
 
@@ -715,7 +709,7 @@ learnr2::question(
 
 ###
 
-My answer looks like this:
+Your answer should look something like:
 
 ```{.output}
 symbols $ ls ..
@@ -731,13 +725,13 @@ One level up is your repo, where `AGENTS.md` and `symbols` are the only visible 
 
 ### Exercise 4
 
-Run `pwd` again. This returns the current working directory. Note that the return value is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
+Run `pwd` again. Recall from the Files tutorial that the result is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
 
 ```{r}
 #| label: important-symbols-4
 #| echo: false
 learnr2::question(
-  "Run pwd again. This returns the current working directory. Note that the return value is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
+  "Run pwd again. Recall from the Files tutorial that the result is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -745,7 +739,7 @@ learnr2::question(
 
 ###
 
-My answer looks like this:
+Your answer should look something like:
 
 ```{.output}
 symbols $ pwd
@@ -753,7 +747,7 @@ symbols $ pwd
 symbols $
 ```
 
-The absolute path for my current working directory breaks down into these components.
+The absolute path for the current working directory breaks down into these components.
 
 * The starting `/` indicates the root, or origin, of the file system. There is no directory higher than the root directory.
 
@@ -763,13 +757,13 @@ The absolute path for my current working directory breaks down into these compon
 
 ### Exercise 5
 
-Run `cd` without any argument. Doing so changes your current directory to your home directory because that is the default behavior for `cd`. Run `pwd` to confirm where you are. CP/CR.
+Run `cd` without any argument. As in the Files tutorial, this takes you to your home directory. Run `pwd` to confirm where you are. CP/CR.
 
 ```{r}
 #| label: important-symbols-5
 #| echo: false
 learnr2::question(
-  "Run cd without any argument. Doing so changes your current directory to your home directory because that is the default behavior for cd. Run pwd to confirm where you are. CP/CR.",
+  "Run cd without any argument. As in the Files tutorial, this takes you to your home directory. Run pwd to confirm where you are. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -777,7 +771,7 @@ learnr2::question(
 
 ###
 
-My answer looks like this:
+Your answer should look something like:
 
 ```{.output}
 symbols $ cd
@@ -815,13 +809,13 @@ An absolute path works from anywhere, because it starts at the root of the file 
 
 ### Exercise 7
 
-Confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. CP/CR.
+Confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. The `-f` option, for **f**orce, tells `rm` never to ask for confirmation and to ignore files that do not exist. CP/CR.
 
 ```{r}
 #| label: important-symbols-7
 #| echo: false
 learnr2::question(
-  "Confirm that you are currently located in the symbols directory by running pwd. Run cd .. to move one directory up, out of the symbols directory. Delete the symbols directory with rm -rf symbols. CP/CR.",
+  "Confirm that you are currently located in the symbols directory by running pwd. Run cd .. to move one directory up, out of the symbols directory. Delete the symbols directory with rm -rf symbols. The -f option, for force, tells rm never to ask for confirmation and to ignore files that do not exist. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -839,7 +833,7 @@ terminal-1 $ rm -rf symbols
 terminal-1 $
 ```
 
-Note that `rm -rf symbols` and `rm -rf symbols/`, with the trailing slash, have the same effect. Except in unusual circumstances, including (or not including) the trailing slash in the name of a directory does not matter.
+`-rf` is just `-r` and `-f` written together. Plain `rm -r symbols` would have worked here too, and it is the safer habit. Note that `rm -rf symbols` and `rm -rf symbols/`, with the trailing slash, have the same effect. Except in unusual circumstances, including (or not including) the trailing slash in the name of a directory does not matter.
 
 ## Redirection
 
@@ -847,13 +841,13 @@ You have been creating files with `echo "" > my.txt` since the start of this tut
 
 ### Exercise 1
 
-Run `echo`, giving it a quoted string with your first and last name as its argument. For me, that is `echo "David Kane"`. CP/CR.
+Run `echo`, giving it a quoted string with your first and last name as its argument. For example, `echo "David Kane"`. CP/CR.
 
 ```{r}
 #| label: redirection-1
 #| echo: false
 learnr2::question(
-  "Run echo, giving it a quoted string with your first and last name as its argument. For me, that is echo \"David Kane\". CP/CR.",
+  "Run echo, giving it a quoted string with your first and last name as its argument. For example, echo \"David Kane\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -861,7 +855,7 @@ learnr2::question(
 
 ###
 
-For me, this looks like:
+Your answer should look like this, but with your name:
 
 ```{.output}
 terminal-1 $ echo "David Kane"
@@ -873,13 +867,13 @@ terminal-1 $
 
 ### Exercise 2
 
-Now redirect that output into a file instead. Run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt`. `cat` prints a file's contents. CP/CR.
+Now redirect that output into a file instead. Run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt` to print the file's contents, as you did in the Files tutorial. CP/CR.
 
 ```{r}
 #| label: redirection-2
 #| echo: false
 learnr2::question(
-  "Now redirect that output into a file instead. Run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt. cat prints a file's contents. CP/CR.",
+  "Now redirect that output into a file instead. Run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt to print the file's contents, as you did in the Files tutorial. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -929,9 +923,9 @@ terminal-1 $
 
 ## Summary
 
-This tutorial introduced the structure and uses of the bash Terminal from within VS Code running on GitHub Codespaces.
+This tutorial gave you more practice with the commands from the Files tutorial --- `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` --- and then went further. You used relative and absolute paths to act on files outside the working directory. You used `.` for the current directory, `..` for the one above it, and `~` for your home directory. You joined commands with `&&`. And you sent the output of a command into a file, with `>` to overwrite and `>>` to append.
 
-The older, more general term for the terminal is the "command line." All modern operating systems provide a command line, which sophisticated users can use to modify files and directories with commands like `pwd`, `ls`, `echo`, `mkdir`, `mv`, `rm`, and `cd`. Some material is from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+The next Terminal tutorial, "Terminal 2," covers command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs.
 
 Learn more about the command line and related topics by reading [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
 

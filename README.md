@@ -51,17 +51,25 @@ The core tutorials introduce students to the VS Code integrated
 development environment.
 
 - *Orientation* (“orientation”). A tour of the workspace: the bash
-  Terminal, the R Terminal, GitHub Copilot, and the ways to run R code.
+  Terminal, the R Terminal, how to answer questions (text, screenshots
+  and spoken answers), and a first taste of GitHub Copilot.
 
 - *Workflow* (“workflow”). The first tutorial after **Orientation**:
-  move around VS Code, use the Terminal, create a GitHub repo, run R
-  scripts, make plots, and commit and push with Git.
+  move around VS Code, create a GitHub repo, make R scripts and plots
+  with AI, and commit and push with Git.
 
-- *Code* (“code”). Introduce students to VS Code and to writing R code
-  in simple scripts.
+- *Files* (“files”). The working minimum of the bash Terminal: where you
+  are, directories, paths, and copying, moving and deleting files.
 
-- *Quarto* (“quarto”). Demonstrate more tricks for working with R code
-  using VS Code, and also explain Quarto documents.
+- *Code* (“code”). R packages, R scripts, the ways to run code, and
+  objects.
+
+- *Quarto* (“quarto”). Quarto documents: the YAML header, Markdown, code
+  chunks and their options.
+
+- *Publishing* (“publishing”). The routine every later analysis uses:
+  `work.qmd`, rendering from the bash Terminal, Live Server,
+  `.gitignore`, commit and push, and publishing to GitHub Pages.
 
 - *Antigravity* (“antigravity”). Sign in to the Antigravity CLI (`agy`),
   Google’s terminal-based AI agent, and use it for a few small jobs:

@@ -1,7 +1,7 @@
 ---
 title: Orientation
 author: David Kane
-description: A tour of the working environment - the bash Terminal, the R Terminal, and GitHub Copilot - ending with the different ways to run R code.
+description: A tour of the working environment - the bash Terminal, the R Terminal, and GitHub Copilot.
 format: live-html
 engine: knitr
 toc: true
@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial provides a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant, ending with the different ways to run R code. You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/primer/getting-started.html).
+This tutorial provides a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/primer/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 ###
 
@@ -238,7 +238,7 @@ The "Panel" is the bottom of the VS Code window. There are several "views" assoc
 
 ###
 
-The bash Terminal lets you talk to the computer. The R Terminal lets you talk to R, the programming language you will use for data science. The two work the same way: you type a command, press `Enter`, and the terminal executes the command and gives you something back. The only real difference is the language --- bash commands like `ls` and `pwd` on the one hand, R commands like `sqrt(16)` on the other.
+The bash Terminal lets you talk to the computer. The R Terminal lets you talk to R, the programming language you will use for data science. The two work the same way: you type a command, press `Enter`, and the terminal executes the command and gives you something back. The only real difference is the language --- bash commands like `ls` and `pwd` on the one hand, R commands like `getwd()` on the other.
 
 ###
 
@@ -279,35 +279,9 @@ R 4.6.1>
 
 At its simplest, R is a calculator. Just as the bash Terminal took `whoami` and handed back your username, the R Terminal takes `4 + 5` and hands back the result. The `[1]` at the start of the output is a counter telling you that the line begins with the first element of the result --- useful when a result has many values spread across several lines.
 
+R can do much more than arithmetic, mostly by means of **functions**. You "call" a function by writing its name followed by parentheses, placing any input, called an **argument**, inside them. For example, `sqrt(16)` calls the function `sqrt()` on the argument `16` and returns `4`.
+
 ### Exercise 2
-
-In the R Terminal, run `sqrt(16)`.
-
-CP/CR.
-
-```{r}
-#| label: r-terminal-2
-#| echo: false
-learnr2::question(
-  "In the R Terminal, run sqrt(16). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-R 4.6.1> sqrt(16)
-[1] 4
-R 4.6.1>
-```
-
-###
-
-`sqrt()` is a **function**. You "call" a function by writing its name followed by parentheses, placing any input --- here, `16` --- inside them. That input is called an **argument**. Almost everything you do in R involves calling functions on arguments.
-
-### Exercise 3
 
 In the R Terminal, run `getwd()`. This stands for **g**et **w**orking **d**irectory, the directory in which the R process is currently located.
 
@@ -335,7 +309,7 @@ R 4.6.1>
 
 `getwd()` is the R equivalent of the bash command `pwd` you ran earlier. Here it shows that R is operating inside your Codespace at `/workspaces/codespace-starter`. Note that `getwd()` takes no arguments, but you still need the parentheses to call it.
 
-### Exercise 4
+### Exercise 3
 
 In the R Terminal, run `R.version.string`.
 
@@ -363,7 +337,7 @@ R 4.6.1>
 
 Your version of R may differ from the example above --- that's fine, as long as it's reasonably recent. `R.version.string` is not a function call --- it has no parentheses --- but a built-in variable whose value R simply prints.
 
-### Exercise 5
+### Exercise 4
 
 `show_file()` is a commonly used function from the **learnr2** package. It makes it easy for you to share the contents of another file with your instructor, especially a file that you have edited.
 
@@ -399,17 +373,17 @@ learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
 
 `R.home()` returns the directory where R is installed, and `file.path()` joins pieces of a path together. Their help pages open when you run `?R.home` and `?file.path` in the R Terminal.
 
-### Exercise 6
+### Exercise 5
 
 Some written answers are copies of commands and their results. Others are one or more sentences of prose.
 
-Copy and paste everything from the exercise header above, beginning with "Exercise 6," through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press "Submit Answer."
+Copy and paste everything from the exercise header above, beginning with "Exercise 5," through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press "Submit Answer."
 
 ```{r}
 #| label: r-terminal-6
 #| echo: false
 learnr2::question(
-  "Copy and paste everything from the exercise header above, beginning with \"Exercise 6,\" through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press \"Submit Answer.\"",
+  "Copy and paste everything from the exercise header above, beginning with \"Exercise 5,\" through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press \"Submit Answer.\"",
   type = "reflection",
   show_text = FALSE
 )
@@ -423,7 +397,7 @@ If you get stuck, write "I skipped this question" or words to that effect. Skipp
 
 Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. If the tutorial page ever grays out or stops responding, reload the browser tab. If that does not help, restart the tutorial from **R Tutorials** in the Activity Bar, first closing the broken tab and trashing the old **R Tutorial** terminal. Your answers will still be there.
 
-### Exercise 7
+### Exercise 6
 
 When we want to evaluate a webpage which you have created, we ask for a screenshot rather than copied text. To take one, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook (the Show windows key has a rectangle and two lines on it), then select the part of the screen you want. This copies the image to your clipboard. On a Chromebook, click **Copy to clipboard** in the notification that appears. Click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
 
@@ -450,6 +424,31 @@ learnr2::question(
 ###
 
 Your screenshot should show the package name, **learnr2**, and the paragraph that begins "learnr2 creates interactive R tutorials that run entirely in the reader's web browser."
+
+### Exercise 7
+
+Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**; then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
+
+###
+
+Return to your Codespace and look at the R Terminal. Describe what it shows.
+
+```{r}
+#| label: r-terminal-8
+#| echo: false
+learnr2::question(
+  "Return to your Codespace and look at the R Terminal. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.1>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
 
 ## GitHub Copilot
 
@@ -567,6 +566,27 @@ The Explorer icon is marked with a red square below.
 
 ### Exercise 3
 
+Look at the Explorer. Describe the files and folders it shows.
+
+```{r}
+#| label: github-copilot-11
+#| echo: false
+learnr2::question(
+  "Look at the Explorer. Describe the files and folders it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, while the file is new and has a `U` next to its name. The `U` means that Git is not yet tracking the file.
+
+### Exercise 4
+
 Ask Copilot to create a very small R program. Send this message:
 
 ```default
@@ -601,7 +621,7 @@ learnr2::question(
 
 An R script is a plain-text file whose name ends in `.R`. Creating or opening a script does not run it. Running the script means asking R to execute the instructions saved inside it.
 
-### Exercise 4
+### Exercise 5
 
 In the Explorer, click `script.R` to open it in the Editor. Click the triangular **Run Source** button in the upper-right corner of the Editor. Look in the R Terminal for the generated `source()` command, the line of code, and its result.
 
@@ -635,95 +655,7 @@ R 4.6.1>
 
 The Run Source button saves the open file and sends a `source()` command with its full path to the active R Terminal. The setting `echo = TRUE` results in each instruction being displayed before R executes it.
 
-### Exercise 5
-
-Make sure `script.R` is still open. Place your cursor on the line `2 + 2` and press `Cmd/Ctrl + Enter`. This runs the current line rather than sourcing the entire file.
-
-CP/CR.
-
-```{r}
-#| label: github-copilot-5
-#| echo: false
-learnr2::question(
-  "Make sure script.R is still open. Place your cursor on the line 2 + 2 and press Cmd/Ctrl + Enter. This runs the current line rather than sourcing the entire file. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-R 4.6.1> 2 + 2
-[1] 4
-R 4.6.1>
-```
-
-###
-
-The Editor must have focus so VS Code knows which line to send to the active R Terminal.
-
 ### Exercise 6
-
-Keep your cursor in the `script.R` Editor and press `Cmd/Ctrl + Shift + S`. This sources the entire file with echo, just like the Run Source button. CP/CR.
-
-```{r}
-#| label: github-copilot-6
-#| echo: false
-learnr2::question(
-  "Keep your cursor in the script.R Editor and press Cmd/Ctrl + Shift + S. This sources the entire file with echo, just like the Run Source button. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
-
-> 2 + 2
-[1] 4
-R 4.6.1>
-```
-
-###
-
-The button and the keyboard shortcut both source the saved file in your current R session. Running the current line also uses that session, but it sends only the line where your cursor is located.
-
-### Exercise 7
-
-Now run the script outside your open R session. Press the plus button (`+`) on the right side of the Panel to open a new bash Terminal. At the bash prompt, run:
-
-```bash
-Rscript script.R
-```
-
-CP/CR.
-
-```{r}
-#| label: github-copilot-7
-#| echo: false
-learnr2::question(
-  "Now run the script outside your open R session. Press the plus button (+) on the right side of the Panel to open a new bash Terminal. At the bash prompt, run: Rscript script.R. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-codespace-starter $ Rscript script.R
-[1] 4
-codespace-starter $
-```
-
-###
-
-`Rscript` starts a new R process, runs the file, and closes that process when the script finishes. It does not use the R session that is already open in your R Terminal.
-
-### Exercise 8
 
 AI can also run files for you. Return to Copilot Chat and tell your AI:
 
@@ -749,96 +681,32 @@ learnr2::question(
 
 ###
 
-You have now run the same script five ways: with the Run Source button, with two keyboard shortcuts, by typing `Rscript` in a bash Terminal, and by asking Copilot to run the script. Asking Copilot delegates the work, but Copilot still uses commands on the computer to carry it out.
+You have now run the same script in two ways: by clicking the Run Source button and by asking Copilot. Asking Copilot delegates the work, but Copilot still uses commands on the computer to carry it out.
 
-### Exercise 9
+### Exercise 7
 
-So far, `script.R` calculates `2 + 2` and displays the result, but it does not give that result a name. In R, an **object** is a name used to store a value so you can use it again. The instruction `x <- 2 + 2` creates an object named `x` and stores the value `4` in it. An object exists only in the R session where it was created.
-
-Ask Copilot to edit and run the script:
-
-```default
-Edit script.R so its only line is x <- 2 + 2. Then run it with Rscript.
-```
-
-If Copilot asks for permission, inspect and approve the command. When it finishes, return to the same R Terminal and run:
-
-```r
-exists("x")
-```
-
-CP/CR.
+Look at the end of your conversation in the Copilot Chat view. Describe what it shows.
 
 ```{r}
-#| label: github-copilot-9
+#| label: github-copilot-12
 #| echo: false
 learnr2::question(
-  "So far, script.R calculates 2 + 2 and displays the result, but it does not give that result a name. In R, an object is a name used to store a value so you can use it again. The instruction x <- 2 + 2 creates an object named x and stores the value 4 in it. An object exists only in the R session where it was created. Ask Copilot to edit and run the script: Edit script.R so its only line is x <- 2 + 2. Then run it with Rscript. If Copilot asks for permission, inspect and approve the command. When it finishes, return to the same R Terminal and run: exists(\"x\"). CP/CR.",
+  "Look at the end of your conversation in the Copilot Chat view. Describe what it shows.",
   type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-R 4.6.1> exists("x")
-[1] FALSE
-R 4.6.1>
-```
-
-###
-
-Copilot used `Rscript`, which created `x` in a separate R process and then closed that process. Your open R session therefore reports `FALSE`. It does not know about the `x` that briefly existed in the other session.
-
-### Exercise 10
-
-Open `script.R` in the Editor. It should now contain `x <- 2 + 2`. Keep your cursor in the Editor and press `Cmd/Ctrl + Shift + S` to source the file in your open R session. Then run this command in the R Terminal:
-
-```r
-x
-```
-
-CP/CR.
-
-```{r}
-#| label: github-copilot-10
-#| echo: false
-learnr2::question(
-  "Open script.R in the Editor. It should now contain x <- 2 + 2. Keep your cursor in the Editor and press Cmd/Ctrl + Shift + S to source the file in your open R session. Then run this command in the R Terminal: x. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
-
-> x <- 2 + 2
-R 4.6.1> x
-[1] 4
-R 4.6.1>
-```
-
-###
-
-This time `x` exists because the Editor sourced `script.R` in your open R session. 
-
-The five ways to run the script do not all use the same R session:
-
-| Method | R session used |
-|---|---|
-| Click Run Source button | Your open R Terminal |
-| `Cmd/Ctrl + Enter` | Your open R Terminal (current line only) |
-| `Cmd/Ctrl + Shift + S` | Your open R Terminal (entire file) |
-| `Rscript script.R` in bash | A new process that closes afterward |
-| Ask Copilot to use `Rscript` | A new process that closes afterward |
+The Chat view shows my message, "Run script.R," followed by Copilot's reply, which reports the result, `4`. My message is in plain English, and the reply comes directly below it. The result matches the one in the R Terminal, which means that Copilot ran the same script and got the same answer.
 
 ## Summary
 
-You now know how to use the bash and R Terminals, how to ask GitHub Copilot to create and edit files, and five ways to run R code.
+You now know how to run commands in the bash Terminal and the R Terminal, how to answer questions with text, a screenshot, or your voice, and how to ask GitHub Copilot to create files and run a script. In the next tutorial, "Workflow," you create your own repo and save your work to GitHub.
 
 <p>
   <img src="images/neo-cs.gif" alt="Neo learns codespaces" width="320">
