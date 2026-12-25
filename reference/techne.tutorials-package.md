@@ -34,8 +34,22 @@ development:
   and use it for a few small jobs: reading your repo, writing a file,
   running a command, and committing to GitHub
 
+- **R4DS 1** (r4ds-1): Read a CSV of the Billboard Hot 100, reshape it,
+  and plot every song's run on the chart
+
+- **R4DS 2** (r4ds-2): Explore a 10,000-song sample of the Million Song
+  Dataset, find the zeros that stand in for missing values, and map
+  where the artists come from
+
+- **R4DS 3** (r4ds-3): Read daily US birth counts from an Excel file and
+  build a calendar heatmap
+
 - **Terminal 1** (terminal-1): First of three bash Terminal tutorials:
   core commands, paths, and output redirection
+
+- **R4DS 4** (r4ds-4): Read a spreadsheet of top-ranked high school
+  basketball recruits, turn its text columns into ordered factors, and
+  explore how the recruits fared
 
 - **Terminal 2** (terminal-2): Command options, environment variables,
   looking inside files, and running R and Python programs
@@ -45,6 +59,9 @@ development:
 
 - **GitHub Introduction** (github-1): Git and GitHub basics within VS
   Code
+
+- **R4DS 5** (r4ds-5): Use DuckDB and dbplyr to analyze the Stanford
+  Education Data Archive
 
 - **GitHub Advanced** (github-2): Advanced Git/GitHub workflows and
   GitHub Pages
@@ -86,9 +103,10 @@ To run a tutorial, use:
 `learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")`
 
 Available tutorial names include: orientation, workflow, code, quarto,
-antigravity, terminal-1, terminal-2, terminal-3, github-1, github-2,
-dotfiles, websites-1, websites-2, devcontainers, our-codespace-starter,
-docker, your-starter, openrouter, and models.
+antigravity, r4ds-1, r4ds-2, r4ds-3, terminal-1, r4ds-4, terminal-2,
+terminal-3, github-1, r4ds-5, github-2, dotfiles, websites-1,
+websites-2, devcontainers, our-codespace-starter, docker, your-starter,
+openrouter, and models.
 
 ## See also
 
