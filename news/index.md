@@ -2,6 +2,12 @@
 
 ## techne.tutorials (development version)
 
+- Antigravity: the outputs, permission prompts and model list match the
+  current CLI. The trust-prompt screenshot (`agy-10`) shows the
+  `antigravity` repo. A new exercise introduces
+  `agy --dangerously-skip-permissions`, which Dotfiles and Websites 2
+  now build on.
+
 - Antigravity, Code, GitHub Introduction and Devcontainers: the item in
   GitHub’s profile menu is called **Repositories**, as Workflow already
   says.
