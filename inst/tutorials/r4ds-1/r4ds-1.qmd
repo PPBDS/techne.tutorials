@@ -1,0 +1,889 @@
+---
+title: R4DS 1
+author: David Kane
+description: 'Introduces AI-assisted data analysis with the Billboard Hot 100. Students download a CSV, read and cache it, inspect the weekly rankings, reshape the data to plot every song''s run on the chart, discover the cliff at week 20 and the chart rule behind it, and build a plot that highlights three notable top-10 hits.'
+format: live-html
+engine: knitr
+toc: true
+learnr2:
+  ordering: 6
+---
+
+{{< include _extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+```
+
+## Information
+
+```{r}
+#| label: information-1
+#| echo: false
+learnr2::student_info()
+```
+
+## Introduction
+
+This tutorial covers key concepts from [Chapter 7: Data Import](https://r4ds.hadley.nz/data-import.html), [Chapter 5: Data Tidying](https://r4ds.hadley.nz/data-tidy.html), and [Chapter 9: Layers](https://r4ds.hadley.nz/layers.html) from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+
+You will use AI to analyze a year of Billboard Hot 100 chart rankings. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
+
+###
+
+Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
+
+### Exercise 1
+
+You should be doing this tutorial in a repo named `r4ds-1`. If you are not, create one and then connect to it. All lowercase: `r4ds-1`, not `R4DS-1` — every path and URL below assumes it.
+
+Create a new file, `analysis.qmd`, with the title `"Billboard Hot 100"` and your name as the author. In a bash Terminal, render it:
+
+```bash
+quarto render analysis.qmd
+```
+
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+
+In the bash Terminal, run `ls`.
+
+CP/CR.
+
+```{r}
+#| label: introduction-1
+#| echo: false
+learnr2::question(
+  "You should be doing this tutorial in a repo named r4ds-1. If you are not, create one and then connect to it. All lowercase: r4ds-1, not R4DS-1. Every path and URL below assumes it. Create a new file, analysis.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render analysis.qmd. Open analysis.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+AGENTS.md  analysis_files  analysis.html  analysis.qmd
+```
+
+If `analysis.qmd` is not in this listing, you saved it somewhere else. Move it into the `r4ds-1` folder before going on.
+
+###
+
+The Billboard Hot 100 is the weekly chart of the most popular songs in the United States, compiled from radio airplay and sales. The data you will analyze arrives the way most data in the world arrives — as a plain-text file you fetch and parse yourself, which is what [Chapter 7](https://r4ds.hadley.nz/data-import.html) of *R for Data Science* is about.
+
+### Exercise 2
+
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
+
+In the R Terminal, run:
+
+```r
+show_file(".gitignore")
+```
+
+If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+
+CP/CR.
+
+```{r}
+#| label: introduction-2
+#| echo: false
+learnr2::question(
+  "Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+```
+
+###
+
+A CSV is the plainest possible table: one line per row, values separated by commas, and a first line naming the columns. Here are the first lines of the file you will download, cut off after five columns:
+
+```{.output}
+artist,track,date.entered,wk1,wk2
+2 Pac,Baby Don't Cry (Keep...,2000-02-26,87,82
+2Ge+her,The Hardest Part Of ...,2000-09-02,91,87
+```
+
+No types, no formulas, no formatting — which is exactly why every programming language, database, and spreadsheet program can read one.
+
+### Exercise 3
+
+In your QMD, put `library(tidyverse)` in a new code chunk. Add `#| message: false` to the chunk so package startup messages do not appear in the rendered HTML.
+
+Also add this to the YAML header to hide code in the HTML:
+
+```yaml
+execute:
+  echo: false
+```
+
+Render again. Check the rendered HTML. Only the title and author should appear in the HTML.
+
+In the R Terminal, run:
+
+```r
+show_file("analysis.qmd")
+```
+
+If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+
+CP/CR.
+
+```{r}
+#| label: introduction-3
+#| echo: false
+learnr2::question(
+  "In your QMD, put library(tidyverse) in a new code chunk. Add #| message: false to the chunk so package startup messages do not appear in the rendered HTML. Also add execute: echo: false to the YAML header to hide code in the HTML. Render again. Check the rendered HTML. Only the title and author should appear in the HTML. In the R Terminal, run show_file(\"analysis.qmd\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+library(tidyverse)
+```
+
+###
+
+`read_csv()`, from **[readr](https://readr.tidyverse.org/)**, scans the first several thousand values in each column, guesses a type — integer, double, character, date — and then prints the specification it settled on.
+
+### Exercise 4
+
+In the R Terminal, run these three commands:
+
+```r
+getwd()
+dir.create("data")
+list.files()
+```
+
+If the result of `getwd()` does not end in `r4ds-1`, stop and fix that first.
+
+This will create a `data` directory in your project. This is a good place to store any data that you are working with.
+
+CP/CR.
+
+```{r}
+#| label: introduction-4
+#| echo: false
+learnr2::question(
+  "In the R Terminal, run these three commands: getwd(), dir.create(\"data\"), list.files(). If the result of getwd() does not end in r4ds-1, stop and fix that first. This will create a data directory in your project. This is a good place to store any data that you are working with. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+> getwd()
+[1] "/workspaces/r4ds-1"
+> dir.create("data")
+> list.files()
+[1] "AGENTS.md"      "analysis.html"  "analysis.qmd"   "analysis_files"
+[5] "data"
+>
+```
+
+###
+
+The file you will put in `data/` is `billboard.csv`, a copy of the `billboard` dataset that ships with **[tidyr](https://tidyr.tidyverse.org/)**: every song that was on the Billboard Hot 100 during 2000, with its rank in each of the 76 weeks after it entered the chart.
+
+## Billboard Hot 100
+
+[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. The file you are about to download covers one year of it: one row per song, with the song's rank in each week after it entered the chart.
+
+### Exercise 1
+
+Download `billboard.csv` into your `data/` directory. In the R Terminal, run:
+
+```r
+download.file(
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-1/data/billboard.csv",
+  "data/billboard.csv"
+)
+```
+
+In a bash Terminal, run:
+
+```bash
+ls data
+```
+
+CP/CR.
+
+```{r}
+#| label: billboard-hot-100-13
+#| echo: false
+learnr2::question(
+  "Download billboard.csv into your data/ directory. In the R Terminal, run download.file(\"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-1/data/billboard.csv\", \"data/billboard.csv\"). In a bash Terminal, run ls data. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+billboard.csv
+```
+
+###
+
+`billboard.csv` is about 85 KB: 317 rows, one per song, and 79 columns — the artist, the track, the date it entered the chart, and its rank in each of the next 76 weeks. Most of the week cells hold `NA`, because few songs stay on the chart for more than a few months.
+
+### Exercise 2
+
+Add a new chunk that reads `data/billboard.csv` into an object named `billboard` and then prints it. Suppress the column specification that **readr** prints while parsing.
+
+Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-14
+#| echo: false
+learnr2::question(
+  "Add a new chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification that readr prints while parsing. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-14-answer
+#| echo: true
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+billboard
+```
+
+###
+
+`billboard` has 317 rows and 79 columns: `read_csv()` guessed `<date>` for `date.entered` and `<dbl>` for the week columns, with `NA` wherever a song was no longer on the chart. The last eleven week columns, `wk66` through `wk76`, are entirely `NA` because no song lasted that long, so readr had nothing to go on and guessed `<lgl>` for them.
+
+### Exercise 3
+
+That chunk does two jobs: it defines `billboard` and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into `billboard`.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-15
+#| echo: false
+learnr2::question(
+  "That chunk does two jobs: it defines billboard and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into billboard. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+```
+
+###
+
+Nothing in the file says that a rank of 1 is best and 100 is worst, or that an `NA` means "not on the chart that week" rather than "not recorded." That is knowledge you bring to the data. **readr** can guess a column's type, never its meaning.
+
+### Exercise 4
+
+Add `#| cache: true` as the first line inside that chunk, then render. Rendering with caching turned on creates an `analysis_cache/` directory next to your `analysis.qmd`, which stores the parsed data so later renders reload it instead of reading the file again.
+
+In the bash Terminal, run `ls` to confirm the directory is there.
+
+CP/CR.
+
+```{r}
+#| label: billboard-hot-100-16
+#| echo: false
+learnr2::question(
+  "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates an analysis_cache/ directory next to your analysis.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+AGENTS.md  analysis_cache  analysis_files  analysis.html  analysis.qmd  data
+```
+
+###
+
+A 317-row CSV parses in a fraction of a second, so the saving here is small. Billboard's own archive runs to more than 3,000 weekly charts since 1958, and at that scale the one-time read is the step worth keeping.
+
+### Exercise 5
+
+The Source Control change count just jumped, because `analysis_cache/` and everything inside it now look like untracked work to git. Cached files should never go to GitHub — they're machine-specific and regenerated on every render.
+
+Add `analysis_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-17
+#| echo: false
+learnr2::question(
+  "Add analysis_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+analysis_cache
+```
+
+###
+
+With both generated directories ignored, the only changes git now sees are `analysis.qmd`, `.gitignore`, and the new `data/billboard.csv` — the files someone else would need to rebuild your page.
+
+### Exercise 6
+
+Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from `billboard`: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-2
+#| echo: false
+learnr2::question(
+  "Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from billboard: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-2-answer
+#| echo: true
+billboard |>
+  select(artist, track, date.entered, wk1:wk4) |>
+  slice_head(n = 8)
+```
+
+###
+
+The weekly columns are relative to when each song entered the chart. `wk4` means the fourth chart week for that song, not the same calendar week for every song.
+
+### Exercise 7
+
+Summarize the `date.entered` column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-3
+#| echo: false
+learnr2::question(
+  "Summarize the date.entered column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-3-answer
+#| echo: true
+summary(billboard$date.entered)
+```
+
+###
+
+Every song here was on the Hot 100 at some point in 2000, but some first entered the chart in 1999. Before interpreting any plot, ask what time period and population the data actually covers.
+
+### Exercise 8
+
+Make a histogram of the `wk1` rankings, including the number of values used in the plot. Update your working chunk to make it, render, and inspect the plot in the rendered HTML.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: billboard-hot-100-4
+#| echo: false
+learnr2::question(
+  "Make a histogram of the wk1 rankings, including the number of values used in the plot. Update your working chunk to make it, render, and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-4-answer
+#| echo: true
+ggplot(billboard, aes(x = wk1)) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "steelblue", color = "white") +
+  labs(
+    title = "Most songs enter the Billboard chart at lower ranks",
+    subtitle = "Rank 1 is best; rank 100 is the bottom of the chart (n = 317 songs)",
+    x = "Week 1 rank",
+    y = "Songs",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+###
+
+Rankings run backwards from most numeric measures: rank 1 is more popular than rank 100, so smaller is better.
+
+### Exercise 9
+
+Create a small table showing how many rankings are missing and present for `wk1`, `wk4`, `wk10`, `wk20`, `wk40`, and `wk76`. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-6
+#| echo: false
+learnr2::question(
+  "Create a small table showing how many rankings are missing and present for wk1, wk4, wk10, wk20, wk40, and wk76. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-6-answer
+#| echo: true
+billboard |>
+  summarise(
+    wk1 = sum(is.na(wk1)),
+    wk4 = sum(is.na(wk4)),
+    wk10 = sum(is.na(wk10)),
+    wk20 = sum(is.na(wk20)),
+    wk40 = sum(is.na(wk40)),
+    wk76 = sum(is.na(wk76))
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "week",
+    values_to = "missing"
+  ) |>
+  mutate(present = nrow(billboard) - missing)
+```
+
+###
+
+`wk1` has no missing rankings because every song is on the chart in its first week, while later weeks have more missing values because songs drop off the Hot 100. Of the 280 songs still charting in week 6, 251 had improved on their week-1 rank, so the chart is thinning out and the survivors are rising at the same time.
+
+### Exercise 10
+
+Reshape `billboard` so the week columns become two columns, `week` and `rank`, then plot each song's ranking over time. Update your working chunk, render, and inspect the plot in the rendered HTML.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: billboard-hot-100-8
+#| echo: false
+learnr2::question(
+  "Reshape billboard so the week columns become two columns, week and rank, then plot each song's ranking over time. Update your working chunk, render, and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-8-answer
+#| echo: true
+billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  ggplot(aes(x = week, y = rank, group = song)) +
+  geom_line(alpha = 0.18, color = "gray50") +
+  scale_y_reverse() +
+  labs(
+    title = "Billboard rankings over time",
+    subtitle = "Each line is one song after it entered the Hot 100",
+    x = "Weeks since entering the chart",
+    y = "Billboard rank",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+###
+
+Most lines stop at week 20. The chart holds 146 of these songs in week 20 and only 65 in week 21, a cliff that none of the summaries so far gave any hint of.
+
+### Exercise 11
+
+Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-18
+#| echo: false
+learnr2::question(
+  "Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-18-answer
+#| echo: true
+billboard |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track) |>
+  slice_max(week, n = 1) |>
+  ungroup() |>
+  filter(week == 20) |>
+  summarise(
+    songs_ending_week_20 = n(),
+    ranked_below_50 = sum(rank > 50)
+  )
+```
+
+###
+
+Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 weeks and has fallen below #50 is removed from the chart, however steadily it is still selling. That rule, not a sudden loss of popularity, is why the lines stop in a cliff at week 20 rather than tapering off.
+
+### Exercise 12
+
+The full trajectory plot is useful, but it is too dense to explain individual stories. Focus on songs that reached the top 10 and look for different kinds of hit trajectories.
+
+Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: billboard-hot-100-10
+#| echo: false
+learnr2::question(
+  "Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-10-answer
+#| echo: true
+billboard_song_summary <- billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week)) |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track, song) |>
+  summarise(
+    first_rank = rank[week == min(week)][1],
+    best_rank = min(rank),
+    first_best_week = min(week[rank == best_rank]),
+    weeks_on_chart = n(),
+    .groups = "drop"
+  )
+
+bind_rows(
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_min(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Fastest to #1"),
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_max(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Slowest to #1"),
+  billboard_song_summary |>
+    filter(best_rank <= 10) |>
+    slice_max(weeks_on_chart, n = 1, with_ties = FALSE) |>
+    mutate(story = "Longest top-10 run")
+) |>
+  select(story, artist, track, song, first_rank, best_rank, first_best_week, weeks_on_chart)
+```
+
+###
+
+Madonna's "Music" entered at #41 and hit #1 in its sixth week, while Lonestar's "Amazed" entered at #81 and needed 40 weeks to get there. Creed's "Higher" never rose above #7 but stayed on the chart for 57 weeks, the longest run of any top-10 song.
+
+### Exercise 13
+
+Plot only the songs that reached the top 10. Show all top-10 songs in gray, then highlight the three notable songs from the previous exercise in color, with a legend showing their names. Render and inspect the plot in the rendered HTML.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: billboard-hot-100-11
+#| echo: false
+learnr2::question(
+  "Plot only the songs that reached the top 10. Show all top-10 songs in gray, then highlight the three notable songs from the previous exercise in color, with a legend showing their names. Render and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: billboard-hot-100-11-answer
+#| echo: true
+billboard_longer <- billboard |>
+  mutate(song = str_c(artist, " - ", track)) |>
+  pivot_longer(
+    cols = starts_with("wk"),
+    names_to = "week",
+    values_to = "rank"
+  ) |>
+  mutate(week = parse_number(week))
+
+billboard_song_summary <- billboard_longer |>
+  filter(!is.na(rank)) |>
+  group_by(artist, track, song) |>
+  summarise(
+    best_rank = min(rank),
+    first_best_week = min(week[rank == best_rank]),
+    weeks_on_chart = n(),
+    .groups = "drop"
+  )
+
+billboard_top10_stories <- bind_rows(
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_min(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Fastest to #1"),
+  billboard_song_summary |>
+    filter(best_rank == 1) |>
+    slice_max(first_best_week, n = 1, with_ties = FALSE) |>
+    mutate(story = "Slowest to #1"),
+  billboard_song_summary |>
+    filter(best_rank <= 10) |>
+    slice_max(weeks_on_chart, n = 1, with_ties = FALSE) |>
+    mutate(story = "Longest top-10 run")
+)
+
+billboard_top10_longer <- billboard_longer |>
+  semi_join(
+    billboard_song_summary |> filter(best_rank <= 10),
+    by = c("artist", "track", "song")
+  )
+
+billboard_top10_longer |>
+  filter(!is.na(rank)) |>
+  ggplot(aes(x = week, y = rank, group = song)) +
+  geom_line(color = "gray75", alpha = 0.35) +
+  geom_line(
+    data = billboard_top10_longer |>
+      semi_join(billboard_top10_stories, by = c("artist", "track", "song")) |>
+      filter(!is.na(rank)),
+    aes(color = song),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = billboard_top10_stories,
+    aes(x = first_best_week, y = best_rank, color = song),
+    size = 2
+  ) +
+  geom_text(
+    data = billboard_top10_stories,
+    aes(
+      x = first_best_week,
+      y = best_rank,
+      label = story,
+      color = song
+    ),
+    hjust = -0.05,
+    vjust = -0.5,
+    size = 2.8,
+    show.legend = FALSE
+  ) +
+  scale_y_reverse() +
+  labs(
+    title = "Top-10 hits follow different chart paths",
+    subtitle = "Each line is one song that reached the top 10 of the Billboard Hot 100",
+    x = "Weeks since entering the chart",
+    y = "Billboard rank",
+    color = "Song",
+    caption = "Source: tidyr::billboard"
+  )
+```
+
+###
+
+Drawing the whole population in gray and a few named songs in color is a standard layering move from [Chapter 9](https://r4ds.hadley.nz/layers.html). The gray lines give context, and the colored lines carry the story.
+
+### Exercise 14
+
+Commit and push the Billboard work. Use the commit message:
+
+```default
+Add Billboard chart analysis
+```
+
+In the bash Terminal, run:
+
+```bash
+git log --oneline -3
+```
+
+CP/CR.
+
+```{r}
+#| label: billboard-hot-100-12
+#| echo: false
+learnr2::question(
+  "Commit and push the Billboard work. Use the commit message: Add Billboard chart analysis. In the bash Terminal, run git log --oneline -3. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+a1b2c3d (HEAD -> main, origin/main) Add Billboard chart analysis
+e4f5a6b Add analysis.qmd and .gitignore
+```
+
+###
+
+Ranks are ordinal, not interval — the gap between #1 and #2 isn't the same as the gap between #50 and #51. The trajectory plot shows each song's *position* over time but not the *magnitude* of its popularity: two songs sitting at rank 50 in the same week could have had very different actual sales or airplay numbers.
+
+## Summary
+
+This tutorial used AI to analyze a year of Billboard Hot 100 rankings, drawing on [Chapter 7: Data Import](https://r4ds.hadley.nz/data-import.html), [Chapter 5: Data Tidying](https://r4ds.hadley.nz/data-tidy.html), and [Chapter 9: Layers](https://r4ds.hadley.nz/layers.html) of *R for Data Science (2e)*. You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
+
+### Exercise 1
+
+Render one last time. Check the rendered HTML. The page should be attractive, with a clean version of your plot. Commit and push.
+
+Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
+
+```{r}
+#| label: summary-1
+#| echo: false
+learnr2::question(
+  "Render one last time. Check the rendered HTML. The page should be attractive, with a clean version of your plot. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://github.com/your-username/r4ds-1/blob/main/analysis.qmd
+```
+
+###
+
+Your page now tells one story: how top-10 Billboard hits move through the chart, with three paths — Madonna's "Music" fastest to #1, Lonestar's "Amazed" slowest to #1, Creed's "Higher" with the longest run — called out by name.
+
+### Exercise 2
+
+Publish your rendered QMD to GitHub Pages. In a bash Terminal, run:
+
+```bash
+quarto publish gh-pages analysis.qmd
+```
+
+Copy/paste the resulting URL below.
+
+```{r}
+#| label: summary-2
+#| echo: false
+learnr2::question(
+  "Publish your rendered QMD to GitHub Pages. In a bash Terminal, run quarto publish gh-pages analysis.qmd. Copy/paste the resulting URL below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+? Publish site to https://your-username.github.io/r4ds-1/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+...
+Rendering for publish:
+...
+Output created: analysis.html
+...
+[gh-pages abc1234] Built site for gh-pages
+...
+To https://github.com/your-username/r4ds-1.git
+...
+[✓] Deploying gh-pages branch to website (this may take a few minutes)
+[✓] Published to https://your-username.github.io/r4ds-1/
+```
+
+The URL on the last line is your answer:
+
+```{.output}
+https://your-username.github.io/r4ds-1/
+```
+
+###
+
+The published plot shows only the 53 songs that reached the top 10 — one in six of the 317 in `billboard.csv` — and 17 of those went all the way to #1.
+
+###
+
+The repo shows how the published page was made. `data/billboard.csv` belongs in it but `analysis_cache/` does not: the CSV is the input someone else needs, and the cache is something their own render rebuilds.
+
+###
+
+The ideas you used today are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. The chapters on [data import](https://r4ds.hadley.nz/data-import.html), [data tidying](https://r4ds.hadley.nz/data-tidy.html), and [layers](https://r4ds.hadley.nz/layers.html) are worth reading to deepen your understanding of the analysis behind your work.
+
+## Download answers
+
+```{r}
+#| label: download-answers-1
+#| echo: false
+learnr2::question(
+  "How many minutes, approximately, did it take you to complete this
+  tutorial? For example, an hour and a half would be 90 minutes.",
+  type = "reflection_editable",
+  validate = "integer"
+)
+```
+
+###
+
+```{r}
+#| label: download-answers-2
+#| echo: false
+learnr2::download_answers_button(filename_prefix = "r4ds-1")
+```

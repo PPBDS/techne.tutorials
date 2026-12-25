@@ -1,6 +1,6 @@
 Package: techne.tutorials
 Title: Tutorials for Techne at New College of Florida
-Version: 0.0.1.9002
+Version: 0.0.1.9003
 Authors@R:
     c(
     person(given = "David",
@@ -27,10 +27,16 @@ URL: https://ppbds.github.io/techne.tutorials/, https://github.com/PPBDS/techne.
 Imports:
     learnr2
 Suggests:
+    DBI,
+    dbplyr,
+    duckdb,
     ellmer (>= 0.4.2),
     httr2,
     knitr,
+    maps,
     quarto,
+    readxl,
+    scales,
     testthat,
     tidyverse
 Config/roxygen2/version: 8.1.2

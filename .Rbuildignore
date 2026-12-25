@@ -15,6 +15,9 @@
 ^inst/tutorials/.*_files(/.*)?$
 ^inst/tutorials/.*/_extensions(/.*)?$
 ^inst/tutorials/.*/\.quarto(/.*)?$
+# Per-tutorial data provenance notes: keep in the repo, but do not install them
+# with the package (the data itself under data/ still ships).
+^inst/tutorials/[^/]+/data/README\.txt$
 ^AGENTS\.md$
 ^CLAUDE.md$
 ^.claude$

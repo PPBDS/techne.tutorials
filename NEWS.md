@@ -1,5 +1,14 @@
 # techne.tutorials (development version)
 
+* R4DS 1 through 5 are copied in from `misc.tutorials`, so that this package
+  holds, in order, every tutorial assigned in the first half of the course.
+  They sit where the course schedule assigns them: R4DS 1 to 3 after
+  Antigravity (orderings 6 to 8), R4DS 4 after Terminal 1 (10), and R4DS 5
+  between GitHub Introduction and GitHub Advanced (14). Every later tutorial's
+  ordering moves up to make room. The data files their exercises download now
+  come from this repo. `DBI`, `dbplyr`, `duckdb`, `maps`, `readxl` and `scales`
+  join Suggests.
+
 * Antigravity: the outputs, permission prompts and model list match the
   current CLI. The trust-prompt screenshot (`agy-10`) shows the
   `antigravity` repo. A new exercise introduces
