@@ -48,11 +48,11 @@ reference. Two things set this package apart:
     teach the mechanics directly, run commands in the Terminal because
     the Terminal is the lesson, and use the generic infrastructure
     knowledge drops collected below. This is **not** a blanket property
-    of the package: the exception covers exactly the first four
-    tutorials — Orientation, Workflow, Code, and Quarto — and **ends
-    with Quarto**. Do not invoke it for any later tutorial just because
-    the file happens to live in this package. (It may yet be removed
-    entirely.)
+    of the package: the exception covers exactly the first six tutorials
+    — Orientation, Workflow, Files, Code, Quarto, and Publishing — and
+    **ends with Publishing**. Do not invoke it for any later tutorial
+    just because the file happens to live in this package. (It may yet
+    be removed entirely.)
 
 ### Tutorial format: learnr2
 
@@ -119,13 +119,13 @@ The learnr2 behaviours an author here most often runs into:
   looks right if all of them were done. Copying a line out of a file in
   the Editor or output from the Terminal is *not* a screenshot case:
   that text copies cleanly, so those stay text questions. How to take a
-  screenshot is taught in the first three tutorials only: Orientation,
-  Workflow and Code each carry the one-sentence how-to
-  (`Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows,
-  `Ctrl + Shift + Show windows` on a Chromebook, then click in the
-  answer box and paste). No later tutorial, here or in any other
-  package, repeats or paraphrases it; the question just says what to
-  capture. Ask for one specific screenshot, never a hedged choice.
+  screenshot is taught in the first two tutorials only: Orientation and
+  Workflow each carry the one-sentence how-to (`Cmd + Ctrl + Shift + 4`
+  on a Mac, `Win + Shift + S` on Windows, `Ctrl + Shift + Show windows`
+  on a Chromebook, then click in the answer box and paste). No later
+  tutorial, here or in any other package, repeats or paraphrases it; the
+  question just says what to capture. Ask for one specific screenshot,
+  never a hedged choice.
 
 **Never mention learnr or tutorial.helpers** — in tutorial prose,
 examples, README, or package docs. Students know only learnr2:
@@ -138,26 +138,56 @@ PPBDS Dockerfile, which must match the real file line for line.
 
 Later packages (`misc.tutorials`, the Primer) do **not** assume a
 student has done *all* of `techne.tutorials` — only the foundational
-material **through the Quarto tutorial**, the same boundary as the
-mechanics exception above. Nothing after Quarto is part of that assumed
-base. (This is about what downstream tutorials may rely on, not a claim
-about which tutorials students finish — many do reach the later ones.)
+material **through the Publishing tutorial**, the same boundary as the
+mechanics exception above. Nothing after Publishing is part of that
+assumed base. (This is about what downstream tutorials may rely on, not
+a claim about which tutorials students finish — many do reach the later
+ones.)
 
-The Quarto tutorial’s Publishing section is what completes this
-boundary: it teaches `.gitignore` and `quarto publish gh-pages`, the
-last two skills the base guide’s standard Introduction/Summary sequences
-lean on. GitHub Introduction teaches them again later; that repetition
-is deliberate reinforcement.
+The Publishing tutorial is what completes this boundary: it teaches,
+slowly and once, the whole `work.qmd` routine the base guide’s standard
+Introduction/Summary sequences lean on — `quarto render` in the bash
+Terminal, Live Server, `.gitignore`, `#| cache: true`, commit and push,
+and `quarto publish gh-pages`. GitHub Introduction teaches them again
+later; that repetition is deliberate reinforcement.
 
 The dependency runs both ways. The standard class workflow sends
-students from these four tutorials directly into Analysis 1 through 5 in
-this package (and, in other courses, `misc.tutorials`’ R4DS family), so
-the first four must supply **every** piece of background that sequence
-relies on. When a downstream tutorial needs a skill not taught through
-Quarto, the fix lands here (or the downstream tutorial scaffolds it
-explicitly) — it is never assumed silently. Cutting material from
-Orientation, Workflow, Code, or Quarto therefore requires checking what
-downstream leans on it.
+students from these six tutorials (and Antigravity) directly into
+Analysis 1 through 5 in this package (and, in other courses,
+`misc.tutorials`’ R4DS family), so the first six must supply **every**
+piece of background that sequence relies on. When a downstream tutorial
+needs a skill not taught through Publishing, the fix lands here (or the
+downstream tutorial scaffolds it explicitly) — it is never assumed
+silently. Cutting material from Orientation, Workflow, Files, Code,
+Quarto, or Publishing therefore requires checking what downstream leans
+on it.
+
+### Early and late: the two-pass design
+
+Each tool is taught twice. The first six tutorials give the **working
+minimum**, early, so students can do real work: Files has `cd`, `mkdir`,
+`cp`, `mv`, `rm` and paths; Workflow has `connect-repo`, commit and
+push; Publishing has the `work.qmd` routine. The **full detail** comes
+later in dedicated tutorials: Terminal 1 through 3, GitHub Introduction
+and GitHub Advanced, Websites 1 and 2. A detail tutorial must not
+present as new what the early pass taught, and a skill students need
+before its detail tutorial belongs in the early pass. Each of the first
+seven tutorials (through Antigravity) has **one subject and about 20
+exercises**; later tutorials aim for about 25.
+
+### Voice questions
+
+About three exercises in each of the first seven tutorials are **voice
+questions**
+(`allow_audio = TRUE, allow_text = FALSE, max_seconds = 45`), following
+the base guide’s *Voice questions* rules: each is its own exercise,
+placed after the exercise whose result it is about, and asks the student
+to describe or explain what is on their screen (a listing, a
+`git status` report, a rendered page, a graphic) — never “why”, never a
+definition. Our model answer is one to three sentences of prose after
+the first `###`. Orientation alone teaches how to record; every tutorial
+with a voice question tells students in its Introduction to use Chrome
+or Edge.
 
 ### The universal entry point
 
@@ -455,10 +485,13 @@ label is the key its saved answer is stored under).
 - A title must not collide with a directory that already exists under
   `/workspaces` — in particular, a title that would map to
   `codespace-starter` is forbidden (that folder is always present).
-- There are currently no exceptions to one-title-one-repo: every
-  tutorial uses exactly one repo, named from its title, created with
-  `connect-repo`. The Dotfiles tutorial’s repo (`dotfiles`) differs only
-  afterwards: an early exercise makes it **private** with
+- There are no exceptions to one-title-one-repo: every tutorial uses
+  exactly one repo, named from its title. All but one create it with
+  `connect-repo`. GitHub Advanced is the deliberate exception to *how*:
+  its subject is independence from `connect-repo`, so the student signs
+  in by hand and runs `gh repo create github-advanced --public --clone`.
+  The Dotfiles tutorial’s repo (`dotfiles`) differs only afterwards: an
+  early exercise makes it **private** with
   `gh repo edit dotfiles --visibility private`, and — unlike every other
   tutorial repo — it is permanent: students keep it, and the OpenRouter
   tutorial builds on it. The same tutorial has the student store a
@@ -494,14 +527,14 @@ learnr2:
 
 The R Tutorials extension lists tutorials by `ordering`, lowest first
 (tutorials without one sort after, by folder name). Current order:
-Orientation (1), Workflow, Code, Quarto, Antigravity (5), Analysis 1–3
-(6–8), Terminal 1 (9), Analysis 4 (10), Terminal 2–3 (11–12), GitHub
-Introduction (13), Analysis 5 (14), GitHub Advanced (15), Dotfiles (16),
-Websites 1–2, Devcontainers, Our Codespace Starter, The Devcontainer
-Dockerfile, Your Starter, OpenRouter, Models And Money (24). The
-Analysis tutorials sit where the course schedule assigns them. Dotfiles
-sits directly after the two GitHub tutorials because it builds on them
-and retires their once-per-machine login steps; the devcontainer
+Orientation (1), Workflow, Files, Code, Quarto, Publishing, Antigravity
+(7), Analysis 1–3 (8–10), Terminal 1 (11), Analysis 4 (12), Terminal 2–3
+(13–14), GitHub Introduction (15), Analysis 5 (16), GitHub Advanced
+(17), Dotfiles (18), Websites 1–2, Devcontainers, Our Codespace Starter,
+The Devcontainer Dockerfile, Your Starter, OpenRouter, Models And Money
+(26). The Analysis tutorials sit where the course schedule assigns them.
+Dotfiles sits directly after the two GitHub tutorials because it builds
+on them and retires their once-per-machine login steps; the devcontainer
 tutorials come late and may not be assigned at all. **Every tutorial
 must set an `ordering`.** Reordering means editing these numbers and
 nothing else.

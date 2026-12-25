@@ -19,16 +19,24 @@ The package includes tutorials focused on VS Code and modern R
 development:
 
 - **Orientation** (orientation): A tour of the workspace — the bash and
-  R Terminals, GitHub Copilot, and the ways to run R code
+  R Terminals, how to answer questions, and a first taste of GitHub
+  Copilot
 
 - **Workflow** (workflow): First tutorial after Orientation — VS Code,
-  the Terminal, repos, R scripts, plots, and Git
+  repos, R scripts and plots made with AI, and Git
 
-- **Code** (code): Introduction to VS Code and writing R code in simple
-  scripts
+- **Files** (files): The working minimum of the bash Terminal —
+  directories, paths, and copying, moving and deleting files
 
-- **Quarto** (quarto): Advanced R coding tricks in VS Code and Quarto
-  document creation
+- **Code** (code): R packages, R scripts, the ways to run code, and
+  objects
+
+- **Quarto** (quarto): Quarto documents — YAML, Markdown, code chunks
+  and their options
+
+- **Publishing** (publishing): The routine every later analysis uses —
+  work.qmd, rendering, Live Server, .gitignore, commit and push, and
+  GitHub Pages
 
 - **Antigravity** (antigravity): Sign in to the Antigravity CLI (agy)
   and use it for a few small jobs: reading your repo, writing a file,
@@ -102,11 +110,11 @@ development:
 To run a tutorial, use:
 `learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")`
 
-Available tutorial names include: orientation, workflow, code, quarto,
-antigravity, analysis-1, analysis-2, analysis-3, terminal-1, analysis-4,
-terminal-2, terminal-3, github-1, analysis-5, github-2, dotfiles,
-websites-1, websites-2, devcontainers, our-codespace-starter, docker,
-your-starter, openrouter, and models.
+Available tutorial names include: orientation, workflow, files, code,
+quarto, publishing, antigravity, analysis-1, analysis-2, analysis-3,
+terminal-1, analysis-4, terminal-2, terminal-3, github-1, analysis-5,
+github-2, dotfiles, websites-1, websites-2, devcontainers,
+our-codespace-starter, docker, your-starter, openrouter, and models.
 
 ## See also
 
