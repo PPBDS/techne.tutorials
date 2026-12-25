@@ -72,7 +72,7 @@ Nothing. A blank line, and then your prompt again. **It did not fail.** Bash tre
 
 ### Exercise 2
 
-In the Antigravity tutorial, the agent asked permission before most actions. `agy --dangerously-skip-permissions` starts it in a mode that does not ask. We will give that long command a short name, `agyd`. First, check that no such name exists. In the bash Terminal, run:
+At the end of the Antigravity tutorial, you started the agent with `agy --dangerously-skip-permissions`, a mode that does not ask before it acts. We will give that long command a short name, `agyd`. First, check that no such name exists. In the bash Terminal, run:
 
 ```bash
 alias agyd
