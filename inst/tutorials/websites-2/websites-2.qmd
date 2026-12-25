@@ -220,7 +220,7 @@ Because `quarto preview` is running, saving `index.qmd` re-renders `index.html` 
 
 Create another code chunk. Create a cool-looking plot using the `billboard` tibble from the **tidyr** package and `ggplot()`. Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on.
 
-You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand, the way we did in the earlier tutorials. Or you can let an AI command-line assistant like `agy` read and edit `index.qmd` for you directly. Use whichever you prefer.
+You can ask an AI in a chat window --- Grok, ChatGPT, Claude, and so on --- and copy/paste the code it gives you into your chunk by hand, the way we did in the earlier tutorials. Or you can let an AI command-line assistant like Antigravity (`agy --dangerously-skip-permissions`) read and edit `index.qmd` for you directly. Use whichever you prefer.
 
 `Cmd/Ctrl + Shift + K` to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things.
 
@@ -230,7 +230,7 @@ Paste a screenshot of the home page, showing the plot.
 #| label: the-website-7
 #| echo: false
 learnr2::question(
-  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like agy read and edit index.qmd for you directly. Use whichever you prefer. Press Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. Paste a screenshot of the home page, showing the plot.",
+  "Create another code chunk in index.qmd. Create a cool-looking plot using the billboard tibble from the tidyr package and ggplot(). Make sure you understand what the plot is showing. Work with AI to solve any errors, improve the code, make the graphic better and so on. You can ask an AI in a chat window (Grok, ChatGPT, Claude, and so on) and copy/paste the code it gives you into your chunk by hand, or you can let an AI command-line assistant like Antigravity (agy --dangerously-skip-permissions) read and edit index.qmd for you directly. Use whichever you prefer. Press Cmd/Ctrl + Shift + K to ensure that the plot looks good. If it looks bad, or there are some weird messages/warnings, use the AI to fix things. Paste a screenshot of the home page, showing the plot.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
