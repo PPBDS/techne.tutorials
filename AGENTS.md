@@ -23,18 +23,21 @@ reference. Two things set this package apart:
     explore it, build a plot or table, interpret, publish. A
     `techne.tutorials` tutorial’s *topic* is a piece of the working
     setup (Git, terminals, Codespaces, devcontainers, rendering), not a
-    data analysis, so there is no `analysis.qmd` working chunk and no
+    data analysis, so there is no `work.qmd` working chunk and no
     published graphic. Everything else about how an exercise and a
     tutorial are shaped still comes from the base guide. **The exception
-    is R4DS 1 through 5.** They were copied from `misc.tutorials` in
-    December 2026 so that this package holds, in order, every tutorial
-    assigned in the first half of the course. They are normal tutorials
-    with the full analysis arc, and the base guide governs them
-    unchanged. `misc.tutorials` still carries its own copies; a fix to
-    one usually belongs in both. Their data files are downloaded from
-    `inst/tutorials/r4ds-N/data/` in this repo, an inherited exception
-    to the rule below that downloads never live under a tutorial
-    directory.
+    is Analysis 1 through 5.** They were copied from `misc.tutorials`,
+    where they are R4DS 1 through 5, in December 2026 so that this
+    package holds, in order, every tutorial assigned in the first half
+    of the course, and renamed because their purpose here is practice
+    with the basic tools and some first data analysis, not coverage of
+    *R for Data Science*. Mention the book only in passing; the
+    tutorials written for it live in the learnr2-tutorials organization.
+    They are normal tutorials with the full analysis arc, and the base
+    guide governs them unchanged. Their data files are downloaded from
+    `inst/tutorials/analysis-N/data/` in this repo, an inherited
+    exception to the rule below that downloads never live under a
+    tutorial directory.
 
 2.  **A narrow, shrinking mechanics exception — first few tutorials
     only.** The genuinely from-scratch teaching, where the base guide’s
@@ -147,14 +150,14 @@ lean on. GitHub Introduction teaches them again later; that repetition
 is deliberate reinforcement.
 
 The dependency runs both ways. The standard class workflow sends
-students from these four tutorials directly into the R4DS family
-(`r4ds-1` through `r4ds-5` in this package, `r4ds-6` through `r4ds-10`
-in `misc.tutorials`), so the first four must supply **every** piece of
-background that sequence relies on. When a downstream tutorial needs a
-skill not taught through Quarto, the fix lands here (or the downstream
-tutorial scaffolds it explicitly) — it is never assumed silently.
-Cutting material from Orientation, Workflow, Code, or Quarto therefore
-requires checking what downstream leans on it.
+students from these four tutorials directly into Analysis 1 through 5 in
+this package (and, in other courses, `misc.tutorials`’ R4DS family), so
+the first four must supply **every** piece of background that sequence
+relies on. When a downstream tutorial needs a skill not taught through
+Quarto, the fix lands here (or the downstream tutorial scaffolds it
+explicitly) — it is never assumed silently. Cutting material from
+Orientation, Workflow, Code, or Quarto therefore requires checking what
+downstream leans on it.
 
 ### The universal entry point
 
@@ -491,16 +494,17 @@ learnr2:
 
 The R Tutorials extension lists tutorials by `ordering`, lowest first
 (tutorials without one sort after, by folder name). Current order:
-Orientation (1), Workflow, Code, Quarto, Antigravity (5), R4DS 1–3
-(6–8), Terminal 1 (9), R4DS 4 (10), Terminal 2–3 (11–12), GitHub
-Introduction (13), R4DS 5 (14), GitHub Advanced (15), Dotfiles (16),
+Orientation (1), Workflow, Code, Quarto, Antigravity (5), Analysis 1–3
+(6–8), Terminal 1 (9), Analysis 4 (10), Terminal 2–3 (11–12), GitHub
+Introduction (13), Analysis 5 (14), GitHub Advanced (15), Dotfiles (16),
 Websites 1–2, Devcontainers, Our Codespace Starter, The Devcontainer
-Dockerfile, Your Starter, OpenRouter, Models And Money (24). The R4DS
-tutorials sit where the course schedule assigns them. Dotfiles sits
-directly after the two GitHub tutorials because it builds on them and
-retires their once-per-machine login steps; the devcontainer tutorials
-come late and may not be assigned at all. **Every tutorial must set an
-`ordering`.** Reordering means editing these numbers and nothing else.
+Dockerfile, Your Starter, OpenRouter, Models And Money (24). The
+Analysis tutorials sit where the course schedule assigns them. Dotfiles
+sits directly after the two GitHub tutorials because it builds on them
+and retires their once-per-machine login steps; the devcontainer
+tutorials come late and may not be assigned at all. **Every tutorial
+must set an `ordering`.** Reordering means editing these numbers and
+nothing else.
 
 Because `ordering` controls the sequence, directory names carry **no
 numeric prefix** (they were `01-orientation` … `19-models` until October

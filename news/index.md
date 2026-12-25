@@ -2,14 +2,25 @@
 
 ## techne.tutorials (development version)
 
-- R4DS 1 through 5 are copied in from `misc.tutorials`, so that this
-  package holds, in order, every tutorial assigned in the first half of
-  the course. They sit where the course schedule assigns them: R4DS 1 to
-  3 after Antigravity (orderings 6 to 8), R4DS 4 after Terminal 1 (10),
-  and R4DS 5 between GitHub Introduction and GitHub Advanced (14). Every
-  later tutorial’s ordering moves up to make room. The data files their
-  exercises download now come from this repo. `DBI`, `dbplyr`, `duckdb`,
+- Analysis 1 through 5 arrive: copies of R4DS 1 through 5 from
+  `misc.tutorials`, renamed because their job here is practice with the
+  basic tools and some first data analysis. With them this package
+  holds, in order, every tutorial assigned in the first half of the
+  course. They sit where the course schedule assigns them: Analysis 1 to
+  3 after Antigravity (orderings 6 to 8), Analysis 4 after Terminal 1
+  (10), and Analysis 5 between GitHub Introduction and GitHub Advanced
+  (14). Every later tutorial’s ordering moves up to make room. Each
+  one’s work repo is now `analysis-N`, and the data files their
+  exercises download come from this repo. `DBI`, `dbplyr`, `duckdb`,
   `maps`, `readxl` and `scales` join Suggests.
+
+- The working Quarto document is always `work.qmd`. Analysis 1 through 5
+  and GitHub Advanced no longer use `analysis.qmd`, so the rendered page
+  is `work.html` and the generated directories are `work_files` and
+  `work_cache`. Example directory listings are re-sorted to match.
+
+- Analysis 1 through 5 mention *R for Data Science* once, in the
+  Introduction. The chapter lists and chapter citations are gone.
 
 - Antigravity: the outputs, permission prompts and model list match the
   current CLI. The trust-prompt screenshot (`agy-10`) shows the

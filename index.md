@@ -61,22 +61,22 @@ development environment.
   reading your repo, writing a file, running a command, and committing
   to GitHub.
 
-- *R4DS 1* (“r4ds-1”). Read a CSV of the Billboard Hot 100, reshape it,
-  and plot every song’s run on the chart.
+- *Analysis 1* (“analysis-1”). Read a CSV of the Billboard Hot 100,
+  reshape it, and plot every song’s run on the chart.
 
-- *R4DS 2* (“r4ds-2”). Explore a 10,000-song sample of the Million Song
-  Dataset, find the zeros that stand in for missing values, and map
-  where the artists come from.
+- *Analysis 2* (“analysis-2”). Explore a 10,000-song sample of the
+  Million Song Dataset, find the zeros that stand in for missing values,
+  and map where the artists come from.
 
-- *R4DS 3* (“r4ds-3”). Read daily US birth counts from an Excel file and
-  build a calendar heatmap.
+- *Analysis 3* (“analysis-3”). Read daily US birth counts from an Excel
+  file and build a calendar heatmap.
 
 - *Terminal 1* (“terminal-1”). First of three bash Terminal tutorials:
   the core commands, paths, and output redirection.
 
-- *R4DS 4* (“r4ds-4”). Read a spreadsheet of top-ranked high school
-  basketball recruits, turn its text columns into ordered factors, and
-  explore how the recruits fared.
+- *Analysis 4* (“analysis-4”). Read a spreadsheet of top-ranked high
+  school basketball recruits, turn its text columns into ordered
+  factors, and explore how the recruits fared.
 
 - *Terminal 2* (“terminal-2”). Command options, environment variables,
   looking inside files, moving files in and out of a Codespace, and
@@ -88,8 +88,8 @@ development environment.
 - *GitHub Introduction* (“github-1”). Explain the basics of Git and
   GitHub, mostly in the context of VS Code.
 
-- *R4DS 5* (“r4ds-5”). Use DuckDB and dbplyr to analyze the Stanford
-  Education Data Archive.
+- *Analysis 5* (“analysis-5”). Use DuckDB and dbplyr to analyze the
+  Stanford Education Data Archive.
 
 - *GitHub Advanced* (“github-2”). More practice with Git/GitHub: create
   a repo by hand with `gh`, clone it onto a fresh machine, pull changes
@@ -130,8 +130,9 @@ development environment.
   with `ellmer`, and find out what the hundred-fold price gap between
   free and frontier models actually buys.
 
-The R4DS tutorials are based on *[R for Data Science
-(2e)](https://r4ds.hadley.nz/)* by Hadley Wickham, Mine
-Çetinkaya-Rundel, and Garrett Grolemund. R4DS 6 through 10 and the other
-applied data tutorials live in the separate
-**[misc.tutorials](https://github.com/PPBDS/misc.tutorials)** package.
+The five Analysis tutorials began as R4DS 1 through 5 in the separate
+**[misc.tutorials](https://github.com/PPBDS/misc.tutorials)** package,
+which were based on *[R for Data Science (2e)](https://r4ds.hadley.nz/)*
+by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+Tutorials written directly for that book live in the
+[learnr2-tutorials](https://github.com/learnr2-tutorials) organization.
