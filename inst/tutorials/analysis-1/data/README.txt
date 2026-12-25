@@ -1,4 +1,4 @@
-r4ds-1 tutorial data: Delimited files (CSV)
+analysis-1 tutorial data: Delimited files (CSV)
 
 billboard.csv
   The `billboard` dataset from the tidyr package: Billboard Hot 100 rankings
@@ -6,4 +6,4 @@ billboard.csv
   the artist, the track, the date the song entered the chart, and its rank
   in each of the following 76 weeks (wk1-wk76; NA once the song has left
   the chart). 317 rows x 79 columns. Written with
-  readr::write_csv(tidyr::billboard, "inst/tutorials/r4ds-1/data/billboard.csv").
+  readr::write_csv(tidyr::billboard, "inst/tutorials/analysis-1/data/billboard.csv").

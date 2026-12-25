@@ -1,5 +1,5 @@
 ---
-title: R4DS 5
+title: Analysis 5
 author: David Kane and Alec Rogers
 description: 'Students use DuckDB and dbplyr to analyze the Stanford Education Data
   Archive (SEDA), featured in the New York Times: reading scores across 13,000 US
@@ -57,7 +57,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial accompanies [Chapter 21: Databases](https://r4ds.hadley.nz/databases.html), [Chapter 12: Logical vectors](https://r4ds.hadley.nz/logicals.html), and [Chapter 13: Numbers](https://r4ds.hadley.nz/numbers.html) from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (databases, logical vectors, and numbers) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 You will use the **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** packages to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*: reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
 
@@ -65,9 +65,9 @@ Use AI however you like.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `r4ds-5`. If you are not, create one and then connect to it.
+You should be doing this tutorial in a repo named `analysis-5`. If you are not, create one and then connect to it.
 
-Create `analysis.qmd` with the title `"Analyzing School District Reading Scores"` and your name as the author. Add a code chunk that loads the libraries you will need:
+Create `work.qmd` with the title `"Analyzing School District Reading Scores"` and your name as the author. Add a code chunk that loads the libraries you will need:
 
 ```r
 library(tidyverse)
@@ -83,20 +83,20 @@ execute:
   echo: false
 ```
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
+Create a `.gitignore` with `work_files` followed by a blank line. Commit and push.
 
 In a bash Terminal, render:
 
 ```bash
-quarto render analysis.qmd
+quarto render work.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
 
 In the R Terminal, run:
 
 ```r
-show_file("analysis.qmd")
+show_file("work.qmd")
 ```
 
 CP/CR.
@@ -105,7 +105,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named r4ds-5. If you are not, create one and then connect to it. Create analysis.qmd with the title \"Analyzing School District Reading Scores\" and your name as the author. Add a code chunk that loads library(tidyverse), library(DBI), library(duckdb), library(dbplyr). Give the chunk #| message: false, and add execute: echo: false to the YAML header. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In a bash Terminal, run quarto render analysis.qmd. Open analysis.html with Live Server and keep the tab open. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "You should be doing this tutorial in a repo named analysis-5. If you are not, create one and then connect to it. Create work.qmd with the title \"Analyzing School District Reading Scores\" and your name as the author. Add a code chunk that loads library(tidyverse), library(DBI), library(duckdb), library(dbplyr). Give the chunk #| message: false, and add execute: echo: false to the YAML header. Create a .gitignore with work_files followed by a blank line. Commit and push. In a bash Terminal, run quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -131,7 +131,7 @@ A database table lives on disk and can be arbitrarily large, while a data frame 
 
 ### Exercise 2
 
-Create a `data` directory at the top level of the `r4ds-5` repo. In the bash Terminal, run `ls`.
+Create a `data` directory at the top level of the `analysis-5` repo. In the bash Terminal, run `ls`.
 
 CP/CR.
 
@@ -139,7 +139,7 @@ CP/CR.
 #| label: introduction-2
 #| echo: false
 learnr2::question(
-  "Create a data directory at the top level of the r4ds-5 repo. In the bash Terminal, run ls. CP/CR.",
+  "Create a data directory at the top level of the analysis-5 repo. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -148,7 +148,7 @@ learnr2::question(
 ###
 
 ```{.output}
-AGENTS.md  analysis_files  analysis.html  analysis.qmd  data
+AGENTS.md  data  work_files  work.html  work.qmd
 ```
 
 ###
@@ -172,7 +172,7 @@ from this same data in May of 2026.
 Download the DuckDB database `seda_2025.duckdb` to your own computer: open this URL in your browser and the file lands in your Downloads folder.
 
 ```default
-https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-5/data/seda_2025.duckdb
+https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-5/data/seda_2025.duckdb
 ```
 
 Now move it into the Codespace by hand. Open your Downloads folder beside the browser window and drag `seda_2025.duckdb` onto the `data` folder in the VS Code Explorer. Copy and paste works too: copy the file in your Downloads folder, click the `data` folder in the Explorer, and paste. The upload takes a moment; the file is 27 MB.
@@ -185,7 +185,7 @@ CP/CR.
 #| label: us-education-1
 #| echo: false
 learnr2::question(
-  "Download the DuckDB database seda_2025.duckdb to your own computer by opening this URL in your browser: https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-5/data/seda_2025.duckdb Then move it into the Codespace by hand: drag it from your Downloads folder onto the data folder in the VS Code Explorer, or copy it there and paste it onto the data folder. In the bash Terminal, run ls -lh data. CP/CR.",
+  "Download the DuckDB database seda_2025.duckdb to your own computer by opening this URL in your browser: https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-5/data/seda_2025.duckdb Then move it into the Codespace by hand: drag it from your Downloads folder onto the data folder in the VS Code Explorer, or copy it there and paste it onto the data folder. In the bash Terminal, run ls -lh data. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -200,7 +200,7 @@ total 27M
 
 ###
 
-Your Codespace is a different computer from the one in front of you. The URL put the file on your laptop; the drag sent a copy across the network into `/workspaces/r4ds-5/data`, the only place your code can see it. Until now a command fetched each file straight into the Codespace, which is faster, but files you already have, or that reach you by email, go in this way.
+Your Codespace is a different computer from the one in front of you. The URL put the file on your laptop; the drag sent a copy across the network into `/workspaces/analysis-5/data`, the only place your code can see it. Until now a command fetched each file straight into the Codespace, which is faster, but files you already have, or that reach you by email, go in this way.
 
 ###
 
@@ -223,7 +223,7 @@ learnr2::question(
 ###
 
 ```{.output}
-analysis_files
+work_files
 data/*.duckdb
 ```
 
@@ -233,15 +233,15 @@ Git keeps every version of every file it has ever tracked. A 27 MB database comm
 
 ### Exercise 3
 
-Create a new working chunk in `analysis.qmd`. Connect to the database file and display the names of the tables it contains. Render.
+Create a new working chunk in `work.qmd`. Connect to the database file and display the names of the tables it contains. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-2
 #| echo: false
 learnr2::question(
-  "Create a new working chunk in analysis.qmd. Connect to the database file and display the names of the tables it contains. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Create a new working chunk in work.qmd. Connect to the database file and display the names of the tables it contains. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -263,13 +263,13 @@ The SEDA database has three tables: `district_scores` (one row per district per 
 
 In the current working chunk, create a lazy reference to the `district_scores` table, assign it to `dbplyr_dist`, and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-3
 #| echo: false
 learnr2::question(
-  "In the current working chunk, create a lazy reference to the district_scores table, assign it to dbplyr_dist, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In the current working chunk, create a lazy reference to the district_scores table, assign it to dbplyr_dist, and print it. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -292,13 +292,13 @@ The `rla_score` column is on the SEDA grade-equivalent scale: 0 is roughly the n
 
 Count the number of district-year observations per year in `dbplyr_dist`. Collect and arrange by year. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-4
 #| echo: false
 learnr2::question(
-  "Count the number of district-year observations per year in dbplyr_dist. Collect and arrange by year. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Count the number of district-year observations per year in dbplyr_dist. Collect and arrange by year. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -323,13 +323,13 @@ The 191,547 district-year rows span 2009–2019 and 2022–2025, with no observa
 
 Compute the mean `rla_score` grouped by year, for districts with non-missing scores. Arrange by year. Collect and print. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-6
 #| echo: false
 learnr2::question(
-  "Compute the mean rla_score grouped by year, for districts with non-missing scores. Arrange by year. Collect and print. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Compute the mean rla_score grouped by year, for districts with non-missing scores. Arrange by year. Collect and print. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -356,13 +356,13 @@ Scores drift slightly above zero from 2012 through 2018, peaking at 0.064 in 201
 
 Databases do not run R. Instead of the result, display the query that the database will actually execute for the year-by-year average you just built. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-7
 #| echo: false
 learnr2::question(
-  "Databases do not run R. Instead of the result, display the query that the database will actually execute for the year-by-year average you just built. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Databases do not run R. Instead of the result, display the query that the database will actually execute for the year-by-year average you just built. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -389,13 +389,13 @@ You never wrote SQL, but SQL is what ran. **dbplyr** turns the pipeline into a q
 
 For each district, compute the change in reading score from 2015 to 2023, where a positive value means improvement, keeping only districts with data in both years, and assign the result to `score_change`. Then build `state_change` the same way from the `state_scores` table — the same structure, aggregated at the state level — and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-8
 #| echo: false
 learnr2::question(
-  "For each district, compute the change in reading score from 2015 to 2023, where a positive value means improvement, keeping only districts with data in both years, and assign the result to score_change. Then build state_change the same way from the state_scores table, the same structure, aggregated at the state level, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "For each district, compute the change in reading score from 2015 to 2023, where a positive value means improvement, keeping only districts with data in both years, and assign the result to score_change. Then build state_change the same way from the state_scores table, the same structure, aggregated at the state level, and print it. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -435,13 +435,13 @@ Now clean up the working chunk — but split it in two rather than leaving it as
 
 Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: us-education-10
 #| echo: false
 learnr2::question(
-  "Now clean up the working chunk, but split it in two rather than leaving it as one. score_change and state_change are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the dbplyr_dist reference in their own chunk, and leave a second chunk, now the last chunk in the file, holding only the score_change and state_change computations. Delete everything exploratory from Exercises 4 through 7. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now clean up the working chunk, but split it in two rather than leaving it as one. score_change and state_change are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the dbplyr_dist reference in their own chunk, and leave a second chunk, now the last chunk in the file, holding only the score_change and state_change computations. Delete everything exploratory from Exercises 4 through 7. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -496,22 +496,22 @@ learnr2::question(
 ###
 
 ```{.output}
-AGENTS.md  analysis_cache  analysis_files  analysis.html  analysis.qmd  data
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
 ```
 
 ###
 
-The first render with caching writes `analysis_cache/` to disk, and later renders read `score_change` and `state_change` back from those files instead of re-querying SEDA. The second line keys the cache on the database file's modification time, so a newer `seda_2025.duckdb` dropped into `data/` invalidates it.
+The first render with caching writes `work_cache/` to disk, and later renders read `score_change` and `state_change` back from those files instead of re-querying SEDA. The second line keys the cache on the database file's modification time, so a newer `seda_2025.duckdb` dropped into `data/` invalidates it.
 
 ### Exercise 11
 
-Add `analysis_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
 #| label: us-education-12
 #| echo: false
 learnr2::question(
-  "Add analysis_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Add work_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -520,14 +520,14 @@ learnr2::question(
 ###
 
 ```{.output}
-analysis_files
+work_files
 data/*.duckdb
-analysis_cache
+work_cache
 ```
 
 ###
 
-The two tibbles in that cache are small, 9,644 district rows and 51 state rows, because the year filter ran inside DuckDB and only the survivors crossed into R. That is Chapter 21's central discipline: push the work to the database and `collect()` only what you need.
+The two tibbles in that cache are small, 9,644 district rows and 51 state rows, because the year filter ran inside DuckDB and only the survivors crossed into R. That is the central discipline of working with a database: push the work to the database and `collect()` only what you need.
 
 ### Exercise 12
 
@@ -630,7 +630,7 @@ state_change |>
 
 ### Exercise 14
 
-Commit `analysis.qmd` with the message `"Add SEDA district reading analysis"` and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal.
+Commit `work.qmd` with the message `"Add SEDA district reading analysis"` and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal.
 
 In the bash Terminal, run:
 
@@ -644,7 +644,7 @@ CP/CR.
 #| label: us-education-17
 #| echo: false
 learnr2::question(
-  "Commit analysis.qmd with the message \"Add SEDA district reading analysis\" and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal. In the bash Terminal, run git log --oneline -3. CP/CR.",
+  "Commit work.qmd with the message \"Add SEDA district reading analysis\" and push to GitHub. You may use your AI agent, the VS Code Source Control panel, or the bash Terminal. In the bash Terminal, run git log --oneline -3. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -663,21 +663,19 @@ A decline this broad has exactly two exceptions. One has a famous literacy statu
 
 ## Summary
 
-This tutorial covered [Chapter 21: Databases](https://r4ds.hadley.nz/databases.html), [Chapter 12: Logical vectors](https://r4ds.hadley.nz/logicals.html), and [Chapter 13: Numbers](https://r4ds.hadley.nz/numbers.html) from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
-
 You used **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** to query the Stanford Education Data Archive and produced a state-level arrow chart of reading score changes, a reconstruction of a chart featured in the *New York Times*.
 
 ### Exercise 1
 
 Render one last time. Check your Live Server tab. The page should show your arrow chart and nothing else. Commit and push.
 
-Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
+Open your repo on GitHub, click `work.qmd`, and paste the URL of that page below.
 
 ```{r}
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Render one last time. Check your Live Server tab. The page should show your arrow chart and nothing else. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  "Render one last time. Check your Live Server tab. The page should show your arrow chart and nothing else. Commit and push. Open your repo on GitHub, click work.qmd, and paste the URL of that page below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -686,7 +684,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/<your-github-username>/r4ds-5/blob/main/analysis.qmd
+https://github.com/<your-github-username>/analysis-5/blob/main/work.qmd
 ```
 
 ###
@@ -698,7 +696,7 @@ Four chunks, and only one of them is cached. Neither the cache nor the database 
 Publish your rendered QMD to GitHub Pages. In a bash Terminal, run:
 
 ```bash
-quarto publish gh-pages analysis.qmd
+quarto publish gh-pages work.qmd
 ```
 
 Copy/paste the resulting URL below.
@@ -707,7 +705,7 @@ Copy/paste the resulting URL below.
 #| label: summary-2
 #| echo: false
 learnr2::question(
-  "Publish your rendered QMD to GitHub Pages. In a bash Terminal, run quarto publish gh-pages analysis.qmd. Copy/paste the resulting URL below.",
+  "Publish your rendered QMD to GitHub Pages. In a bash Terminal, run quarto publish gh-pages work.qmd. Copy/paste the resulting URL below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -716,19 +714,19 @@ learnr2::question(
 ###
 
 ```{.output}
-? Publish site to https://<your-github-username>.github.io/r4ds-5/ using gh-pages? (Y/n) › Yes
+? Publish site to https://<your-github-username>.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
 Rendering for publish:
 ...
-Output created: analysis.html
+Output created: work.html
 ...
 [gh-pages abc1234] Built site for gh-pages
 ...
-To https://github.com/<your-github-username>/r4ds-5.git
+To https://github.com/<your-github-username>/analysis-5.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://<your-github-username>.github.io/r4ds-5/
+[✓] Published to https://<your-github-username>.github.io/analysis-5/
 ```
 
 ###
@@ -757,5 +755,5 @@ learnr2::question(
 ```{r}
 #| label: download-answers-2
 #| echo: false
-learnr2::download_answers_button(filename_prefix = "r4ds-5")
+learnr2::download_answers_button(filename_prefix = "analysis-5")
 ```

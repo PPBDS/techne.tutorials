@@ -17,15 +17,15 @@
 #'   \item \strong{Code} (code): Introduction to VS Code and writing R code in simple scripts
 #'   \item \strong{Quarto} (quarto): Advanced R coding tricks in VS Code and Quarto document creation
 #'   \item \strong{Antigravity} (antigravity): Sign in to the Antigravity CLI (agy) and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub
-#'   \item \strong{R4DS 1} (r4ds-1): Read a CSV of the Billboard Hot 100, reshape it, and plot every song's run on the chart
-#'   \item \strong{R4DS 2} (r4ds-2): Explore a 10,000-song sample of the Million Song Dataset, find the zeros that stand in for missing values, and map where the artists come from
-#'   \item \strong{R4DS 3} (r4ds-3): Read daily US birth counts from an Excel file and build a calendar heatmap
+#'   \item \strong{Analysis 1} (analysis-1): Read a CSV of the Billboard Hot 100, reshape it, and plot every song's run on the chart
+#'   \item \strong{Analysis 2} (analysis-2): Explore a 10,000-song sample of the Million Song Dataset, find the zeros that stand in for missing values, and map where the artists come from
+#'   \item \strong{Analysis 3} (analysis-3): Read daily US birth counts from an Excel file and build a calendar heatmap
 #'   \item \strong{Terminal 1} (terminal-1): First of three bash Terminal tutorials: core commands, paths, and output redirection
-#'   \item \strong{R4DS 4} (r4ds-4): Read a spreadsheet of top-ranked high school basketball recruits, turn its text columns into ordered factors, and explore how the recruits fared
+#'   \item \strong{Analysis 4} (analysis-4): Read a spreadsheet of top-ranked high school basketball recruits, turn its text columns into ordered factors, and explore how the recruits fared
 #'   \item \strong{Terminal 2} (terminal-2): Command options, environment variables, looking inside files, and running R and Python programs
 #'   \item \strong{Terminal 3} (terminal-3): Wildcards, regular expressions, grep, and pipes
 #'   \item \strong{GitHub Introduction} (github-1): Git and GitHub basics within VS Code
-#'   \item \strong{R4DS 5} (r4ds-5): Use DuckDB and dbplyr to analyze the Stanford Education Data Archive
+#'   \item \strong{Analysis 5} (analysis-5): Use DuckDB and dbplyr to analyze the Stanford Education Data Archive
 #'   \item \strong{GitHub Advanced} (github-2): Advanced Git/GitHub workflows and GitHub Pages
 #'   \item \strong{Dotfiles} (dotfiles): Graduate from connect-repo with a private dotfiles repo and Codespaces secrets for your GitHub token and Census API key, so every new Codespace is already signed in as you
 #'   \item \strong{Websites 1} (websites-1): Basic website construction using Quarto projects
@@ -43,8 +43,8 @@
 #' \code{learnr2::run_tutorial(name = "short_tutorial_name", package = "techne.tutorials")}
 #'
 #' Available tutorial names include: orientation, workflow, code, quarto,
-#' antigravity, r4ds-1, r4ds-2, r4ds-3, terminal-1, r4ds-4, terminal-2,
-#' terminal-3, github-1, r4ds-5, github-2, dotfiles, websites-1, websites-2, devcontainers,
+#' antigravity, analysis-1, analysis-2, analysis-3, terminal-1, analysis-4, terminal-2,
+#' terminal-3, github-1, analysis-5, github-2, dotfiles, websites-1, websites-2, devcontainers,
 #' our-codespace-starter, docker, your-starter,
 #' openrouter, and models.
 #'

@@ -61,7 +61,7 @@ https://github.com/ppbds-student/openrouter
 
 ###
 
-Everything here happens in the bash Terminal. There is no `analysis.qmd` and nothing to render.
+Everything here happens in the bash Terminal. There is no `work.qmd` and nothing to render.
 
 ### Exercise 2
 

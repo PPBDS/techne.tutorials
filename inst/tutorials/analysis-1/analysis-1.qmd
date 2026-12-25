@@ -1,5 +1,5 @@
 ---
-title: R4DS 1
+title: Analysis 1
 author: David Kane
 description: 'Introduces AI-assisted data analysis with the Billboard Hot 100. Students download a CSV, read and cache it, inspect the weekly rankings, reshape the data to plot every song''s run on the chart, discover the cliff at week 20 and the chart rule behind it, and build a plot that highlights three notable top-10 hits.'
 format: live-html
@@ -29,7 +29,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers key concepts from [Chapter 7: Data Import](https://r4ds.hadley.nz/data-import.html), [Chapter 5: Data Tidying](https://r4ds.hadley.nz/data-tidy.html), and [Chapter 9: Layers](https://r4ds.hadley.nz/layers.html) from [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund.
+This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 You will use AI to analyze a year of Billboard Hot 100 chart rankings. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
 
@@ -39,15 +39,15 @@ Use AI however you like. The rhythm is always the same: describe the result you 
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `r4ds-1`. If you are not, create one and then connect to it. All lowercase: `r4ds-1`, not `R4DS-1` — every path and URL below assumes it.
+You should be doing this tutorial in a repo named `analysis-1`. If you are not, create one and then connect to it. All lowercase: `analysis-1`, not `Analysis-1` — every path and URL below assumes it.
 
-Create a new file, `analysis.qmd`, with the title `"Billboard Hot 100"` and your name as the author. In a bash Terminal, render it:
+Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your name as the author. In a bash Terminal, render it:
 
 ```bash
-quarto render analysis.qmd
+quarto render work.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
 
 In the bash Terminal, run `ls`.
 
@@ -57,7 +57,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named r4ds-1. If you are not, create one and then connect to it. All lowercase: r4ds-1, not R4DS-1. Every path and URL below assumes it. Create a new file, analysis.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render analysis.qmd. Open analysis.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
+  "You should be doing this tutorial in a repo named analysis-1. If you are not, create one and then connect to it. All lowercase: analysis-1, not Analysis-1. Every path and URL below assumes it. Create a new file, work.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -66,18 +66,18 @@ learnr2::question(
 ###
 
 ```{.output}
-AGENTS.md  analysis_files  analysis.html  analysis.qmd
+AGENTS.md  work_files  work.html  work.qmd
 ```
 
-If `analysis.qmd` is not in this listing, you saved it somewhere else. Move it into the `r4ds-1` folder before going on.
+If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-1` folder before going on.
 
 ###
 
-The Billboard Hot 100 is the weekly chart of the most popular songs in the United States, compiled from radio airplay and sales. The data you will analyze arrives the way most data in the world arrives — as a plain-text file you fetch and parse yourself, which is what [Chapter 7](https://r4ds.hadley.nz/data-import.html) of *R for Data Science* is about.
+The Billboard Hot 100 is the weekly chart of the most popular songs in the United States, compiled from radio airplay and sales. The data you will analyze arrives the way most data in the world arrives — as a plain-text file you fetch and parse yourself.
 
 ### Exercise 2
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
+Create a `.gitignore` with `work_files` followed by a blank line. Commit and push.
 
 In the R Terminal, run:
 
@@ -93,7 +93,7 @@ CP/CR.
 #| label: introduction-2
 #| echo: false
 learnr2::question(
-  "Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  "Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -102,7 +102,7 @@ learnr2::question(
 ###
 
 ```{.output}
-analysis_files
+work_files
 ```
 
 ###
@@ -133,7 +133,7 @@ Render again. Check the rendered HTML. Only the title and author should appear i
 In the R Terminal, run:
 
 ```r
-show_file("analysis.qmd")
+show_file("work.qmd")
 ```
 
 If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
@@ -144,7 +144,7 @@ CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "In your QMD, put library(tidyverse) in a new code chunk. Add #| message: false to the chunk so package startup messages do not appear in the rendered HTML. Also add execute: echo: false to the YAML header to hide code in the HTML. Render again. Check the rendered HTML. Only the title and author should appear in the HTML. In the R Terminal, run show_file(\"analysis.qmd\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  "In your QMD, put library(tidyverse) in a new code chunk. Add #| message: false to the chunk so package startup messages do not appear in the rendered HTML. Also add execute: echo: false to the YAML header to hide code in the HTML. Render again. Check the rendered HTML. Only the title and author should appear in the HTML. In the R Terminal, run show_file(\"work.qmd\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -171,7 +171,7 @@ dir.create("data")
 list.files()
 ```
 
-If the result of `getwd()` does not end in `r4ds-1`, stop and fix that first.
+If the result of `getwd()` does not end in `analysis-1`, stop and fix that first.
 
 This will create a `data` directory in your project. This is a good place to store any data that you are working with.
 
@@ -181,7 +181,7 @@ CP/CR.
 #| label: introduction-4
 #| echo: false
 learnr2::question(
-  "In the R Terminal, run these three commands: getwd(), dir.create(\"data\"), list.files(). If the result of getwd() does not end in r4ds-1, stop and fix that first. This will create a data directory in your project. This is a good place to store any data that you are working with. CP/CR.",
+  "In the R Terminal, run these three commands: getwd(), dir.create(\"data\"), list.files(). If the result of getwd() does not end in analysis-1, stop and fix that first. This will create a data directory in your project. This is a good place to store any data that you are working with. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -191,11 +191,10 @@ learnr2::question(
 
 ```{.output}
 > getwd()
-[1] "/workspaces/r4ds-1"
+[1] "/workspaces/analysis-1"
 > dir.create("data")
 > list.files()
-[1] "AGENTS.md"      "analysis.html"  "analysis.qmd"   "analysis_files"
-[5] "data"
+[1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
 >
 ```
 
@@ -213,7 +212,7 @@ Download `billboard.csv` into your `data/` directory. In the R Terminal, run:
 
 ```r
 download.file(
-  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-1/data/billboard.csv",
+  "https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-1/data/billboard.csv",
   "data/billboard.csv"
 )
 ```
@@ -230,7 +229,7 @@ CP/CR.
 #| label: billboard-hot-100-13
 #| echo: false
 learnr2::question(
-  "Download billboard.csv into your data/ directory. In the R Terminal, run download.file(\"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/r4ds-1/data/billboard.csv\", \"data/billboard.csv\"). In a bash Terminal, run ls data. CP/CR.",
+  "Download billboard.csv into your data/ directory. In the R Terminal, run download.file(\"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-1/data/billboard.csv\", \"data/billboard.csv\"). In a bash Terminal, run ls data. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -250,13 +249,13 @@ billboard.csv
 
 Add a new chunk that reads `data/billboard.csv` into an object named `billboard` and then prints it. Suppress the column specification that **readr** prints while parsing.
 
-Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-14
 #| echo: false
 learnr2::question(
-  "Add a new chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification that readr prints while parsing. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification that readr prints while parsing. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -279,13 +278,13 @@ billboard
 
 That chunk does two jobs: it defines `billboard` and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into `billboard`.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-15
 #| echo: false
 learnr2::question(
-  "That chunk does two jobs: it defines billboard and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into billboard. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "That chunk does two jobs: it defines billboard and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into billboard. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -303,7 +302,7 @@ Nothing in the file says that a rank of 1 is best and 100 is worst, or that an `
 
 ### Exercise 4
 
-Add `#| cache: true` as the first line inside that chunk, then render. Rendering with caching turned on creates an `analysis_cache/` directory next to your `analysis.qmd`, which stores the parsed data so later renders reload it instead of reading the file again.
+Add `#| cache: true` as the first line inside that chunk, then render. Rendering with caching turned on creates an `work_cache/` directory next to your `work.qmd`, which stores the parsed data so later renders reload it instead of reading the file again.
 
 In the bash Terminal, run `ls` to confirm the directory is there.
 
@@ -313,7 +312,7 @@ CP/CR.
 #| label: billboard-hot-100-16
 #| echo: false
 learnr2::question(
-  "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates an analysis_cache/ directory next to your analysis.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
+  "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates an work_cache/ directory next to your work.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -322,7 +321,7 @@ learnr2::question(
 ###
 
 ```{.output}
-AGENTS.md  analysis_cache  analysis_files  analysis.html  analysis.qmd  data
+AGENTS.md  data  work_cache  work_files  work.html  work.qmd
 ```
 
 ###
@@ -331,15 +330,15 @@ A 317-row CSV parses in a fraction of a second, so the saving here is small. Bil
 
 ### Exercise 5
 
-The Source Control change count just jumped, because `analysis_cache/` and everything inside it now look like untracked work to git. Cached files should never go to GitHub — they're machine-specific and regenerated on every render.
+The Source Control change count just jumped, because `work_cache/` and everything inside it now look like untracked work to git. Cached files should never go to GitHub — they're machine-specific and regenerated on every render.
 
-Add `analysis_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-17
 #| echo: false
 learnr2::question(
-  "Add analysis_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Add work_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -348,23 +347,23 @@ learnr2::question(
 ###
 
 ```{.output}
-analysis_files
-analysis_cache
+work_files
+work_cache
 ```
 
 ###
 
-With both generated directories ignored, the only changes git now sees are `analysis.qmd`, `.gitignore`, and the new `data/billboard.csv` — the files someone else would need to rebuild your page.
+With both generated directories ignored, the only changes git now sees are `work.qmd`, `.gitignore`, and the new `data/billboard.csv` — the files someone else would need to rebuild your page.
 
 ### Exercise 6
 
-Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from `billboard`: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from `billboard`: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-2
 #| echo: false
 learnr2::question(
-  "Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from billboard: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from billboard: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -386,13 +385,13 @@ The weekly columns are relative to when each song entered the chart. `wk4` means
 
 ### Exercise 7
 
-Summarize the `date.entered` column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Summarize the `date.entered` column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-3
 #| echo: false
 learnr2::question(
-  "Summarize the date.entered column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Summarize the date.entered column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -450,13 +449,13 @@ Rankings run backwards from most numeric measures: rank 1 is more popular than r
 
 ### Exercise 9
 
-Create a small table showing how many rankings are missing and present for `wk1`, `wk4`, `wk10`, `wk20`, `wk40`, and `wk76`. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Create a small table showing how many rankings are missing and present for `wk1`, `wk4`, `wk10`, `wk20`, `wk40`, and `wk76`. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-6
 #| echo: false
 learnr2::question(
-  "Create a small table showing how many rankings are missing and present for wk1, wk4, wk10, wk20, wk40, and wk76. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Create a small table showing how many rankings are missing and present for wk1, wk4, wk10, wk20, wk40, and wk76. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -538,13 +537,13 @@ Most lines stop at week 20. The chart holds 146 of these songs in week 20 and on
 
 ### Exercise 11
 
-Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-18
 #| echo: false
 learnr2::question(
-  "Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -581,13 +580,13 @@ Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 wee
 
 The full trajectory plot is useful, but it is too dense to explain individual stories. Focus on songs that reached the top 10 and look for different kinds of hit trajectories.
 
-Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
 #| label: billboard-hot-100-10
 #| echo: false
 learnr2::question(
-  "Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -742,7 +741,7 @@ billboard_top10_longer |>
 
 ###
 
-Drawing the whole population in gray and a few named songs in color is a standard layering move from [Chapter 9](https://r4ds.hadley.nz/layers.html). The gray lines give context, and the colored lines carry the story.
+Drawing the whole population in gray and a few named songs in color is a standard layering move. The gray lines give context, and the colored lines carry the story.
 
 ### Exercise 14
 
@@ -774,7 +773,7 @@ learnr2::question(
 
 ```{.output}
 a1b2c3d (HEAD -> main, origin/main) Add Billboard chart analysis
-e4f5a6b Add analysis.qmd and .gitignore
+e4f5a6b Add work.qmd and .gitignore
 ```
 
 ###
@@ -783,19 +782,19 @@ Ranks are ordinal, not interval — the gap between #1 and #2 isn't the same as 
 
 ## Summary
 
-This tutorial used AI to analyze a year of Billboard Hot 100 rankings, drawing on [Chapter 7: Data Import](https://r4ds.hadley.nz/data-import.html), [Chapter 5: Data Tidying](https://r4ds.hadley.nz/data-tidy.html), and [Chapter 9: Layers](https://r4ds.hadley.nz/layers.html) of *R for Data Science (2e)*. You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
+This tutorial used AI to analyze a year of Billboard Hot 100 rankings. You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
 
 ### Exercise 1
 
 Render one last time. Check the rendered HTML. The page should be attractive, with a clean version of your plot. Commit and push.
 
-Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
+Open your repo on GitHub, click `work.qmd`, and paste the URL of that page below.
 
 ```{r}
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Render one last time. Check the rendered HTML. The page should be attractive, with a clean version of your plot. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  "Render one last time. Check the rendered HTML. The page should be attractive, with a clean version of your plot. Commit and push. Open your repo on GitHub, click work.qmd, and paste the URL of that page below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -804,7 +803,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/your-username/r4ds-1/blob/main/analysis.qmd
+https://github.com/your-username/analysis-1/blob/main/work.qmd
 ```
 
 ###
@@ -816,7 +815,7 @@ Your page now tells one story: how top-10 Billboard hits move through the chart,
 Publish your rendered QMD to GitHub Pages. In a bash Terminal, run:
 
 ```bash
-quarto publish gh-pages analysis.qmd
+quarto publish gh-pages work.qmd
 ```
 
 Copy/paste the resulting URL below.
@@ -825,7 +824,7 @@ Copy/paste the resulting URL below.
 #| label: summary-2
 #| echo: false
 learnr2::question(
-  "Publish your rendered QMD to GitHub Pages. In a bash Terminal, run quarto publish gh-pages analysis.qmd. Copy/paste the resulting URL below.",
+  "Publish your rendered QMD to GitHub Pages. In a bash Terminal, run quarto publish gh-pages work.qmd. Copy/paste the resulting URL below.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -834,25 +833,25 @@ learnr2::question(
 ###
 
 ```{.output}
-? Publish site to https://your-username.github.io/r4ds-1/ using gh-pages? (Y/n) › Yes
+? Publish site to https://your-username.github.io/analysis-1/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
 Rendering for publish:
 ...
-Output created: analysis.html
+Output created: work.html
 ...
 [gh-pages abc1234] Built site for gh-pages
 ...
-To https://github.com/your-username/r4ds-1.git
+To https://github.com/your-username/analysis-1.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://your-username.github.io/r4ds-1/
+[✓] Published to https://your-username.github.io/analysis-1/
 ```
 
 The URL on the last line is your answer:
 
 ```{.output}
-https://your-username.github.io/r4ds-1/
+https://your-username.github.io/analysis-1/
 ```
 
 ###
@@ -861,11 +860,7 @@ The published plot shows only the 53 songs that reached the top 10 — one in si
 
 ###
 
-The repo shows how the published page was made. `data/billboard.csv` belongs in it but `analysis_cache/` does not: the CSV is the input someone else needs, and the cache is something their own render rebuilds.
-
-###
-
-The ideas you used today are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/) by Hadley Wickham, Mine Çetinkaya-Rundel, and Garrett Grolemund. The chapters on [data import](https://r4ds.hadley.nz/data-import.html), [data tidying](https://r4ds.hadley.nz/data-tidy.html), and [layers](https://r4ds.hadley.nz/layers.html) are worth reading to deepen your understanding of the analysis behind your work.
+The repo shows how the published page was made. `data/billboard.csv` belongs in it but `work_cache/` does not: the CSV is the input someone else needs, and the cache is something their own render rebuilds.
 
 ## Download answers
 
@@ -885,5 +880,5 @@ learnr2::question(
 ```{r}
 #| label: download-answers-2
 #| echo: false
-learnr2::download_answers_button(filename_prefix = "r4ds-1")
+learnr2::download_answers_button(filename_prefix = "analysis-1")
 ```

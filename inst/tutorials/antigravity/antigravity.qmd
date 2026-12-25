@@ -490,7 +490,7 @@ The word "dangerously" is there for a reason. In this mode, Antigravity can dele
 
 You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and then started it with `agy --dangerously-skip-permissions`, which does not stop to ask.
 
-Later tutorials start the real workflow: ask an agent to change `analysis.qmd`, render, and look at the result.
+Later tutorials start the real workflow: ask an agent to change `work.qmd`, render, and look at the result.
 
 ### Exercise 1
 

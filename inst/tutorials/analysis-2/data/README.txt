@@ -1,4 +1,4 @@
-r4ds-2 tutorial data: Delimited files (CSV)
+analysis-2 tutorial data: Delimited files (CSV)
 
 music.csv
   10,000-song sample from the Million Song Dataset via CORGIS

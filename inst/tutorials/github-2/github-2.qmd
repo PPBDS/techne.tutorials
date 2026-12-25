@@ -185,7 +185,7 @@ Nothing but `.git`: a repo made by `gh repo create` is empty. A repo made by `co
 
 ### Exercise 5
 
-Give the repo something worth keeping, set up the way you learned in the Quarto tutorial: create `analysis.qmd` with the title "GitHub Advanced", your name as author, `execute: echo: false` in the YAML, a setup chunk loading **tidyverse** with `#| message: false`, and a second chunk holding an AI-generated plot using a built-in data set. Also create a `.gitignore` containing `analysis_files`. Render with `Cmd/Ctrl + Shift + K`.
+Give the repo something worth keeping, set up the way you learned in the Quarto tutorial: create `work.qmd` with the title "GitHub Advanced", your name as author, `execute: echo: false` in the YAML, a setup chunk loading **tidyverse** with `#| message: false`, and a second chunk holding an AI-generated plot using a built-in data set. Also create a `.gitignore` containing `work_files`. Render with `Cmd/Ctrl + Shift + K`.
 
 Paste a screenshot of the rendered document.
 
@@ -193,7 +193,7 @@ Paste a screenshot of the rendered document.
 #| label: a-repo-by-hand-5
 #| echo: false
 learnr2::question(
-  "Create analysis.qmd with the title \"GitHub Advanced\", your name as author, execute: echo: false in the YAML, a setup chunk loading tidyverse with #| message: false, and a second chunk holding an AI-generated plot using a built-in data set. Also create a .gitignore containing analysis_files. Render with Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered document.",
+  "Create work.qmd with the title \"GitHub Advanced\", your name as author, execute: echo: false in the YAML, a setup chunk loading tidyverse with #| message: false, and a second chunk holding an AI-generated plot using a built-in data set. Also create a .gitignore containing work_files. Render with Cmd/Ctrl + Shift + K. Paste a screenshot of the rendered document.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -243,15 +243,15 @@ No commits yet
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
         .gitignore
-        analysis.html
-        analysis.qmd
+        work.html
+        work.qmd
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
 
 ###
 
-Note what is *not* listed: `analysis_files`, because your `.gitignore` is already working. `git status` shows exactly the same information as the Source Control pane --- untracked files there wear a "U" --- just in text form. Knowing the text version means you know what the buttons actually do, and it is how you check up on an AI agent's work in your repo.
+Note what is *not* listed: `work_files`, because your `.gitignore` is already working. `git status` shows exactly the same information as the Source Control pane --- untracked files there wear a "U" --- just in text form. Knowing the text version means you know what the buttons actually do, and it is how you check up on an AI agent's work in your repo.
 
 ### Exercise 7
 
@@ -283,8 +283,8 @@ github-advanced $ git commit -m "First analysis"
 [main (root-commit) 1a2b3c4] First analysis
  3 files changed, 106 insertions(+)
  create mode 100644 .gitignore
- create mode 100644 analysis.html
- create mode 100644 analysis.qmd
+ create mode 100644 work.html
+ create mode 100644 work.qmd
 github-advanced $ git push -u origin main
 Enumerating objects: 5, done.
 Writing objects: 100% (5/5), 21.81 KiB | 7.27 MiB/s, done.
@@ -451,17 +451,17 @@ remote: Counting objects: 100% (5/5), done.
 Receiving objects: 100% (5/5), 21.81 KiB | 2.73 MiB/s, done.
 workspaces $ cd github-advanced
 github-advanced $ ls
-analysis.html  analysis.qmd
+work.html  work.qmd
 github-advanced $
 ```
 
 ###
 
-This is the connect-to-an-existing-repo case: no creation, just a clone. `gh repo clone github-advanced` is shorthand for `git clone https://github.com/your-username/github-advanced.git` --- the plain-`git` form works on any machine, even one without `gh`. The clone does *not* contain `analysis_files`. It was ignored, so it was never pushed, and your `.gitignore` decision from the first desk travels with the repo.
+This is the connect-to-an-existing-repo case: no creation, just a clone. `gh repo clone github-advanced` is shorthand for `git clone https://github.com/your-username/github-advanced.git` --- the plain-`git` form works on any machine, even one without `gh`. The clone does *not* contain `work_files`. It was ignored, so it was never pushed, and your `.gitignore` decision from the first desk travels with the repo.
 
 ### Exercise 4
 
-Make a change on this second desk. The Explorer here still shows `codespace-starter`, not your repo, so open the file from the bash Terminal: with `pwd` reading `/workspaces/github-advanced`, run `code analysis.qmd`. (If you prefer a full window, use `File -> Open Folder...` on `/workspaces/github-advanced`, click **Trust Folder & Continue**, and open the file from the Explorer.) Below the last chunk, add the sentence:
+Make a change on this second desk. The Explorer here still shows `codespace-starter`, not your repo, so open the file from the bash Terminal: with `pwd` reading `/workspaces/github-advanced`, run `code work.qmd`. (If you prefer a full window, use `File -> Open Folder...` on `/workspaces/github-advanced`, click **Trust Folder & Continue**, and open the file from the Explorer.) Below the last chunk, add the sentence:
 
 ```default
 This line was written on a second machine.
@@ -483,7 +483,7 @@ CP/CR.
 #| label: a-second-desk-4
 #| echo: false
 learnr2::question(
-  "Make a change on this second desk. The Explorer here still shows codespace-starter, not your repo, so open the file from the bash Terminal: with pwd reading /workspaces/github-advanced, run code analysis.qmd. (If you prefer a full window, use File -> Open Folder... on /workspaces/github-advanced, click Trust Folder & Continue, and open the file from the Explorer.) Below the last chunk, add the sentence: This line was written on a second machine. Save. Then run these three commands, one at a time: git add -A, then git commit -m \"Add a line from the second machine\", then git push. If git commit stops with Author identity unknown, this machine does not know your name yet: run git config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\", then commit again. CP/CR.",
+  "Make a change on this second desk. The Explorer here still shows codespace-starter, not your repo, so open the file from the bash Terminal: with pwd reading /workspaces/github-advanced, run code work.qmd. (If you prefer a full window, use File -> Open Folder... on /workspaces/github-advanced, click Trust Folder & Continue, and open the file from the Explorer.) Below the last chunk, add the sentence: This line was written on a second machine. Save. Then run these three commands, one at a time: git add -A, then git commit -m \"Add a line from the second machine\", then git push. If git commit stops with Author identity unknown, this machine does not know your name yet: run git config --global user.name \"Your Name\" and git config --global user.email \"you@example.com\", then commit again. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -560,7 +560,7 @@ learnr2::question(
 github-advanced $ git pull
 Updating 1a2b3c4..5d6e7f8
 Fast-forward
- analysis.qmd | 2 ++
+ work.qmd | 2 ++
  1 file changed, 2 insertions(+)
 github-advanced $
 ```
