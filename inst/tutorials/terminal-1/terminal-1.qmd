@@ -61,19 +61,9 @@ You should be doing this tutorial in a repo named `terminal-1`. If you are not, 
 
 A brief reminder from Orientation: a terminal is a window for typing text to a program and reading the program's replies. In a bash Terminal, that program is the bash **shell**, whose whole job is to interpret your commands. In an R Terminal, it is R. Each terminal has its own tab on the right side of the Panel.
 
-The icons above those tabs manage terminals: `+` opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**), the split icon puts two terminals side by side, and the trash can closes the selected terminal.
+A few icons manage terminals. `+`, above the tabs, opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**). The split icon puts two terminals side by side, and the trash can closes a terminal. With one terminal open, those two icons sit beside the `+`. With two or more, they appear on a tab when you point at it.
 
-The picture below comes from a different folder. It shows a fresh Codespace, before any repo was connected, so its prompt reads `codespace-starter $`. You have connected to `terminal-1`, so your prompt reads `terminal-1 $` instead.
-
-<!-- SCREENSHOT TODO (retake): images/terminal-on-open.png
-Problem: the picture shows codespace-starter in the Explorer and the prompt, but by this point the student is connected to terminal-1. It also has a single terminal, so the tabs that the text above describes do not appear.
-When: at the start of the "Terminal" section, before Exercise 1.
-State: a Codespace from PPBDS/codespace-starter after connect-repo terminal-1, with the Explorer open on terminal-1. Click + once, so that there are two bash Terminals, and select the second.
-Capture: the whole VS Code window, about 1280 pixels wide as now.
-Must show: terminal-1 and its AGENTS.md in the Explorer; the Terminal view in the Panel with the prompt terminal-1 $; the two bash tabs on the right side of the Panel; the +, split and trash can icons above them.
-Must not show: a warning icon on a terminal tab, pop-up messages, an open tutorial or file; any account name other than davidkane9, or any email address.
-Then: save over images/terminal-on-open.png and delete this comment. Then fix the paragraph above it, which says that the picture "comes from a different folder" and explains the codespace-starter prompt.
--->
+In the picture below, two bash Terminals are open, and the mouse is over the second tab.
 
 ![](images/terminal-on-open.png){width=90%}
 

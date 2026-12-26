@@ -10,18 +10,9 @@ when its picture is in place.
 
 
 
-## 7. Antigravity
-
-- [ ] **new** `images/two-terminals.png` ([line 413](inst/tutorials/antigravity/antigravity.qmd#L413)): from here to the end of the tutorial the student keeps Antigravity in one terminal and runs commands in a second bash Terminal. This is the first time they work that way, and it is easy to type a command into the wrong one.
-
-## 11. Terminal 1
-
-- [ ] **retake** `images/terminal-on-open.png` ([line 40](inst/tutorials/terminal-1/terminal-1.qmd#L40)): the picture shows codespace-starter in the Explorer and the prompt, but by this point the student is connected to terminal-1. It also has a single terminal, so the tabs that the text above describes do not appear.
 
 
-## 15. GitHub 1
 
-- [ ] **new** `images/codespace-delete-menu.png` ([line 861](inst/tutorials/github-1/github-1.qmd#L861)): this is the first tutorial in which a student deletes a Codespace. The ... button is small, and the student must pick the right row.
 
 
 ## 18. Dotfiles
@@ -32,17 +23,8 @@ when its picture is in place.
 - [ ] **new** `images/secrets-two.png` ([line 711](inst/tutorials/dotfiles/dotfiles.qmd#L711)): shows the list the student should have after adding the second secret.
 - [ ] **new** `images/dotfiles-switch.png` ([line 755](inst/tutorials/dotfiles/dotfiles.qmd#L755)): shows the student the finished Dotfiles setting, one short section on a long settings page.
 - [ ] **new** `images/settings-sync.png` ([line 791](inst/tutorials/dotfiles/dotfiles.qmd#L791)): shows two settings, in two sections of the same long page, that must both be right.
-- [ ] **new** `images/codespaces-list.png` ([line 1064](inst/tutorials/dotfiles/dotfiles.qmd#L1064)): shows the list the student should have once the test Codespace is deleted.
 
-## 19. GitHub 3
 
-- [ ] **new** `images/settings-rename.png` ([line 509](inst/tutorials/github-3/github-3.qmd#L509)): the student has to find the Repository name box on the long github.com Settings page, and has not used that box before.
-- [ ] **new** `images/conflict-links.png` ([line 948](inst/tutorials/github-3/github-3.qmd#L948)): the prose below names three small links that VS Code draws above a conflict. They are easy to miss, and they are gone once the conflict is resolved.
-- [ ] **new** `images/pull-request-open.png` ([line 1107](inst/tutorials/github-3/github-3.qmd#L1107)): this is the first pull request page the student has seen. The picture lets the student check the screenshot just submitted, and it shows the Files changed tab and the merge button that the next paragraphs mention.
-
-## 20. Websites 1
-
-- [ ] **retake** `images/make-quarto-website.gif` ([line 69](inst/tutorials/websites-1/websites-1.qmd#L69)): every frame of this animation shows the old repo name 06-websites-1 in the title bar and the Explorer, with a .devcontainer folder and no AGENTS.md. It also ends by typing a subfolder name, new-website, which
 
 ## 22. Devcontainers
 
@@ -51,10 +33,6 @@ when its picture is in place.
 - [ ] **new** `images/rebuild-container.png` ([line 798](inst/tutorials/devcontainers/devcontainers.qmd#L798)): the student must find a small, unlabeled control in the bottom-left corner, and the menu it opens appears far away, at the top of the window. No earlier tutorial shows either one.
 - [ ] **retake** `images/publish-cs.png` ([line 937](inst/tutorials/devcontainers/devcontainers.qmd#L937)): this second use of the picture shows the wrong repository name, codespaces-jupyter, where this exercise says r-devcontainer. It also shows a real person's account name. This place needs its own picture. The first use of images/publish-cs.png, in the Jupyter section, stays and has its own comment.
 
-## 25. Your Starter
-
-- [ ] **new** `images/package-settings.png` ([line 236](inst/tutorials/your-starter/your-starter.qmd#L236)): the Package settings link is small and sits low in the right-hand column of a github.com page that no earlier tutorial visits.
-- [ ] **new** `images/template-repository.png` ([line 436](inst/tutorials/your-starter/your-starter.qmd#L436)): the Template repository checkbox is one small line on a long github.com Settings page, and no earlier tutorial uses it.
 
 ## 26. OpenRouter
 

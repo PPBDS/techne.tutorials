@@ -225,12 +225,13 @@ learnr2::question(
 
 ```{.output}
 your-starter $ gh run list --limit 1
-*  Add Dockerfile and build workflow  build-and-push  main  push  31812345678  1m2s  1m
+STATUS  TITLE       WORKFLOW     BRANCH  EVENT  ID           ELAPSED  AGE
+*       Add Doc...  build-an...  main    push   31812345678  42s      less than a...
 ```
 
 ###
 
-The `*` means it is still running. The first build is slow --- five minutes or so --- because the runner has to download the ~4 GB Rocker base image before it can add your one package. Re-run the command until the leading symbol turns into a `✓`. If it ever turns into an `X`, click through to the Actions tab on github.com: the log names the exact step that failed, and the cause is almost always a typo in one of the two files you just wrote.
+The `*` means it is still running. The build takes a minute or more, because the runner has to download the large Rocker base image before it can add your one package. Re-run the command until the symbol under `STATUS` turns into a `✓`. If it ever turns into an `X`, click through to the Actions tab on github.com: the log names the exact step that failed, and the cause is almost always a typo in one of the two files you just wrote.
 
 ### Exercise 4
 
@@ -259,27 +260,9 @@ Creating the release pushes a git tag `v1.0.0`. That matches the workflow's `tag
 
 ### Exercise 5
 
-Images pushed by a workflow start out **private**, and a Codespace pulls its image before you are logged in to anything, so a private image would fail. Make yours public. On github.com, open your profile, click **Packages**, open `your-starter`, then **Package settings** (right side), scroll to **Danger Zone**, and **Change visibility** to Public.
+A Codespace pulls its image before you are logged in to anything, so a private image would fail. Yours should already be public, because a public repo's workflow built it. Check. On github.com, open your profile, click **Packages**, and open `your-starter`. The label beside the name should say **Public**. If it says **Private**, click **Package settings** (right side), scroll to **Danger Zone**, and use **Change visibility** to make it public.
 
-<!-- SCREENSHOT TODO (new): images/package-settings.png
-Why: the Package settings link is small and sits low in the right-hand column of
-a github.com page that no earlier tutorial visits.
-When: in this exercise (Your Starter, Exercise 5), on the package page, before
-clicking Package settings.
-State: both builds of your-starter have finished (the push build and the v1.0.0
-release build), and the package is still private. On github.com, signed in, open the profile, then Packages, then your-starter.
-Capture: the browser page, without the browser's own tabs and address bar, from
-the package name down to the Package settings link.
-Must show: the package name your-starter with its Private label, and the Package
-settings link with a red box around it.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/package-settings.png (create the images folder of this
-tutorial first) and replace this comment with
 ![](images/package-settings.png){width=90%}
--->
 
 Copy and paste the URL of the package page.
 
@@ -287,7 +270,7 @@ Copy and paste the URL of the package page.
 #| label: your-starter-5
 #| echo: false
 learnr2::question(
-  "Images pushed by a workflow start out private, and a Codespace pulls its image before you are logged in to anything, so a private image would fail. Make yours public. On github.com, open your profile, click Packages, open your-starter, then Package settings (right side), scroll to Danger Zone, and Change visibility to Public. Copy and paste the URL of the package page.",
+  "A Codespace pulls its image before you are logged in to anything, so a private image would fail. Yours should already be public, because a public repo's workflow built it. Check. On github.com, open your profile, click Packages, and open your-starter. The label beside the name should say Public. If it says Private, click Package settings (right side), scroll to Danger Zone, and use Change visibility to make it public. Copy and paste the URL of the package page.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -377,7 +360,7 @@ learnr2::question(
 
 ```{.output}
 your-starter $ git log --oneline -n 3
-a1b2c3d Add devcontainer.json
+a1b2c3d (HEAD -> main, origin/main) Add devcontainer.json
 e4f5a6b Add Dockerfile and build workflow
 ```
 
@@ -464,24 +447,7 @@ R 4.5, as you chose in the `FROM` line (your exact `4.5.x` patch version may dif
 
 Back in your original Codespace, make `your-starter` a template. On github.com, open the repo's **Settings**, and near the top of **General**, check **Template repository**. Then, in the bash Terminal, run `gh repo view your-starter --json isTemplate`. CP/CR.
 
-<!-- SCREENSHOT TODO (new): images/template-repository.png
-Why: the Template repository checkbox is one small line on a long github.com
-Settings page, and no earlier tutorial uses it.
-When: in this exercise (Your Starter, Exercise 11), right after checking the box.
-State: on github.com, signed in, the your-starter repo open
-at Settings, General.
-Capture: the top of the General page only: the General heading, the Repository
-name field and the Template repository checkbox.
-Must show: your-starter in the Repository name field, and the checked Template
-repository box with a red box around it.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/template-repository.png (create the images folder of this
-tutorial first if it is not there) and replace this comment with
 ![](images/template-repository.png){width=90%}
--->
 
 ```{r}
 #| label: your-starter-11

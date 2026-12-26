@@ -360,25 +360,7 @@ Create a file called README.md containing two sentences that describe this repos
 
 Antigravity shows you the new file and asks whether to allow it. Choose `1`, "Yes, allow creation." Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat README.md`. CP/CR.
 
-<!-- SCREENSHOT TODO (new): images/two-terminals.png
-Why: from here to the end of the tutorial the student keeps Antigravity in
-one terminal and runs commands in a second bash Terminal. This is the first
-time they work that way, and it is easy to type a command into the wrong one.
-When: Using Antigravity, Exercise 3, after Antigravity has written README.md
-and the + button has opened the second terminal, before typing
-cat README.md in it.
-State: repo antigravity connected and open as the folder; agy still running
-in the first terminal; the new bash Terminal selected and empty. Close any
-other terminals, so that the list has exactly two entries.
-Capture: the Panel only, including the list of terminals on its right.
-Must show: the prompt antigravity $ with nothing typed after it; the list of
-terminals with agy and bash, bash selected; a red box, added afterwards,
-around the + button and another around the two entries in the list.
-Must not show: the contents of README.md, a warning icon on a terminal tab,
-or any account name other than davidkane9, or any email address.
-Then: save as images/two-terminals.png and replace this comment with
 ![](images/two-terminals.png){width=90%}
--->
 
 ```{r}
 #| label: antigravity-cli-5

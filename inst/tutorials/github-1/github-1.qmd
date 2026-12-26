@@ -868,18 +868,7 @@ Deleting the repo on GitHub did not delete the local clone. The filing cabinet a
 
 The raw Codespace has done its job. Go to <https://github.com/codespaces>, find it, and delete it from the `...` menu.
 
-<!-- SCREENSHOT TODO (new): images/codespace-delete-menu.png
-Why: this is the first tutorial in which a student deletes a Codespace. The ... button is small, and the student must pick the right row.
-When: Exercise 4 of "Cleaning up", with the menu open, before clicking Delete.
-State: a browser tab at https://github.com/codespaces, with two Codespaces listed, both from PPBDS/codespace-starter: the one running this tutorial and the raw one.
-Capture: the browser page, cropped to the two rows and the open menu.
-Must show: both rows with their Codespace names; the ... menu of the raw Codespace open; a red rectangle around Delete in that menu.
-Must not show: any account name other than davidkane9, or any email address. No Codespaces from other repos.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/codespace-delete-menu.png (create the images folder if it is missing) and replace this comment with ![](images/codespace-delete-menu.png){width=90%}
--->
+![](images/codespace-delete-menu.png){width=90%}
 
 Once it is gone, take a screenshot of the Codespaces list and paste it below.
 

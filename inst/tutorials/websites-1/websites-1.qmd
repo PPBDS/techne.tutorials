@@ -94,30 +94,9 @@ In the bash Terminal, run `quarto create project website . --no-open`. Don't for
 
 VS Code can also create a Quarto website from its menus, though you do not need that here: the menu route asks for a folder name and puts the site in a new folder, where the command above puts it in the current one. That route starts with the hamburger icon (three horizontal bars) in the Activity Bar:
 
-<!-- SCREENSHOT TODO (retake): images/make-quarto-website.gif
-Problem: every frame of this animation shows the old repo name 06-websites-1
-in the title bar and the Explorer, with a .devcontainer folder and no
-AGENTS.md. It also ends by typing a subfolder name, new-website, which
-contradicts this exercise: here the files go in the current directory.
-One still picture of the menu replaces the animation.
-When: at the start of this exercise (Creating files, Exercise 2), before
-running the quarto create command.
-State: repo websites-1 connected and open in the Explorer, holding only
-AGENTS.md. Click the hamburger icon at the top of the Activity Bar, then point
-at File so that its submenu opens. Take the picture, then press Escape. Do not
-create a project from the menu.
-Capture: the left part of the VS Code window, from the Activity Bar to the
-right edge of the File submenu, from the top down to about Open Folder.
-Must show: the hamburger icon, the File entry, and the New File... entry of the
-submenu, with red boxes around the hamburger icon and New File...
-Must not show: 06-websites-1, any other repo, any account name other than davidkane9, or any email address.
-Then: save as images/quarto-project-menu.png, replace the image line below with
 ![](images/quarto-project-menu.png){width=90%}
-and delete this comment. The rest of the route (New File..., Quarto
-Project, Website Project) should be named in words after the picture.
--->
 
-![](images/make-quarto-website.gif){width=90%}
+From there, the route is **File**, **New File...**, **Quarto Project**, and then **Website Project**.
 
 If you are asked for a "Title," use `A New Website`.
 

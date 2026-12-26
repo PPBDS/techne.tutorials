@@ -1107,18 +1107,7 @@ learnr2::question(
 
 ###
 
-<!-- SCREENSHOT TODO (new): images/codespaces-list.png
-Why: shows the list the student should have once the test Codespace is deleted.
-When: Exercise 11 of "Turning It On", after deleting the Codespace made in Exercise 4.
-State: a browser tab at https://github.com/codespaces, with only the Codespace running this tutorial left. Refresh the page after the deletion.
-Capture: the browser page, cropped to the list of Codespaces.
-Must show: one row, from PPBDS/codespace-starter, branch main, marked Active.
-Must not show: the deleted Codespace or Codespaces from other repos; any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/codespaces-list.png (create the images folder if it is missing) and replace this comment with ![](images/codespaces-list.png){width=90%}
--->
+![](images/codespaces-list.png){width=90%}
 
 The list shows the Codespace you are working in now, and no longer the one you made for this test.
 
