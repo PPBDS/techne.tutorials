@@ -2,6 +2,14 @@
 
 ## techne.tutorials (development version)
 
+- Analysis 5 no longer calls SEDA’s reading scores grade-equivalents.
+  The file is on the YS scale, where 1 is one national standard
+  deviation, about three grade levels; the text, the axis labels and the
+  data’s README now say so. It also no longer says that
+  special-education districts fill the histogram’s left tail: the two it
+  named have no 2015 score. In Analysis 4, the last plot’s subtitle now
+  matches the finding.
+
 - Every tutorial was worked through from start to finish in a live
   Codespace, answering its questions as a student would, and what was
   wrong was fixed. In OpenRouter and Terminal 3, `aider --list-models`
