@@ -606,28 +606,7 @@ In your browser, go to:
 https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
 ```
 
-Click the "Download raw file" symbol --- the down-arrow icon to the right of the **Raw** button, at the top right of the file box --- to download `mountains.csv` to your computer's `Downloads` folder. (The screenshot shows a different file, but the button is in the same place.)
-
-<!-- SCREENSHOT TODO (retake): images/download-file.png
-Problem: shows a different file, TODO.txt.
-When: "Files in and out" section, Exercise 1, before clicking the button.
-State: a browser at
-https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
-No Codespace is needed.
-Capture: the file box only: its top bar, with the Code and Blame buttons on
-the left and Raw and the icons on the right, and the rows of mountains.csv
-below. Start below the row that names the latest commit and its author.
-Must show: the whole top bar; the data, from the column names name, country,
-height_m through Mont Blanc. Add a red box around the "Download raw file"
-icon (down arrow, to the right of Raw), as in the present picture.
-Must not show: any account name other than davidkane9.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save over images/download-file.png, delete this comment, and delete the
-sentence in parentheses above it, "The screenshot shows a different file, but
-the button is in the same place."
--->
+Click the "Download raw file" symbol --- the down-arrow icon to the right of the **Raw** button, at the top right of the file box --- to download `mountains.csv` to your computer's `Downloads` folder.
 
 ![](images/download-file.png){width=90%}
 

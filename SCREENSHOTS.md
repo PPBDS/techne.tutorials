@@ -8,16 +8,11 @@ when its picture is in place.
 
 ## 2. Workflow
 
-- [ ] **retake** `images/wf-1.png` ([line 39](inst/tutorials/workflow/workflow.qmd#L39)): the side bar shows the list of tutorials, which goes out of date every time a tutorial is added, renamed or re-ordered (this one still lists GitHub Introduction and GitHub Advanced). The point of this picture is where the R Tutorials icon is, not what the list holds, so the list should not be in it. The bash tab also shows a warning icon, and the picture crops out the Activity Bar, which is where the sentence above tells the student to look.
-- [ ] **retake** `images/open-terminal-menu.png` ([line 92](inst/tutorials/workflow/workflow.qmd#L92)): behind the menu, the Panel shows output from connect-repo (the "gh auth login" and "Authorize" lines), which the student does not run until the next section. The Panel is also already open, although the text is about what to do when it is not.
-- [ ] **new** `images/github-authorize-cli.png` ([line 226](inst/tutorials/workflow/workflow.qmd#L226)): the text says "If GitHub asks you to authorize, do so," but the pictures show only the page where the code is typed. The student has never seen the page that comes after it, and has to find the right button there.
-- [ ] **retake** `images/connect-repo-connected-line.png` ([line 311](inst/tutorials/workflow/workflow.qmd#L311)): it shows a warning icon on the bash tab.
 - [ ] **new** `images/publish-branch.png` ([line 734](inst/tutorials/workflow/workflow.qmd#L734)): this is the student's first push. The Publish Branch button does not exist until the commit is made, when it takes the place of the Commit button, and the picture above shows only the state before the commit.
 
 ## 3. Files
 
 - [ ] **new** `images/save-as-cities.png` ([line 429](inst/tutorials/files/files.qmd#L429)): this is the first file in the sequence that students save by hand. The save box at the top of a Codespace window does not look like the save window on their own computer, and it must hold the full path.
-- [ ] **retake** `images/download-file.png` ([line 596](inst/tutorials/files/files.qmd#L596)): shows a different file, TODO.txt.
 - [ ] **retake** `images/explorer-upload-menu.png` ([line 620](inst/tutorials/files/files.qmd#L620)): taken in an old repo, github-introduction, with files that do not exist here (analysis-1.qmd and others). The menu is the one for the whole folder, not for the data directory, so its entries differ from what the student sees.
 
 ## 5. Quarto

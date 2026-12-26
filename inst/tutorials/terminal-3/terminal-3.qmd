@@ -891,7 +891,7 @@ grepping $
 
 ###
 
-You ran `ls --help` in the Files tutorial and got pages of text. Here `rm --help` printed `rm`'s documentation, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
+Most commands print pages of documentation when you add `--help`. Here `rm --help` printed `rm`'s, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
 
 ### Exercise 5
 
