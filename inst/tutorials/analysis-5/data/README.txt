@@ -23,8 +23,10 @@ seda_2025.duckdb
                           rla_score (dbl), mth_score (dbl), rla_se (dbl),
                           mth_se (dbl).
 
-  Scores are on the SEDA YS (Year Score) scale in grade-equivalent units;
-  0 ≈ national average, 1.0 = one grade level above average.
+  Scores are on the SEDA YS scale, in national standard deviation units;
+  0 ≈ national average, 1.0 = one standard deviation of student scores
+  (about three grade levels) above average. SEDA's grade-level scale is GYS,
+  which this file does not use.
 
   Citation: Reardon, S. F., Fahle, E. M., Ho, A. D., Shear, B. R., Saliba, J.,
   Min, J., Shim, J., & Kalogrides, D. (2026). Stanford Education Data Archive

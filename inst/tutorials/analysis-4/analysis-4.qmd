@@ -578,7 +578,7 @@ basketball_tibble |>
   )) +
   labs(
     title = "Does High School Recruit Rank Predict NBA Stardom?",
-    subtitle = "Among players who reached the NBA — rank predicts average careers but not superstars",
+    subtitle = "Among players with an NBA career, rank says little about how good they became",
     x = "High school recruit rank (1 = top recruit)",
     y = "Peak Wins Added (best 5-season average)",
     color = "Career level",
