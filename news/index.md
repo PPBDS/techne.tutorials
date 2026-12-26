@@ -2,6 +2,19 @@
 
 ## techne.tutorials (development version)
 
+- Every tutorial was worked through from start to finish in a live
+  Codespace, answering its questions as a student would, and what was
+  wrong was fixed. In OpenRouter and Terminal 3, `aider --list-models`
+  now has `--no-gitignore` and `--no-analytics`: piped to `grep`,
+  aider’s first-run questions could not be seen and the command appeared
+  to hang. Analysis 5 no longer says that the two states that improved
+  only declined less. Devcontainers uses the notebook’s real name,
+  `population.ipynb`. Our Codespace Starter shows the binary install
+  that
+  [`install.packages()`](https://rdrr.io/r/utils/install.packages.html)
+  now does. Analysis 5 also says how to hide the note that duckdb now
+  prints when it connects.
+
 - The other tutorials’ screenshots and wording were checked in live
   Codespaces and on github.com. Every picture in the screenshot list is
   now retaken, cropped, added or removed except two: the empty token
