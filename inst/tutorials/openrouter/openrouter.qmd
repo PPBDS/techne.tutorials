@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 25
+  ordering: 26
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -56,7 +56,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/openrouter
+https://github.com/your-username/openrouter
 ```
 
 ###
@@ -356,7 +356,7 @@ This is the line you drew in the Dotfiles tutorial, applied a third time. **Dotf
 
 You picked `codespace-starter` because that is the repo your Codespace was built from. The machine you are sitting in belongs to it, not to `openrouter`.
 
-One catch: GitHub only hands over secrets when a Codespace is **created**, and this one already exists. That is the rule that kept `COOLEST_TEACHER` empty until you built a new machine. Your `export` covers you for the rest of today.
+One catch: GitHub hands over secrets when a Codespace **starts**, and this one is already running. The secret reaches it the next time you stop and restart it, and every new Codespace gets it from the beginning. Your `export` covers this bash Terminal for the rest of today.
 
 ### Exercise 8
 

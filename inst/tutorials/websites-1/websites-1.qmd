@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 19
+  ordering: 20
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -24,7 +24,11 @@ learnr2::student_info()
 
 This tutorial introduces the process of creating and organizing [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface) and commands like `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. You have published single documents many times. A website is a *project*: several pages which share a title, a navigation bar, and a settings file.
 
-### 
+###
+
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
+###
 
 You should be doing this tutorial in a repo named `websites-1`. If you are not, create one and then connect to it.
 
@@ -51,16 +55,16 @@ learnr2::question(
 Your answer should look something like:
 
 ```{.output}
-https://github.com/ppbds-student/websites-1
+https://github.com/your-username/websites-1
 ```
 
 Always start a new data science project with a new GitHub repo.
 
 ### Exercise 2
 
-In the bash Terminal, run `quarto create project website . --no-open`. Don't forget the `.` — it tells Quarto to place the new files in the current directory.
+In the bash Terminal, run `quarto create project website . --no-open`. Don't forget the `.` --- it tells Quarto to place the new files in the current directory.
 
-You can also do this using the Application Menu. Start by clicking the hamburger icon (three horizontal bars) in the Activity Bar:
+The same command is also available from the Application Menu, though you do not need it here. Start by clicking the hamburger icon (three horizontal bars) in the Activity Bar:
 
 ![](images/make-quarto-website.gif){width=90%}
 
@@ -120,32 +124,7 @@ AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
-Apart from `AGENTS.md`, these are the basic files needed to build a Quarto website. `AGENTS.md` came from `connect-repo`, not Quarto: AI tools such as Copilot and Antigravity read it before they do anything, and this one tells them how to work with a beginner. Remember that plain `ls` does not show "hidden" files — those beginning with a `.`.
-
-### Exercise 4
-
-In the bash Terminal, run `ls -a`. CP/CR. 
-
-```{r}
-#| label: creating-files-4
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run ls -a. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-```{.output}
-websites-1 $ ls -a
-.  ..  .git  .gitignore  AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
-websites-1 $
-```
-
-As always, leave "dot" directories like `.git` alone. What is new here is the `.gitignore` file. In earlier projects you made that file yourself. This time `quarto create` made it for you.
-
+Apart from `AGENTS.md`, these are the basic files needed to build a Quarto website. `AGENTS.md` came from `connect-repo`, not Quarto: AI tools such as Copilot and Antigravity read it before they do anything, and this one tells them how to work with a beginner. Remember that plain `ls` does not show "hidden" files --- those beginning with a `.`.
 
 ## Examining files
 
@@ -162,7 +141,6 @@ show_file("_quarto.yml")
 CP/CR.
 
 Did you get an error along the lines of 'could not find function "show_file"'? You need to run `library(learnr2)` in the R Terminal first to load `show_file()`. You could also use `learnr2::show_file("_quarto.yml")`, as in previous tutorials, but at this stage we want you to practice loading packages explicitly.
-
 
 ```{r}
 #| label: examining-files-1
@@ -190,98 +168,43 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - brand
     css: styles.css
     toc: true
 ```
 
 ###
 
-YAML files are how [Quarto projects](https://quarto.org/docs/projects/quarto-projects.html) describe themselves. The `.yml` extension marks `_quarto.yml` as a YAML file. The first two lines specify that this is a website.
-
-```yaml
-project:
-  type: website
-```
-
-But other values for `type` are possible.
+YAML files are how [Quarto projects](https://quarto.org/docs/projects/quarto-projects.html) describe themselves. The `.yml` extension marks `_quarto.yml` as a YAML file. Indents and other whitespace matter in YAML files: they show which settings belong to which.
 
 ### Exercise 2
 
-In the R Terminal, run:
-
-```r
-show_file("_quarto.yml", start = 4, end = 10)
-```
-
-CP/CR.
+Look at the output of `show_file("_quarto.yml")`. Describe what each of the three parts of this file shows.
 
 ```{r}
-#| label: examining-files-2
+#| label: examining-files-7
 #| echo: false
 learnr2::question(
-  "In the R Terminal, run show_file(\"_quarto.yml\", start = 4, end = 10). CP/CR.",
+  "Look at the output of show_file(\"_quarto.yml\"). Describe what each of the three parts of this file shows.",
   type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{.output}
-website:
-  title: "A New Website"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
-```
+The first part, `project`, shows that this is a website. The second, `website`, gives the title of the site and a navigation bar with two items, Home and the About page. The third, `format`, sets how the pages look: HTML, a theme called cosmo, a style file, and a table of contents. Together these settings apply to every page of the site.
 
 ###
 
-These lines provide metadata about the website and its organization.
-
-Indents and other whitespace matter in YAML files.
-
+The `css` line tells Quarto to use the `styles.css` file, located in the same directory, for the styling of the pages. That file is almost empty now. You would add to it if you wanted colors or fonts which the theme does not provide.
 
 ### Exercise 3
-
-In the R Terminal, run:
-
-```r
-show_file("_quarto.yml", start = 12, end = 16)
-```
-
-CP/CR.
-
-```{r}
-#| label: examining-files-3
-#| echo: false
-learnr2::question(
-  "In the R Terminal, run show_file(\"_quarto.yml\", start = 12, end = 16). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-format:
-  html:
-    theme: cosmo
-    css: styles.css
-    toc: true
-```
-
-###
-
-These lines provide formatting information about the pages of the website.
-
-The `css` line tells Quarto to use the `styles.css` file, located in the same directory, for the styling of the pages.
-
-### Exercise 4
 
 In the bash Terminal, run:
 
@@ -324,7 +247,7 @@ The `title` (`"A New Website"`) in `_quarto.yml` is independent of the `title` (
 
 If you skip the title prompt, both titles will be set to `.`.
 
-### Exercise 5
+### Exercise 4
 
 In the bash Terminal, run:
 
@@ -360,7 +283,7 @@ The `.quarto` directory does not yet exist. But the `quarto create project` comm
 
 You have often added lines to `.gitignore` by hand, and you will soon do so for `_site`. Other times a program writes the lines for us, as `quarto create` did here. The `**/*.quarto_ipynb` pattern matches temporary Jupyter notebook files that Quarto creates internally. Those never need to be tracked by Git.
 
-### Exercise 6
+### Exercise 5
 
 Commit and push all files with the message "initial version".
 
@@ -380,8 +303,8 @@ learnr2::question(
 
 ```{.output}
 websites-1 $ git log -n 1
-commit 658eedd63f2c3e2734484a2397935e854f5008f7 (HEAD -> main, origin/main, origin/HEAD)
-Author: ppbds-student <ppbds-student@users.noreply.github.com>
+commit 658eedd63f2c3e2734484a2397935e854f5008f7 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
 Date:   Sat Mar 15 22:41:22 2025 -0400
 
     initial version
@@ -390,20 +313,19 @@ websites-1 $
 
 To learn more about Git, GitHub, and R, see [Happy Git with R](https://happygitwithr.com/existing-github-last.html).
 
-
 ## Rendering and previewing
 
 We now have the infrastructure for our website. Next, we will "render" the web pages and then "preview" them to see what the site looks like before publishing it.
 
 ### Exercise 1
 
-From the bash Terminal, run `quarto render`. CP/CR.
+In the bash Terminal, run `quarto render`. CP/CR.
 
 ```{r}
 #| label: rendering-and-previewing-1
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run quarto render. CP/CR.",
+  "In the bash Terminal, run quarto render. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -429,13 +351,13 @@ If you look at the `_site` directory in the Explorer pane, you will see many new
 
 ### Exercise 2
 
-From the bash Terminal, run `ls`. CP/CR.
+Rendering added a new directory, `_site`, to your project. In the bash Terminal, run `ls _site`. CP/CR.
 
 ```{r}
-#| label: rendering-and-previewing-2
+#| label: rendering-and-previewing-3
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run ls. CP/CR.",
+  "Rendering added a new directory, _site, to your project. In the bash Terminal, run ls _site. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -443,41 +365,17 @@ learnr2::question(
 
 ###
 
-```{.output}
-websites-1 $ ls
-AGENTS.md  _quarto.yml  _site  about.qmd  index.qmd  styles.css
-websites-1 $
-```
-
-A `_site` directory has been added. This is where the HTML files that make up the website are stored. Website output files are often placed in a directory named `_site` or `docs`, depending on your web hosting service.
-
-### Exercise 3
-
-From the bash Terminal, run `ls _site`. CP/CR.
-
-```{r}
-#| label: rendering-and-previewing-3
-#| echo: false
-learnr2::question(
-  "From the bash Terminal, run ls _site. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
 Your answer will probably look something like:
 
 ```{.output}
 websites-1 $ ls _site
-about.html      index.html      search.json     site_libs       styles.css
+about.html  index.html  search.json  site_libs  styles.css
 websites-1 $
 ```
 
 The `about.html` and `index.html` files are the rendered versions of `about.qmd` and `index.qmd`. They go into `_site` because the convention is to separate outputs (HTML files) from inputs (QMD files). The entire `_site` directory is a self-contained website, ready to deploy.
 
-### Exercise 4
+### Exercise 3
 
 Look at the Source Control button. Note how many new files there are. Most of this is generated output that does not belong on GitHub.
 
@@ -515,21 +413,21 @@ _site
 
 Ignoring `_site` is [recommended](https://quarto.org/docs/publishing/github-pages.html) because it contains many generated files that change frequently. We never edit them directly, so there is no need to back them up. The website does not need them on `main`: `quarto publish` renders the site again and pushes the result to the `gh-pages` branch.
 
-### Exercise 5
+### Exercise 4
 
-From the bash Terminal, run `quarto preview`. CP/CR.
+In the bash Terminal, run `quarto preview`. CP/CR.
 
 ```{r}
 #| label: rendering-and-previewing-5
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run quarto preview. CP/CR.",
+  "In the bash Terminal, run quarto preview. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
 ```
 
-### 
+###
 
 ```{.output}
 websites-1 $ quarto preview
@@ -538,53 +436,25 @@ Preparing to preview
 Watching files for changes
 Browse at http://localhost:6872/
 GET: /
-
 ```
 
-This is the command that `Cmd/Ctrl + Shift + K` runs for a single document. Without a file name, it renders the whole project and lets you see the entire website, with working links between the pages.
+This is the command that `Cmd/Ctrl + Shift + K` runs for a single document. Without a file name, it shows you the entire website, with working links between the pages. The command keeps running, watching your files, so you do not get your prompt back.
 
 To open the site in your browser, accept the pop-up notification if VS Code shows one, or `Cmd/Ctrl + Click` the "Browse at" link in the bash Terminal.
 
+###
 
-### Exercise 6
+The address in your browser is not `localhost`. It ends in `app.github.dev`, because the site is running inside your Codespace and GitHub is forwarding it to your browser. Only you can see it.
 
-Look at your website in the browser. Click on the "About" link.
+### Exercise 5
 
-Go to the bash Terminal. Copy and paste all the output from `quarto preview`.
-
-```{r}
-#| label: rendering-and-previewing-6
-#| echo: false
-learnr2::question(
-  "Look at your website in the browser. Click on the \"About\" link. Go to the bash Terminal. Copy and paste all the output from quarto preview.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-```{.output}
-websites-1 $ quarto preview
-Preparing to preview
-
-Watching files for changes
-Browse at http://localhost:6872/
-GET: /
-GET: /about.html
-```
-
-Quarto keeps running, watching your files. When you clicked "About," it fetched `about.html` to display it.
-
-### Exercise 7
-
-Look again at your website in the browser. Click on the "Home" link and then paste a screenshot of the entire HTML screen.
+Look at your website in the browser. Click on the "About" link, and then on the "Home" link. Paste a screenshot of the entire home page.
 
 ```{r}
 #| label: rendering-and-previewing-7
 #| echo: false
 learnr2::question(
-  "Look again at your website in the browser. Click on the \"Home\" link and then paste a screenshot of the entire HTML screen.",
+  "Look at your website in the browser. Click on the \"About\" link, and then on the \"Home\" link. Paste a screenshot of the entire home page.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -592,10 +462,12 @@ learnr2::question(
 )
 ```
 
-### 
+###
+
+Your screenshot should show:
 
 ```{.output}
-A New Website
+A New Website    Home    About
 
 A New Website
 This is a Quarto website.
@@ -603,87 +475,44 @@ This is a Quarto website.
 To learn more about Quarto websites visit https://quarto.org/docs/websites.
 ```
 
-The site title ("A New Website"), from `_quarto.yml`, appears in the upper-left corner. The page title ("A New Website"), from `index.qmd`, appears at the top of the home page.
+Each time you click a link, `quarto preview` adds a line to its output in the bash Terminal, like `GET: /about.html`. That is your browser asking for a page.
 
-### Exercise 8
+### Exercise 6
 
-Copy/paste the URL for your previewed website.
-
-```{r}
-#| label: rendering-and-previewing-8
-#| echo: false
-learnr2::question(
-  "Copy/paste the URL for your previewed website.",
-  type = "reflection_editable",
-  show_text = FALSE
-)
-```
-
-### 
-
-Your answer should be something like:
-
-```{.output}
-https://your-codespace-name-7193.app.github.dev/
-```
-
-The website is being "hosted" inside your Codespace container and forwarded to your browser by GitHub. It is not publicly available on the web.
-
-### Exercise 9
-
-The advantage of using `quarto preview` is that the website is automatically updated whenever you edit and save the underlying QMD file. Try it by changing the `about.qmd` file, replacing "About this site" with your name. Save the file. 
-
-At the bash Terminal, you should see a new message. Copy and paste it here.
+Describe what the home page of your site shows, starting from the top.
 
 ```{r}
-#| label: rendering-and-previewing-9
+#| label: rendering-and-previewing-11
 #| echo: false
 learnr2::question(
-  "The advantage of using quarto preview is that the website is automatically updated whenever you edit and save the underlying QMD file. Try it by changing the about.qmd file, replacing \"About this site\" with your name. Save the file. At the bash Terminal, you should see a new message. Copy and paste it here.",
+  "Describe what the home page of your site shows, starting from the top.",
   type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
-### 
+###
 
-```{.output}
-GET: /
-pandoc 
-  to: html
-  output-file: about.html
-  standalone: true
-  title-prefix: A New Website
-  section-divs: true
-  html-math-method: mathjax
-  wrap: none
-  default-image-extension: png
-  css:
-    - styles.css
-  toc: true
-  
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-  theme: cosmo
-  title: About
-  
-GET: /about.html
-```
+A bar across the top shows the title of the site, "A New Website," with links to Home and About. Below it is the title of the page, which is also "A New Website," and then two short sentences, one with a link to the Quarto documentation. The bar belongs to the whole site, and everything below it belongs to this one page.
 
-Quarto noticed that you saved `about.qmd`. It rendered the new version, creating a new `about.html`, which the browser then fetched (`GET: /about.html`) and displayed.
+###
 
-### Exercise 10
+The site title comes from `_quarto.yml`. The page title comes from `index.qmd`.
 
-Paste a screenshot of the About page from your browser.
+### Exercise 7
+
+The advantage of `quarto preview` is that the website updates whenever you edit and save a QMD file. Leave it running. Open `about.qmd` in the Editor, replace "About this site" with your name, and save the file.
+
+Click on the "About" link in your browser. Paste a screenshot of the About page.
 
 ```{r}
 #| label: rendering-and-previewing-10
 #| echo: false
 learnr2::question(
-  "Paste a screenshot of the About page from your browser.",
+  "The advantage of quarto preview is that the website updates whenever you edit and save a QMD file. Leave it running. Open about.qmd in the Editor, replace \"About this site\" with your name, and save the file. Click on the \"About\" link in your browser. Paste a screenshot of the About page.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -691,16 +520,18 @@ learnr2::question(
 )
 ```
 
-### 
+###
 
 Your answer should look like this, except with your name instead of mine!
 
 ```{.output}
-A New Website
+A New Website    Home    About
 
 About
 David Kane
 ```
+
+Quarto noticed that you saved `about.qmd`. It rendered a new `about.html`, and your browser fetched it.
 
 Press `Ctrl + c` in the bash Terminal to stop `quarto preview`, as you would any running command.
 
@@ -710,93 +541,42 @@ You have published single documents with commands like `quarto publish gh-pages 
 
 In later projects, you will often ask AI to create a website's files and put the site on the web. For now, run `quarto publish gh-pages` yourself, in the bash Terminal. It handles the subtle Git branching issues, and their interaction with GitHub Pages, that AI sometimes gets wrong.
 
-
 ### Exercise 1
 
-Go to your `websites-1` GitHub repository.
+Always commit and push before you publish. Commit all your changes with the message `Edit About page`, and push.
 
-Click "Settings" on the right side of the top menu.
-
-Click "Pages" on the left-hand menu.
-
-Copy/paste the resulting URL.
+In the bash Terminal, run `git log --oneline -2`. CP/CR.
 
 ```{r}
-#| label: publishing-1
+#| label: publishing-14
 #| echo: false
 learnr2::question(
-  "Go to your websites-1 GitHub repository. Click \"Settings\" on the right side of the top menu. Click \"Pages\" on the left-hand menu. Copy/paste the resulting URL.",
-  type = "reflection_editable",
+  "Always commit and push before you publish. Commit all your changes with the message Edit About page, and push. In the bash Terminal, run git log --oneline -2. CP/CR.",
+  type = "reflection",
   show_text = FALSE
 )
 ```
 
-### 
-
-Your answer should look like:
+###
 
 ```{.output}
-https://github.com/ppbds-student/websites-1/settings/pages
+websites-1 $ git log --oneline -2
+f2479c6 (HEAD -> main, origin/main) Edit About page
+658eedd initial version
+websites-1 $
 ```
 
-This page shows the settings that control GitHub Pages. It should look something like this:
-
-![](images/pages.png){width=90%}
-
-Sam Csik provides an [excellent overview](https://ucsb-meds.github.io/creating-quarto-websites/) of the entire process of creating Quarto websites. 
+This commit holds only two files, `.gitignore` and `about.qmd`. The many files in `_site` are not in it, because you told Git to ignore them.
 
 ### Exercise 2
 
-We won't edit the GitHub Pages settings by hand — Quarto will handle that. Publishing a website works the same way as publishing a single document.
-
-At the bash Terminal, run `quarto publish gh-pages`. 
-
-You will then need to type "Y" to accept the default settings. 
-
-CP/CR the first 10 or so lines of the output.
+In the bash Terminal, run `quarto publish gh-pages`. When it asks whether to publish, press `Enter` to accept "Yes." This might take a minute or two. CP/CR.
 
 ```{r}
 #| label: publishing-2
 #| echo: false
 learnr2::question(
-  "We won't edit the GitHub Pages settings by hand, Quarto will handle that. Publishing a website works the same way as publishing a single document. At the bash Terminal, run quarto publish gh-pages. You will then need to type \"Y\" to accept the default settings. CP/CR the first 10 or so lines of the output.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-```{.output}
-websites-1 $ quarto publish gh-pages
-? Publish site to https://ppbds-student.github.io/websites-1/ using gh-pages? (Y/n) › Yes
-Saved working directory and index state WIP on main: 658eedd initial version
-Switched to a new branch 'gh-pages'
-[gh-pages (root-commit) c05d288] Initializing gh-pages branch
-remote:
-remote: Create a pull request for 'gh-pages' on GitHub by visiting:
-remote:      https://github.com/ppbds-student/websites-1/pull/new/gh-pages
-remote:
-To https://github.com/ppbds-student/websites-1.git
- * [new branch]      HEAD -> gh-pages
- ...
-```
-
-As with a single document, Quarto creates a new Git branch named `gh-pages` the first time you publish.
-
-[Git branches](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) allow multiple people to work on a project simultaneously and then recombine their work in a sensible manner.
-
-### Exercise 3
-
-`quarto publish`, like `quarto preview`, renders all the files in the project. Note the phrase "Rendering for publish" in the output.
-
-Copy/paste the 5 or so lines of the output which include the phrase "Rendering for publish".
-
-```{r}
-#| label: publishing-3
-#| echo: false
-learnr2::question(
-  "quarto publish, like quarto preview, renders all the files in the project. Note the phrase \"Rendering for publish\" in the output. Copy/paste the 5 or so lines of the output which include the phrase \"Rendering for publish\".",
+  "In the bash Terminal, run quarto publish gh-pages. When it asks whether to publish, press Enter to accept Yes. This might take a minute or two. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -804,47 +584,47 @@ learnr2::question(
 
 ###
 
+Your output will be long. Here is ours, with some lines replaced by `...`:
+
 ```{.output}
+websites-1 $ quarto publish gh-pages
+? Publish site to https://your-username.github.io/websites-1/ using gh-pages? (Y/n) › Yes
+Switched to a new branch 'gh-pages'
+[gh-pages (root-commit) c05d288] Initializing gh-pages branch
+...
+To https://github.com/your-username/websites-1.git
+ * [new branch]      HEAD -> gh-pages
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+...
 Rendering for publish:
 
 [1/2] index.qmd
 [2/2] about.qmd
-```
 
-All pages are rendered every time you publish. This can be problematic if some pages include code that takes minutes or hours to run. In that case, you will need to rearrange your code to avoid re-running it on every publish.
-
-### Exercise 4
-
-The publishing process may take a minute or two to complete. The URL for your website is provided at the end.
-
-Copy/paste the last 8 or so lines of the output from running `quarto publish gh-pages`. CP/CR.
-
-
-```{r}
-#| label: publishing-4
-#| echo: false
-learnr2::question(
-  "Copy/paste the last 8 or so lines of the output from running quarto publish gh-pages. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-To https://github.com/ppbds-student/websites-1.git
+...
+[gh-pages 0396c20] Built site for gh-pages
+ 22 files changed, 6244 insertions(+)
+ create mode 100644 .nojekyll
+ create mode 100644 about.html
+ create mode 100644 index.html
+...
+To https://github.com/your-username/websites-1.git
    c05d288..0396c20  HEAD -> gh-pages
 
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-1/
+[✓] Published to https://your-username.github.io/websites-1/
 
 websites-1 $
 ```
 
-There are other publishing options besides GitHub Pages. You would replace `gh-pages` in `quarto publish` with options like `quarto-pub` or `netlify` to use those services.
+Look at the lines after "Rendering for publish." When you published `work.qmd`, there was one document. Now Quarto renders every page of the site, every time you publish. This can be a problem if some pages include code that takes minutes or hours to run. The "Websites 2" tutorial shows one solution.
 
-### Exercise 5
+###
+
+There are other publishing options besides GitHub Pages. You would replace `gh-pages` in `quarto publish gh-pages` with options like `quarto-pub` or `netlify` to use those services.
+
+### Exercise 3
 
 View your website in the browser. Copy/paste its URL.
 
@@ -861,48 +641,20 @@ learnr2::question(
 ### 
 
 ```{.output}
-https://ppbds-student.github.io/websites-1/
+https://your-username.github.io/websites-1/
 ```
 
 The URL follows the usual GitHub Pages pattern: your GitHub username followed by `.github.io`, then the repo name. Use descriptive names for your repos.
 
-### Exercise 6
+### Exercise 4
 
-Publishing left your source untouched --- but it did add something to the repo. From the bash Terminal, run `git branch -a`. CP/CR.
-
-```{r}
-#| label: publishing-6
-#| echo: false
-learnr2::question(
-  "Publishing left your source untouched -- but it did add something to the repo. From the bash Terminal, run git branch -a. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-```{.output}
-websites-1 $ git branch -a
-  gh-pages
-* main
-  remotes/origin/gh-pages
-  remotes/origin/main
-```
-
-###
-
-`quarto publish` created a second branch, `gh-pages`, and pushed it to GitHub (that is the `remotes/origin/gh-pages` line). The `*` marks the branch you are on, `main`. Your repo now carries two parallel histories.
-
-### Exercise 7
-
-From the bash Terminal, run `git ls-tree --name-only gh-pages`. CP/CR.
+Publishing left your source files untouched. The website went to the `gh-pages` branch. In the bash Terminal, run `git ls-tree --name-only gh-pages`. CP/CR.
 
 ```{r}
 #| label: publishing-7
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run git ls-tree --name-only gh-pages. CP/CR.",
+  "Publishing left your source files untouched. The website went to the gh-pages branch. In the bash Terminal, run git ls-tree --name-only gh-pages. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -922,17 +674,40 @@ styles.css
 
 ###
 
-No QMD files at all. The `gh-pages` branch holds the *rendered site*, the same files you saw in `_site`. `quarto publish gh-pages` does four things. It renders the site into a temporary copy of the repo (a "worktree"), commits the resulting HTML to the `gh-pages` branch, pushes that branch to GitHub, and tells GitHub Pages to serve it. `main` keeps the source. `gh-pages` keeps the product. That division is why the Source Control pane shows no changes after publishing. The extra `.nojekyll` file tells GitHub Pages to serve the files exactly as they are.
+`git ls-tree` lists the files on a branch without switching to it. The extra `.nojekyll` file tells GitHub Pages to serve the files exactly as they are.
 
-### Exercise 8
+`quarto publish gh-pages` does four things. It renders the site into a temporary copy of the repo (a "worktree"), commits the resulting HTML to the `gh-pages` branch, pushes that branch to GitHub, and tells GitHub Pages to serve it. `main` keeps the source. `gh-pages` keeps the product. That division is why the Source Control pane shows no changes after publishing.
 
-Earlier, you visited your repo's Pages settings *before* publishing. Go back: from your repo's page on GitHub, click **Settings**, then **Pages**. Paste a screenshot of the sentence at the top which describes your site.
+### Exercise 5
+
+Look at the output of `git ls-tree`. Describe what this listing shows.
+
+```{r}
+#| label: publishing-15
+#| echo: false
+learnr2::question(
+  "Look at the output of git ls-tree. Describe what this listing shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The listing shows the files on the `gh-pages` branch: two HTML pages, `index.html` and `about.html`, along with a style file, a search file, and a folder of supporting files. There are no QMD files and no `_quarto.yml`. This branch holds only the finished website, and the files I edit are somewhere else, on `main`.
+
+### Exercise 6
+
+From your `websites-1` repo's page on GitHub, click **Settings** in the top menu, and then **Pages** in the left-hand menu. Paste a screenshot of the sentence near the top which says where your site is live.
 
 ```{r}
 #| label: publishing-8
 #| echo: false
 learnr2::question(
-  "Earlier, you visited your repo's Pages settings before publishing. Go back: from your repo's page on GitHub, click Settings, then Pages. Paste a screenshot of the sentence at the top which describes your site.",
+  "From your websites-1 repo's page on GitHub, click Settings in the top menu, and then Pages in the left-hand menu. Paste a screenshot of the sentence near the top which says where your site is live.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -940,43 +715,25 @@ learnr2::question(
 )
 ```
 
-### 
+###
 
 ```{.output}
-Your site is live at https://ppbds-student.github.io/websites-1/
+Your site is live at https://your-username.github.io/websites-1/
 ```
+
+Before you published, the same page looked like this:
+
+![](images/pages.png){width=90%}
 
 ###
 
 The publish command changed these settings for you. The deployment source is now the `gh-pages` branch. When a publish goes wrong, yours or an AI agent's, this page is where you check what GitHub Pages is serving.
 
-### Exercise 9
+## Changing the site
 
-If you look closely in the Explorer pane, you will see a new directory, `.quarto`. Neither this directory, nor any of the files within it, appear in the Source Control pane because of the `/.quarto/` line in the `.gitignore` file.
+A website is never finished. You will go around the same loop again and again: edit, preview, commit and push, publish.
 
-From the bash Terminal, run `ls .quarto`. CP/CR.
-
-```{r}
-#| label: publishing-9
-#| echo: false
-learnr2::question(
-  "From the bash Terminal, run ls .quarto. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-```{.output}
-websites-1 $ ls .quarto
-idx     preview xref
-websites-1 $
-```
-
-The `.quarto` directory is like `.git`. Never look at or edit the files inside either — they are managed by Quarto and Git respectively.
-
-### Exercise 10
+### Exercise 1
 
 Open the `_quarto.yml` file in the Editor. Change `title: "A New Website"` to `title: "A New Website, second edition"`. Save the file.
 
@@ -1010,15 +767,15 @@ website:
 
 The website title exists in three places: `_quarto.yml`, the rendered files in `_site`, and the files already published to GitHub Pages. So far, we have changed only the first.
 
-### Exercise 11
+### Exercise 2
 
-From the bash Terminal, run `quarto preview`. Paste a screenshot of the home page once it comes up on your browser.
+In the bash Terminal, run `quarto preview`. Paste a screenshot of the home page once it comes up in your browser.
 
 ```{r}
 #| label: publishing-11
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, run quarto preview. Paste a screenshot of the home page once it comes up on your browser.",
+  "In the bash Terminal, run quarto preview. Paste a screenshot of the home page once it comes up in your browser.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1026,24 +783,64 @@ learnr2::question(
 )
 ```
 
-### 
+###
+
+Your screenshot should show the new title in the bar at the top:
 
 ```{.output}
-A New Website, second edition
+A New Website, second edition    Home    About
 
-Home
-About
 A New Website
 This is a Quarto website.
 
 To learn more about Quarto websites visit https://quarto.org/docs/websites.
 ```
 
-But, if you look at the GitHub Pages version of your website, it still uses the "A New Website" title because we have not (yet) published our new version. We have, however, changed the files in the `_site` directory.
+The page title has not changed, because it comes from `index.qmd`. One line in `_quarto.yml` changed the bar on every page of the site.
 
-### Exercise 12
+###
 
-From the bash Terminal, stop the `quarto preview` command with `Ctrl + c`. Run `quarto publish`. You may need to hit `Enter` to confirm that you still want to use GitHub Pages. Refresh once after you are on your website.
+Look at the published version of your website. It still has the old title, because we have not (yet) published our new version.
+
+### Exercise 3
+
+Stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Change site title`, and push.
+
+In the bash Terminal, run `git log -n 2`. The `-n 2` option causes Git to show only the last two commits. CP/CR.
+
+```{r}
+#| label: publishing-13
+#| echo: false
+learnr2::question(
+  "Stop quarto preview with Ctrl + c. Commit all your changes with the message Change site title, and push. In the bash Terminal, run git log -n 2. The -n 2 option causes Git to show only the last two commits. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+websites-1 $ git log -n 2
+commit a39f71a590e9d35e8f0644c0d0205f02cb8915e0 (HEAD -> main, origin/main)
+Author: your-username <your-username@users.noreply.github.com>
+Date:   Sat Mar 15 23:36:10 2025 -0400
+
+    Change site title
+
+commit f2479c63dcec46f83b2f953e1b5f749fa58446b4
+Author: your-username <your-username@users.noreply.github.com>
+Date:   Sat Mar 15 23:12:47 2025 -0400
+
+    Edit About page
+websites-1 $
+```
+
+Even if your Codespace were deleted, you could recreate everything from the files on GitHub.
+
+### Exercise 4
+
+In the bash Terminal, run `quarto publish`, without `gh-pages`. Press `Enter` to confirm the address. When it finishes, reload your published site until the new title appears. This can take a minute or two.
 
 CP/CR.
 
@@ -1051,66 +848,42 @@ CP/CR.
 #| label: publishing-12
 #| echo: false
 learnr2::question(
-  "From the bash Terminal, stop the quarto preview command with Ctrl + c. Run quarto publish. You may need to hit Enter to confirm that you still want to use GitHub Pages. Refresh once after you are on your website. CP/CR.",
+  "In the bash Terminal, run quarto publish, without gh-pages. Press Enter to confirm the address. When it finishes, reload your published site until the new title appears. This can take a minute or two. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
 ```
 
-### 
+###
 
 ```{.output}
 websites-1 $ quarto publish
-? Publish update to: › https://ppbds-student.github.io/websites-1/ (GitHub Pages)
-From https://github.com/ppbds-student/websites-1
+? Publish update to: › https://your-username.github.io/websites-1/ (GitHub Pages)
+From https://github.com/your-username/websites-1
  * branch            gh-pages   -> FETCH_HEAD
 Rendering for publish:
 
 [1/2] index.qmd
 [2/2] about.qmd
 
-Preparing worktree (resetting branch 'gh-pages'; was at 2576ffd)
+Preparing worktree (resetting branch 'gh-pages'; was at 0396c20)
 branch 'gh-pages' set up to track 'origin/gh-pages'.
-HEAD is now at 2576ffd Built site for gh-pages
+HEAD is now at 0396c20 Built site for gh-pages
 [gh-pages f262006] Built site for gh-pages
- 3 files changed, 5 insertions(+), 5 deletions(-)
-origin  https://github.com/ppbds-student/websites-1 (fetch)
-origin  https://github.com/ppbds-student/websites-1 (push)
-To https://github.com/ppbds-student/websites-1
-   2576ffd..f262006  HEAD -> gh-pages
+...
+To https://github.com/your-username/websites-1.git
+   0396c20..f262006  HEAD -> gh-pages
 
 NOTE: GitHub Pages sites use caching so you might need to click the refresh
 button within your web browser to see changes after deployment.
 
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
-[✓] Published to https://ppbds-student.github.io/websites-1/
+[✓] Published to https://your-username.github.io/websites-1/
 
 websites-1 $
 ```
 
-This output is shorter because Quarto already created the `gh-pages` branch when you first published.
-
-You also left off `gh-pages`. Quarto remembered where you published the site last time and offered that address.
-
-### Exercise 13
-
-Commit and push all the files in the project. Run `git log -n 2` in the bash Terminal. CP/CR. 
-
-The `-n 2` option causes Git to just provide the information on the last two commits.
-
-```{r}
-#| label: publishing-13
-#| echo: false
-learnr2::question(
-  "Commit and push all the files in the project. Run git log -n 2 in the bash Terminal. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-### 
-
-Even if your Codespace were deleted, you could recreate everything from the files on GitHub.
+You need `gh-pages` only the first time you publish a site. After that, Quarto finds the site you already published and offers its address.
 
 ## Summary
 
@@ -1120,11 +893,12 @@ You built a [Quarto website](https://quarto.org/docs/websites/) and published it
 2. Set the title, navigation bar, and format of the whole site in `_quarto.yml`.
 3. Build every page into `_site` with `quarto render`, and list `_site` in `.gitignore`.
 4. Look at the site while you edit it with `quarto preview`.
-5. Publish it with `quarto publish gh-pages`, which puts the rendered pages on the `gh-pages` branch. Your source files stay on `main`.
+5. Commit and push your source files to `main`.
+6. Publish with `quarto publish gh-pages` the first time, and with `quarto publish` after that. The rendered pages go on the `gh-pages` branch.
 
 Sam Csik provides an [excellent overview](https://ucsb-meds.github.io/creating-quarto-websites/) of the entire process of creating Quarto websites.
 
-The next tutorial, "Websites 2," adds a graphic, new pages, and drop-down menus to a website, and moves the analysis code into scripts.
+The next tutorial, "Websites 2," adds a graphic, new pages, and a drop-down menu to a website, and moves the analysis code into scripts.
 
 ## Download answers
 

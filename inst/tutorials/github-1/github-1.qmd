@@ -1,7 +1,7 @@
 ---
-title: "GitHub Introduction"
+title: "GitHub 1"
 author: David Kane
-description: Introduction to Git and GitHub. Compares a raw Codespace with one where connect-repo has run, reproduces each of its GitHub steps by hand with the gh command-line program, walks through the commit/push cycle, and publishes a Quarto document with GitHub Pages.
+description: What connect-repo has been doing for you. Compares a raw Codespace with one where connect-repo has run, then reproduces each step by hand --- dropping the built-in token, signing in with gh, saving the credential, creating a repo --- and finishes by deleting the repo and the Codespace.
 format: live-html
 engine: knitr
 toc: true
@@ -27,29 +27,27 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Git](https://git-scm.com/), a program for keeping track of changes in your code, and [GitHub](https://github.com/), the leading platform for storing your code in the cloud.
+[Git](https://git-scm.com/) is a program for keeping track of changes in your code, and [GitHub](https://github.com/) is the leading platform for storing your code in the cloud. You have used both many times by now, and each time `connect-repo` did the setup for you.
 
-You have used both many times by now. You have created a repo for each tutorial, written `.gitignore` files, committed and pushed from the Source Control view, and published pages with `quarto publish gh-pages`, mostly by following the same steps in the same order. This tutorial goes through those steps once more, slowly, to look at what each one does.
+This tutorial shows what `connect-repo` does, one setting at a time, by comparing two Codespaces. In one, your usual one, `connect-repo` has run. In the other, it has not. For each setting you will look at the raw Codespace, look at your usual one, and then make the raw one match by hand. Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 The most useful references for Git/GitHub are [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) and [*Pro Git*](https://git-scm.com/book/en/v2). Refer to these for questions and further learning. Or use AI!
 
-## Using Git
+## Two Codespaces
 
-Until now, `connect-repo` has done the GitHub setup for you. This section shows what it did, one setting at a time, by comparing two Codespaces. In one, your usual one, `connect-repo` has run. In the other, it has not. For each setting you will look at the raw Codespace, look at your usual one, and then make the raw one match by hand.
-
-[Git](https://en.wikipedia.org/wiki/Git) is "software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development."
+You need two Codespaces to compare: the one you are in, and a new one that `connect-repo` has never touched.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `github-introduction`. If you are not, create one and then connect to it.
+You should be doing this tutorial in a repo named `github-1`. If you are not, create one and then connect to it.
 
-Copy and paste the URL of your `github-introduction` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `github-introduction`, as in the Workflow tutorial.
+Copy and paste the URL of your `github-1` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `github-1`, as in the Workflow tutorial.
 
 ```{r}
 #| label: using-git-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named github-introduction. If you are not, create one and then connect to it. Copy and paste the URL of your github-introduction repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Repositories, and click github-introduction.",
+  "You should be doing this tutorial in a repo named github-1. If you are not, create one and then connect to it. Copy and paste the URL of your github-1 repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Repositories, and click github-1.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -58,7 +56,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/your-username/github-introduction
+https://github.com/your-username/github-1
 ```
 
 ###
@@ -66,30 +64,6 @@ https://github.com/your-username/github-introduction
 Your repo URL is where your code lives. Think of it as a filing cabinet. It exists permanently on GitHub, whether or not any Codespace is running.
 
 ### Exercise 2
-
-Copy and paste the URL of this Codespace, the address in your browser's address bar, ending in `.github.dev`.
-
-```{r}
-#| label: using-git-25
-#| echo: false
-learnr2::question(
-  "Copy and paste the URL of this Codespace, the address in your browser's address bar, ending in .github.dev.",
-  type = "reflection_editable",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-https://congenial-chainsaw-wv757pv4pp67cpw.github.dev/
-```
-
-###
-
-Your Codespace URL is where you work on that code, the desk you sit at to open, edit, and run files. The desk is spun up on demand and shut down when you are done. The filing cabinet stays.
-
-### Exercise 3
 
 Open a **second browser tab** and go to <https://github.com/codespaces>. Click **New codespace**, choose repository `PPBDS/codespace-starter` and branch `main`, and create it. Wait for it to start. **Do not run `connect-repo` in it.**
 
@@ -113,9 +87,9 @@ https://fuzzy-space-doodle-7q9v4wpx.github.dev/
 
 ###
 
-Two desks, built from the same image. We will call this one the **raw Codespace** and the one running this tutorial your **`github-introduction` Codespace**. Keep both tabs open. The tutorial and your answers live in this one, so every output from the raw Codespace gets copied back here.
+A Codespace is a desk: you sit at it to open, edit and run files. It is set up on demand and cleared away when you are done, while the filing cabinet stays. You now have two desks, built from the same image. We will call this one the **raw Codespace** and the one running this tutorial your **`github-1` Codespace**. Keep both tabs open. The tutorial and your answers live in this one, so every output from the raw Codespace gets copied back here.
 
-### Exercise 4
+### Exercise 3
 
 In the raw Codespace, run `pwd` in the bash Terminal. Copy the output, come back to this tab, and paste it.
 
@@ -140,15 +114,15 @@ codespace-starter $ pwd
 
 A new Codespace opens inside the repo it was built from. `codespace-starter` is the launcher, not a place to keep work. Nothing on this machine has anything to do with a repo of yours yet.
 
-### Exercise 5
+### Exercise 4
 
-In your `github-introduction` Codespace, run `pwd` in the bash Terminal. CP/CR.
+In your `github-1` Codespace, run `pwd` in the bash Terminal. CP/CR.
 
 ```{r}
 #| label: using-git-2
 #| echo: false
 learnr2::question(
-  "In your github-introduction Codespace, run pwd in the bash Terminal. CP/CR.",
+  "In your github-1 Codespace, run pwd in the bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -157,15 +131,19 @@ learnr2::question(
 ###
 
 ```{.output}
-github-introduction $ pwd
-/workspaces/github-introduction
+github-1 $ pwd
+/workspaces/github-1
 ```
 
 ###
 
 `connect-repo` cloned your repo beside the launcher and switched the Explorer to it, and VS Code opens new terminals in whatever folder the Explorer shows. That is why the two prompts differ. Each exercise from here on says which Codespace to use.
 
-### Exercise 6
+## Signing in
+
+The first difference is who each Codespace thinks you are. GitHub does not ask for your password at each step. It uses a **token**, a long string of characters that stands in for a password and carries a list of what its holder may do.
+
+### Exercise 1
 
 In the raw Codespace, run `gh auth status`. Copy the output and paste it here.
 
@@ -196,15 +174,15 @@ github.com
 
 The parentheses say where the login came from: `GITHUB_TOKEN`, a token GitHub placed in the environment when it built the machine. That token acts as the Codespace, not as you. It can read `codespace-starter` and nothing else, and it cannot create a repo.
 
-### Exercise 7
+### Exercise 2
 
-In your `github-introduction` Codespace, run `gh auth status`. CP/CR.
+In your `github-1` Codespace, run `gh auth status`. CP/CR.
 
 ```{r}
 #| label: using-git-6
 #| echo: false
 learnr2::question(
-  "In your github-introduction Codespace, run gh auth status. CP/CR.",
+  "In your github-1 Codespace, run gh auth status. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -213,7 +191,7 @@ learnr2::question(
 ###
 
 ```{.output}
-github-introduction $ gh auth status
+github-1 $ gh auth status
 github.com
   ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
   - Active account: true
@@ -226,25 +204,143 @@ github.com
 
 `connect-repo` signed you in as yourself. The login lives in the file named in parentheses, inside this Codespace only. The scopes line lists what the login may do. `repo` is the one that matters: create repositories and push to them.
 
-### Exercise 8
+### Exercise 3
 
-In the raw Codespace, run these three commands, one at a time:
+Look again at the output of `gh auth status` in your `github-1` Codespace. Describe what it shows.
+
+```{r}
+#| label: signing-in-3
+#| echo: false
+learnr2::question(
+  "Look again at the output of gh auth status in your github-1 Codespace. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The output shows that I am logged in to github.com under my own username, with the login stored in a file called `hosts.yml`. Below that are the details of the login: it is active, it uses https, its token is hidden behind asterisks, and the token has four scopes. So `gh` in this Codespace acts as me, and it has permission to work with my repos.
+
+### Exercise 4
+
+Now make the raw Codespace match, one step at a time. First, get rid of the built-in token. In the raw Codespace, run these two commands, one at a time, in the bash Terminal. Keep using this same bash Terminal until the end of the tutorial.
 
 ```bash
 unset GITHUB_TOKEN
+gh auth status
+```
+
+Copy the output and paste it here.
+
+```{r}
+#| label: signing-in-4
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run unset GITHUB_TOKEN, then gh auth status, one at a time, in the bash Terminal. Keep using this same bash Terminal until the end of the tutorial. Copy the output and paste it here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+codespace-starter $ unset GITHUB_TOKEN
+codespace-starter $ gh auth status
+You are not logged into any GitHub hosts. To log in, run: gh auth login
+```
+
+###
+
+`GITHUB_TOKEN` is an environment variable, like the ones in "Terminal 2." `unset` removes a variable from the current terminal. With the built-in token gone, `gh` has no login at all, which is what we want: as long as that token is there, `gh` uses it and ignores any other login.
+
+### Exercise 5
+
+`unset` works in one terminal only. The next terminal you open starts with the built-in token again. To fix that, put the command in a file that every new terminal reads. In the raw Codespace, run:
+
+```bash
 echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+ls ~/.config/codespace-starter/bashrc.d
+```
+
+Copy the output and paste it here.
+
+```{r}
+#| label: signing-in-5
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then ls ~/.config/codespace-starter/bashrc.d. Copy the output and paste it here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+codespace-starter $ echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh
+codespace-starter $ ls ~/.config/codespace-starter/bashrc.d
+10-prompt.sh  20-banner.sh  30-github-token.sh
+```
+
+###
+
+Each new bash Terminal runs every file in this folder, in order of name. The first two came with the Codespace: `10-prompt.sh` gives you the short prompt and `20-banner.sh` prints the welcome message. Yours is the third. `connect-repo` wrote a file with the same name and the same `unset` command in your `github-1` Codespace.
+
+### Exercise 6
+
+Now sign in as yourself. In the raw Codespace, run:
+
+```bash
 gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
 ```
 
-For the login, `gh` first asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter`. It then shows a one-time code and says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`, paste the code into the GitHub tab that opens, and come back to the Terminal.
+This is the sign-in you went through in the Workflow tutorial:
 
-Then run `gh auth status`. Copy the output and paste it here.
+1. `gh` asks `Authenticate Git with your GitHub credentials? (Y/n)`. Press `Enter`.
+2. It shows a one-time code. Copy the code.
+3. It says `Press Enter to open https://github.com/login/device in your browser...`. Press `Enter`.
+4. Paste the code into the GitHub tab that opens, authorize, and come back to the raw Codespace.
+
+Copy the last few lines of the output, starting with `Authentication complete`, and paste them here.
+
+```{r}
+#| label: signing-in-6
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring. Press Enter when gh asks Authenticate Git with your GitHub credentials. Copy the one-time code it shows and press Enter again. Paste the code into the GitHub tab that opens, authorize, and come back to the raw Codespace. Copy the last few lines of the output, starting with Authentication complete, and paste them here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Logged in as your-username
+```
+
+###
+
+The options answer in advance questions that `gh` would otherwise ask: which site, `https` or `ssh`, and whether to sign in with the browser. The last one, `--no-expiring`, asks for a token that stays valid, because a later step saves that token in a file. "Saved in plain text" is a fair warning: anyone who can read the files on this machine can read the token.
+
+### Exercise 7
+
+In the raw Codespace, run `gh auth status` again. Copy the output and paste it here.
 
 ```{r}
 #| label: using-git-29
 #| echo: false
 learnr2::question(
-  "In the raw Codespace, run unset GITHUB_TOKEN, then echo 'unset GITHUB_TOKEN' > ~/.config/codespace-starter/bashrc.d/30-github-token.sh, then gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring. For the login, press Enter when gh asks Authenticate Git with your GitHub credentials?, press Enter again when it shows a one-time code, paste the code into the GitHub tab that opens, and come back to the Terminal. Then run gh auth status. Copy the output and paste it here.",
+  "In the raw Codespace, run gh auth status again. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -264,9 +360,13 @@ github.com
 
 ###
 
-The first command removes the built-in token from this terminal, so `gh` looks for a real login. The second writes a one-line file into the starter's `bashrc.d` folder, which every new terminal reads, so the token stays gone. The third signs you in; its last option, `--no-expiring`, asks for a token that stays valid, because a later step saves that token in a file. On this setting, the raw Codespace now matches yours.
+Compare this with your first `gh auth status` in the raw Codespace. The parentheses now name a file instead of `GITHUB_TOKEN`, and there is a line of scopes. `gh` acts as you, not as the Codespace. On this setting, the raw Codespace now matches yours.
 
-### Exercise 9
+## Saving the token
+
+`gh` is signed in. Git is a separate program, and it needs the token too, every time you push. This section puts the token where Git looks for it.
+
+### Exercise 1
 
 In the raw Codespace, run `ls -l ~/.git-credentials`. Copy the output and paste it here.
 
@@ -291,15 +391,15 @@ ls: cannot access '/home/rstudio/.git-credentials': No such file or directory
 
 `gh` knows who you are now. `git` does not ask `gh`. When `git push` needs a password it looks in its own places, and this file is the one that matters. Without it, a push from this Codespace goes out as the built-in token or stops at `Username for 'https://github.com':`.
 
-### Exercise 10
+### Exercise 2
 
-In your `github-introduction` Codespace, run `ls -l ~/.git-credentials`. CP/CR.
+In your `github-1` Codespace, run `ls -l ~/.git-credentials`. CP/CR.
 
 ```{r}
 #| label: using-git-31
 #| echo: false
 learnr2::question(
-  "In your github-introduction Codespace, run ls -l ~/.git-credentials. CP/CR.",
+  "In your github-1 Codespace, run ls -l ~/.git-credentials. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -308,32 +408,52 @@ learnr2::question(
 ###
 
 ```{.output}
-github-introduction $ ls -l ~/.git-credentials
+github-1 $ ls -l ~/.git-credentials
 -rw------- 1 rstudio rstudio 75 Oct 23 09:12 /home/rstudio/.git-credentials
 ```
 
 ###
 
-`connect-repo` wrote your token into this file. `-rw-------` means only you can read it. Every push from this Codespace, from the Terminal or from the Source Control pane, reads it and goes out as you. Never `cat` this file where anyone can see your screen.
+`connect-repo` wrote your token into this file. `-rw-------` means only you can read it. Every push from this Codespace, from the Terminal or from the Source Control view, reads it and goes out as you. Never `cat` this file where anyone can see your screen.
 
-### Exercise 11
+### Exercise 3
 
-In the raw Codespace, run these four commands, one at a time:
+Look again at the line that `ls -l ~/.git-credentials` printed in your `github-1` Codespace. Describe what it shows.
+
+```{r}
+#| label: saving-the-token-3
+#| echo: false
+learnr2::question(
+  "Look again at the line that ls -l ~/.git-credentials printed in your github-1 Codespace. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The line shows one file, `.git-credentials`, in my home directory. It gives the permissions, the owner, `rstudio`, the size, 75 bytes, and the date it was last changed. The permissions, `-rw-------`, have letters only in the first group, which means that the owner can read and write the file and nobody else can do either.
+
+### Exercise 4
+
+Make the raw Codespace match, again in small steps. First, tell Git to look for passwords in that file. In the raw Codespace, run these commands, one at a time:
 
 ```bash
 git config --global --replace-all credential.helper ""
 git config --global --add credential.helper store
-printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
-chmod 600 ~/.git-credentials
+git config --get credential.helper
 ```
 
-Then run `ls -l ~/.git-credentials`. Copy the output and paste it here.
+Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-32
+#| label: saving-the-token-4
 #| echo: false
 learnr2::question(
-  "In the raw Codespace, run git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then chmod 600 ~/.git-credentials. Then run ls -l ~/.git-credentials. Copy the output and paste it here.",
+  "In the raw Codespace, run git config --global --replace-all credential.helper \"\", then git config --global --add credential.helper store, then git config --get credential.helper, one at a time. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -342,15 +462,87 @@ learnr2::question(
 ###
 
 ```{.output}
-codespace-starter $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 14:30 /home/rstudio/.git-credentials
+codespace-starter $ git config --global --replace-all credential.helper ""
+codespace-starter $ git config --global --add credential.helper store
+codespace-starter $ git config --get credential.helper
+store
 ```
 
 ###
 
-The first command clears any password helpers the Codespace came with. The second tells Git to use a file. The third writes your token into it: `gh auth token` prints the token and `>` sends it to the file. `chmod 600` makes the file readable by you alone.
+A **credential helper** is the program Git asks when it needs a password. Every Codespace comes with one, and it hands out the built-in token. The first command, with its empty quotes, clears that helper. The second names a new one, `store`, which ships with Git and does one thing: read `~/.git-credentials`. The third prints the helper now in use.
 
-### Exercise 12
+### Exercise 5
+
+Next, write your token into the file. In the raw Codespace, run these commands, one at a time. Use the copy button for the first, because every character matters.
+
+```bash
+printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+ls -l ~/.git-credentials
+```
+
+Copy the output and paste it here.
+
+```{r}
+#| label: saving-the-token-5
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run printf 'https://x-access-token:%s@github.com\\n' \"$(gh auth token)\" > ~/.git-credentials, then ls -l ~/.git-credentials, one at a time. Copy the output and paste it here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+codespace-starter $ printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw-r--r-- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+```
+
+###
+
+Read the first command from the inside out. `gh auth token` prints the token you got when you signed in. `$( )` hands that output to `printf`, which puts it where the `%s` is, and `>` sends the finished line to the file. The token never appears on your screen. Do not run `gh auth token` by itself where anyone can see it: a token works like a password.
+
+### Exercise 6
+
+Look at the permissions, `-rw-r--r--`. The second and third `r` mean that other users of this machine can read your token. In the raw Codespace, run:
+
+```bash
+chmod 600 ~/.git-credentials
+ls -l ~/.git-credentials
+```
+
+Copy the output and paste it here.
+
+```{r}
+#| label: using-git-32
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run chmod 600 ~/.git-credentials, then ls -l ~/.git-credentials. Copy the output and paste it here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+codespace-starter $ chmod 600 ~/.git-credentials
+codespace-starter $ ls -l ~/.git-credentials
+-rw------- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+```
+
+###
+
+You used `chmod +x` in "Terminal 2" to make a script executable. Here the permissions are given as three digits: one for you, one for your group, one for everyone else. `6` means read and write, and `0` means nothing. The line now has the same permissions as the one in your `github-1` Codespace, and a push from this machine would go out as you.
+
+## A repo by hand
+
+The raw Codespace can now act as you. Use it to make a repo.
+
+### Exercise 1
 
 Now the part of `connect-repo` you can see: the repo. In the raw Codespace, run these commands, one at a time:
 
@@ -385,9 +577,9 @@ workspaces $
 
 ###
 
-One command did two jobs. It created the repo on GitHub, and `--clone` made a local folder wired to it. Every repo you have made in this course was born this way, which is why `ls /workspaces` in your `github-introduction` Codespace shows `github-introduction` beside the launcher.
+One command did two jobs. It created the repo on GitHub, and `--clone` made a local folder wired to it. Every repo you have made in this course was born this way, which is why `ls /workspaces` in your `github-1` Codespace shows `github-1` beside the launcher.
 
-### Exercise 13
+### Exercise 2
 
 How does the local folder know which GitHub repo it belongs to? In the raw Codespace, run:
 
@@ -427,7 +619,7 @@ scratch-repo $
 
 `git log` refuses outright because `main` has no commits yet. The "fatal" does not mean anything is broken.
 
-### Exercise 14
+### Exercise 3
 
 Still in `scratch-repo` in the raw Codespace, run `ls -a`. The `a` option shows hidden files, whose names start with a dot. Copy the output and paste it here.
 
@@ -453,15 +645,15 @@ scratch-repo $
 
 `.` is this directory and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file. Never edit anything inside it. A repo made by `gh repo create` holds nothing else.
 
-### Exercise 15
+### Exercise 4
 
-In your `github-introduction` Codespace, run `ls -a`. CP/CR.
+`git remote -v` got its answer from a file inside `.git`. Still in `scratch-repo` in the raw Codespace, run `cat .git/config`. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-4
+#| label: a-repo-by-hand-4
 #| echo: false
 learnr2::question(
-  "In your github-introduction Codespace, run ls -a. CP/CR.",
+  "Still in scratch-repo in the raw Codespace, run cat .git/config. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -470,16 +662,74 @@ learnr2::question(
 ###
 
 ```{.output}
-github-introduction $ ls -a
+scratch-repo $ cat .git/config
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[remote "origin"]
+	url = https://github.com/your-username/scratch-repo.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+scratch-repo $
+```
+
+###
+
+The `[remote "origin"]` lines are the whole connection between this folder and GitHub: a nickname and a URL in a text file. Reading the file does no harm. To change it, use `git` commands rather than the Editor.
+
+### Exercise 5
+
+In your `github-1` Codespace, run `ls -a`. CP/CR.
+
+```{r}
+#| label: using-git-4
+#| echo: false
+learnr2::question(
+  "In your github-1 Codespace, run ls -a. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+github-1 $ ls -a
 .  ..  .git  AGENTS.md
-github-introduction $
+github-1 $
 ```
 
 ###
 
 One more entry than in `scratch-repo`: `AGENTS.md`. When `connect-repo` creates a repo, it copies this file in, and that copy is its fifth and last job: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything, and this one tells them how to work with a beginner. It is your file to edit or delete, and `connect-repo --clean` skips it. Apart from that file, the raw Codespace now matches yours.
 
-### Exercise 16
+### Exercise 6
+
+Look again at the output of `ls -a` in your `github-1` Codespace. Describe what it shows.
+
+```{r}
+#| label: a-repo-by-hand-6
+#| echo: false
+learnr2::question(
+  "Look again at the output of ls -a in your github-1 Codespace. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The listing shows four entries: `.` and `..`, which stand for this directory and its parent, a hidden directory named `.git`, and one ordinary file, `AGENTS.md`. Every name except `AGENTS.md` starts with a dot. So this is a Git repo with a single visible file in it.
+
+## Cleaning up
+
+`scratch-repo` and the raw Codespace were only for practice. This section deletes both.
+
+### Exercise 1
 
 We do not need `scratch-repo`. In the raw Codespace, try to delete it from the command line. Run `gh repo delete scratch-repo`. Copy whatever happens, including a refusal, and paste it here.
 
@@ -509,19 +759,17 @@ scratch-repo $
 
 ###
 
-Look back at the token scopes from Exercise 7. `delete_repo` was not among them. Deleting a repository destroys its history, its issues, and its published site, so your everyday credentials deliberately lack the power. You could grant it with the `gh auth refresh` command shown. Don't. The normal way to delete a repo is the website, which forces you to slow down.
+Look back at the token scopes that `gh auth status` listed. `delete_repo` was not among them. Deleting a repository destroys its history, its issues, and its published site, so your everyday credentials deliberately lack the power. You could grant it with the `gh auth refresh` command shown. Don't. The normal way to delete a repo is the website, which forces you to slow down.
 
-### Exercise 17
+### Exercise 2
 
 Delete `scratch-repo` from the website. Go to its page on GitHub (`https://github.com/your-username/scratch-repo`), click **Settings** in the top menu, and scroll to the bottom, to the **Danger Zone**. Click **Delete this repository** and follow the prompts. GitHub makes you type the repository's full name to confirm.
 
-Then, in the raw Codespace, confirm it is gone and remove the local clone. Run these commands, one at a time:
+Then, in the raw Codespace, confirm that it is gone. Run these commands, one at a time:
 
 ```bash
 cd /workspaces
 gh repo view scratch-repo
-rm -rf scratch-repo
-ls
 ```
 
 Copy the output and paste it here.
@@ -530,7 +778,7 @@ Copy the output and paste it here.
 #| label: using-git-10
 #| echo: false
 learnr2::question(
-  "Delete scratch-repo from its Settings page on GitHub (Danger Zone, Delete this repository), typing the full name of the repository to confirm. Then, in the raw Codespace, run cd /workspaces, then gh repo view scratch-repo, then rm -rf scratch-repo, then ls. Copy the output and paste it here.",
+  "Delete scratch-repo from its Settings page on GitHub (Danger Zone, Delete this repository), typing the full name of the repository to confirm. Then, in the raw Codespace, run cd /workspaces, then gh repo view scratch-repo. Copy the output and paste it here.",
   type = "reflection",
   show_text = FALSE
 )
@@ -542,6 +790,40 @@ learnr2::question(
 scratch-repo $ cd /workspaces
 workspaces $ gh repo view scratch-repo
 GraphQL: Could not resolve to a Repository with the name 'your-username/scratch-repo'. (repository)
+workspaces $
+```
+
+###
+
+The Danger Zone's type-the-full-name step is friction by design. You will delete repos fairly often, and the control is always at **Settings**, bottom of the page.
+
+### Exercise 3
+
+The repo is gone from GitHub, but not from the raw Codespace. Run these commands there, one at a time:
+
+```bash
+ls
+rm -rf scratch-repo
+ls
+```
+
+Copy the output and paste it here.
+
+```{r}
+#| label: cleaning-up-3
+#| echo: false
+learnr2::question(
+  "In the raw Codespace, run ls, then rm -rf scratch-repo, then ls again, one at a time. Copy the output and paste it here.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+workspaces $ ls
+codespace-starter  scratch-repo
 workspaces $ rm -rf scratch-repo
 workspaces $ ls
 codespace-starter
@@ -550,9 +832,9 @@ workspaces $
 
 ###
 
-The Danger Zone's type-the-full-name step is friction by design. You will delete repos fairly often, and the control is always at **Settings**, bottom of the page. Deleting the repo on GitHub did not delete the local clone. The filing cabinet and the desk are separate, so you removed the folder yourself. The same is true in reverse: deleting a local folder never touches GitHub.
+Deleting the repo on GitHub did not delete the local clone. The filing cabinet and the desk are separate, so you removed the folder yourself. The same is true in reverse: deleting a local folder never touches GitHub.
 
-### Exercise 18
+### Exercise 4
 
 The raw Codespace has done its job. Go to <https://github.com/codespaces>, find it, and delete it from the `...` menu.
 
@@ -576,743 +858,25 @@ Your screenshot should show the Codespace you are working in now, but no longer 
 
 ###
 
-Everything you set up by hand on that machine went with it: the login, the credential file, the snippet in `bashrc.d`. Your `github-introduction` repo on GitHub is untouched, because nothing in it lived there. The rest of this tutorial happens in this Codespace.
-
-### Exercise 19
-
-Now the everyday cycle, which you know well: make a document, render it, commit, push. This time, watch what Git does at each step.
-
-Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select `File -> New File...`, then select `Quarto Document` from the drop-down menu. This opens the new file in the Editor.
-
-![](images/create-analysis.png){width=90%}
-
-The new file has no name yet, so its Editor tab reads `Untitled-1`, with a black dot showing that it has never been saved.
-
-Change the title to "GitHub Practice" and add your name as the author. Save the file with `Cmd/Ctrl + S`. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in `github-introduction/work.qmd` and press **OK**. (The pictures in this tutorial show a file named `analysis-1.qmd`, with the title "Analysis 1," where yours says `work.qmd`.)
-
-![](images/save-as-dialog.png){width=90%}
-
-![](images/save-analysis.png){width=90%}
-
-After saving, the tab reads `work.qmd` and is green with a "U." You have seen that badge on every new file: the file is saved, but **U**ntracked by Git. (The Codespace auto-saves after a short delay, so from now on the black dot appears only briefly as you type.)
-
-Then run `cat work.qmd`.
-
-CP/CR.
-
-```{r}
-#| label: using-git-11
-#| echo: false
-learnr2::question(
-  "Create a new Quarto document. From the three horizontal bar icon in the Activity Bar, select File -> New File..., then select Quarto Document from the drop-down menu. This opens the new file in the Editor. Change the title to \"GitHub Practice\" and add your name as the author. Save the file with Cmd/Ctrl + S. Because the file is new, VS Code shows a Save As box with a path field. Make sure the path ends in github-introduction/work.qmd and press OK. Then run cat work.qmd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-You should have something like this:
-
-```{.output}
-github-introduction $ cat work.qmd
----
-title: "GitHub Practice"
-author: "PPBDS Student"
-format: html
----
-
-github-introduction $
-```
-
-The file is nothing but a YAML header, the same start as every `work.qmd` you have made. It exists on disk, in this Codespace. Git has noticed it but has not saved a copy of it, and GitHub knows nothing about it.
-
-### Exercise 20
-
-Click the Source Control button in the Activity Bar. This opens the Source Control pane, where you have been committing and pushing. Every button in it runs a Git command for you.
-
-![](images/analysis-git.png){width=90%}
-
-The top part of the pane shows the files that have been added or modified. The "U" at the end of the line for `work.qmd` indicates that Git has noticed this file but that it is **U**ntracked. `AGENTS.md` is listed with a "U" too: `connect-repo` added it but did not commit it.
-
-Render `work.qmd` with `Cmd/Ctrl + Shift + K`. You usually run `quarto render work.qmd` in the bash Terminal, but use the shortcut in this tutorial.
-
-As in the Quarto tutorial, three things happen. A new terminal named **Quarto Preview** appears in the Panel and fills with output. A **Quarto Preview** tab opens in the Editor beside your file, showing the rendered HTML. And VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore the notice. The Panel should look something like this:
-
-![](images/analysis-preview.png){width=90%}
-
-Copy/paste the last few lines from the Quarto Preview terminal.
-
-```{r}
-#| label: using-git-12
-#| echo: false
-learnr2::question(
-  "Click the Source Control button in the Activity Bar and look at the files listed. Render work.qmd with Cmd/Ctrl + Shift + K, using the shortcut rather than quarto render. Copy/paste the last few lines from the Quarto Preview terminal.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-metadata
-  document-css: false
-  link-citations: true
-  date-format: long
-  lang: en
-
-Output created: work.html
-
-Watching files for changes
-Browse at http://localhost:4676/
-Listening on http://127.0.0.1:4676/
-```
-
-The port number is different every time. The first line of that terminal shows the command the shortcut ran for you: `quarto preview /workspaces/github-introduction/work.qmd --no-browser --no-watch-inputs`.
-
-### Exercise 21
-
-The Source Control pane now includes many new files. The Quarto Preview terminal is not showing a prompt, because `quarto preview` is still running, watching for changes.
-
-Stop it: click the **Quarto Preview** tab on the right side of the Panel and press `Ctrl + c`. Then close the Quarto Preview tab in the Editor.
-
-From the bash Terminal, run `ls`. CP/CR.
-
-```{r}
-#| label: using-git-13
-#| echo: false
-learnr2::question(
-  "The Quarto Preview terminal is not showing a prompt, because quarto preview is still running. Stop it: click the Quarto Preview tab on the right side of the Panel and press Ctrl + c. Then close the Quarto Preview tab in the Editor. From the bash Terminal, run ls. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-github-introduction $ ls
-AGENTS.md  work_files  work.html  work.qmd
-github-introduction $
-```
-
-The bottom part of the Source Control pane shows the history of changes in this repo. It is empty, since you have not made a commit yet.
-
-### Exercise 22
-
-Look more closely at the Source Control pane:
-
-![](images/analysis-git-2.png){width=45%}
-
-Rendering `work.qmd` created many new files, like `work.html`. They have "U" indicators because, according to Git, they are **U**ntracked. Most of them live in the `work_files` directory.
-
-From the bash Terminal, run `ls -R work_files`. The `-R` option means **r**ecursive. CP/CR.
-
-
-```{r}
-#| label: using-git-14
-#| echo: false
-learnr2::question(
-  "From the bash Terminal, run ls -R work_files. The -R option means recursive. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-github-introduction $ ls -R work_files
-work_files:
-libs
-
-work_files/libs:
-bootstrap  clipboard  quarto-html
-
-work_files/libs/bootstrap:
-bootstrap-f65e53b6545a1399d813d8896c6052b8.min.css  bootstrap-icons.css  bootstrap-icons.woff  bootstrap.min.js
-
-work_files/libs/clipboard:
-clipboard.min.js
-
-work_files/libs/quarto-html:
-anchor.min.js  popper.min.js  quarto.js  quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css  tabsets  tippy.css  tippy.umd.min.js
-
-work_files/libs/quarto-html/tabsets:
-tabsets.js
-github-introduction $
-```
-
-This is the directory you have been listing in `.gitignore` since the Quarto tutorial. Its name comes from the document: `work.qmd` gives `work_files`. It holds the support files --- scripts, style sheets, fonts --- that `work.html` loads in the browser. Every render makes it again, so Git has no reason to track it.
-
-### Exercise 23
-
-Make the same `.gitignore` you make in every repo, but in two steps, so that you can see what each one changes. From the three horizontal bar icon, `File -> New Text File`. Save this new, empty file as `.gitignore`. (Don't forget the leading period.)
-
-From the bash Terminal, run `ls -a`. CP/CR.
-
-```{r}
-#| label: using-git-15
-#| echo: false
-learnr2::question(
-  "From the three horizontal bar icon, File -> New Text File. Save this new, empty file as .gitignore. (Don't forget the leading period.) From the bash Terminal, run ls -a. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-github-introduction $ ls -a
-.  ..  .git  .gitignore  AGENTS.md  work_files  work.html  work.qmd
-github-introduction $
-```
-
-Because `.gitignore` begins with a `.`, it is a hidden file. It would not appear with plain `ls`. The Source Control pane now lists `.gitignore` with a "U": it, too, is untracked. An empty `.gitignore` ignores nothing, so all the files in `work_files` are still listed.
-
-### Exercise 24
-
-Add the usual line to `.gitignore`: `work_files`, followed by an empty line. Save your changes, and watch the Source Control pane as you do.
-
-From the bash Terminal, run `cat .gitignore`. CP/CR.
-
-```{r}
-#| label: using-git-16
-#| echo: false
-learnr2::question(
-  "Add the usual line to .gitignore: work_files, followed by an empty line. Save your changes, and watch the Source Control pane as you do. From the bash Terminal, run cat .gitignore. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-github-introduction $ cat .gitignore
-work_files
-github-introduction $
-```
-
-That one line covers the directory and everything inside it. The Source Control pane has changed:
-
-![](images/analysis-git-3.png){width=45%}
-
-Git now reports four changes. Four files --- `AGENTS.md`, `work.qmd`, `work.html`, and `.gitignore` --- are untracked (U). Everything inside `work_files` is ignored.
-
-
-### Exercise 25
-
-In the box above the **Commit** button, add "initial version" as your commit comment. Press **Commit**, as you have in earlier repos, but do not push yet. The four files vanish from the Changes list.
-
-From the bash Terminal, run `git log`. CP/CR.
-
-```{r}
-#| label: using-git-17
-#| echo: false
-learnr2::question(
-  "In the box above the Commit button, add \"initial version\" as your commit comment. Press Commit, but do not push yet. From the bash Terminal, run git log. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like this:
-
-```{.output}
-github-introduction $ git log
-commit 81f70abb905c2c8d328a919115e18038ab3df006 (HEAD -> main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:05:06 2026 +0000
-
-    initial version
-```
-
-`git log` lists every commit in the repo. There is exactly one. The words in parentheses say where things stand: `main` is here, and there is no `origin/main`, because nothing has been pushed. In `scratch-repo`, `git log` could only complain that `main` had no commits yet. Your `github-introduction` repo was born the same way, and this commit, which adds `AGENTS.md`, `work.qmd`, `work.html`, and `.gitignore`, is the first entry in its history. The `Author` line is your GitHub login and the e-mail address attached to your account. The Codespace set both up for you.
-
-### Exercise 26
-
-Return to editing `work.qmd`. Add a line beginning with your actual name: "[Your name] is a data maestro!" Make sure there is a blank line at the end of the document, and save.
-
-Run `cat work.qmd`. CP/CR.
-
-```{r}
-#| label: using-git-18
-#| echo: false
-learnr2::question(
-  "Return to editing work.qmd. Add a line beginning with your actual name: \"[Your name] is a data maestro!\" Make sure there is a blank line at the end of the document, and save. Run cat work.qmd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-
-###
-
-Your answer should look something like this:
-
-```{.output}
-github-introduction $ cat work.qmd
----
-title: "GitHub Practice"
-author: "PPBDS Student"
-format: html
----
-
-PPBDS student is a data maestro!
-github-introduction $
-```
-
-The file on disk has changed, but the commit you made still holds the old version. Git stores snapshots, not live files.
-
-### Exercise 27
-
-Within the Source Control pane, press the "Open File" button for `work.qmd`, which is the first of the symbols that appear to the right of the file name when you hover over it. 
-
-![](images/analysis-git-4.png){width=45%}
-
-There is now an orange "M" next to the file name. Git is tracking the file, and it has been **M**odified since the last commit.
-
-Hold your cursor over the symbol (a curved arrow) next to the "Open File" button. What is the name for this button?
-
-```{r}
-#| label: using-git-19
-#| echo: false
-learnr2::question(
-  "Within the Source Control pane, hover over work.qmd and press the \"Open File\" button, the first of the symbols that appear to the right of the file name. Hold your cursor over the symbol (a curved arrow) next to the \"Open File\" button. What is the name for this button?",
-  learnr2::answer("Discard Changes", correct = TRUE),
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Clicking this button throws away every change made since the last commit.
-
-### Exercise 28
-
-Hold your cursor over the symbol --- `+`, a plus sign --- next to the "Discard Changes" button. What is the name for this button?
-
-```{r}
-#| label: using-git-20
-#| echo: false
-learnr2::question(
-  "Hold your cursor over the symbol -- +, a plus sign -- next to the \"Discard Changes\" button. What is the name for this button?",
-  learnr2::answer("Stage Changes", correct = TRUE),
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Every commit you have made was really two steps. First you "stage" the changes, which picks the ones that go into the next commit. Then you "commit" them. You have never seen the first step because pressing **Commit** in the Codespace stages everything automatically. The `+` button is for when you want only some of your changed files in a commit.
-
-### Exercise 29
-
-Commit the changes with a comment like "added sentence". Again, do not push yet.
-
-Run `git log`. CP/CR the latest entry.
-
-```{r}
-#| label: using-git-21
-#| echo: false
-learnr2::question(
-  "Commit the changes with a comment like \"added sentence\". Again, do not push yet. Run git log. CP/CR the latest entry.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look something like:
-
-```{.output}
-github-introduction $ git log
-commit 4c0f3f9d2b7e1a6c5d8e9f0a1b2c3d4e5f6a7b8c (HEAD -> main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:07:10 2026 +0000
-
-    added sentence
-```
-
-Still only `(HEAD -> main)`: two commits now, both of them local.
-
-### Exercise 30
-
-The Source Control pane now looks like this:
-
-![](images/analysis-1-post-commit.png){width=45%}
-
-Your two commits exist only in this Codespace until you "push" them to GitHub. Hover your cursor over the **Publish Branch** button. What does the pop-up say?
-
-```{r}
-#| label: using-git-22
-#| echo: false
-learnr2::question(
-  "Your two commits exist only in this Codespace until you \"push\" them to GitHub. Hover your cursor over the \"Publish Branch\" button. What does the pop-up say?",
-  learnr2::answer("Publish Branch \"main\"", correct = TRUE),
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-You have pressed this button once in every repo. It says **Publish Branch** rather than **Sync Changes** because this is the repo's very first push: GitHub does not yet have a `main` branch to sync with. After this one push the button will read **Sync Changes** with a count of the commits waiting to go out.
-
-The bottom portion of the pane, the Source Control Graph, shows the Git history of this repo. It lists your commits, newest on top, each marked only with `main`. There is no cloud icon anywhere, because nothing has reached GitHub yet.
-
-### Exercise 31
-
-Press the **Publish Branch** button.
-
-###
-
-The Source Control View should now look like this:
-
-![](images/analysis-1-post-sync.png){width=45%}
-
-The button is gone, and a purple cloud icon has appeared on the most recent commit, beside the local `main` branch. The cloud represents the remote tracking branch on GitHub, called `origin/main`: the `main` branch on the `origin` repo, which is the GitHub repo. Until now there was no such thing.
-
-From the bash Terminal, run `git log` again. CP/CR.
-
-```{r}
-#| label: using-git-23
-#| echo: false
-learnr2::question(
-  "Press the Publish Branch button. From the bash Terminal, run git log again. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Your answer should look like:
-
-```{.output}
-github-introduction $ git log
-commit 4c0f3f9d2b7e1a6c5d8e9f0a1b2c3d4e5f6a7b8c (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:07:10 2026 +0000
-
-    added sentence
-
-commit 81f70abb905c2c8d328a919115e18038ab3df006
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:05:06 2026 +0000
-
-    initial version
-```
-
-The top line has changed from "(HEAD -> main)" to "(HEAD -> main, origin/main)". Our changes have been pushed to GitHub, not simply committed locally.
-
-The long string after "commit" is the address of that commit. We can use it to revert to the codebase as it looked after that commit.
-
-### Exercise 32
-
-Go to the GitHub page for `github-introduction`. The changes have been pushed. If your computer stops working, you won't lose any of your work.
-
-![](images/analysis-1-gh-1.png){width=90%}
-
-You have seen this page for every repo you have pushed. It shows the files from your project that have been pushed to GitHub: `.gitignore`, `AGENTS.md`, `work.html`, and `work.qmd` --- and no `work_files`, thanks to `.gitignore`. Click the **2 Commits** link at the top right of the file list. This will show a page with the history of commits that you have pushed to GitHub.
-
-![](images/analysis-1-gh-2.png){width=90%}
-
-Paste a screenshot of this page.
-
-```{r}
-#| label: using-git-24
-#| echo: false
-learnr2::question(
-  "Go to the GitHub page for github-introduction. Click the 2 Commits link at the top right of the file list to show the page with the history of commits you have pushed to GitHub. Paste a screenshot of this page.",
-  type = "reflection",
-  allow_image = TRUE,
-  allow_text = FALSE,
-  show_text = FALSE
-)
-```
-
-###
-
-You should have something like this:
-
-```{.output}
-Commits
-Commits on Oct 13, 2026
-
-    added sentence
-    your-username committed 3 minutes ago
-
-    initial version
-    your-username committed 6 minutes ago
-```
-
-Two commits, newest first, matching your `git log`. GitHub has exactly the history you pushed.
-
-###
-
-Click the title of either commit on that page, and GitHub shows which lines it added and which it removed. When an AI agent commits to your repo, that is the page to read to see what it changed.
-
-## Publishing with GitHub Pages
-
-You have put pages on the web with `quarto publish gh-pages` since the Publishing tutorial. The command does its work through Git: it makes a branch, commits your rendered page to it, and pushes it. [GitHub Pages](https://pages.github.com/) then serves the files on that branch as a public website. In this section you will publish again, and look at what changes on GitHub when you do.
-
-### Exercise 1
-
-Let's make `work.qmd` worth publishing. Set it up with the YAML header and code chunks you learned in the Quarto tutorial:
-
-* Change the title to "A Beautiful Graphic" and add your name as the author.
-
-* Add `execute: echo: false` to the YAML header. Make sure to use two spaces, not a tab, when indenting.
-
-* Add a code chunk which loads **tidyverse**, with `#| message: false`.
-
-* Add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with `Cmd/Ctrl + Shift + K` and iterate with your AI until you have a graphic of which you are proud.
-
-Paste a screenshot of the rendered document.
-
-```{r}
-#| label: publishing-with-github-pages-1
-#| echo: false
-learnr2::question(
-  "Set up work.qmd as you learned in the Quarto tutorial: change the title to \"A Beautiful Graphic\" and add your name as the author, add execute: echo: false to the YAML header, add a code chunk which loads tidyverse with #| message: false, and add a second code chunk holding an AI-generated plot that uses ggplot and a built-in data set. Render with Cmd/Ctrl + Shift + K and iterate with your AI until you have a graphic of which you are proud. Paste a screenshot of the rendered document.",
-  type = "reflection",
-  allow_image = TRUE,
-  allow_text = FALSE,
-  show_text = FALSE
-)
-```
-
-###
-
-Your screenshot should show the title, your name, and the graphic, with no code. Your plot will differ from ours. Our code:
-
-```r
-ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
-  geom_point(alpha = 0.7) +
-  scale_color_brewer(palette = "Set2") +
-  labs(
-    title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Bigger engines generally get fewer miles per gallon",
-    x = "Engine Displacement (L)",
-    y = "Highway MPG",
-    color = "Vehicle Class"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-    plot.subtitle = element_text(size = 12, hjust = 0.5),
-    legend.position = "right",
-    legend.box = "vertical",
-    panel.grid.major = element_line(color = "grey90"),
-    panel.grid.minor = element_blank()
-  )
-```
-
-###
-
-My image looks like:
-
-```{r}
-#| label: publishing-with-github-pages-1-answer
-#| echo: false
-ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
-  geom_point(alpha = 0.7) +
-  scale_color_brewer(palette = "Set2") +
-  labs(
-    title = "Highway MPG vs Engine Displacement by Vehicle Class",
-    subtitle = "Bigger engines generally get fewer miles per gallon",
-    x = "Engine Displacement (L)",
-    y = "Highway MPG",
-    color = "Vehicle Class"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-    plot.subtitle = element_text(size = 12, hjust = 0.5),
-    legend.position = "right",
-    legend.box = "vertical",
-    panel.grid.major = element_line(color = "grey90"),
-    panel.grid.minor = element_blank()
-  )
-```
-
-`execute: echo: false` in the YAML header hides the code in every chunk, so the rendered page shows only the graphic.
-
-### Exercise 2
-
-If you click the Source Control button, your Codespaces window should look something like this:
-
-![](images/analysis-1-git-post-graph.png){width=90%}
-
-Commit your files with a message like "beautiful graphic". Once you do, the button reads **Sync Changes 1**, and hovering over it shows "Push 1 commits to origin/main" --- this is not the first push, so GitHub already has a `main` branch to sync with. The Graph now has a third entry, your new commit, marked `main`, while the cloud for `origin/main` still sits on "added sentence".
-
-![](images/analysis-1-post-commit-sync-changes.png){width=90%}
-
-Press **Sync Changes**.
-
-Click the **Quarto Preview** tab in the Panel and use `Ctrl + c` to stop the Quarto watching process. From the bash Terminal, run `git log -n 1`. CP/CR.
-
-```{r}
-#| label: publishing-with-github-pages-2
-#| echo: false
-learnr2::question(
-  "Commit your files with a message like \"beautiful graphic\". Press Sync Changes. Click the Quarto Preview tab in the Panel and use Ctrl + c to stop the Quarto watching process. From the bash Terminal, run git log -n 1. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-github-introduction $ git log -n 1
-commit 42b4257f7223a2ef8af1c6a7399ec777f2b90a3f (HEAD -> main, origin/main)
-Author: Your Name <your-username@users.noreply.github.com>
-Date:   Tue Oct 13 00:10:30 2026 +0000
-
-    beautiful graphic
-github-introduction $
-```
-
-`origin/main` has caught up with `main`, so the push worked. **Sync Changes** does two things: it "pulls" any commits on GitHub that you do not have, and then it "pushes" yours. Here nobody else has changed the repo, so there was nothing to pull, and syncing came to the same thing as pushing.
-
-### Exercise 3
-
-Publish this document the way you have published the others. Before you do, look at the setting behind it: go to the GitHub repo for `github-introduction`, click on the "Settings" top menu item, and then click on the "Pages" side menu item.
-
-![](images/repo-settings-pages.png){width=90%}
-
-We won't modify these options by hand. `quarto publish` sets them for us.
-
-From the bash Terminal, run `quarto publish gh-pages work.qmd`. Respond with "Y" when it asks whether you want to publish. (This might take a minute to run.) 
-
-CP/CR just the first 10 or so lines of the output.
-
-
-```{r}
-#| label: publishing-with-github-pages-3
-#| echo: false
-learnr2::question(
-  "Go to the GitHub repo for github-introduction, click on the Settings top menu item, and then click on the Pages side menu item. We won't modify these options by hand. From the bash Terminal, run quarto publish gh-pages work.qmd. Respond with \"Y\" when it asks whether you want to publish. CP/CR just the first 10 or so lines of the output.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Here is what I see, broken up to allow for comments:
-
-```{.output}
-github-introduction $ quarto publish gh-pages work.qmd
-? Publish site to https://your-username.github.io/github-introduction/ using gh-pages? (Y/n) › Yes
-```
-
-You have answered a question like this on every publish. Below it is the part you have probably scrolled past.
-
-```{.output}
-Switched to a new branch 'gh-pages'
-[gh-pages (root-commit) 08825ec] Initializing gh-pages branch
-remote:
-remote: Create a pull request for 'gh-pages' on GitHub by visiting:
-remote:      https://github.com/your-username/github-introduction/pull/new/gh-pages
-remote:
-To https://github.com/your-username/github-introduction.git
- * [new branch]      HEAD -> gh-pages
-```
-
-Here is the branch being created. By default, `quarto publish` follows the standard GitHub Pages approach of creating a new Git "branch" called `gh-pages`. Branches are lightweight pointers to specific commits. They allow you to isolate work in progress, experiment with new features, and collaborate effectively without affecting the main codebase. Note the `.git` on the end of the address, as in `git remote -v`: this is Git talking to GitHub, not a web page.
-
-```{.output}
-Switched to branch 'main'
-Your branch is up to date with 'origin/main'.
-From https://github.com/your-username/github-introduction
- * branch            gh-pages   -> FETCH_HEAD
-Rendering for publish:
-
-
-
-processing file: work.qmd
-1/5
-2/5 [unnamed-chunk-1]
-3/5
-4/5 [unnamed-chunk-2]
-5/5
-output file: work.knit.md
-```
-
-`quarto publish` processes `work.qmd` in the same way that `quarto preview` or `quarto render` does. Further down, after the `pandoc` and `metadata` blocks, you will see a line reading `fatal: pathspec '.' did not match any files`. You have seen it before, and it is harmless. The fresh `gh-pages` branch has nothing in it yet for Git to tidy away, and the output carries on to `[✓] Published to https://your-username.github.io/github-introduction/`.
-
-### Exercise 4
-
-Go to your `github-introduction` page on GitHub. Refresh the page. `quarto publish` has changed some of the items: there are now 2 branches and 3 commits, and a **Deployments** card reading **github-pages** has appeared in the right-hand column. Click it. This opens the Deployments page, which shows the address of your live site. Paste a screenshot of the Deployments page.
-
-
-```{r}
-#| label: publishing-with-github-pages-4
-#| echo: false
-learnr2::question(
-  "Go to your github-introduction page on GitHub. Refresh the page. quarto publish has changed some of the items: there are now 2 branches and 3 commits, and a Deployments card reading github-pages has appeared in the right-hand column. Click it. This opens the Deployments page, which shows the address of your live site. Paste a screenshot of the Deployments page.",
-  type = "reflection",
-  allow_image = TRUE,
-  allow_text = FALSE,
-  show_text = FALSE
-)
-```
-
-###
-
-Here is my repo page, with the Deployments card:
-
-![](images/gh-pages-published.png){width=90%}
-
-And the Deployments page it leads to:
-
-![](images/gh-pages-deployments.png){width=90%}
-
-```{.output}
-github-pages
-Last deployed 2 minutes ago
-https://your-username.github.io/github-introduction/
-```
-
-Visit that address: your graphic is live. The second branch is `gh-pages`, and it holds only the published page. The pattern of the address is always `https://<your-username>.github.io/<repo-name>/`.
-
-Publishing to GitHub Pages has not changed any of the files on `main`, so the Source Control button shows no changes. Your local repo matches `github-introduction` on GitHub.
-
+Everything you set up by hand on that machine went with it: the login, the credential file, the snippet in `bashrc.d`. Your `github-1` repo on GitHub is untouched, because nothing in it lived there.
 
 ## Summary
 
-You took apart the steps you had been following by rote.
+`connect-repo` does five things. You have now seen the result of each, and done the first four by hand:
 
-You did `connect-repo`'s GitHub work by hand: `gh auth login` signs you in as yourself, `~/.git-credentials` stores the token that `git push` uses, and `gh repo create --public --clone` makes the repo and the folder wired to it. `git remote -v` shows that wiring, with `origin` as the name for the copy on GitHub.
+| Job | By hand |
+|-----|---------|
+| Drop the built-in token | `unset GITHUB_TOKEN`, and the same line in a file in `~/.config/codespace-starter/bashrc.d` |
+| Sign in as yourself | `gh auth login` |
+| Save the token where `git push` looks | `git config --global --add credential.helper store`, `gh auth token` written to `~/.git-credentials`, and `chmod 600` |
+| Create the repo and the folder wired to it | `gh repo create <name> --public --clone` |
+| Add `AGENTS.md` | `cp` from the `.devcontainer` folder in `codespace-starter` |
 
-You watched a file go from **U**ntracked, to committed, to **M**odified, and to committed again. A commit has two steps, staging and committing, and it stays in your Codespace until you push. The first push is **Publish Branch**, because GitHub has no `main` branch yet. Every later one is **Sync Changes**, which pulls and then pushes. When `git log` shows `main` and `origin/main` on the same commit, GitHub has everything you have committed.
+Three commands show how things stand: `gh auth status` says who you are, `git remote -v` says where your work goes, and `ls -a` shows whether a folder is a repo. If `connect-repo` ever fails, `connect-repo --help` prints these same steps.
 
-You also saw what `quarto publish gh-pages` does: it puts the rendered page on a separate branch, `gh-pages`, and leaves your files on `main` alone.
+You also deleted a repo and a Codespace. A repo on GitHub, its local clone, and the Codespace around it are separate things, and deleting one leaves the others alone, except that a Codespace takes its local clones with it.
 
-The most useful reference for Git/GitHub is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/). Refer to that book whenever you have a question.
-
-The next tutorial about GitHub, "GitHub Advanced," leaves `connect-repo` behind. You will run the whole life of a repo by hand, including cloning it onto a second machine and pulling changes back.
+The next tutorial about GitHub, "GitHub 2," comes after "Analysis 5." It turns from the setup to Git itself: what happens each time you stage, commit, push and pull.
 
 ## Download answers
 

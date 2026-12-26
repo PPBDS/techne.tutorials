@@ -1,7 +1,7 @@
 ---
 title: "Files"
 author: David Kane
-description: "A first look at moving around and managing files in the bash Terminal: ls, mkdir, cd, cat, cp, mv, and rm, with paths, options, tab completion, and command history."
+description: "A first look at moving around and managing files in the bash Terminal: ls, mkdir, cd, cat, cp, mv, and rm, with paths, the many repos in one Codespace, and uploading and downloading files."
 format: live-html
 engine: knitr
 toc: true
@@ -31,7 +31,9 @@ You will:
 
 * Find out where you are and what is there, with `pwd` and `ls`.
 * Make directories with `mkdir` and move between them with `cd`.
+* Visit the other repos in your Codespace, and open a file from one of them.
 * Look at a file with `cat`, copy it with `cp`, move or rename it with `mv`, and delete it with `rm`.
+* Upload a file from your computer to your Codespace, and download one back.
 * Commit your work and push it to GitHub.
 
 "Folder" and "directory" mean the same thing. We use both words, and so does everyone else.
@@ -145,39 +147,6 @@ learnr2::question(
 
 The listing shows the four items in my `files` directory: dot, dot-dot, `.git`, and `AGENTS.md`. Three of the four names begin with a dot, and only `AGENTS.md` does not. That means `AGENTS.md` is the only ordinary file here, and the rest are items which plain `ls` hides.
 
-### Exercise 4
-
-Most commands have a `--help` option, which explains the command without doing anything. In the bash Terminal, run:
-
-```bash
-ls --help
-```
-
-CP/CR. The response is long, so paste just the first several lines.
-
-```{r}
-#| label: where-am-i-4
-#| echo: false
-learnr2::question(
-  "Most commands have a --help option, which explains the command without doing anything. In the bash Terminal, run ls --help. CP/CR. The response is long, so paste just the first several lines.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-The beginning should look like:
-
-```{.output}
-files $ ls --help
-Usage: ls [OPTION]... [FILE]...
-List information about the FILEs (the current directory by default).
-Sort entries alphabetically if none of -cftuvSUX nor --sort is specified.
-```
-
-Scroll up in the bash Terminal and you will find `-a` near the top of the list of options. Nobody memorizes the rest. They look them up, or ask AI.
-
 ## Directories
 
 A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`.
@@ -207,63 +176,26 @@ files $
 
 `mkdir` prints nothing when it works. Most bash commands are like that: silence means success.
 
+bash remembers the commands you run. Press the up-arrow key to bring back the last one, and press it again for the one before that. This is handy when a long command has one typo: bring it back, fix the typo, and press `Enter`.
+
 ### Exercise 2
 
-Make a second directory, for things you do not plan to keep. In the bash Terminal, run `mkdir scratch`.
+`cd` **c**hanges the working **d**irectory. Two dots, `..`, stand for the directory one level up. In the bash Terminal, run these four commands, one at a time:
 
-Now run `ls` again, but do not type it. Press the up-arrow key twice. The first press brings back `mkdir scratch`. The second brings back `ls`. Press `Enter`. CP/CR.
-
-```{r}
-#| label: directories-2
-#| echo: false
-learnr2::question(
-  "Make a second directory, for things you do not plan to keep. In the bash Terminal, run mkdir scratch. Now run ls again, but do not type it. Press the up-arrow key twice, which brings back ls, and then press Enter. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
+```bash
+cd data
+pwd
+cd ..
+pwd
 ```
 
-###
-
-```{.output}
-files $ mkdir scratch
-files $ ls
-AGENTS.md  data  scratch
-files $
-```
-
-bash remembers the commands you run. The up-arrow walks backward through them, and the down-arrow walks forward again. This is handy when a long command has one typo: bring it back, fix the typo, and press `Enter`.
-
-### Exercise 3
-
-Look at the Explorer. Describe what it shows.
-
-```{r}
-#| label: directories-3
-#| echo: false
-learnr2::question(
-  "Look at the Explorer. Describe what it shows.",
-  type = "reflection",
-  allow_audio = TRUE,
-  allow_text = FALSE,
-  max_seconds = 45,
-  show_text = FALSE
-)
-```
-
-###
-
-The Explorer shows my `files` repo, which holds two directories, `data` and `scratch`, and one file, `AGENTS.md`. The directories come first, each with a small arrow beside it, and the file comes last. These are the same three items that `ls` listed, so the Explorer and the bash Terminal agree.
-
-### Exercise 4
-
-`cd` **c**hanges the working **d**irectory. In the bash Terminal, run `cd data`. Then run `pwd`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: directories-4
 #| echo: false
 learnr2::question(
-  "cd changes the working directory. In the bash Terminal, run cd data. Then run pwd. CP/CR.",
+  "cd changes the working directory. Two dots stand for the directory one level up. In the bash Terminal, run these four commands, one at a time: cd data, then pwd, then cd .. (cd, a space, and two dots), then pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -275,37 +207,15 @@ learnr2::question(
 files $ cd data
 data $ pwd
 /workspaces/files/data
-data $
-```
-
-The prompt changed from `files $` to `data $` because you moved. Glance at the prompt before you run a command. It tells you where that command will act.
-
-### Exercise 5
-
-Two dots, `..`, stand for the directory one level up. In the bash Terminal, run `cd ..`, with a space before the dots. Then run `pwd`. CP/CR.
-
-```{r}
-#| label: directories-5
-#| echo: false
-learnr2::question(
-  "Two dots stand for the directory one level up. In the bash Terminal, run cd .. (cd, a space, and two dots). Then run pwd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
 data $ cd ..
 files $ pwd
 /workspaces/files
 files $
 ```
 
-You are back where you started. `cd data` goes down one level, and `cd ..` comes back up.
+`cd data` goes down one level, and `cd ..` comes back up. The prompt changed each time because you moved. Glance at the prompt before you run a command. It tells you where that command will act.
 
-### Exercise 6
+### Exercise 3
 
 Now get lost, and find your way back. In the bash Terminal, run these three commands, one at a time:
 
@@ -343,9 +253,145 @@ files $
 
 `/workspaces/files` and `data` are both **paths**: directions to a file or directory. `/workspaces/files` starts with a slash, so it is an **absolute path**, and it works from anywhere. `data` does not, so it is a **relative path**, and it starts from wherever you are. If you ever get lost, run `cd` with an absolute path.
 
+## One Codespace, many repos
+
+Each time you run `connect-repo`, it makes a new folder under `/workspaces` and moves you into it. The older folders stay where they were. One Codespace can hold a dozen repos, and that is fine.
+
+### Exercise 1
+
+You can list any directory without going there. In the bash Terminal, run `ls /workspaces`. CP/CR.
+
+```{r}
+#| label: many-repos-1
+#| echo: false
+learnr2::question(
+  "You can list any directory without going there. In the bash Terminal, run ls /workspaces. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ ls /workspaces
+codespace-starter  files
+files $
+```
+
+Yours may list more. If you did the Workflow tutorial in this same Codespace, `workflow` is there too. A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder.
+
+###
+
+Here is a picture of the filesystem in your Codespace, with only the parts that matter to you:
+
+```{.output}
+/
+├── home
+│   └── rstudio            your home directory (~)
+└── workspaces
+    ├── codespace-starter  the folder every Codespace starts with
+    ├── workflow           the repo from the last tutorial
+    └── files              the repo for this tutorial
+        ├── AGENTS.md
+        └── data
+```
+
+Everything hangs from the single slash at the top. An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want.
+
+### Exercise 2
+
+Visit the folder next door. In the bash Terminal, run these two commands, one at a time:
+
+```bash
+cd /workspaces/codespace-starter
+ls -a
+```
+
+CP/CR.
+
+```{r}
+#| label: many-repos-2
+#| echo: false
+learnr2::question(
+  "Visit the folder next door. In the bash Terminal, run these two commands, one at a time: cd /workspaces/codespace-starter, then ls -a. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+files $ cd /workspaces/codespace-starter
+codespace-starter $ ls -a
+.  ..  .devcontainer  .git  .github
+codespace-starter $
+```
+
+If this is the Codespace you used for the Orientation tutorial, you will also see the files you made there, such as `script.R`. The rest are the starter's own files. All of their names begin with a dot, so plain `ls` would not show them. The `.devcontainer` folder holds the instructions GitHub used to build your Codespace.
+
+### Exercise 3
+
+Your prompt now says `codespace-starter $`. Look at the Explorer. Describe what it shows.
+
+```{r}
+#| label: directories-3
+#| echo: false
+learnr2::question(
+  "Your prompt now says codespace-starter. Look at the Explorer. Describe what it shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The Explorer shows my `files` repo, which holds one directory, `data`, and one file, `AGENTS.md`. Nothing from `codespace-starter` is listed, even though my prompt says `codespace-starter $`. That means the Explorer is still open on `files`, while the bash Terminal has moved somewhere else.
+
+###
+
+The bash Terminal can go anywhere. The Explorer shows only the one folder that is open. `cd` moves the bash Terminal and leaves the Explorer alone. To change the folder in the Explorer, use `File -> Open Folder...`.
+
+### Exercise 4
+
+`code` opens a file in the Editor, and the file can be anywhere. In the bash Terminal, go back to your repo and then open a file from `codespace-starter`:
+
+```bash
+cd /workspaces/files
+code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+```
+
+A tab named `devcontainer.json` opens in the Editor. Look, but do not change anything, and then close the tab. In the bash Terminal, run `pwd`. CP/CR.
+
+```{r}
+#| label: many-repos-3
+#| echo: false
+learnr2::question(
+  "code opens a file in the Editor, and the file can be anywhere. In the bash Terminal, run cd /workspaces/files and then run code /workspaces/codespace-starter/.devcontainer/devcontainer.json. A tab named devcontainer.json opens in the Editor. Look, but do not change anything, and then close the tab. In the bash Terminal, run pwd. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+codespace-starter $ cd /workspaces/files
+files $ code /workspaces/codespace-starter/.devcontainer/devcontainer.json
+files $ pwd
+/workspaces/files
+files $
+```
+
+You opened a file from another repo without leaving `files`. The Explorer could not have shown you that file, because its folder is not the one that is open. If you know the path to a file, `code` will open it. For a file in the current directory, the name is enough, as in `code AGENTS.md`.
+
 ## Files
 
-You will now make one small file and then copy, rename, move, and delete.
+You will now make one small file and then copy, rename, delete, and move.
 
 ### Exercise 1
 
@@ -383,7 +429,7 @@ learnr2::question(
 
 ```{.output}
 files $ ls
-AGENTS.md  cities.txt  data  scratch
+AGENTS.md  cities.txt  data
 files $
 ```
 
@@ -417,13 +463,21 @@ This is **tab completion**. Use it constantly. It saves typing and prevents spel
 
 ### Exercise 3
 
-`cp` **c**o**p**ies a file. Give it the name of the file and then the name of the copy. In the bash Terminal, run `cp cities.txt backup.txt`. Then run `ls`. CP/CR.
+`cp` **c**o**p**ies a file. `mv` renames one. Give each command the name of the file you have and then the name you want. In the bash Terminal, run these three commands, one at a time:
+
+```bash
+cp cities.txt backup.txt
+mv backup.txt extra.txt
+ls
+```
+
+CP/CR.
 
 ```{r}
 #| label: files-3
 #| echo: false
 learnr2::question(
-  "cp copies a file. Give it the name of the file and then the name of the copy. In the bash Terminal, run cp cities.txt backup.txt. Then run ls. CP/CR.",
+  "cp copies a file. mv renames one. Give each command the name of the file you have and then the name you want. In the bash Terminal, run these three commands, one at a time: cp cities.txt backup.txt, then mv backup.txt extra.txt, then ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -433,22 +487,25 @@ learnr2::question(
 
 ```{.output}
 files $ cp cities.txt backup.txt
+files $ mv backup.txt extra.txt
 files $ ls
-AGENTS.md  backup.txt  cities.txt  data  scratch
+AGENTS.md  cities.txt  data  extra.txt
 files $
 ```
 
-You now have two separate files with the same contents. Changing one does not change the other.
+`cp` made a second, separate file, so changing one does not change the other. `mv` then gave that copy a new name, which is why `backup.txt` is gone. Be careful with both: if a file with the new name already exists, they replace it without asking.
 
 ### Exercise 4
 
-`mv` renames a file. Give it the old name and then the new name. In the bash Terminal, run `mv backup.txt extra.txt`. Then run `ls`. CP/CR.
+`rm` **r**e**m**oves a file. This is permanent. The bash Terminal has no trash can, and there is no undo.
+
+In the bash Terminal, run `rm extra.txt`. Then run `ls`. CP/CR.
 
 ```{r}
-#| label: files-4
+#| label: files-6
 #| echo: false
 learnr2::question(
-  "mv renames a file. Give it the old name and then the new name. In the bash Terminal, run mv backup.txt extra.txt. Then run ls. CP/CR.",
+  "rm removes a file. This is permanent. The bash Terminal has no trash can, and there is no undo. In the bash Terminal, run rm extra.txt. Then run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -457,13 +514,15 @@ learnr2::question(
 ###
 
 ```{.output}
-files $ mv backup.txt extra.txt
+files $ rm extra.txt
 files $ ls
-AGENTS.md  cities.txt  data  extra.txt  scratch
+AGENTS.md  cities.txt  data
 files $
 ```
 
-`backup.txt` is gone, and `extra.txt` has taken its place. Be careful with both `cp` and `mv`: if a file with the new name already exists, they replace it without asking.
+`rm` did not ask whether you were sure. Read the file name once more before you press `Enter`. When an AI asks permission to run `rm`, read the name even more carefully.
+
+Plain `rm` refuses to remove a directory. `rm -r`, followed by the name of a directory, removes that directory and everything inside it, just as fast and just as permanently.
 
 ### Exercise 5
 
@@ -490,17 +549,35 @@ files $
 
 `ls data` lists the contents of `data` without going there. You are still in `files`, as the prompt shows. From here, the relative path to your file is `data/cities.txt`. You will write paths like that whenever you read data from a `data` directory.
 
-### Exercise 6
+## Files in and out
 
-`rm` **r**e**m**oves a file. This is permanent. The bash Terminal has no trash can, and there is no undo.
+Your Codespace is a different computer from the one in front of you. Files on your computer are not in your Codespace until you upload them. Files in your Codespace are not on your computer until you download them.
 
-In the bash Terminal, run `rm extra.txt`. Then run `ls`. CP/CR.
+### Exercise 1
+
+In your browser, go to:
+
+```default
+https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
+```
+
+Click the "Download raw file" symbol --- the down-arrow icon to the right of the **Raw** button, at the top right of the file box --- to download `mountains.csv` to your computer's `Downloads` folder. (The screenshot shows a different file, but the button is in the same place.)
+
+![](images/download-file.png){width=90%}
+
+###
+
+Back in your Codespace, right-click the `data` directory in the Explorer. Near the bottom of the menu that appears are two entries, **Download...** and **Upload...**. (The screenshot was taken in a different repo, so the rest of your menu may differ a little.)
+
+![](images/explorer-upload-menu.png){width=45%}
+
+Select **Upload...**, and then pick `mountains.csv` from the file selection window that opens. In the bash Terminal, run `ls data` to confirm that it arrived. Then run `cat data/mountains.csv`. CP/CR.
 
 ```{r}
-#| label: files-6
+#| label: files-in-and-out-1
 #| echo: false
 learnr2::question(
-  "rm removes a file. This is permanent. The bash Terminal has no trash can, and there is no undo. In the bash Terminal, run rm extra.txt. Then run ls. CP/CR.",
+  "In your browser, go to https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv and click the Download raw file symbol to download mountains.csv to your computer's Downloads folder. Back in your Codespace, right-click the data directory in the Explorer, select Upload..., and pick mountains.csv from the file selection window that opens. In the bash Terminal, run ls data to confirm that it arrived. Then run cat data/mountains.csv. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -509,23 +586,33 @@ learnr2::question(
 ###
 
 ```{.output}
-files $ rm extra.txt
-files $ ls
-AGENTS.md  data  scratch
+files $ ls data
+cities.txt  mountains.csv
+files $ cat data/mountains.csv
+name,country,height_m
+Everest,Nepal,8849
+K2,Pakistan,8611
+Denali,United States,6190
+Kilimanjaro,Tanzania,5895
+Mont Blanc,France,4806
 files $
 ```
 
-`rm` did not ask whether you were sure. Read the file name once more before you press `Enter`. When an AI asks permission to run `rm`, read the name even more carefully.
+The file made a round trip: from GitHub to your computer's `Downloads` folder, then up into the Codespace. There is a second way to upload: drag the file from your computer and drop it onto the `data` directory in the Explorer.
 
-### Exercise 7
+###
 
-Plain `rm` refuses to remove a directory. The `-r` option tells it to remove the directory and everything inside. In the bash Terminal, run `rm -r scratch`. Then run `ls`. CP/CR.
+`mountains.csv` is a **CSV** file, which stands for **c**omma-**s**eparated **v**alues. The first line names the columns. Each line after that is one mountain. Most of the data you meet in this course will arrive in files like this one.
+
+### Exercise 2
+
+Files also need to come *out*. In the Explorer, click `data` to expand it, right-click `cities.txt`, and select **Download...**. Your browser saves the file to your computer's `Downloads` folder (or asks you where to put it). Open the downloaded copy on your computer and CP/CR its first line.
 
 ```{r}
-#| label: files-7
+#| label: files-in-and-out-2
 #| echo: false
 learnr2::question(
-  "Plain rm refuses to remove a directory. The -r option tells it to remove the directory and everything inside. In the bash Terminal, run rm -r scratch. Then run ls. CP/CR.",
+  "In the Explorer, click data to expand it, right-click cities.txt, and select Download.... Your browser saves the file to your computer's Downloads folder, or asks you where to put it. Open the downloaded copy on your computer and CP/CR its first line.",
   type = "reflection",
   show_text = FALSE
 )
@@ -534,17 +621,14 @@ learnr2::question(
 ###
 
 ```{.output}
-files $ rm -r scratch
-files $ ls
-AGENTS.md  data
-files $
+Lagos
 ```
 
-The `r` stands for **r**ecursive: `rm` works its way down through every directory inside the one you name. `scratch` was empty, so nothing was lost. With a full directory, everything in it would be gone just as fast.
+**Download...** makes a copy, so `cities.txt` is still in your Codespace. A Codespace is not forever. Anything you care about should be either pushed to GitHub or downloaded.
 
 ## Save your work
 
-The repo is tidy: one file from `connect-repo` and one directory of data. Send it to GitHub, as you did in the Workflow tutorial.
+The repo is tidy: one file from `connect-repo` and one directory with two data files. Send it to GitHub, as you did in the Workflow tutorial.
 
 ### Exercise 1
 
@@ -623,7 +707,7 @@ Your answer should look something like:
 ```{.output}
 files $ git log -1
 commit 3f9c1e7a5b2d48060c7e91fa4d83b652e0a71c94 (HEAD -> main, origin/main)
-Author: davekane-student <dave.kane+student@gmail.com>
+Author: Your Name <your-username@users.noreply.github.com>
 Date:   Mon Dec 28 15:12:40 2026 +0000
 
     Add data directory
@@ -649,10 +733,10 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/davekane-student/files
+https://github.com/your-username/files
 ```
 
-Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `cities.txt`. GitHub keeps the same directories you made in the bash Terminal.
+Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `cities.txt` and `mountains.csv`. GitHub keeps the same directories you made in the bash Terminal.
 
 ## Summary
 
@@ -664,11 +748,15 @@ You can now find your way around a project from the bash Terminal:
 | `ls`, `ls -a`, `ls data` | List what is here, everything that is here, or what is in `data` |
 | `mkdir data` | Make a directory |
 | `cd data`, `cd ..`, `cd` | Go into a directory, up one level, or home |
+| `cd /workspaces/files` | Go to this repo, from anywhere |
+| `code`, followed by a path | Open a file in the Editor, wherever it is |
 | `cat cities.txt` | Print a file |
 | `cp`, `mv` | Copy a file; move or rename it |
 | `rm`, `rm -r` | Remove a file or a directory, permanently |
 
 Press `Tab` to finish a name and the up-arrow to bring back a command.
+
+Three more things to remember. One Codespace holds many repos, side by side under `/workspaces`. The bash Terminal can visit all of them, while the Explorer shows only the folder that is open. And your Codespace is a different computer from yours, so use **Upload...** and **Download...** in the Explorer to move files between the two.
 
 This is all you need for now. Three later tutorials, "Terminal 1," "Terminal 2," and "Terminal 3," return to all of this in depth. The next tutorial, "Code," is about writing and running R scripts.
 

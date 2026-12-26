@@ -1,151 +1,24 @@
-## topics
+## Ideas not yet acted on
 
-There are a couple of tricks that we need to teach before milestone 4, either in current tutorials or in a special 'tricks' tutorial. Key topics:
+* Do we need an AI Getting Started tutorial which would highlight generic lessons for working with AI? (The Quarto tutorial already says never to put install.packages() in a document.)
 
-  * Running `connect-repo' several times. You can actually just have a codespace named `Tutorials` and then use it for tutorials. Each time you run connect-repo, it makes a new folder in /workspaces/, and then pops the session into it. It is OK if you have a dozen different folders under /workspaces.
+* A real image, not a text diagram, of the filesystem for the Files tutorial.
 
-  * Exploring /workspaces. Students don't need to be experts in the terminal. But they should be able to explore /workspaces. As a side note, maybe the prompt should include the GitHub account name. That would be a reminder of which account they are using. Maybe we should guide them that their second account should be account.name-tutorials. This way, they will automatically know where they are.
-
-  * Renaming repos. This should walk a student through the creation and then renaming process. Key to explain the need to push everything first and then run connect-repo. Note that it is good practice to delete the /workspaces/old-name directory since it no longer connects to anything. But, at the same time, it does not matter because connect-repo will make the new folder, corresponding to the changed repo name, without complaint.
-
-  * Show how to find/open a file like 'devcontainer.json' even though it is not in the current directory.
-
-Move uploading/downloading file exercise into an earlier tutorial, maybe orientation.
-
-Terminal 2 needs to some clean up.
-
-### Orientation
+* For when we revisit the details of the terminal: https://code.visualstudio.com/docs/terminal/basics
 
 
+## Needs work outside this package
 
-* Copy and paste question is unclear. Change so that we set out a little poem (First stanza of If) and then tell students to copy and paste that. (Is that in workspace?)
+* The default width of our answer boxes does not match the display width in a rendered tutorial. Output that looks fine in the source, such as the three-column result of `search()`, wraps badly in the HTML. This belongs to the package that renders the tutorials.
 
-* Explain trash cans next to terminal symbols. Use that to kill the tutorial. Perhaps mention the split symbol. Try it? How do you unsplit? Probably should just mention and not use.
-
-* Discuss Reload/Restart options for tutorials. Grey them out in purpose. Show some images. Show other broken images. See the text below.
-
-* Advice on how to copy/paste images from PNG files to Discusions from a PC. Seems to often not work.
+* Screenshots to retake are tracked in SCREENSHOTS.md.
 
 
-
-
-
-
-
-### Other Stuff
-
-* Workspace and workflow need to make the `Ctrl + S` method of saving the script easier to handle.
-
-* W/W need a cool image that shows the filesystem. 
-
-* Does Antigravity need to go a bit slower, building the QMD file step-by-step?
-
-* Should Terminal tutorials start in a repo? Maybe not. But then maybe the beginning of every tutorial starts up a repo? But then you always need to restart the tutorial afterwards? 
-
-* Seems like the default width for our answer boxes does not match the display width in a rendered tutorial. Example:
-
-````
-✗ R 4.6.1> library(tutorial.helpers)
-R 4.6.1> search()
- [1] ".GlobalEnv"               "package:tutorial.helpers" "tools:vscode"            
- [4] "package:stats"            "package:graphics"         "package:grDevices"       
- [7] "package:utils"            "package:datasets"         "package:methods"         
-[10] "Autoloads"                "package:base"            
-R 4.6.1> 
-````
-
-Looks fine in the Rmd but then prints out wrapped ugly in the HTML.
-
-
-* What should repo names be now that tutorial titles (i.e., the "name" of the tutorial) are things like "Getting Started" and "Terminal Introduction"? Perhaps the answer is all lower case with spaces (and other weird characters) replaced with dashes.
-
-* Get rid of warnings on bash and Codespace terminals at Codebase start up.
-
-
-Might have some other ones, especially ones which begin by forking a PPBDS repo with various problems and then work on disagnosing/solving them.
-
-This is a graduation exercise for the last three tutorials. Students now understand devcontainers, dockerfiles and images. So, they can now create their own version of `codebase-starter`, called `starter`. This will, obviously, look a lot like ours. But it won't have all our junk, the stuff we just include for teaching purposes, like all the PPBDS tutorial packages. 
-
-They will need their own dockerfile. (Does this need to be in its own directory? Much more convenient if it just lived in the same repo.) They need to build their own image files. Their devcontainer.json needs to include that image file.
-
-Question: Does that mean that using this repo as a template will work fast for them --- because they own the repo? If yes, then great! If not, then they will need to do something similar to what we do with connect-repo.sh.
-
-But under no circumstances do we want them using connect-repo! It is a hack, mainly necessitated by teaching requirements. If they need to do something like that then teach them the raw git commands which accomplish the same thing.
-
-
-
-
-
-
-### Still open
+## Still open
 
 What other infrastructure should we teach? The fork-a-broken-repo idea (create
 complex PPBDS repos with planted problems, have students fork, understand, and
 fix them) is the strongest remaining candidate, but it is assessment rather
 than instruction and needs its own spec plus a set of maintained repos.
 
-
-## Tutorial Edits
-
-Need to ensure that, by the time we finish the core VS Code tutorials that students are very comfortable with repo, .gitginore, QMD and so on. That is, we want to guarantee that all later tutorials can start with one question that starts (and states) from the assumption that you are in a repo named `x` and which tells you to set up a QMD, .gitigore with *_files, commit/push. And then the rest of the tutorial just has the student telling AI what to do with the QMD.
-
-But, at the same time, we don't want to overwhelm them during week 1. So, we need to bring things in slowly.
-
-
-We can split AI into two parts. In Getting Started and the Introduction, we just use GitHub Copilot. We know it will always be there and will always work for at least a few questions. Then, later, we can learn how to operate something like Antigravity from the command line.
-
-
-
-
-
-### 02-code and 03-quarto 
-
-Still good tutorials, but we make some changes. 
-
-  * They both --- or at least 02 --- need a reminder that the student had better already be in a repo with the appropriate name and with AI of some kind ready to use.
-  * You can cut some of the material from 02-code which you moved to 01. 
-  * Tutorials should end with repo URL. (Maybe I should spend some time updating the claude.md where it discusses how tutorials end. Most common is with a published GitHub page. But a simple repo URL is also OK. And more advanced tutorials end with a website.)
-  * We should change up the examples --- Script-1, Script-2 and so on --- so that the first version might imply that students do things by hand, just so they learn how the underlying technology works. The second and subsequent versions urge the students to use AI.
-  * Right now, the examples are too much like the old world, where we add a new line to the script/quarto with each question. We don't teach coding anymore! We teach using AI and/or infrastructure.
-  * Need to teach `Cmd/Ctrl + Shift + K` for rendering qmd files. Even if we use AI to do this later, it is still good to have students do it by hand a bunch, and to see the command which is issued at the bash Terminal when they use those keys.
-
-
-### infrastructure
-
-
-
-  * Need to end infrastructure tutorial (or add another tutorial) with a topic for creating your own `codespace-starter`, maybe called `starter`.
-
-  * But surely there is more infrasture-related topics to cover. Most important might be databases. How about working with APIs? Grabbing live data? 
-
-
-
-
-### terminal-3
-
-  * Retake the screenshot `inst/tutorials/terminal-3/images/grepping-gh-webpage.png` (Exercise 5 in the grep section). It shows the GitHub file page for `grepping.txt` with the Raw button boxed in red, but the breadcrumb reads `techne.tutorials / inst / tutorials / 03-terminal / images / grepping.txt`, a directory name two renumberings old, and the commit line says "initial copy over from positron.tutorials". The file now lives at `inst/extdata/grepping.txt` (moved 2026-09-27 so renumbering can never break the download URL again), so the page to screenshot is https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/grepping.txt, once that move is pushed. The current image is also in GitHub dark mode; take the new one in light mode, per the standing note that dark-mode screenshots are unreadable, and keep the red box around Raw since that button is the point of the picture.
-
-
-
-* Do we need an AI Getting Started tutorial which would highlight things like don't use install.packages() in your scripts and other generic lessons for working with AI? Maybe this is an "Introduction to AI" tutorial in tutorial.helpers?
-
-
-* Keep package help page and README page in sync better.
-
-* What do we do with skeleton.Rmd in tutorial.helpers package?
-
-
-* Add how to delete a repo, and then delete one of the ones you made.
-
-For when we revisit the details of the terminal: https://code.visualstudio.com/docs/terminal/basics
-
-## Things to do earlier
-
-In total, we make 5 websites. We need to make their construction more consistent, making things simpler in the initial ones and more complex, with more skipped steps, in later ones. Students will probably be doing all these within a day or two.
-
-## Other items
-
-
-AI could do all the example repos in PPBDS and then leave them up forever, so they would be available to students doing the work. Or for a ppbds-student account.
-
-
+AI could do all the example repos in PPBDS and then leave them up forever, so they would be available to students doing the work.

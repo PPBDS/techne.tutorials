@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 24
+  ordering: 25
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -46,7 +46,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/your-starter
+https://github.com/your-username/your-starter
 ```
 
 ###
@@ -221,7 +221,7 @@ learnr2::question(
 
 ```{.output}
 your-starter $ gh release create v1.0.0 --title "v1.0.0" --notes "First image."
-https://github.com/ppbds-student/your-starter/releases/tag/v1.0.0
+https://github.com/your-username/your-starter/releases/tag/v1.0.0
 ```
 
 ###
@@ -247,7 +247,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/your-starter/pkgs/container/your-starter
+https://github.com/your-username/your-starter/pkgs/container/your-starter
 ```
 
 ###
@@ -302,7 +302,7 @@ learnr2::question(
 your-starter $ cat .devcontainer/devcontainer.json
 {
   "name": "your-starter",
-  "image": "ghcr.io/ppbds-student/your-starter:1.0.0",
+  "image": "ghcr.io/your-username/your-starter:1.0.0",
 ```
 
 ###
@@ -402,7 +402,7 @@ learnr2::question(
 ###
 
 ```{.output}
-@ppbds-student ➜ /workspaces/your-starter (main) $ R --version | head -n 1
+@your-username ➜ /workspaces/your-starter (main) $ R --version | head -n 1
 R version 4.5.3 (2026-03-11) -- "Synchronized Schedulers"
 ```
 

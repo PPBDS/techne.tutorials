@@ -77,13 +77,15 @@ The core tutorials introduce students to the VS Code integrated development envi
 
 - *Terminal 3* ("terminal-3"). Wildcards, regular expressions, grep, and pipes.
 
-- *GitHub Introduction* ("github-1"). Explain the basics of Git and GitHub, mostly in the context of VS Code.
+- *GitHub 1* ("github-1"). What `connect-repo` has been doing for you: signing in with `gh`, the token and stored credentials, creating a repo by hand, remotes, and deleting a repo and a Codespace.
 
 - *Analysis 5* ("analysis-5"). Use DuckDB and dbplyr to analyze the Stanford Education Data Archive.
 
-- *GitHub Advanced* ("github-2"). More practice with Git/GitHub: create a repo by hand with `gh`, clone it onto a fresh machine, pull changes back, and delete a Codespace while your work survives on GitHub.
+- *GitHub 2* ("github-2"). Git by hand: staging, committing and pushing at the command line, `origin/main`, the `gh-pages` branch, then cloning onto a second Codespace and pulling changes back.
 
 - *Dotfiles* ("dotfiles"). Graduate from `connect-repo`: a private `dotfiles` repo delivers your shell and Git settings to every new Codespace, Codespaces secrets deliver your GitHub token and Census API key, and a brand new machine is already signed in as you.
+
+- *GitHub 3* ("github-3"). Undo and collaborate: `git diff`, `git restore`, `git revert`, branches, a merge conflict, and a pull request.
 
 - *Websites 1* ("websites-1"). Use the quarto CLI to create, render, preview, and publish a multi-page website to GitHub Pages.
 

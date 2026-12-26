@@ -1,12 +1,12 @@
 ---
 title: "Models And Money"
 author: David Kane
-description: "What is underneath a coding agent --- one HTTP request. Buy $10 of OpenRouter credits with a real credit card, call the API from bash and from R with `ellmer`, and find out how much of the hundred-fold gap between a free model and a frontier one is quality and how much is ownership."
+description: "What is underneath a coding agent --- one HTTP request. Buy $10 of OpenRouter credits with a real credit card, call the API from bash and from R with `ellmer`, and find out how much of the forty-fold gap between a cheap model and a frontier one is quality and how much is ownership."
 format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 26
+  ordering: 27
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -68,7 +68,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/models-and-money
+https://github.com/your-username/models-and-money
 ```
 
 ###
@@ -104,9 +104,11 @@ sk-or-v1
 
 ###
 
-If that came back empty, the secret has not reached this terminal. Either this is the same Codespace as last time --- secrets only arrive when a Codespace is *created* --- or the secret was never given access to `PPBDS/codespace-starter`. Fix it at <https://github.com/settings/codespaces>, or just `export` the key again like last time.
+If that came back empty, the secret has not reached this Codespace. Either it was saved after this Codespace started, or it was never given access to `PPBDS/codespace-starter`. The right fix is the Codespaces secret from the OpenRouter tutorial. Check it at <https://github.com/settings/codespaces>, then stop this Codespace at <https://github.com/codespaces> and start it again, or open a new one.
 
-By now you have met this rule three times: settings applied when a machine is created do not appear on a machine that already exists. It is why `COOLEST_TEACHER` stayed empty in the Dotfiles tutorial until you opened a new Codespace, why `GH_TOKEN` and `OPENROUTER_API_KEY` only arrived on new machines, and why a secret added today reaches the Codespace you build tomorrow.
+The secret is what makes the key available everywhere: in every bash Terminal and in the R Terminal, which you will need later. An `export`, like the one you typed last time, covers only the one bash Terminal you type it in. The R Terminal is a separate program, started by VS Code, and it never sees that `export`.
+
+The rule behind this is one you have met before: a machine picks up its settings when it starts, not while it is running. `GH_TOKEN` and `OPENROUTER_API_KEY` follow it, and so does any secret you add from now on.
 
 ## The Request Underneath
 
@@ -136,7 +138,7 @@ learnr2::question(
 
 ```{.output}
 models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print(len(json.load(sys.stdin)['data']))"
-341
+490
 ```
 
 ###
@@ -246,11 +248,11 @@ learnr2::question(
 
 ###
 
-Yours may differ slightly as providers adjust prices:
+Ours, from December 2026:
 
 ```{.output}
-    0.07     0.27  qwen/qwen3-coder-30b-a3b-instruct
-    0.27     0.40  deepseek/deepseek-v3.2
+    0.15     0.60  qwen/qwen3-coder-30b-a3b-instruct
+    0.26     0.38  deepseek/deepseek-v3.2
     5.00    25.00  anthropic/claude-opus-4.8
 ```
 
@@ -258,11 +260,13 @@ Yours may differ slightly as providers adjust prices:
 
 The prices are **data**, not marketing text on a web page. They arrive in the same response your program already asked for, so your program can sort by them.
 
-Output on Opus costs ninety-three times what it costs on the Qwen model. Not ninety-three percent more. Ninety-three *times*.
+Prices move, so yours may not match ours. When they differ, trust the ones you printed. The comparisons in the rest of this tutorial use the prices we saw.
+
+Output on Opus costs forty-two times what it costs on the Qwen model. Not forty-two percent more. Forty-two *times*.
 
 ## Open Weights
 
-Why should two things that both answer questions in English differ in price by a hundred times? The answer is mostly not about quality. It is about who is allowed to sell them.
+Why should two things that both answer questions in English differ in price by a factor of forty? The answer is mostly not about quality. It is about who is allowed to sell them.
 
 ### Exercise 1
 
@@ -377,7 +381,7 @@ Services that charge by use almost always reserve the maximum like this.
 
 That difference decides the price. When a dozen companies can all run the same Qwen model, they compete, and the price falls to roughly what the electricity costs. When only Anthropic is allowed to run Opus, the price is whatever Anthropic says it is.
 
-So you are usually not paying ninety-three times more for something ninety-three times better. You are paying for the fact that only one company sells it.
+So you are usually not paying forty-two times more for something forty-two times better. You are paying for the fact that only one company sells it.
 
 ### Exercise 3
 
@@ -500,12 +504,12 @@ learnr2::question(
 ###
 
 ```{.output}
-qwen3-coder-30b:  0.5 * 0.07 + 0.05 * 0.27  = $0.049
+qwen3-coder-30b:  0.5 * 0.15 + 0.05 * 0.60  = $0.105
 ```
 
 ###
 
-Five cents for a busy hour. Over a semester of daily use, that is a few dollars.
+About ten cents for a busy hour. Over a semester of daily use, that is about ten dollars.
 
 ### Exercise 6
 
@@ -529,7 +533,7 @@ claude-opus-4.8:  0.5 * 5.00 + 0.05 * 25.00 = $3.75
 
 ###
 
-Three dollars and seventy-five cents against five cents. For one hour. Over a semester of daily use, that is the difference between a few dollars and a few hundred.
+Three dollars and seventy-five cents against about ten cents. For one hour. Over a semester of daily use, that is the difference between about ten dollars and a few hundred.
 
 This does not mean always pick the cheap one. It means you now have a real number to decide with. Professionals use a cheap model for most of the work --- renaming things, writing tests, the tenth version of a plot --- and an expensive model for the problem they are genuinely stuck on.
 
@@ -557,28 +561,28 @@ learnr2::question(
 
 ###
 
-Yours will differ from ours --- prices move and models come and go:
+Yours will differ from ours --- prices move and models come and go. We also left out three kinds of row that yours may include: `:batch` entries, which are discounts for work that can wait up to a day; entries starting with `~`, which are second names for models already listed; and a few specialized models that charge nothing for output.
 
 ```{.output}
-    0.01     0.03  meta-llama/llama-3.2-1b-instruct
-    0.02     0.04  google/gemma-4-4b-it
-    0.02     0.05  qwen/qwen3-1.7b-instruct
-    0.03     0.09  mistralai/ministral-3b
-    0.04     0.14  nvidia/nemotron-3-nano-30b-a3b
-    0.05     0.18  inclusionai/ling-3.0-flash
-    0.06     0.22  openai/gpt-oss-20b
-    0.07     0.27  qwen/qwen3-coder-30b-a3b-instruct
-    0.09     0.35  deepseek/deepseek-v3.2-lite
-    0.11     0.40  google/gemma-4-31b-it
+    0.03     0.03  mistralai/mistral-nemo
+    0.02     0.04  meta-llama/llama-3.1-8b-instruct
+    0.04     0.05  sao10k/l3-lunaris-8b
+    0.05     0.08  mistralai/mistral-small-24b-instruct-2501
+    0.02     0.10  thinkingmachines/inkling-2-mini
+    0.02     0.10  deepseek/deepseek-v4.1-flash-1214
+    0.02     0.10  nvidia/nemotron-3.5-lightning
+    0.10     0.10  rekaai/reka-edge
+    0.10     0.10  mistralai/ministral-3b-2512
+    0.05     0.10  google/gemma-3-4b-it
 ```
 
 ###
 
-**One cent per million input tokens.** A million tokens is roughly three-quarters of a million words --- about ten novels. For a penny.
+**Two cents per million input tokens.** A million tokens is roughly three-quarters of a million words --- about ten novels. For two pennies.
 
-Llama, Gemma, Qwen, Mistral, Nemotron, DeepSeek, `gpt-oss`: every one of them is open weights. The cheap end of this market is entirely made of models that more than one company is allowed to sell.
+Mistral, Llama, DeepSeek, Nemotron, Gemma, and some names you may never have heard of: every one of them is open weights. The cheap end of this market is mostly made of models that more than one company can run. The Qwen model you have been using, at 60 cents for output, is not even close to making the list.
 
-Output costs more than input on every line, usually two to four times as much. On Opus it is five times. Models read cheaply and write expensively.
+Output never costs less than input here. Sometimes the two prices are the same, and sometimes output costs four or five times as much. On our Qwen model it is four times, and on Opus it is five. Most models read cheaply and write expensively.
 
 ### Exercise 2
 
@@ -613,14 +617,14 @@ library(dplyr)
 diamonds %>%
   count(cut)
 
---- cost: 0.0000237
+--- cost: 0.0000525
 ```
 
 ###
 
-The same answer as Opus, for **one two-hundred-and-fortieth of the price**. On this task, paying more bought you nothing.
+The same answer as Opus, for **less than one hundredth of the price**. That gap is wider than the forty-two times in the price table because Opus also used more tokens. On this task, paying more bought you nothing.
 
-Most of what anyone asks a model to do all day is this easy --- rename a variable, write the boilerplate, remind me of the argument order, turn this into a function. For that work the cheap models have been good enough for a while now, and the price difference between "good enough" and "the best there is" is a hundredfold.
+Most of what anyone asks a model to do all day is this easy --- rename a variable, write the boilerplate, remind me of the argument order, turn this into a function. For that work the cheap models have been good enough for a while now, and on this request the price difference between "good enough" and "the best there is" was a hundredfold.
 
 ### Exercise 3
 
@@ -670,13 +674,13 @@ A model writes code. You run it. No price point removes that step, and no model 
 
 ### Exercise 4
 
-If the cheap model matched Opus on that task, why would anyone pay two hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here --- we are after your guess before we give you ours.
+If the cheap model matched Opus on that task, why would anyone pay a hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here --- we are after your guess before we give you ours.
 
 ```{r}
 #| label: cheap-4
 #| echo: false
 learnr2::question(
-  "If the cheap model matched Opus on that task, why would anyone pay two hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here -- we are after your guess before we give you ours.",
+  "If the cheap model matched Opus on that task, why would anyone pay a hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here -- we are after your guess before we give you ours.",
   type = "reflection",
   show_text = FALSE
 )
@@ -696,9 +700,9 @@ long files, or when you need it to follow instructions exactly.
 That is essentially right. Roughly, as tasks get harder:
 
 - **Free models** (`:free`) handle boilerplate and short scripts. They are rate limited, run by whichever company is giving them away today, and paid for with your prompts. Fine for practice, wrong for anything private.
-- **Cheap open weights**, a few cents per million tokens. The workhorse tier, and where most of your work should live. Correct code for ordinary tasks, at a price you can stop thinking about.
-- **Mid-priced models**, a few tens of cents. Better when the context is long, when a change spans several files, or when you need the output in an exact shape every single time.
-- **Frontier models**, dollars per million tokens. Worth it for the problem you are genuinely stuck on, for reasoning that has to hold together over many steps, and for anything where being confidently wrong is expensive.
+- **Cheap open weights**, from a few cents to about 60 cents per million tokens. The workhorse tier, and where most of your work should live. Correct code for ordinary tasks, at a price you can stop thinking about.
+- **Mid-priced models**, roughly one to five dollars per million output tokens. Better when the context is long, when a change spans several files, or when you need the output in an exact shape every single time.
+- **Frontier models**, $25 per million output tokens for Opus. Worth it for the problem you are genuinely stuck on, for reasoning that has to hold together over many steps, and for anything where being confidently wrong is expensive.
 
 The gap between the ends of that list is real. It is just nothing like proportional to the price. You are not getting a hundred times more. You are getting somewhat better answers on the hardest tenth of your work, and paying for exclusivity on the rest.
 
@@ -733,6 +737,19 @@ learnr2::question(
 ```
 
 Nothing is printed below the command, and that is the expected result. No message means the package loaded.
+
+###
+
+Before you go on, check that R can see your key. In the R Terminal, run:
+
+```r
+nzchar(Sys.getenv("OPENROUTER_API_KEY"))
+```
+
+It should print `TRUE`, which means the key is there, without showing it. If it prints `FALSE`, you probably typed an `export` in a bash Terminal instead of using the Codespaces secret. There are two ways out:
+
+- The lasting fix is to save the key as a Codespaces secret, as in the OpenRouter tutorial, then stop this Codespace and start it again.
+- The quick fix is to go to the bash Terminal where you typed the `export` and start R there by typing `R`. That R can see the key. Run `library(ellmer)` again and use it as your R Terminal for the rest of this section.
 
 ###
 
@@ -830,7 +847,7 @@ mixed
 
 Three labels are right. The fourth is `perhatian positif` --- Indonesian for "positive attention." We asked for one label per line and nothing else. We got a paragraph of thinking, three correct labels, and then a word in the wrong language.
 
-Four hotel reviews is a toy. Four *hundred thousand* is a real data set, and until recently the only way to turn that much writing into a usable column was to pay people to read it. Four hundred thousand short reviews is roughly 20 million tokens: about **$1.40** on the Qwen model, about **$100** on Opus.
+Four hotel reviews is a toy. Four *hundred thousand* is a real data set, and until recently the only way to turn that much writing into a usable column was to pay people to read it. Four hundred thousand short reviews is roughly 20 million tokens: about **$3** to read on the Qwen model, about **$100** on Opus.
 
 A column containing `perhatian positif` is not data. It is a bug. Two habits fix this:
 
@@ -900,11 +917,6 @@ learnr2::question(
 
 ###
 
-<!-- VERIFY: that an existing key can have a credit limit added after creation on
-     the current OpenRouter keys page. If the limit can only be set at creation
-     time, this exercise becomes "delete the key and make a new one with a
-     limit," and Exercise 3's key rotation note must move up. -->
-
 Your screenshot should show the key named `codespace` with a credit limit of $2.
 
 ###
@@ -954,13 +966,13 @@ You took the assistant away and found one ordinary web request underneath: a mod
 
 ###
 
-You saw prices as data rather than marketing, and found a ninety-three-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes.
+You saw prices as data rather than marketing, and found a forty-two-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes.
 
 That is why the sensible habit is a cheap model for most work and an expensive one for the problem you are truly stuck on.
 
 ###
 
-Then you tested it rather than believing it. The same prompt went to a frontier model and to a model costing a fraction of a cent, and the answers were indistinguishable --- one at half a cent, one at two hundred-and-fortieth of that.
+Then you tested it rather than believing it. The same prompt went to a frontier model and to a model costing a fraction of a cent, and the answers were indistinguishable --- one at half a cent, one at less than a hundredth of that.
 
 What the expensive model was better at turned out to be something else entirely. Given a question it could not answer, it declined instead of inventing a table of numbers the way the free model did. On work where being confidently wrong is expensive, that is most of what the money buys.
 

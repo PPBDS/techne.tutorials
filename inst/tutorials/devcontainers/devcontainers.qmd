@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 21
+  ordering: 22
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -42,7 +42,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/devcontainers
+https://github.com/your-username/devcontainers
 ```
 
 ###
@@ -201,7 +201,7 @@ learnr2::question(
 
 ```{.output}
 congenial-chainsaw    PPBDS/codespace-starter             main    Active
-codespaces-jupyter    ppbds-student/codespaces-jupyter    main    Active
+codespaces-jupyter    your-username/codespaces-jupyter    main    Active
 ```
 
 ###
@@ -394,10 +394,10 @@ learnr2::question(
 You should see something like this:
 
 ```{.output}
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git status
+@your-username ➜ /workspaces/codespaces-jupyter (main) $ git status
 On branch main
 nothing to commit, working tree clean
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+@your-username ➜ /workspaces/codespaces-jupyter (main) $
 ```
 
 ###
@@ -436,10 +436,10 @@ learnr2::question(
 Your output should look something like this:
 
 ```{.output}
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+@your-username ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
 bf71a79 (HEAD -> main) Updated README
 7c6c35a Initial commit
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+@your-username ➜ /workspaces/codespaces-jupyter (main) $
 ```
 
 ###
@@ -556,10 +556,10 @@ learnr2::question(
 ###
 
 ```{.output}
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
+@your-username ➜ /workspaces/codespaces-jupyter (main) $ git log --oneline
 bf71a79 (HEAD -> main, origin/main) Updated README
 7c6c35a Initial commit
-@ppbds-student ➜ /workspaces/codespaces-jupyter (main) $
+@your-username ➜ /workspaces/codespaces-jupyter (main) $
 ```
 
 Also notice how the Graph section of the Source Control side bar shows the same information.
@@ -589,7 +589,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/codespaces-jupyter
+https://github.com/your-username/codespaces-jupyter
 ```
 
 ###
@@ -617,7 +617,7 @@ learnr2::question(
 ###
 
 ```{.output}
-codespaces-jupyter    ppbds-student/codespaces-jupyter    main    Stopped
+codespaces-jupyter    your-username/codespaces-jupyter    main    Stopped
 ```
 
 ###
@@ -905,10 +905,10 @@ learnr2::question(
 Your log should look like this:
 
 ```{.output}
-@ppbds-student ➜ /workspaces/blank (main) $ git log --oneline
+@your-username ➜ /workspaces/blank (main) $ git log --oneline
 abc1234 (HEAD -> main, origin/main) add R devcontainer
 def5678 Initial commit
-@ppbds-student ➜ /workspaces/blank (main) $
+@your-username ➜ /workspaces/blank (main) $
 ```
 
 ###
@@ -934,7 +934,7 @@ learnr2::question(
 Your URL should look something like this:
 
 ```{.output}
-https://github.com/ppbds-student/r-devcontainer
+https://github.com/your-username/r-devcontainer
 ```
 
 ###
@@ -988,7 +988,7 @@ learnr2::question(
 Your URL should look something like:
 
 ```{.output}
-https://github.com/ppbds-student/codespaces-jupyter
+https://github.com/your-username/codespaces-jupyter
 ```
 
 ###
@@ -1012,7 +1012,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/r-devcontainer
+https://github.com/your-username/r-devcontainer
 ```
 
 ###

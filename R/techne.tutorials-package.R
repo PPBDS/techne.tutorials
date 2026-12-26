@@ -26,10 +26,11 @@
 #'   \item \strong{Analysis 4} (analysis-4): Read a spreadsheet of top-ranked high school basketball recruits, turn its text columns into ordered factors, and explore how the recruits fared
 #'   \item \strong{Terminal 2} (terminal-2): Command options, environment variables, looking inside files, and running R and Python programs
 #'   \item \strong{Terminal 3} (terminal-3): Wildcards, regular expressions, grep, and pipes
-#'   \item \strong{GitHub Introduction} (github-1): Git and GitHub basics within VS Code
+#'   \item \strong{GitHub 1} (github-1): What connect-repo does --- signing in with gh, credentials, creating a repo by hand, remotes
 #'   \item \strong{Analysis 5} (analysis-5): Use DuckDB and dbplyr to analyze the Stanford Education Data Archive
-#'   \item \strong{GitHub Advanced} (github-2): Advanced Git/GitHub workflows and GitHub Pages
+#'   \item \strong{GitHub 2} (github-2): Git by hand --- staging, commit and push at the command line, the gh-pages branch, clone and pull
 #'   \item \strong{Dotfiles} (dotfiles): Graduate from connect-repo with a private dotfiles repo and Codespaces secrets for your GitHub token and Census API key, so every new Codespace is already signed in as you
+#'   \item \strong{GitHub 3} (github-3): Undo and collaborate --- git diff, restore, revert, branches, a merge conflict, and a pull request
 #'   \item \strong{Websites 1} (websites-1): Basic website construction using Quarto projects
 #'   \item \strong{Websites 2} (websites-2): Advanced Quarto websites with modular data analysis
 #'   \item \strong{Devcontainers} (devcontainers): An introduction to devcontainers, touring a pre-built Jupyter devcontainer.json and building an R devcontainer.json from scratch
@@ -46,7 +47,7 @@
 #'
 #' Available tutorial names include: orientation, workflow, files, code, quarto,
 #' publishing, antigravity, analysis-1, analysis-2, analysis-3, terminal-1, analysis-4, terminal-2,
-#' terminal-3, github-1, analysis-5, github-2, dotfiles, websites-1, websites-2, devcontainers,
+#' terminal-3, github-1, analysis-5, github-2, dotfiles, github-3, websites-1, websites-2, devcontainers,
 #' our-codespace-starter, docker, your-starter,
 #' openrouter, and models.
 #'

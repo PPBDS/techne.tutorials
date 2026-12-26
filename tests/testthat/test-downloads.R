@@ -1,5 +1,5 @@
 # Tests that URLs students are instructed to download from in the terminal
-# tutorials (terminal-2, terminal-3) are still reachable. We check for text/plain content-type to catch cases where a
+# tutorials (terminal-2, terminal-3) and in Files are still reachable. We check for text/plain content-type to catch cases where a
 # URL silently redirects to an HTML error page instead of the raw file.
 # GitHub rate-limits anonymous requests from CI runners, so retry 429s and, if
 # still throttled, skip: a rate limit is not evidence the URL is broken.
@@ -43,11 +43,12 @@ test_that("terminal tutorials: AUTHORS file is downloadable", {
   )
 })
 
-test_that("terminal tutorials: TODO.txt is downloadable", {
+test_that("files: mountains.csv is downloadable", {
   testthat::skip_on_cran()
   testthat::skip_if_offline()
   check_url_is_plain_text(
-    "https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/TODO.txt"
+    "https://raw.githubusercontent.com/PPBDS/techne.tutorials/refs/heads/main/inst/extdata/mountains.csv",
+    local_path = testthat::test_path("..", "..", "inst", "extdata", "mountains.csv")
   )
 })
 

@@ -13,6 +13,42 @@
   split into several; Antigravity gains a section in which the agent builds
   and publishes a `work.qmd`. Every later tutorial's ordering moves up two.
 
+* Files gains what students most need early: one Codespace holds many repo
+  folders under `/workspaces` (with a diagram), `code <path>` opens a file
+  anywhere, and files are uploaded to and downloaded from the Codespace
+  through the Explorer. Those upload and download exercises come from
+  Terminal 2, which no longer uses `TODO.txt`; the file students fetch is
+  now `inst/extdata/mountains.csv`. `ls --help` and the `scratch` directory
+  exercises made room.
+
+* GitHub 3 gains a section on renaming a repo, with `gh repo rename` and on
+  the website's Settings page, including fixing the local folder and the
+  `origin` remote afterwards.
+
+* Websites 1 and 2 are re-cut to 25 exercises each, with voice questions.
+  They lean on the publishing routine students already know. Websites 2 is
+  split into five sections and keeps one page-adding arc, the drop-down
+  menu.
+
+* Orientation: the copy-and-paste exercise gives a fixed passage to copy, and
+  a note explains the trash-can and split icons on a terminal's tab. No
+  tutorial mentions a warning icon on the first terminal, because there is
+  none.
+
+* A new test checks that README.Rmd and the package help page each list
+  exactly the tutorials that exist.
+
+* Three GitHub tutorials replace two. GitHub Introduction and GitHub
+  Advanced become GitHub 1 (what `connect-repo` does: sign-in, credentials,
+  creating a repo by hand, remotes), GitHub 2 (Git by hand: staging, commit
+  and push at the command line, the `gh-pages` branch, clone and pull) and a
+  new GitHub 3 (`git diff`, `git restore`, `git revert`, branches, a merge
+  conflict, a pull request), which follows Dotfiles. Their work repos are
+  `github-1`, `github-2` and `github-3`. The directory names `github-1` and
+  `github-2` are unchanged, but chunk labels are not, so answers saved under
+  the old tutorials do not carry over. Websites 1 and every later tutorial
+  move up one in the ordering.
+
 * A fix pass over the later tutorials. GitHub Introduction's working file is
   `work.qmd` (its screenshots still show the old name, `analysis-1.qmd`, and
   need retaking). Terminal 1 through 3, GitHub Introduction and Websites 1

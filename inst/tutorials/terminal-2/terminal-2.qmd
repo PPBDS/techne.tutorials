@@ -1,7 +1,7 @@
 ---
 title: "Terminal 2"
 author: David Kane
-description: Second bash Terminal tutorial. Covers command options, environment variables, looking inside files, moving files in and out of a Codespace, and running R and Python programs --- including how our Codespaces set up Python with uv.
+description: Second bash Terminal tutorial. Covers command options, environment variables, looking inside files, fetching and finding files, and running R and Python programs --- including how our Codespaces set up Python with uv.
 format: live-html
 engine: knitr
 toc: true
@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs --- both R scripts and Python scripts.
+This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, fetching files from the web and finding them again, and running programs --- both R scripts and Python scripts.
 
 In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and your job is to understand what you are approving.
 
@@ -62,13 +62,13 @@ The prompt tracks your location. After `cd options/` it changes from `terminal-2
 
 ### Exercise 2
 
-You have *seen* hidden files with `ls -a`. Now make one. Run `echo "" > .my-hidden.txt` --- the leading `.` in the file name is what hides it. Then run `ls`, and then `ls -a`. CP/CR.
+You have *seen* hidden files with `ls -a`. Now make one. In the bash Terminal, run `echo "" > .my-hidden.txt` --- the leading `.` in the file name is what hides it. Then run `ls`, and then `ls -a`. CP/CR.
 
 ```{r}
 #| label: options-2
 #| echo: false
 learnr2::question(
-  "You have seen hidden files with ls -a. Now make one. Run echo \"\" > .my-hidden.txt -- the leading . in the file name is what hides it. Then run ls, and then ls -a. CP/CR.",
+  "You have seen hidden files with ls -a. Now make one. In the bash Terminal, run echo \"\" > .my-hidden.txt -- the leading . in the file name is what hides it. Then run ls, and then ls -a. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -90,13 +90,13 @@ Plain `ls` shows nothing. `ls -a` reveals the file. Any file whose name starts w
 
 ### Exercise 3
 
-An **environment variable** is a named value that the shell carries around. The variable `HOME` holds the path to your home directory. Run `echo $HOME`. CP/CR.
+An **environment variable** is a named value that the shell carries around. The variable `HOME` holds the path to your home directory. In the bash Terminal, run `echo $HOME`. CP/CR.
 
 ```{r}
 #| label: options-3
 #| echo: false
 learnr2::question(
-  "An environment variable is a named value that the shell carries around. The variable HOME holds the path to your home directory. Run echo $HOME. CP/CR.",
+  "An environment variable is a named value that the shell carries around. The variable HOME holds the path to your home directory. In the bash Terminal, run echo $HOME. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -116,13 +116,13 @@ The `$` prefix means "the value of." Environment variables let commands refer to
 
 ### Exercise 4
 
-Run `ls -l /workspaces`. The `-l` option asks for a **l**ong list. CP/CR.
+In the bash Terminal, run `ls -l /workspaces`. The `-l` option asks for a **l**ong list. CP/CR.
 
 ```{r}
 #| label: options-4
 #| echo: false
 learnr2::question(
-  "Run ls -l /workspaces. The -l option asks for a long list. CP/CR.",
+  "In the bash Terminal, run ls -l /workspaces. The -l option asks for a long list. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -148,13 +148,13 @@ In a long list, names are in the last column and file type is in the first: a le
 
 ### Exercise 5
 
-So far you have only *read* environment variables. Now set one. Run `export FAVORITE_ANIMAL=duck`, then `echo $FAVORITE_ANIMAL`. CP/CR.
+So far you have only *read* environment variables. Now set one. In the bash Terminal, run `export FAVORITE_ANIMAL=duck`, then `echo $FAVORITE_ANIMAL`. CP/CR.
 
 ```{r}
 #| label: options-5
 #| echo: false
 learnr2::question(
-  "So far you have only read environment variables. Now set one. Run export FAVORITE_ANIMAL=duck, then echo $FAVORITE_ANIMAL. CP/CR.",
+  "So far you have only read environment variables. Now set one. In the bash Terminal, run export FAVORITE_ANIMAL=duck, then echo $FAVORITE_ANIMAL. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -245,13 +245,13 @@ options $
 
 ### Exercise 2
 
-Run `head AUTHORS`. CP/CR.
+In the bash Terminal, run `head AUTHORS`. CP/CR.
 
 ```{r}
 #| label: looking-inside-files-2
 #| echo: false
 learnr2::question(
-  "Run head AUTHORS. CP/CR.",
+  "In the bash Terminal, run head AUTHORS. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -275,13 +275,13 @@ of the Statistics Department of the University of Auckland.
 
 ### Exercise 3
 
-Run `tail -n 5 AUTHORS`. The `-n` option, with its argument `5`, controls how many final lines you see. CP/CR.
+In the bash Terminal, run `tail -n 5 AUTHORS`. The `-n` option, with its argument `5`, controls how many final lines you see. CP/CR.
 
 ```{r}
 #| label: looking-inside-files-3
 #| echo: false
 learnr2::question(
-  "Run tail -n 5 AUTHORS. The -n option, with its argument 5, controls how many final lines you see. CP/CR.",
+  "In the bash Terminal, run tail -n 5 AUTHORS. The -n option, with its argument 5, controls how many final lines you see. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -293,13 +293,13 @@ Your output shows the last five lines of the file. `tail` is `head`'s mirror ima
 
 ### Exercise 4
 
-Run `cat -n AUTHORS`. CP/CR just the first 10 or so lines of the output.
+In the bash Terminal, run `cat -n AUTHORS`. CP/CR just the first 10 or so lines of the output.
 
 ```{r}
 #| label: looking-inside-files-4
 #| echo: false
 learnr2::question(
-  "Run cat -n AUTHORS. CP/CR just the first 10 or so lines of the output.",
+  "In the bash Terminal, run cat -n AUTHORS. CP/CR just the first 10 or so lines of the output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -313,13 +313,13 @@ You will also see agents use `sed` (edit text in a stream) and `awk` (slice colu
 
 ### Exercise 5
 
-For a file too long for `cat` but that you want to actually read, there is `less`, a **pager**. Run `less AUTHORS`. The file takes over the Terminal: press the space bar to page down, the arrow keys to scroll, and `q` to **q**uit. Do all three, then CP/CR whatever your Terminal shows after quitting.
+For a file too long for `cat` but that you want to actually read, there is `less`, a **pager**. In the bash Terminal, run `less AUTHORS`. The file takes over the Terminal: press the space bar to page down, the arrow keys to scroll, and `q` to **q**uit. Do all three, then CP/CR whatever your Terminal shows after quitting.
 
 ```{r}
 #| label: looking-inside-files-5
 #| echo: false
 learnr2::question(
-  "For a file too long for cat but that you want to actually read, there is less, a pager. Run less AUTHORS. The file takes over the Terminal: press the space bar to page down, the arrow keys to scroll, and q to quit. Do all three, then CP/CR whatever your Terminal shows after quitting.",
+  "For a file too long for cat but that you want to actually read, there is less, a pager. In the bash Terminal, run less AUTHORS. The file takes over the Terminal: press the space bar to page down, the arrow keys to scroll, and q to quit. Do all three, then CP/CR whatever your Terminal shows after quitting.",
   type = "reflection",
   show_text = FALSE
 )
@@ -340,7 +340,7 @@ Other programs open a pager *for* you without asking: `git log`, `gh`, and the m
 
 ### Exercise 6
 
-`diff` shows how two files differ. Build a second file that differs by one line, then compare. Run these commands, one at a time:
+`diff` shows how two files differ. Build a second file that differs by one line, then compare. In the bash Terminal, run these commands, one at a time:
 
 ```bash
 cp AUTHORS AUTHORS-edited
@@ -354,7 +354,7 @@ CP/CR.
 #| label: looking-inside-files-6
 #| echo: false
 learnr2::question(
-  "Run cp AUTHORS AUTHORS-edited, then echo \"Preceptor also helped.\" >> AUTHORS-edited, then diff AUTHORS AUTHORS-edited. CP/CR.",
+  "In the bash Terminal, run cp AUTHORS AUTHORS-edited, then echo \"Preceptor also helped.\" >> AUTHORS-edited, then diff AUTHORS AUTHORS-edited. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -377,88 +377,17 @@ options $
 
 `38a39` means "after line 38 of the first file, line 39 of the second file was **a**dded," and the `>` marks a line that exists only in the second file. Lines only in the *first* file would get `<`. Two identical files produce no output at all.
 
-When an agent edits a file, `diff` shows you exactly what changed and nothing else. `git diff`, which you will meet in the GitHub tutorials, applies the same idea to a whole repo.
+When an agent edits a file, `diff` shows you exactly what changed and nothing else. `git diff`, which you will meet in the GitHub 3 tutorial, applies the same idea to a whole repo.
 
-Clean up: run `rm AUTHORS-edited`.
+Clean up: in the bash Terminal, run `rm AUTHORS-edited`.
 
-## Files in and out
+## Getting and finding files
 
-Sometimes you download data by hand and must upload it from your `Downloads` folder to your Codespace. Sometimes you need to upload an image for an AI to look at.
+The Files tutorial showed how to move files between your computer and the Codespace by hand. `curl` fetches a file straight from the web into the Codespace, with no stop on your own computer.
 
 ### Exercise 1
 
-In the bash Terminal, confirm your location with `pwd`. You should still be in `options`. If not, `cd` there. In your browser, go to:
-
-```default
-https://github.com/PPBDS/techne.tutorials/blob/main/TODO.txt
-```
-
-Click the "Download raw file" symbol --- the down-arrow icon just to the right of the **Raw** button, at the top right of the file box --- to download `TODO.txt` to your computer's `Downloads` folder.
-
-![](images/download-file.png){width=90%}
-
-Then, back in your Codespace, right-click the `options` directory in the Explorer. Near the bottom of the menu that appears are two entries, **Download...** and **Upload...**. (The screenshot below was taken in a different repo, but the menu is the same.)
-
-![](images/explorer-upload-menu.png){width=45%}
-
-Select **Upload...**, then pick `TODO.txt` from the file selection window that opens. Run `ls` to confirm that it arrived. CP/CR.
-
-```{r}
-#| label: files-in-and-out-1
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, confirm your location with pwd. You should still be in options. If not, cd there. In your browser, go to https://github.com/PPBDS/techne.tutorials/blob/main/TODO.txt and click the Download raw file symbol to download TODO.txt to your computer's Downloads folder. Then, back in your Codespace, right-click the options directory in the Explorer, select Upload..., and pick TODO.txt from the file selection window that opens. Run ls to confirm that it arrived. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-options $ ls
-AUTHORS  TODO.txt
-options $
-```
-
-###
-
-The file made a round trip: from GitHub to your computer's `Downloads`, then up into the Codespace. Your Codespace is a different computer. Files on your laptop are not in your Codespace until you put them there.
-
-**Upload...** and **Download...** exist only because you are running VS Code in a browser. They bridge the computer in front of you and the one in the cloud. On a local machine, running desktop VS Code, those menu entries are absent, and you use your file system instead.
-
-### Exercise 2
-
-Delete the file by running `rm TODO.txt`, and run `ls` to confirm that it is gone. There is a second way to upload: drag and drop. Drag `TODO.txt` from your computer's file manager (Finder on Mac, File Explorer on Windows) and drop it onto the `options` directory in the Explorer. Run `ls` again to confirm. CP/CR.
-
-```{r}
-#| label: files-in-and-out-2
-#| echo: false
-learnr2::question(
-  "Run rm TODO.txt and then ls to confirm that it is gone, drag and drop TODO.txt from your computer's file manager onto the options directory in the Explorer, and then run ls again to confirm. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-options $ rm TODO.txt
-options $ ls
-AUTHORS
-options $ ls
-AUTHORS  TODO.txt
-options $
-```
-
-###
-
-Drag-and-drop and the **Upload...** menu do the same thing. Either one is the only road from your laptop into the Codespace, whether you are moving data you downloaded by hand from a website or an image you want an AI to imitate.
-
-### Exercise 3
-
-Now fetch a data file directly into a `data/` directory. Run these commands, one at a time:
+Now fetch a data file directly into a `data/` directory. In the bash Terminal, run these commands, one at a time:
 
 ```bash
 cd /workspaces/terminal-2
@@ -472,7 +401,7 @@ The lowercase `-o` option, unlike `-O`, lets you choose the downloaded file's na
 #| label: files-in-and-out-3
 #| echo: false
 learnr2::question(
-  "Now fetch a data file directly into a data/ directory. Run cd /workspaces/terminal-2, mkdir data, and curl -o data/penguins.csv https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv, one at a time. The lowercase -o option, unlike -O, lets you choose the downloaded file's name, including a path, so the file lands directly in data/. Then run head -n 3 data/penguins.csv. CP/CR.",
+  "Now fetch a data file directly into a data/ directory. In the bash Terminal, run cd /workspaces/terminal-2, mkdir data, and curl -o data/penguins.csv https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv, one at a time. The lowercase -o option, unlike -O, lets you choose the downloaded file's name, including a path, so the file lands directly in data/. Then run head -n 3 data/penguins.csv. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -491,15 +420,15 @@ Adelie,Torgersen,39.5,17.4,186,3800,female,2007
 
 Make a `data/` directory, fetch a file into it, and `head` it to confirm it is what you expect. This sequence opens nearly every data science project, whether you type it or an AI agent does. The first line of a CSV file names the columns. Every following line is one observation.
 
-### Exercise 4
+### Exercise 2
 
-Your repo now has files scattered across several directories. When you know a file's name but not where you put it, `find` is the answer. From `/workspaces/terminal-2`, run `find . -name AUTHORS` and then `find . -name penguins.csv`. CP/CR.
+Your repo now has files scattered across several directories. When you know a file's name but not where you put it, `find` is the answer. In the bash Terminal, from `/workspaces/terminal-2`, run `find . -name AUTHORS` and then `find . -name penguins.csv`. CP/CR.
 
 ```{r}
 #| label: files-in-and-out-4
 #| echo: false
 learnr2::question(
-  "Your repo now has files scattered across several directories. When you know a file's name but not where you put it, find is the answer. From /workspaces/terminal-2, run find . -name AUTHORS and then find . -name penguins.csv. CP/CR.",
+  "Your repo now has files scattered across several directories. When you know a file's name but not where you put it, find is the answer. In the bash Terminal, from /workspaces/terminal-2, run find . -name AUTHORS and then find . -name penguins.csv. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -520,30 +449,6 @@ terminal-2 $
 `find` searches a directory --- here `.`, the current one --- and everything beneath it, printing the path of every match. Where `ls` shows you one directory at a time, `find` sweeps the whole tree.
 
 `find` is one of the first commands an AI runs in an unfamiliar project, because it answers "what is here and where?" in one stroke.
-
-### Exercise 5
-
-Files also need to come *out*. In the Explorer, expand `options`, right-click `AUTHORS`, and select **Download...**. Your browser saves the file to your computer's `Downloads` folder (or asks you where to put it). Open the downloaded copy on your computer and CP/CR its first line.
-
-```{r}
-#| label: files-in-and-out-5
-#| echo: false
-learnr2::question(
-  "In the Explorer, right-click AUTHORS inside options, select Download..., open the downloaded copy on your computer, and CP/CR its first line.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-Authors of R.
-```
-
-###
-
-**Download...** works on a single file or on a whole directory, which arrives as a zip archive. A Codespace is not forever. Anything you care about should be either pushed to GitHub or downloaded.
 
 ## Running programs
 
@@ -585,7 +490,7 @@ terminal-2 $
 
 ### Exercise 2
 
-You do not even need a file. Run:
+You do not even need a file. In the bash Terminal, run:
 
 ```bash
 Rscript -e 'sqrt(144)'
@@ -597,7 +502,7 @@ CP/CR.
 #| label: running-programs-2
 #| echo: false
 learnr2::question(
-  "You do not even need a file. Run Rscript -e 'sqrt(144)'. CP/CR.",
+  "You do not even need a file. In the bash Terminal, run Rscript -e 'sqrt(144)'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -617,7 +522,7 @@ The `-e` option means "**e**valuate this expression." AI agents use this form co
 
 ### Exercise 3
 
-Now the same thing in Python. Run these commands, one at a time:
+Now the same thing in Python. In the bash Terminal, run these commands, one at a time:
 
 ```bash
 echo 'print(2 + 2)' > add.py
@@ -630,7 +535,7 @@ CP/CR.
 #| label: running-programs-3
 #| echo: false
 learnr2::question(
-  "Run echo 'print(2 + 2)' > add.py and then python add.py. CP/CR.",
+  "In the bash Terminal, run echo 'print(2 + 2)' > add.py and then python add.py. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -651,7 +556,7 @@ R printed `[1] 4`, because R results are vectors and `[1]` indexes them. Python 
 
 ### Exercise 4
 
-Python's version of `-e` is `-c` (for **c**ommand). Run:
+Python's version of `-e` is `-c` (for **c**ommand). In the bash Terminal, run:
 
 ```bash
 python -c 'print(2 ** 10)'
@@ -663,7 +568,7 @@ CP/CR.
 #| label: running-programs-4
 #| echo: false
 learnr2::question(
-  "Python's version of -e is -c (for command). Run python -c 'print(2 ** 10)'. CP/CR.",
+  "Python's version of -e is -c (for command). In the bash Terminal, run python -c 'print(2 ** 10)'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -683,13 +588,13 @@ terminal-2 $
 
 ### Exercise 5
 
-Where do these programs live? Run `which Rscript` and then `which python`. CP/CR.
+Where do these programs live? In the bash Terminal, run `which Rscript` and then `which python`. CP/CR.
 
 ```{r}
 #| label: running-programs-5
 #| echo: false
 learnr2::question(
-  "Where do these programs live? Run which Rscript and then which python. CP/CR.",
+  "Where do these programs live? In the bash Terminal, run which Rscript and then which python. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -711,13 +616,13 @@ terminal-2 $
 
 ### Exercise 6
 
-How does the shell know to use *that* `python`? Run `echo $PATH`. CP/CR.
+How does the shell know to use *that* `python`? In the bash Terminal, run `echo $PATH`. CP/CR.
 
 ```{r}
 #| label: running-programs-6
 #| echo: false
 learnr2::question(
-  "How does the shell know to use that python? Run echo $PATH. CP/CR.",
+  "How does the shell know to use that python? In the bash Terminal, run echo $PATH. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -739,13 +644,13 @@ It is one long line, with directories separated by colons. `/home/rstudio/.local
 
 ### Exercise 7
 
-Who built that venv? Run `uv --version`. CP/CR.
+Who built that venv? In the bash Terminal, run `uv --version`. CP/CR.
 
 ```{r}
 #| label: running-programs-7
 #| echo: false
 learnr2::question(
-  "Who built that venv? Run uv --version. CP/CR.",
+  "Who built that venv? In the bash Terminal, run uv --version. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -767,7 +672,7 @@ Your version number may differ.
 
 ### Exercise 8
 
-Prove the venv came stocked. Run:
+Prove the venv came stocked. In the bash Terminal, run:
 
 ```bash
 python -c 'import pandas; print(pandas.__version__)'
@@ -779,7 +684,7 @@ Then clean up your scripts: run `rm add.R add.py`. CP/CR.
 #| label: running-programs-8
 #| echo: false
 learnr2::question(
-  "Run python -c 'import pandas; print(pandas.__version__)', then clean up your scripts with rm add.R add.py. CP/CR.",
+  "In the bash Terminal, run python -c 'import pandas; print(pandas.__version__)', then clean up your scripts with rm add.R add.py. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -802,13 +707,13 @@ Your version number may differ.
 
 ### Exercise 9
 
-One more program you already rely on: `quarto`, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like `Rscript` and `python`. Run `quarto check`. CP/CR the first ten or so lines.
+One more program you already rely on: `quarto`, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like `Rscript` and `python`. In the bash Terminal, run `quarto check`. CP/CR the first ten or so lines.
 
 ```{r}
 #| label: running-programs-9
 #| echo: false
 learnr2::question(
-  "One more program you already rely on: quarto, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like Rscript and python. Run quarto check. CP/CR the first ten or so lines.",
+  "One more program you already rely on: quarto, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like Rscript and python. In the bash Terminal, run quarto check. CP/CR the first ten or so lines.",
   type = "reflection",
   show_text = FALSE
 )
@@ -837,7 +742,7 @@ The version numbers of the dependencies may differ.
 
 ### Exercise 10
 
-Every program on this machine is a file that someone marked as runnable. Run these commands, one at a time:
+Every program on this machine is a file that someone marked as runnable. In the bash Terminal, run these commands, one at a time:
 
 ```bash
 echo 'echo "I am a program."' > hello.sh
@@ -852,7 +757,7 @@ CP/CR.
 #| label: running-programs-10
 #| echo: false
 learnr2::question(
-  "Run echo 'echo \"I am a program.\"' > hello.sh, then ./hello.sh, then chmod +x hello.sh, then ./hello.sh again, one at a time. CP/CR.",
+  "In the bash Terminal, run echo 'echo \"I am a program.\"' > hello.sh, then ./hello.sh, then chmod +x hello.sh, then ./hello.sh again, one at a time. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -876,11 +781,11 @@ terminal-2 $
 
 The `./` prefix is needed because your current directory is deliberately *not* on `$PATH`, a security choice (imagine a malicious `ls` planted in a folder you `cd` into). You must point at the script explicitly.
 
-Clean up: run `rm hello.sh`, and then `rm -r options` to remove that directory and the practice files in it. Keep `data`, which holds a real data file.
+Clean up: in the bash Terminal, run `rm hello.sh`, and then `rm -r options` to remove that directory and the practice files in it. Keep `data`, which holds a real data file.
 
 ## Summary
 
-This tutorial covered command options, environment variables (reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal), looking inside files with `head`, `tail`, `cat`, the `less` pager, and `diff`, finding files with `find`, moving files in and out of a Codespace (the Explorer's `Upload...` and `Download...`, drag-and-drop, and `curl` into a `data/` directory), and running programs: `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable. You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
+This tutorial covered command options, environment variables (reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal), looking inside files with `head`, `tail`, `cat`, the `less` pager, and `diff`, fetching files from the web with `curl` (including straight into a `data/` directory), finding files with `find`, and running programs: `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable. You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
 
 You will type some of these commands yourself. But mostly you will *read* them, in the transcripts of AI agents working on your behalf.
 

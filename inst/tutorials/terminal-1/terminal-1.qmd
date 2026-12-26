@@ -69,13 +69,13 @@ As in the Files tutorial, the prompt gives the short name of the directory you a
 
 ### Exercise 2
 
-Let's **m**a**k**e a **dir**ectory called `example`. Run `mkdir example`. Run `ls` to confirm that the new directory exists inside the current working directory. CP/CR.
+Let's **m**a**k**e a **dir**ectory called `example`. In the bash Terminal, run `mkdir example`. Run `ls` to confirm that the new directory exists inside the current working directory. CP/CR.
 
 ```{r}
 #| label: terminal-2
 #| echo: false
 learnr2::question(
-  "Let's make a directory called example. Run mkdir example. Run ls to confirm that the new directory exists inside the current working directory. CP/CR.",
+  "Let's make a directory called example. In the bash Terminal, run mkdir example. Run ls to confirm that the new directory exists inside the current working directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -96,14 +96,14 @@ As in the Files tutorial, `mkdir` prints nothing when it works. It can also make
 
 ### Exercise 3
 
-Move into the `example` directory by running `cd example`. Run `pwd`. CP/CR.
+In the bash Terminal, move into the `example` directory by running `cd example`. Run `pwd`. CP/CR.
 
 
 ```{r}
 #| label: terminal-3
 #| echo: false
 learnr2::question(
-  "Move into the example directory by running cd example. Run pwd. CP/CR.",
+  "In the bash Terminal, move into the example directory by running cd example. Run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -124,7 +124,7 @@ As in the Files tutorial, the prompt changes because you moved. The `example` di
 
 ### Exercise 4
 
-Let's create a file called `my.txt`. Run `echo "" > my.txt`.
+Let's create a file called `my.txt`. In the bash Terminal, run `echo "" > my.txt`.
 
 Run `ls` to confirm that the new file exists inside the current directory. CP/CR.
 
@@ -132,7 +132,7 @@ Run `ls` to confirm that the new file exists inside the current directory. CP/CR
 #| label: terminal-4
 #| echo: false
 learnr2::question(
-  "Let's create a file called my.txt. Run echo \"\" > my.txt, then run ls to confirm that the new file exists inside the current directory. CP/CR.",
+  "Let's create a file called my.txt. In the bash Terminal, run echo \"\" > my.txt, then run ls to confirm that the new file exists inside the current directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -151,13 +151,13 @@ example $
 
 ### Exercise 5
 
-Make a copy of `my.txt` called `my_2.txt` by using the `cp` command. That is, run `cp my.txt my_2.txt`. Confirm that this worked by running `ls`. CP/CR.
+In the bash Terminal, make a copy of `my.txt` called `my_2.txt` by using the `cp` command. That is, run `cp my.txt my_2.txt`. Confirm that this worked by running `ls`. CP/CR.
 
 ```{r}
 #| label: terminal-5
 #| echo: false
 learnr2::question(
-  "Make a copy of my.txt called my_2.txt by using the cp command. That is, run cp my.txt my_2.txt. Confirm that this worked by running ls. CP/CR.",
+  "In the bash Terminal, make a copy of my.txt called my_2.txt by using the cp command. That is, run cp my.txt my_2.txt. Confirm that this worked by running ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -180,13 +180,13 @@ As in the Files tutorial, `cp` takes two arguments, the file to copy and the nam
 
 As in the Files tutorial, we rename files with `mv`, which is short for **m**o**v**e. The first argument is the file we want to rename, and the second argument is the new name.
 
-Rename `my.txt` to `fake.txt` by running `mv my.txt fake.txt`. Run `ls` to confirm. CP/CR.
+In the bash Terminal, rename `my.txt` to `fake.txt` by running `mv my.txt fake.txt`. Run `ls` to confirm. CP/CR.
 
 ```{r}
 #| label: terminal-6
 #| echo: false
 learnr2::question(
-  "Rename my.txt to fake.txt by running mv my.txt fake.txt. Run ls to confirm. CP/CR.",
+  "In the bash Terminal, rename my.txt to fake.txt by running mv my.txt fake.txt. Run ls to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -209,13 +209,13 @@ From the computer's point of view, **renaming** a file is the same thing as **mo
 
 ### Exercise 7
 
-Let's **r**e**m**ove the file `fake.txt`. Run `rm fake.txt`. Run `ls` to confirm. CP/CR.
+Let's **r**e**m**ove the file `fake.txt`. In the bash Terminal, run `rm fake.txt`. Run `ls` to confirm. CP/CR.
 
 ```{r}
 #| label: terminal-7
 #| echo: false
 learnr2::question(
-  "Let's remove the file fake.txt. Run rm fake.txt. Run ls to confirm. CP/CR.",
+  "Let's remove the file fake.txt. In the bash Terminal, run rm fake.txt. Run ls to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -238,13 +238,13 @@ Recall the warning from the Files tutorial: `rm` is permanent, unlike moving a f
 
 We want to remove the `example` directory. But we can't do that while we are "located" in that directory. That is, the computer is aware that our bash shell --- the program that is executing our commands like `ls` and `cp` --- is currently working from the `example` directory.
 
-Run `cd ..`. The "dot-dot" symbol --- `..` --- references the directory that contains the current directory. Run `pwd` to confirm. CP/CR.
+In the bash Terminal, run `cd ..`. The "dot-dot" symbol --- `..` --- references the directory that contains the current directory. Run `pwd` to confirm. CP/CR.
 
 ```{r}
 #| label: terminal-8
 #| echo: false
 learnr2::question(
-  "Run cd .. (cd followed by two dots). The \"dot-dot\" symbol --- .. --- references the directory that contains the current directory. Run pwd to confirm. CP/CR.",
+  "In the bash Terminal, run cd .. (cd followed by two dots). The \"dot-dot\" symbol --- .. --- references the directory that contains the current directory. Run pwd to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -265,13 +265,13 @@ As in the Files tutorial, `..` means the directory one level up, here the direct
 
 ### Exercise 9
 
-Run `rm -r example` to remove the directory `example`. Then run `ls` to confirm. CP/CR.
+In the bash Terminal, run `rm -r example` to remove the directory `example`. Then run `ls` to confirm. CP/CR.
 
 ```{r}
 #| label: terminal-9
 #| echo: false
 learnr2::question(
-  "Run rm -r example to remove the directory example. Then run ls to confirm. CP/CR.",
+  "In the bash Terminal, run rm -r example to remove the directory example. Then run ls to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -298,13 +298,13 @@ You will practice using paths both inside and outside the current working direct
 
 Every bash Terminal in this Codespace --- the one `connect-repo` restarted and any new one you open with `+` --- starts in `/workspaces/terminal-1`, your repo, because VS Code opens terminals in whichever folder the Explorer has open (`connect-repo` switched the Explorer to `/workspaces/terminal-1` for you).
 
-Run `pwd` to show your current working directory. CP/CR.
+In the bash Terminal, run `pwd` to show your current working directory. CP/CR.
 
 ```{r}
 #| label: paths-1
 #| echo: false
 learnr2::question(
-  "Run pwd to show your current working directory. CP/CR.",
+  "In the bash Terminal, run pwd to show your current working directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -322,13 +322,13 @@ The path starts with a slash, so it is an absolute path, as in the Files tutoria
 
 ### Exercise 2
 
-Use `mkdir` to make a directory named `paths` inside your current working directory. CP/CR.
+In the bash Terminal, use `mkdir` to make a directory named `paths` inside your current working directory. CP/CR.
 
 ```{r}
 #| label: paths-2
 #| echo: false
 learnr2::question(
-  "Use mkdir to make a directory named paths inside your current working directory. CP/CR.",
+  "In the bash Terminal, use mkdir to make a directory named paths inside your current working directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -340,13 +340,13 @@ The new directory is created directly inside the working directory.
 
 ### Exercise 3
 
-Let's **c**hange the working **d**irectory to `paths`. Run `cd paths`. Run `pwd` to confirm that you have changed the working directory. CP/CR.
+Let's **c**hange the working **d**irectory to `paths`. In the bash Terminal, run `cd paths`. Run `pwd` to confirm that you have changed the working directory. CP/CR.
 
 ```{r}
 #| label: paths-3
 #| echo: false
 learnr2::question(
-  "Let's change the working directory to paths. Run cd paths. Run pwd to confirm that you have changed the working directory. CP/CR.",
+  "Let's change the working directory to paths. In the bash Terminal, run cd paths. Run pwd to confirm that you have changed the working directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -367,13 +367,13 @@ The prompt changed from `terminal-1` to `paths` because `cd` changed the working
 
 ### Exercise 4
 
-Use `mkdir` to make a directory called `lessons` inside `paths` by running `mkdir lessons`. Confirm that this worked by running `ls`. CP/CR.
+In the bash Terminal, use `mkdir` to make a directory called `lessons` inside `paths` by running `mkdir lessons`. Confirm that this worked by running `ls`. CP/CR.
 
 ```{r}
 #| label: paths-4
 #| echo: false
 learnr2::question(
-  "Use mkdir to make a directory called lessons inside paths by running mkdir lessons. Confirm that this worked by running ls. CP/CR.",
+  "In the bash Terminal, use mkdir to make a directory called lessons inside paths by running mkdir lessons. Confirm that this worked by running ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -392,7 +392,7 @@ Because we changed working directories, the `lessons` directory is created insid
 
 ### Exercise 5
 
-Make a directory within `lessons` called `fruits` by running `mkdir lessons/fruits`.
+In the bash Terminal, make a directory within `lessons` called `fruits` by running `mkdir lessons/fruits`.
 
 Run `ls lessons` to check to see if `fruits` exists inside the `lessons` directory. CP/CR.
 
@@ -400,7 +400,7 @@ Run `ls lessons` to check to see if `fruits` exists inside the `lessons` directo
 #| label: paths-5
 #| echo: false
 learnr2::question(
-  "Make a directory within lessons called fruits by running mkdir lessons/fruits, then run ls lessons to check to see if fruits exists inside the lessons directory. CP/CR.",
+  "In the bash Terminal, make a directory within lessons called fruits by running mkdir lessons/fruits, then run ls lessons to check to see if fruits exists inside the lessons directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -421,7 +421,7 @@ We could not, as before, simply give `fruits` as an argument to `mkdir` because 
 
 ### Exercise 6
 
-Let's change our working directory to `fruits`. Run `cd lessons/fruits`.
+Let's change our working directory to `fruits`. In the bash Terminal, run `cd lessons/fruits`.
 
 As you are typing this command, type only the `f` in `fruits` and then press the tab key (twice may be necessary on some computers). This is the tab completion you used in the Files tutorial. It works on each part of a path.
 
@@ -431,7 +431,7 @@ CP/CR.
 #| label: paths-6
 #| echo: false
 learnr2::question(
-  "Let's change our working directory to fruits: run cd lessons/fruits. As you are typing this command, type only the f in fruits and then press the tab key (twice may be necessary on some computers) to autocomplete. CP/CR.",
+  "Let's change our working directory to fruits. In the bash Terminal, run cd lessons/fruits. As you are typing this command, type only the f in fruits and then press the tab key (twice may be necessary on some computers) to autocomplete. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -443,13 +443,13 @@ Get in the habit of using the tab key. If nothing happens because more than one 
 
 ### Exercise 7
 
-Use `echo "" >` to make a text file inside `fruits`, named `pineapple.txt`. Recall that your current location --- i.e., your working directory --- is now `fruits`. So, to make a new file within `fruits`, you just need `echo "" > pineapple.txt`. Run `ls` to confirm. CP/CR.
+In the bash Terminal, use `echo "" >` to make a text file inside `fruits`, named `pineapple.txt`. Recall that your current location --- i.e., your working directory --- is now `fruits`. So, to make a new file within `fruits`, you just need `echo "" > pineapple.txt`. Run `ls` to confirm. CP/CR.
 
 ```{r}
 #| label: paths-7
 #| echo: false
 learnr2::question(
-  "Use echo \"\" > to make a text file inside fruits, named pineapple.txt. Recall that your current location -- i.e., your working directory -- is now fruits. So, to make a new file within fruits, you just need echo \"\" > pineapple.txt. Run ls to confirm. CP/CR.",
+  "In the bash Terminal, use echo \"\" > to make a text file inside fruits, named pineapple.txt. Recall that your current location -- i.e., your working directory -- is now fruits. So, to make a new file within fruits, you just need echo \"\" > pineapple.txt. Run ls to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -470,13 +470,13 @@ fruits $
 
 ### Exercise 8
 
-Use `echo` to make two more text files inside `fruits`, named `pear.txt` and `does-not-belong`. That is, run `echo "" > pear.txt && echo "" > does-not-belong`. Confirm by running `ls`. CP/CR.
+In the bash Terminal, use `echo` to make two more text files inside `fruits`, named `pear.txt` and `does-not-belong`. That is, run `echo "" > pear.txt && echo "" > does-not-belong`. Confirm by running `ls`. CP/CR.
 
 ```{r}
 #| label: paths-8
 #| echo: false
 learnr2::question(
-  "Use echo to make two more text files inside fruits, named pear.txt and does-not-belong. That is, run echo \"\" > pear.txt && echo \"\" > does-not-belong. Confirm by running ls. CP/CR.",
+  "In the bash Terminal, use echo to make two more text files inside fruits, named pear.txt and does-not-belong. That is, run echo \"\" > pear.txt && echo \"\" > does-not-belong. Confirm by running ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -495,13 +495,13 @@ As you saw in the Antigravity tutorial, `&&` joins two commands on one line: the
 
 ### Exercise 9
 
-Let's change our working directory to `lessons`. Run `cd ..` to go to the folder immediately above the working directory. Use `pwd` to confirm that you are in the right directory. CP/CR.
+Let's change our working directory to `lessons`. In the bash Terminal, run `cd ..` to go to the folder immediately above the working directory. Use `pwd` to confirm that you are in the right directory. CP/CR.
 
 ```{r}
 #| label: paths-9
 #| echo: false
 learnr2::question(
-  "Let's change our working directory to lessons. Run cd .. to go to the folder immediately above the working directory. Use pwd to confirm that you are in the right directory. CP/CR.",
+  "Let's change our working directory to lessons. In the bash Terminal, run cd .. to go to the folder immediately above the working directory. Use pwd to confirm that you are in the right directory. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -524,13 +524,13 @@ Each `cd ..` moves you up exactly one level. You are now in `lessons`, not all t
 
 ### Exercise 10
 
-Use `mkdir` to make a directory within `lessons`, named `tbd`. Run `ls` to confirm. CP/CR.
+In the bash Terminal, use `mkdir` to make a directory within `lessons`, named `tbd`. Run `ls` to confirm. CP/CR.
 
 ```{r}
 #| label: paths-10
 #| echo: false
 learnr2::question(
-  "Use mkdir to make a directory within lessons, named tbd. Run ls to confirm. CP/CR.",
+  "In the bash Terminal, use mkdir to make a directory within lessons, named tbd. Run ls to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -549,7 +549,7 @@ In the same way that `..` refers to the directory above the current directory, `
 
 ### Exercise 11
 
-Use `mv` to **m**o**v**e the file `does-not-belong` from the `fruits` directory to the `tbd` directory by running `mv fruits/does-not-belong tbd`. Run `ls tbd` to confirm.
+In the bash Terminal, use `mv` to **m**o**v**e the file `does-not-belong` from the `fruits` directory to the `tbd` directory by running `mv fruits/does-not-belong tbd`. Run `ls tbd` to confirm.
 
 CP/CR.
 
@@ -557,7 +557,7 @@ CP/CR.
 #| label: paths-11
 #| echo: false
 learnr2::question(
-  "Use mv to move the file does-not-belong from the fruits directory to the tbd directory by running mv fruits/does-not-belong tbd. Run ls tbd to confirm. CP/CR.",
+  "In the bash Terminal, use mv to move the file does-not-belong from the fruits directory to the tbd directory by running mv fruits/does-not-belong tbd. Run ls tbd to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -578,13 +578,13 @@ We can act on files that are not in the working directory as long as we provide 
 
 ### Exercise 12
 
-Use `cd` to change the working directory up to `paths` by running `cd ..`. Confirm with `pwd`. Use `mv` and the `.` shorthand to move the directory `tbd` directly inside of `paths` by running `mv lessons/tbd .`. Confirm with `ls`. CP/CR.
+In the bash Terminal, use `cd` to change the working directory up to `paths` by running `cd ..`. Confirm with `pwd`. Use `mv` and the `.` shorthand to move the directory `tbd` directly inside of `paths` by running `mv lessons/tbd .`. Confirm with `ls`. CP/CR.
 
 ```{r}
 #| label: paths-12
 #| echo: false
 learnr2::question(
-  "Use cd to change the working directory up to paths by running cd .. (two dots). Confirm with pwd. Use mv and the . shorthand to move the directory tbd directly inside of paths by running mv lessons/tbd . (single dot). Confirm with ls. CP/CR.",
+  "In the bash Terminal, use cd to change the working directory up to paths by running cd .. (two dots). Confirm with pwd. Use mv and the . shorthand to move the directory tbd directly inside of paths by running mv lessons/tbd . (single dot). Confirm with ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -606,13 +606,13 @@ When using `mv`, there is no difference between moving a directory and moving a 
 
 ### Exercise 13
 
-Move up one more directory, back to the original working directory, by running `cd ..`. Confirm with `pwd`. Run `rm -r paths` to remove all the directories and files that we have been working with. CP/CR.
+In the bash Terminal, move up one more directory, back to the original working directory, by running `cd ..`. Confirm with `pwd`. Run `rm -r paths` to remove all the directories and files that we have been working with. CP/CR.
 
 ```{r}
 #| label: paths-13
 #| echo: false
 learnr2::question(
-  "Move up one more directory, back to the original working directory, by running cd .. (two dots). Confirm with pwd. Run rm -r paths to remove all the directories and files that we have been working with. CP/CR.",
+  "In the bash Terminal, move up one more directory, back to the original working directory, by running cd .. (two dots). Confirm with pwd. Run rm -r paths to remove all the directories and files that we have been working with. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -638,7 +638,7 @@ You have used `..` and `.` already, and you saw `~` in the prompt when you visit
 
 ### Exercise 1
 
-Use `mkdir symbols` to create a new directory called `symbols`. `cd` into that directory by running `cd symbols`. Confirm the change with `pwd`. Confirm that the directory is empty by running `ls`.
+In the bash Terminal, use `mkdir symbols` to create a new directory called `symbols`. `cd` into that directory by running `cd symbols`. Confirm the change with `pwd`. Confirm that the directory is empty by running `ls`.
 
 CP/CR.
 
@@ -646,7 +646,7 @@ CP/CR.
 #| label: important-symbols-1
 #| echo: false
 learnr2::question(
-  "Use mkdir symbols to create a new directory called symbols. cd into that directory by running cd symbols. Confirm the change with pwd. Confirm that the directory is empty by running ls. CP/CR.",
+  "In the bash Terminal, use mkdir symbols to create a new directory called symbols. cd into that directory by running cd symbols. Confirm the change with pwd. Confirm that the directory is empty by running ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -667,7 +667,7 @@ Command-line commands are often called "shell" commands, because the bash shell 
 
 ### Exercise 2
 
-But is the `symbols` directory really empty? Run `ls -a` to check. As in the Files tutorial, the `-a` option tells `ls` to list **a**ll the members of the directory, including the hidden ones.
+But is the `symbols` directory really empty? In the bash Terminal, run `ls -a` to check. As in the Files tutorial, the `-a` option tells `ls` to list **a**ll the members of the directory, including the hidden ones.
 
 CP/CR.
 
@@ -675,7 +675,7 @@ CP/CR.
 #| label: important-symbols-2
 #| echo: false
 learnr2::question(
-  "But is the symbols directory really empty? Run ls -a to check. As in the Files tutorial, the -a option tells ls to list all the members of the directory, including the hidden ones. CP/CR.",
+  "But is the symbols directory really empty? In the bash Terminal, run ls -a to check. As in the Files tutorial, the -a option tells ls to list all the members of the directory, including the hidden ones. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -695,13 +695,13 @@ Every directory, even an "empty" one, includes `.` and `..`. The `.` is a link t
 
 ### Exercise 3
 
-Run `ls ..` to examine the contents of the directory one level above the current directory. Then run `ls ../..` to look two levels up. CP/CR.
+In the bash Terminal, run `ls ..` to examine the contents of the directory one level above the current directory. Then run `ls ../..` to look two levels up. CP/CR.
 
 ```{r}
 #| label: important-symbols-3
 #| echo: false
 learnr2::question(
-  "Run ls .. to examine the contents of the directory one level above the current directory. Then run ls ../.. to look two levels up. CP/CR.",
+  "In the bash Terminal, run ls .. to examine the contents of the directory one level above the current directory. Then run ls ../.. to look two levels up. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -725,13 +725,13 @@ One level up is your repo, where `AGENTS.md` and `symbols` are the only visible 
 
 ### Exercise 4
 
-Run `pwd` again. Recall from the Files tutorial that the result is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
+In the bash Terminal, run `pwd` again. Recall from the Files tutorial that the result is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
 
 ```{r}
 #| label: important-symbols-4
 #| echo: false
 learnr2::question(
-  "Run pwd again. Recall from the Files tutorial that the result is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
+  "In the bash Terminal, run pwd again. Recall from the Files tutorial that the result is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -757,13 +757,13 @@ The absolute path for the current working directory breaks down into these compo
 
 ### Exercise 5
 
-Run `cd` without any argument. As in the Files tutorial, this takes you to your home directory. Run `pwd` to confirm where you are. CP/CR.
+In the bash Terminal, run `cd` without any argument. As in the Files tutorial, this takes you to your home directory. Run `pwd` to confirm where you are. CP/CR.
 
 ```{r}
 #| label: important-symbols-5
 #| echo: false
 learnr2::question(
-  "Run cd without any argument. As in the Files tutorial, this takes you to your home directory. Run pwd to confirm where you are. CP/CR.",
+  "In the bash Terminal, run cd without any argument. As in the Files tutorial, this takes you to your home directory. Run pwd to confirm where you are. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -784,13 +784,13 @@ In Codespaces, the home directory is usually `/home/rstudio`. After `cd`, the pr
 
 ### Exercise 6
 
-Use `cd`, along with the full path to the `symbols` directory that you determined above, to change the working directory back to the `symbols` directory. Run `pwd` to confirm. CP/CR.
+In the bash Terminal, use `cd`, along with the full path to the `symbols` directory that you determined above, to change the working directory back to the `symbols` directory. Run `pwd` to confirm. CP/CR.
 
 ```{r}
 #| label: important-symbols-6
 #| echo: false
 learnr2::question(
-  "Use cd, along with the full path to the symbols directory that you determined above, to change the working directory back to the symbols directory. Run pwd to confirm. CP/CR.",
+  "In the bash Terminal, use cd, along with the full path to the symbols directory that you determined above, to change the working directory back to the symbols directory. Run pwd to confirm. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -809,13 +809,13 @@ An absolute path works from anywhere, because it starts at the root of the file 
 
 ### Exercise 7
 
-Confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. The `-f` option, for **f**orce, tells `rm` never to ask for confirmation and to ignore files that do not exist. CP/CR.
+In the bash Terminal, confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. The `-f` option, for **f**orce, tells `rm` never to ask for confirmation and to ignore files that do not exist. CP/CR.
 
 ```{r}
 #| label: important-symbols-7
 #| echo: false
 learnr2::question(
-  "Confirm that you are currently located in the symbols directory by running pwd. Run cd .. to move one directory up, out of the symbols directory. Delete the symbols directory with rm -rf symbols. The -f option, for force, tells rm never to ask for confirmation and to ignore files that do not exist. CP/CR.",
+  "In the bash Terminal, confirm that you are currently located in the symbols directory by running pwd. Run cd .. to move one directory up, out of the symbols directory. Delete the symbols directory with rm -rf symbols. The -f option, for force, tells rm never to ask for confirmation and to ignore files that do not exist. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -841,13 +841,13 @@ You have been creating files with `echo "" > my.txt` since the start of this tut
 
 ### Exercise 1
 
-Run `echo`, giving it a quoted string with your first and last name as its argument. For example, `echo "David Kane"`. CP/CR.
+In the bash Terminal, run `echo`, giving it a quoted string with your first and last name as its argument. For example, `echo "David Kane"`. CP/CR.
 
 ```{r}
 #| label: redirection-1
 #| echo: false
 learnr2::question(
-  "Run echo, giving it a quoted string with your first and last name as its argument. For example, echo \"David Kane\". CP/CR.",
+  "In the bash Terminal, run echo, giving it a quoted string with your first and last name as its argument. For example, echo \"David Kane\". CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -867,13 +867,13 @@ terminal-1 $
 
 ### Exercise 2
 
-Now redirect that output into a file instead. Run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt` to print the file's contents, as you did in the Files tutorial. CP/CR.
+Now redirect that output into a file instead. In the bash Terminal, run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt` to print the file's contents, as you did in the Files tutorial. CP/CR.
 
 ```{r}
 #| label: redirection-2
 #| echo: false
 learnr2::question(
-  "Now redirect that output into a file instead. Run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt to print the file's contents, as you did in the Files tutorial. CP/CR.",
+  "Now redirect that output into a file instead. In the bash Terminal, run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt to print the file's contents, as you did in the Files tutorial. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -894,13 +894,13 @@ Nothing appeared on screen after the first command because `>` sent the output i
 
 ### Exercise 3
 
-To add to a file rather than overwrite it, use `>>`. Run `echo "I am learning bash." >> me.txt`, then `cat me.txt`, then clean up with `rm me.txt`. CP/CR.
+To add to a file rather than overwrite it, use `>>`. In the bash Terminal, run `echo "I am learning bash." >> me.txt`, then `cat me.txt`, then clean up with `rm me.txt`. CP/CR.
 
 ```{r}
 #| label: redirection-3
 #| echo: false
 learnr2::question(
-  "To add to a file rather than overwrite it, use >>. Run echo \"I am learning bash.\" >> me.txt, then cat me.txt, then clean up with rm me.txt. CP/CR.",
+  "To add to a file rather than overwrite it, use >>. In the bash Terminal, run echo \"I am learning bash.\" >> me.txt, then cat me.txt, then clean up with rm me.txt. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

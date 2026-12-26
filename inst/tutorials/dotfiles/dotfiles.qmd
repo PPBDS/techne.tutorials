@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-Every Codespace you have opened so far has been identical to every other one. A machine built from `codespace-starter` knows nothing about you as an individual. That is why GitHub Advanced ended with commands you run "once per machine," and why `connect-repo` exists.
+Every Codespace you have opened so far has been identical to every other one. A machine built from `codespace-starter` knows nothing about you as an individual. That is why GitHub 2 ended with commands you run "once per machine," and why `connect-repo` exists.
 
 This tutorial retires those commands. A **dotfile** is a configuration file whose name starts with a dot, which hides it from an ordinary `ls` command. `.bashrc` configures the bash shell. `.gitconfig` configures Git. And so on.
 
@@ -163,7 +163,7 @@ dotfiles $
 
 ###
 
-`connect-repo` wrote this short file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. The GitHub Introduction tutorial had you write the `unset GITHUB_TOKEN` line by hand.
+`connect-repo` wrote this short file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. The GitHub 1 tutorial had you write the `unset GITHUB_TOKEN` line by hand.
 
 ### Exercise 3
 
@@ -610,7 +610,7 @@ The list now shows a token named `Codespaces` with its expiration date, and noth
 
 ###
 
-`repo`, `read:org`, and `workflow` are the scopes `gh auth login` asked for in GitHub Advanced. This token can read and write your repositories and nothing else. A leaked token works until someone revokes it. The expiry date revokes it whether you remember to or not.
+`repo`, `read:org`, and `workflow` are the scopes `gh auth login` asked for in GitHub 1 and GitHub 2. This token can read and write your repositories and nothing else. A leaked token works until someone revokes it. The expiry date revokes it whether you remember to or not.
 
 ### Exercise 3
 
@@ -779,7 +779,7 @@ dotfiles $ echo $COOLEST_TEACHER
 
 ###
 
-Still empty, and it will stay empty here. Dotfiles and secrets are delivered when a Codespace is **created**. This one was created before you had either, and nothing goes back to revisit it. **Settings that apply at creation do not reach a machine that already exists.**
+Still empty, and it will stay empty here. Dotfiles are installed when a Codespace is **created**. This one was created before you had any, and nothing goes back to revisit it. **Settings that apply at creation do not reach a machine that already exists.** (Secrets are a little more forgiving: GitHub hands them over each time a Codespace starts, so stopping and restarting this one would bring them in.)
 
 ### Exercise 4
 
@@ -995,7 +995,7 @@ The setting follows you to any VS Code where you turn on Settings Sync, your own
 
 ### Exercise 11
 
-Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub Advanced.
+Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub 2.
 
 Once it is gone, take a screenshot of the Codespaces list and paste it below.
 
@@ -1047,11 +1047,11 @@ Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still 
 
 ###
 
-One rule to carry forward: **settings that apply at creation do not reach a machine that already exists.** Dotfiles and secrets alike.
+One rule to carry forward: **settings that apply at creation do not reach a machine that already exists.** That is dotfiles. Secrets arrive each time a Codespace starts.
 
 ###
 
-The next tutorial, "Websites 1," builds a website of several pages with Quarto and publishes it to GitHub Pages.
+The next tutorial, "GitHub 3," returns to Git: seeing what changed, undoing it, branches, and pull requests.
 
 ## Download answers
 

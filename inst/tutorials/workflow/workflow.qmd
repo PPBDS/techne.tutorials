@@ -206,7 +206,7 @@ learnr2::question(
 ```{.output}
 workflow $ gh auth status
 github.com
-  ✓ Logged in to github.com account davekane-student (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -223,11 +223,11 @@ After you signed in, `connect-repo` printed a few more lines. If your window swi
 ```{.output}
 → git config --global credential.helper store   (saves your token in ~/.git-credentials so the Sync button pushes as you; see --help)
 → gh repo create workflow --public --clone
-✓ Created repository davekane-student/workflow on github.com
-  https://github.com/davekane-student/workflow
+✓ Created repository your-username/workflow on github.com
+  https://github.com/your-username/workflow
 → cp codespace-starter/.devcontainer/student-AGENTS.md workflow/AGENTS.md   (added AGENTS.md: it tells AI tools how to work with you; --clean skips it)
 
-   ✅  Connected: /workspaces/workflow  →  https://github.com/davekane-student/workflow
+   ✅  Connected: /workspaces/workflow  →  https://github.com/your-username/workflow
 
 workflow $ 
 ```
@@ -260,8 +260,8 @@ learnr2::question(
 
 ```{.output}
 workflow $ git remote -v
-origin  https://github.com/davekane-student/workflow.git (fetch)
-origin  https://github.com/davekane-student/workflow.git (push)
+origin  https://github.com/your-username/workflow.git (fetch)
+origin  https://github.com/your-username/workflow.git (push)
 workflow $
 ```
 
@@ -658,7 +658,7 @@ You should see at least:
 ```{.output}
 workflow $ git log
 commit b65be73dbdf149c48b4cbc177e9d0a996caa6797 (HEAD -> main, origin/main)
-Author: davekane-student <dave.kane+student@gmail.com>
+Author: Your Name <your-username@users.noreply.github.com>
 Date:   Thu Aug 13 05:44:10 2026 +0000
 
     Add script-1 and diamonds plot
@@ -839,7 +839,7 @@ Your answer should look something like:
 ```{.output}
 workflow $ git log -1
 commit 757d4dfd030339a67d164b0c846c5152c559a544 (HEAD -> main, origin/main)
-Author: davekane-student <dave.kane+student@gmail.com>
+Author: Your Name <your-username@users.noreply.github.com>
 Date:   Thu Aug 13 06:21:02 2026 +0000
 
     Add script-2 and second diamonds plot
@@ -878,7 +878,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/davekane-student/workflow
+https://github.com/your-username/workflow
 ```
 
 The `github.com/...` URL is the repository. A `github.dev` or `githubpreview.dev` URL points to a temporary working interface, not the repository page you should submit.

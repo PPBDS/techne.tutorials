@@ -6,7 +6,7 @@ format: live-html
 engine: knitr
 toc: true
 learnr2:
-  ordering: 22
+  ordering: 23
 ---
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
@@ -42,7 +42,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/our-codespace-starter
+https://github.com/your-username/our-codespace-starter
 ```
 
 ###
@@ -148,7 +148,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.6",
+"image": "ghcr.io/ppbds/devcontainer:1.4.7",
 ```
 
 ###
@@ -565,7 +565,7 @@ learnr2::question(
 
 ```{.output}
 R 4.6.1> install.packages("praise")
-Installing package into '/home/rstudio/R/library'
+Installing package into '/usr/local/lib/R/site-library'
 (as 'lib' is unspecified)
 trying URL 'https://cloud.r-project.org/src/contrib/praise_1.0.0.tar.gz'
 Content type 'application/x-gzip' length 6431 bytes
@@ -634,7 +634,7 @@ learnr2::question(
 
 ```{.output}
 R 4.6.1> install.packages("cowsay")
-Installing package into '/home/rstudio/R/library'
+Installing package into '/usr/local/lib/R/site-library'
 (as 'lib' is unspecified)
 trying URL 'https://cloud.r-project.org/src/contrib/cowsay_0.9.0.tar.gz'
 downloaded 22 KB
@@ -737,7 +737,7 @@ learnr2::question(
 ###
 
 ```{.output}
-https://github.com/ppbds-student/our-codespace-starter
+https://github.com/your-username/our-codespace-starter
 ```
 
 ###

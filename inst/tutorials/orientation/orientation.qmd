@@ -35,7 +35,7 @@ The **bash Terminal** is a text-based interface in which you type commands to te
 
 ###
 
-The Panel at the bottom of VS Code already shows a bash Terminal. Its tab carries a small ⚠ icon. The icon is harmless, so ignore it. The banner printed in that terminal announces that your Codespace is READY and suggests running `connect-repo`. Do **not** run it in this tutorial. The next tutorial, "Workflow," is where you create your own repo. To open another bash Terminal at any time, press the plus button (`+`) on the right side of the Panel.
+The Panel at the bottom of VS Code already shows a bash Terminal. The banner printed in that terminal announces that your Codespace is READY and suggests running `connect-repo`. Do **not** run it in this tutorial. The next tutorial, "Workflow," is where you create your own repo. To open another bash Terminal at any time, press the plus button (`+`) on the right side of the Panel.
 
 
 ![](images/gs-2.png){width=90%}
@@ -251,6 +251,10 @@ Create a new R Terminal by pressing the down arrow next to the plus button on th
 
 You may need to click on the new "R Interactive" tab at the bottom of the list of terminals in order to bring it to the top of the Panel.
 
+###
+
+When you hover over a terminal's tab, a trash-can icon appears. Clicking it ends that terminal, but none of your files are lost, and a new terminal is just a click on the plus button (`+`) away. The split icon next to the trash can puts two terminals side by side; you do not need it. Leave the **R Tutorial** terminal alone, because it is running this tutorial.
+
 ### Exercise 1
 
 In the R Terminal, run `4 + 5`.
@@ -377,16 +381,28 @@ learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
 
 Some written answers are copies of commands and their results. Others are one or more sentences of prose.
 
-Copy and paste everything from the exercise header above, beginning with "Exercise 5," through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press "Submit Answer."
+Copy exactly this passage, both sentences and nothing else:
+
+```default
+A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back.
+```
+
+Paste it into the answer box below and press "Submit Answer." You are copying from this tutorial, not from a terminal.
 
 ```{r}
 #| label: r-terminal-6
 #| echo: false
 learnr2::question(
-  "Copy and paste everything from the exercise header above, beginning with \"Exercise 5,\" through the end of this sentence into the answer box below. In other words, you are copying from this tutorial, not from the Terminal. Press \"Submit Answer.\"",
+  "Copy exactly this passage, both sentences and nothing else: A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back. Paste it into the answer box below and press \"Submit Answer.\" You are copying from this tutorial, not from a terminal.",
   type = "reflection",
   show_text = FALSE
 )
+```
+
+###
+
+```{.output}
+A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back.
 ```
 
 ###
