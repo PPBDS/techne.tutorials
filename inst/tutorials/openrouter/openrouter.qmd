@@ -373,15 +373,15 @@ That approach would work here too, but you also know the better one: in the Dotf
 
 Make the key survive. Go to <https://github.com/settings/codespaces> --- the same page where you stored `GH_TOKEN` and `CENSUS_API_KEY` in the Dotfiles tutorial.
 
-Under **Codespaces secrets**, click **New secret**, exactly as you did then. Name it `OPENROUTER_API_KEY`, paste your key as the value, and under **Repository access** select `PPBDS/codespace-starter`. Save it.
+Under **Codespace user secrets**, click **New secret**, exactly as you did then. Name it `OPENROUTER_API_KEY`, paste your key as the value, and under **Repository access** select `PPBDS/codespace-starter`. Save it.
 
-Take a screenshot of the **Codespaces secrets** list showing the new secret and the repository it can reach, and paste it below. The list shows names only, never the value, so the screenshot is safe to submit.
+Take a screenshot of the **Codespace user secrets** list showing the new secret, and paste it below. The list shows names only, never the value, so the screenshot is safe to submit.
 
 ```{r}
 #| label: key-7
 #| echo: false
 learnr2::question(
-  "Go to https://github.com/settings/codespaces. Under Codespaces secrets, click New secret. Name it OPENROUTER_API_KEY, paste your key as the value, and under Repository access select PPBDS/codespace-starter. Save it. Take a screenshot of the Codespaces secrets list showing the new secret and the repository it can reach, and paste it below.",
+  "Go to https://github.com/settings/codespaces. Under Codespace user secrets, click New secret. Name it OPENROUTER_API_KEY, paste your key as the value, and under Repository access select PPBDS/codespace-starter. Save it. Take a screenshot of the Codespace user secrets list showing the new secret, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -391,11 +391,7 @@ learnr2::question(
 
 ###
 
-<!-- VERIFY: that a student can grant a *user* secret to PPBDS/codespace-starter, a
-     public repo they do not own. If the repository picker refuses, the fallback
-     is appending the export line to ~/.bashrc, and this exercise must be rewritten. -->
-
-Your screenshot should show a secret named `OPENROUTER_API_KEY` with `PPBDS/codespace-starter` under its repository access.
+Your screenshot should show a secret named `OPENROUTER_API_KEY` available to "1 repository," which is `PPBDS/codespace-starter`.
 
 ###
 

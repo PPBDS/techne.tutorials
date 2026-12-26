@@ -13,34 +13,6 @@ learnr2:
 
 
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}

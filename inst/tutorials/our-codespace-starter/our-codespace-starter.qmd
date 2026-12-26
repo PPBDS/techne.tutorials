@@ -11,34 +11,6 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -774,7 +746,7 @@ This repo now exists on GitHub independent of any one Codespace --- you or a gra
 
 ### Exercise 3
 
-Stop this Codespace: open the Command Palette with `Ctrl+Shift+P` (or `Cmd+Shift+P` on Mac), type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Then go to https://github.com/codespaces and take a screenshot of the row for it, showing its "Stopped" status.
+Stop this Codespace: open the Command Palette with `Ctrl+Shift+P` (or `Cmd+Shift+P` on Mac), type `>stop`, and select **"Codespaces: Stop Current Codespace"**. Then go to https://github.com/codespaces and take a screenshot of the row for it. A running Codespace is marked **Active**. A stopped one says when it was last used instead.
 
 This tutorial runs in the same Codespace, so it stops too. Once you have the screenshot, click the Codespace's name to start it again, reopen this tutorial, and paste the screenshot below.
 
@@ -782,7 +754,7 @@ This tutorial runs in the same Codespace, so it stops too. Once you have the scr
 #| label: summary-3
 #| echo: false
 learnr2::question(
-  "Stop this Codespace: open the Command Palette with Ctrl+Shift+P (or Cmd+Shift+P on Mac), type >stop, and select \"Codespaces: Stop Current Codespace\". Then go to https://github.com/codespaces and take a screenshot of the row for it, showing its \"Stopped\" status. This tutorial runs in the same Codespace, so once you have the screenshot, click the Codespace's name to start it again, reopen this tutorial, and paste the screenshot below.",
+  "Stop this Codespace: open the Command Palette with Ctrl+Shift+P (or Cmd+Shift+P on Mac), type >stop, and select \"Codespaces: Stop Current Codespace\". Then go to https://github.com/codespaces and take a screenshot of the row for it. A running Codespace is marked Active. A stopped one says when it was last used instead. This tutorial runs in the same Codespace, so once you have the screenshot, click the Codespace's name to start it again, reopen this tutorial, and paste the screenshot below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -792,7 +764,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show one row: the name of your Codespace, the repository it was built from, `PPBDS/codespace-starter`, the branch `main`, and the status "Stopped."
+Your screenshot should show one row: the name of your Codespace, the repository it was built from, `PPBDS/codespace-starter`, the branch `main`, and "Last used" with a time where a running Codespace would say "Active."
 
 ###
 
