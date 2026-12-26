@@ -10,24 +10,19 @@ when its picture is in place.
 
 - [ ] **retake** `images/wf-1.png` ([line 39](inst/tutorials/workflow/workflow.qmd#L39)): the side bar shows the list of tutorials, which goes out of date every time a tutorial is added, renamed or re-ordered (this one still lists GitHub Introduction and GitHub Advanced). The point of this picture is where the R Tutorials icon is, not what the list holds, so the list should not be in it. The bash tab also shows a warning icon, and the picture crops out the Activity Bar, which is where the sentence above tells the student to look.
 - [ ] **retake** `images/open-terminal-menu.png` ([line 92](inst/tutorials/workflow/workflow.qmd#L92)): behind the menu, the Panel shows output from connect-repo (the "gh auth login" and "Authorize" lines), which the student does not run until the next section. The Panel is also already open, although the text is about what to do when it is not.
-- [ ] **crop** `images/github-device-page.png` ([line 206](inst/tutorials/workflow/workflow.qmd#L206)): the picture is 3200 by 2000 pixels and mostly empty page, so the boxes for the code are small at the size shown.
 - [ ] **new** `images/github-authorize-cli.png` ([line 226](inst/tutorials/workflow/workflow.qmd#L226)): the text says "If GitHub asks you to authorize, do so," but the pictures show only the page where the code is typed. The student has never seen the page that comes after it, and has to find the right button there.
 - [ ] **retake** `images/connect-repo-connected-line.png` ([line 311](inst/tutorials/workflow/workflow.qmd#L311)): it shows a warning icon on the bash tab.
 - [ ] **new** `images/publish-branch.png` ([line 734](inst/tutorials/workflow/workflow.qmd#L734)): this is the student's first push. The Publish Branch button does not exist until the commit is made, when it takes the place of the Commit button, and the picture above shows only the state before the commit.
 
 ## 3. Files
 
-- [ ] **crop** `images/create-new-file.png` ([line 400](inst/tutorials/files/files.qmd#L400)): the box at the top right shows the start of an old folder name, "getting-...", instead of files.
 - [ ] **new** `images/save-as-cities.png` ([line 429](inst/tutorials/files/files.qmd#L429)): this is the first file in the sequence that students save by hand. The save box at the top of a Codespace window does not look like the save window on their own computer, and it must hold the full path.
 - [ ] **retake** `images/download-file.png` ([line 596](inst/tutorials/files/files.qmd#L596)): shows a different file, TODO.txt.
 - [ ] **retake** `images/explorer-upload-menu.png` ([line 620](inst/tutorials/files/files.qmd#L620)): taken in an old repo, github-introduction, with files that do not exist here (analysis-1.qmd and others). The menu is the one for the whole folder, not for the data directory, so its entries differ from what the student sees.
 
 ## 5. Quarto
 
-- [ ] **crop** `images/q-3.png` ([line 97](inst/tutorials/quarto/quarto.qmd#L97)): the point is the four-line YAML header, but the picture is the whole VS Code window, mostly empty, and the header is hard to read at page width.
-- [ ] **crop** `images/q-3-dot.png` ([line 141](inst/tutorials/quarto/quarto.qmd#L141)): the text is about the black dot next to the file name, but the picture is the whole VS Code window, so the dot is tiny. It also shows the title "Untitled", which the student has already changed by this point.
 - [ ] **retake** `images/q-5-d.png` ([line 292](inst/tutorials/quarto/quarto.qmd#L292)): the text says to Cmd/Ctrl + click the "Browse at" link, but the red arrow points at the "Listening on" link, and the "Follow link" tooltip covers the "Browse at" link.
-- [ ] **crop** `images/echo-false.png` ([line 618](inst/tutorials/quarto/quarto.qmd#L618)): the Explorer shows a state the student cannot be in. There is no .gitignore (created in Quarto 1, Exercise 4), and AGENTS.md and the quarto-1 files are marked U although they were committed in Quarto 1, Exercise 8. Half of the picture is also empty. The code itself is right.
 
 ## 6. Publishing
 
@@ -35,20 +30,12 @@ when its picture is in place.
 
 ## 7. Antigravity
 
-- [ ] **crop** `images/agy-1.png` ([line 66](inst/tutorials/antigravity/antigravity.qmd#L66)): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.
-- [ ] **crop** `images/agy-2.png` ([line 87](inst/tutorials/antigravity/antigravity.qmd#L87)): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.
-- [ ] **crop** `images/agy-5.png` ([line 110](inst/tutorials/antigravity/antigravity.qmd#L110)): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.
-- [ ] **retake** `images/agy-6.png` ([line 129](inst/tutorials/antigravity/antigravity.qmd#L129)): the line "Signed in as ..." shows a real person's email address, and the agy tab in the list of terminals shows a warning icon that new Codespaces no longer show.
-- [ ] **retake** `images/agy-7.png` ([line 154](inst/tutorials/antigravity/antigravity.qmd#L154)): the line "Signed in as ..." shows a real person's email address. Everything else in the picture is right for 2026.
 - [ ] **new** `images/two-terminals.png` ([line 413](inst/tutorials/antigravity/antigravity.qmd#L413)): from here to the end of the tutorial the student keeps Antigravity in one terminal and runs commands in a second bash Terminal. This is the first time they work that way, and it is easy to type a command into the wrong one.
 
 ## 11. Terminal 1
 
 - [ ] **retake** `images/terminal-on-open.png` ([line 40](inst/tutorials/terminal-1/terminal-1.qmd#L40)): the picture shows codespace-starter in the Explorer and the prompt, but by this point the student is connected to terminal-1. It also has a single terminal, so the tabs that the text above describes do not appear.
 
-## 14. Terminal 3
-
-- [ ] **crop** `images/grepping-gh-webpage.png` ([line 566](inst/tutorials/terminal-3/terminal-3.qmd#L566)): the row above the file shows a commit message with the old package name, vscode.tutorials. The rest is correct, including the red box around Raw.
 
 ## 15. GitHub 1
 

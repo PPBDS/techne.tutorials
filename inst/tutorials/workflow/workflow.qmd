@@ -231,20 +231,6 @@ Your code will be different from ours, and different each time. Copy the entire 
 
 In the bash Terminal, press `Enter`. A new browser tab opens on GitHub's device page.
 
-<!-- SCREENSHOT TODO (crop): images/github-device-page.png
-Problem: the picture is 3200 by 2000 pixels and mostly empty page, so the
-boxes for the code are small at the size shown.
-When: no Codespace needed; crop the existing file.
-State: not applicable.
-Capture: keep only the white "Authorize your device" card with a narrow margin
-around it, about x from 1060 to 2140 and y from 610 to 1450 in the pixels of
-the original file.
-Must show: the heading, the "Signed in as" line, the eight empty boxes, and
-the green Continue button.
-Must not show: the GitHub logo above the card or the footer links.
-Then: save over images/github-device-page.png and delete this comment.
--->
-
 ![](images/github-device-page.png){width=90%}
 
 Paste your code into the boxes and press **Continue**. If GitHub asks you to authorize, do so. Then return to the VS Code tab.

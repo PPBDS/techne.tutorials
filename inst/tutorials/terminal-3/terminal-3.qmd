@@ -591,16 +591,6 @@ https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/grepping.txt
 
 Then click the **Raw** button at the top right of the file box to open the raw text file.
 
-<!-- SCREENSHOT TODO (crop): images/grepping-gh-webpage.png
-Problem: the row above the file shows a commit message with the old package name, vscode.tutorials. The rest is correct, including the red box around Raw.
-When: any time. No Codespace is needed.
-State: the existing file, 1280 by 627 pixels.
-Capture: keep only the file box and the line above it: from about x = 385 to 1270 and y = 145 to 435, measured from the top left corner.
-Must show: the line "7 lines (7 loc)"; the whole file box with Code, Blame and all seven lines of the file; the Raw button with its red box.
-Must not show: the commit row, or the file list on the left.
-Then: save over images/grepping-gh-webpage.png and delete this comment.
--->
-
 ![](images/grepping-gh-webpage.png){width=90%}
 
 Copy the URL in your address bar. It should begin with `https://raw.githubusercontent.com/`.

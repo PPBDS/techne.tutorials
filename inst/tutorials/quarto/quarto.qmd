@@ -122,20 +122,6 @@ Select `Quarto Document` from the drop-down menu.
 
 The top of the new document is called the YAML header. It should look like:
 
-<!-- SCREENSHOT TODO (crop): images/q-3.png
-Problem: the point is the four-line YAML header, but the picture is the whole
-VS Code window, mostly empty, and the header is hard to read at page width.
-When: no Codespace needed. First do the q-3-dot.png crop described later in
-this exercise, because it needs the original 3200 x 2000 file.
-State: the existing images/q-3.png, uncropped.
-Capture: crop to the top left of the Editor, about x 700 to 2000 and y 70 to
-360 in pixels of the original file.
-Must show: the tab "Untitled-1" with its black dot, and lines 1 to 6 with
-their line numbers: the dashes, title: "Untitled", format: html, the dashes.
-Must not show: the Explorer, the Panel, or the Status Bar.
-Then: save over images/q-3.png and delete this comment.
--->
-
 ![](images/q-3.png){width=90%}
 
 Change the title to "My First Quarto Document."
@@ -166,23 +152,7 @@ The repo holds only `AGENTS.md`, which `connect-repo` added when it created the 
 
 The black dot next to the name indicates that the file has unsaved changes. The dot disappears when you save the file.
 
-<!-- SCREENSHOT TODO (crop): images/q-3-dot.png
-Problem: the text is about the black dot next to the file name, but the
-picture is the whole VS Code window, so the dot is tiny. It also shows the
-title "Untitled", which the student has already changed by this point.
-When: no Codespace needed. Do this crop BEFORE the other q-3.png crop
-(earlier in this exercise), because it needs the original 3200 x 2000 file.
-State: the existing images/q-3.png, uncropped.
-Capture: crop images/q-3.png to the editor tab only, about x 700 to 1000 and
-y 70 to 140 in pixels of the original file.
-Must show: the tab "Untitled-1" with the black dot to its right.
-Must not show: the YAML header or the rest of the window.
-Then: save as the new file images/q-3-dot.png, leaving images/q-3.png alone.
-Replace the image line just below this comment with
-![](images/q-3-dot.png){width=30%} and delete this comment.
--->
-
-![](images/q-3.png){width=90%}
+![](images/q-3-dot.png){width=30%}
 
 ###
 
@@ -642,22 +612,6 @@ The curly braces `{}` at the top of the chunk hold an `r`, which tells Quarto to
 You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe," followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
 
 Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: calculation`.
-
-<!-- SCREENSHOT TODO (crop): images/echo-false.png
-Problem: the Explorer shows a state the student cannot be in. There is no
-.gitignore (created in Quarto 1, Exercise 4), and AGENTS.md and the quarto-1
-files are marked U although they were committed in Quarto 1, Exercise 8. Half
-of the picture is also empty. The code itself is right.
-When: no Codespace needed; the existing file can be cropped.
-State: the existing images/echo-false.png, 1848 x 1200 pixels.
-Capture: crop to the text of quarto-2.qmd, about x 612 to 1500 and y 62 to
-580 in pixels.
-Must show: the "quarto-2.qmd" line at the top and lines 1 to 12, including
-"Run Cell" and the two options above 2 * 2.
-Must not show: the Explorer, or the row of editor tabs, where quarto-1.qmd
-is marked U.
-Then: save over images/echo-false.png and delete this comment.
--->
 
 ![](images/echo-false.png){width=90%}
 

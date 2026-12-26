@@ -425,19 +425,6 @@ You will now make one small file and then copy, rename, delete, and move.
 
 Make a file by hand. Open the Application Menu from the three horizontal bars at the top left of the VS Code window. Choose `File -> New File...`.
 
-<!-- SCREENSHOT TODO (crop): images/create-new-file.png
-Problem: the box at the top right shows the start of an old folder name,
-"getting-...", instead of files.
-When: any time; no Codespace is needed.
-State: the existing file, 1197 pixels wide and 267 high.
-Capture: cut off about the top 40 pixels, the strip that holds the two gray
-arrows and the "getting-" box. Keep everything below it at full width.
-Must show: all four sides of the red boxes around the menu button, File, and
-New File... (the highest one starts about 43 pixels from the top).
-Must not show: any part of "getting-".
-Then: save over images/create-new-file.png and delete this comment.
--->
-
 ![](images/create-new-file.png){width=90%}
 
 When VS Code asks what kind of file to make, choose **Text File**.
