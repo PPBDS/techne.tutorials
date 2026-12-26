@@ -287,27 +287,6 @@ Use `Cmd/Ctrl + Shift + K` to preview your Quarto documents. Professionals save 
 
 You can also open the HTML file in a browser window with `Cmd/Ctrl + click` on the "Browse at" link in that terminal. The "Listening on" address is the same page, so either link works.
 
-<!-- SCREENSHOT TODO (retake): images/q-5-d.png
-Problem: the text says to Cmd/Ctrl + click the "Browse at" link, but the red
-arrow points at the "Listening on" link, and the "Follow link" tooltip covers
-the "Browse at" link.
-When: Quarto 1, Exercise 3, just after rendering quarto-1.qmd with
-Cmd/Ctrl + Shift + K and before running ls.
-State: repo quarto connected and open as the folder; quarto-1.qmd saved with
-only its YAML header, title "My First Quarto Document"; the Quarto Preview
-terminal selected in the Panel. Do not hover over a link, so that no tooltip
-appears.
-Capture: the Panel only, from the row of view names down to the "Listening
-on" line.
-Must show: the prompt quarto $ and the quarto preview command; the lines
-"Output created: quarto-1.html", "Browse at http://localhost:NNNN/" and
-"Listening on http://127.0.0.1:NNNN/", all readable; a red arrow, added
-afterwards, whose tip touches the end of the "Browse at" link.
-Must not show: a tooltip over either link, or a warning icon on a terminal
-tab.
-Then: save over images/q-5-d.png and delete this comment.
--->
-
 ![](images/q-5-d.png){width=90%}
 
 ###

@@ -6,22 +6,9 @@ Codespace must be in, what to capture and what to do afterwards. Find them
 all with `grep -n 'SCREENSHOT TODO' inst/tutorials/*/*.qmd`. Delete a comment
 when its picture is in place.
 
-## 2. Workflow
 
-- [ ] **new** `images/publish-branch.png` ([line 734](inst/tutorials/workflow/workflow.qmd#L734)): this is the student's first push. The Publish Branch button does not exist until the commit is made, when it takes the place of the Commit button, and the picture above shows only the state before the commit.
 
-## 3. Files
 
-- [ ] **new** `images/save-as-cities.png` ([line 429](inst/tutorials/files/files.qmd#L429)): this is the first file in the sequence that students save by hand. The save box at the top of a Codespace window does not look like the save window on their own computer, and it must hold the full path.
-- [ ] **retake** `images/explorer-upload-menu.png` ([line 620](inst/tutorials/files/files.qmd#L620)): taken in an old repo, github-introduction, with files that do not exist here (analysis-1.qmd and others). The menu is the one for the whole folder, not for the data directory, so its entries differ from what the student sees.
-
-## 5. Quarto
-
-- [ ] **retake** `images/q-5-d.png` ([line 292](inst/tutorials/quarto/quarto.qmd#L292)): the text says to Cmd/Ctrl + click the "Browse at" link, but the red arrow points at the "Listening on" link, and the "Follow link" tooltip covers the "Browse at" link.
-
-## 6. Publishing
-
-- [ ] **retake** `images/live-server.png` ([line 305](inst/tutorials/publishing/publishing.qmd#L305)): taken in the Quarto tutorial. It shows the repo quarto and the file quarto-1.qmd, not publishing and work.html, and the menu hides most of the file names.
 
 ## 7. Antigravity
 
@@ -34,17 +21,8 @@ when its picture is in place.
 
 ## 15. GitHub 1
 
-- [ ] **retake** `images/gh-repo-delete.png` ([line 756](inst/tutorials/github-1/github-1.qmd#L756)): the command line that starts the exchange is cut off at the top.
-- [ ] **new** `images/danger-zone.png` ([line 778](inst/tutorials/github-1/github-1.qmd#L778)): this is the first time a student deletes a repo on github.com. The Danger Zone is far down a long Settings page, and several red buttons sit side by side in it.
 - [ ] **new** `images/codespace-delete-menu.png` ([line 861](inst/tutorials/github-1/github-1.qmd#L861)): this is the first tutorial in which a student deletes a Codespace. The ... button is small, and the student must pick the right row.
 
-## 17. GitHub 2
-
-- [ ] **retake** `images/analysis-git-4.png` ([line 324](inst/tutorials/github-2/github-2.qmd#L324)): the file is called analysis-1.qmd. This tutorial uses work.qmd in a repo named github-2, and the list here should hold two changed files, not one.
-- [ ] **retake** `images/analysis-1-post-commit.png` ([line 458](inst/tutorials/github-2/github-2.qmd#L458)): the Graph shows two commits from an older tutorial ("added sentence", "initial version"). At this point the student has three, with other messages.
-- [ ] **retake** `images/analysis-1-post-sync.png` ([line 517](inst/tutorials/github-2/github-2.qmd#L517)): the Graph shows two commits from an older tutorial, where this repo has three with other messages.
-- [ ] **retake** `images/gh-pages-published.png` ([line 735](inst/tutorials/github-2/github-2.qmd#L735)): the repo is github-introduction, its files are analysis-1.qmd, analysis-1.html and AGENTS.md.
-- [ ] **retake** `images/gh-pages-deployments.png` ([line 749](inst/tutorials/github-2/github-2.qmd#L749)): the repo and the site address say github-introduction, and more than half of the picture is empty.
 
 ## 18. Dotfiles
 

@@ -328,27 +328,7 @@ You wrote `work.qmd`. The render made the other two: `work.html`, which is the p
 
 The **Live Server** extension opens an HTML file in its own browser tab and refreshes that tab whenever the file changes.
 
-In the Explorer, right-click `work.html` and select **Open with Live Server**. The picture shows the same menu for a different file.
-
-<!-- SCREENSHOT TODO (retake): images/live-server.png
-Problem: taken in the Quarto tutorial. It shows the repo quarto and the file
-quarto-1.qmd, not publishing and work.html, and the menu hides most of the
-file names.
-When: "Render" section, Exercise 3, before selecting Open with Live Server.
-State: repo publishing connected and open as the folder; work.qmd rendered
-once with quarto render work.qmd, so that work_files, AGENTS.md, work.html,
-and work.qmd are present; no .gitignore yet; nothing committed. In the
-Explorer, right-click work.html, near the right end of its row so that the
-menu does not cover the names.
-Capture: the Explorer and the open menu, from the folder name down through at
-least the first few menu entries.
-Must show: publishing as the folder name; work.html highlighted, with its name
-readable; Open with Live Server in the menu. Add a red box around Open with
-Live Server, as in the present picture.
-Must not show: any other repo name; .gitignore or work_cache, which come later.
-Then: save over images/live-server.png, delete this comment, and delete the
-sentence above it, "The picture shows the same menu for a different file."
--->
+In the Explorer, right-click `work.html` and select **Open with Live Server**.
 
 ![](images/live-server.png){width=60%}
 

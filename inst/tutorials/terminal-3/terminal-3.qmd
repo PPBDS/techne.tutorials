@@ -322,16 +322,16 @@ learnr2::question(
 
 ```{.output}
 wildcards $ ls -l
-total 16
--rw-rw-rw- 1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 ate.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 cat.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 hat.txt
-drwxrwxrwx 2 rstudio rstudio 4096 Oct 12 12:00 seuss
+total 20
+-rw-rw-rw-  1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 ate.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 cat.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 hat.txt
+drwxrwxrwx+ 2 rstudio rstudio 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 
-As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory.
+As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory. (The `+` at the end of its permissions means that the Codespace has set extra access rules on it. You can ignore it.)
 
 ### Exercise 11
 
@@ -400,10 +400,11 @@ Your answer should look like:
 
 ```{.output}
 wildcards $ ls -R
-afiles.txt      ate.txt         seuss
+.:
+afiles.txt  ate.txt  seuss
 
 ./seuss:
-cat.txt hat.txt
+cat.txt  hat.txt
 wildcards $
 ```
 
@@ -652,7 +653,7 @@ learnr2::question(
 ```{.output}
 terminal-3 $ cd grepping
 grepping $ wc grepping.txt
-       7       7      38 grepping.txt
+ 7  7 38 grepping.txt
 grepping $
 ```
 

@@ -663,23 +663,7 @@ Now commit and push:
 3. Press **Commit**. The Codespace is set up to include all the displayed changes.
 4. Press **Publish Branch** to push the commit to GitHub.
 
-<!-- SCREENSHOT TODO (new): images/publish-branch.png
-Why: this is the student's first push. The Publish Branch button does not
-exist until the commit is made, when it takes the place of the Commit button,
-and the picture above shows only the state before the commit.
-When: Exercise 5 of "Script 1: GitHub Copilot", after step 3 (Commit) and
-before step 4 (Publish Branch).
-State: the workflow folder open; AGENTS.md, diamonds-1.png and script-1.R just
-committed with the message "Add script-1 and diamonds plot"; nothing pushed to
-this repo yet.
-Capture: the Activity Bar and the Source Control Side Bar, from the top down
-through the button, the same framing as images/source-control.png.
-Must show: the Source Control icon selected, the empty message box, and the
-blue Publish Branch button, with no files left under Changes.
-Must not show: any account name other than davidkane9, or any email address.
-Then: save as images/publish-branch.png and replace this comment with
 ![](images/publish-branch.png){width=90%}
--->
 
 ###
 

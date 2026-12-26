@@ -441,22 +441,7 @@ Tokyo
 
 Press `Cmd/Ctrl + S` to save. VS Code suggests a name. Replace it, so that the full path in the box is `/workspaces/files/cities.txt`, and press **OK**.
 
-<!-- SCREENSHOT TODO (new): images/save-as-cities.png
-Why: this is the first file in the sequence that students save by hand. The
-save box at the top of a Codespace window does not look like the save window
-on their own computer, and it must hold the full path.
-When: "Files" section, Exercise 1, after pressing Cmd/Ctrl + S and replacing
-the suggested name, before pressing OK.
-State: repo files connected and open as the folder; data directory and
-AGENTS.md present; the new, unsaved text file holds Lagos, Lima, Tokyo.
-Capture: the save box only, from its title down through its list of files.
-Must show: /workspaces/files/cities.txt in the box; the OK button; AGENTS.md
-and data in the list below, if VS Code lists them. Add a red box around the
-path.
-Must not show: any other repo name.
-Then: save as images/save-as-cities.png and replace this comment with
 ![](images/save-as-cities.png){width=90%}
--->
 
 In the bash Terminal, run `ls`. CP/CR.
 
@@ -612,28 +597,7 @@ Click the "Download raw file" symbol --- the down-arrow icon to the right of the
 
 ###
 
-Back in your Codespace, right-click the `data` directory in the Explorer. Near the bottom of the menu that appears are two entries, **Download...** and **Upload...**. (The screenshot was taken in a different repo, so the rest of your menu may differ a little.)
-
-<!-- SCREENSHOT TODO (retake): images/explorer-upload-menu.png
-Problem: taken in an old repo, github-introduction, with files that do not
-exist here (analysis-1.qmd and others). The menu is the one for the whole
-folder, not for the data directory, so its entries differ from what the
-student sees.
-When: "Files in and out" section, Exercise 1, after downloading mountains.csv
-and before selecting Upload...
-State: repo files connected and open as the folder; it holds only AGENTS.md
-and data, and data holds only cities.txt; no file open in the Editor. In the
-Explorer, right-click the data directory.
-Capture: the Explorer and the open menu, without the Editor. Keep the picture
-as short as the menu allows.
-Must show: FILES (or files) as the folder name; data highlighted as the item
-that was right-clicked; the whole menu. Add a red box around Upload...
-Must not show: any other repo name; mountains.csv, which is not there yet.
-Then: save over images/explorer-upload-menu.png, delete this comment, and
-delete the sentence in parentheses above it that begins "The screenshot was
-taken in a different repo". If Download... and Upload... are not near the
-bottom of the new menu, fix the words "Near the bottom of the menu" too.
--->
+Back in your Codespace, right-click the `data` directory in the Explorer. In the menu that appears, below **Cut**, **Copy**, and **Paste**, is the entry **Upload...**. (In most browsers, **Download...** sits just above it.)
 
 ![](images/explorer-upload-menu.png){width=45%}
 

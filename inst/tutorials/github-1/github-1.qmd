@@ -781,16 +781,6 @@ This API operation needs the "delete_repo" scope. To request it, run:  gh auth r
 scratch-repo $
 ```
 
-<!-- SCREENSHOT TODO (retake): images/gh-repo-delete.png
-Problem: the command line that starts the exchange is cut off at the top.
-When: Exercise 1 of "Cleaning up", right after running gh repo delete scratch-repo and typing the full repo name to confirm.
-State: the raw Codespace (the second one, where connect-repo was never run), bash Terminal in /workspaces/scratch-repo, signed in by hand as the tutorial directs.
-Capture: the bash Terminal text only, cropped to this one command and its output.
-Must show: the prompt scratch-repo $ with the command gh repo delete scratch-repo; the confirmation line; the HTTP 403 line; the line about the delete_repo scope.
-Must not show: any account name other than davidkane9, or any email address. No other commands, no half-cut line at the top.
-Then: save over images/gh-repo-delete.png and delete this comment. The transcript just above this picture already says the same thing, so if a clean retake is not possible, ask the author whether to drop the picture.
--->
-
 ![](images/gh-repo-delete.png){width=90%}
 
 `gh` first makes you type the repo's full name. Only after you confirm does GitHub refuse. Your exact message may differ.
@@ -803,18 +793,7 @@ Look back at the token scopes that `gh auth status` listed. `delete_repo` was no
 
 Delete `scratch-repo` from the website. Go to its page on GitHub (`https://github.com/your-username/scratch-repo`), click **Settings** in the top menu, and scroll to the bottom, to the **Danger Zone**. Click **Delete this repository** and follow the prompts. GitHub makes you type the repository's full name to confirm.
 
-<!-- SCREENSHOT TODO (new): images/danger-zone.png
-Why: this is the first time a student deletes a repo on github.com. The Danger Zone is far down a long Settings page, and several red buttons sit side by side in it.
-When: Exercise 2 of "Cleaning up", after opening Settings and scrolling to the bottom, before clicking anything there.
-State: a browser tab at the Settings page (General) of your scratch-repo. The repo still exists.
-Capture: the browser page, cropped to the Danger Zone box and a little of the page above it.
-Must show: the Danger Zone heading and the whole box, with a red rectangle drawn around the Delete this repository button.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/danger-zone.png (create the images folder if it is missing) and replace this comment with ![](images/danger-zone.png){width=90%}
--->
+![](images/danger-zone.png){width=90%}
 
 Then, in the raw Codespace, confirm that it is gone. Run these commands, one at a time:
 
