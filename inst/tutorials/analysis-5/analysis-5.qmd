@@ -159,7 +159,7 @@ At the simplest level, a database is a collection of data frames — called tabl
 
 This section uses the [Stanford Education Data Archive (SEDA)](https://edopportunity.org/),
 which converts each state's standardized test results into a common
-grade-equivalent scale so that achievement can be compared across districts and
+scale so that achievement can be compared across districts and
 years.
 
 Here's [what the *New York Times* found](https://www.nytimes.com/2026/05/13/upshot/test-scores-school-districts-us.html)
@@ -204,7 +204,7 @@ Your Codespace is a different computer from the one in front of you. The URL put
 
 ###
 
-Every state gives a different test, and those raw scores are not comparable to each other. SEDA's contribution is the rescaling: it anchors each state's results to the National Assessment of Educational Progress and reports everything in grade-equivalent units, which is what makes a district in Mississippi comparable to one in Vermont.
+Every state gives a different test, and those raw scores are not comparable to each other. SEDA's contribution is the rescaling: it anchors each state's results to the National Assessment of Educational Progress and reports everything on one national scale, which is what makes a district in Mississippi comparable to one in Vermont.
 
 ### Exercise 2
 
@@ -292,7 +292,7 @@ dbplyr_dist
 
 ###
 
-The `rla_score` column is on the SEDA grade-equivalent scale: 0 is roughly the national average, and 1.0 is one full grade level above it. `dbplyr_dist` is a lazy reference. It points to the table but pulls no data into R until you call `collect()`.
+The `rla_score` column is on SEDA's YS scale: 0 is roughly the national average, and 1.0 is one national standard deviation of student scores above it, which is about three grade levels. The *New York Times* charts use grade levels, so their numbers are about three times as large as yours. `dbplyr_dist` is a lazy reference. It points to the table but pulls no data into R until you call `collect()`.
 
 ### Exercise 5
 
@@ -577,7 +577,7 @@ ggplot(score_change, aes(x = rla_change)) +
   labs(
     title = "Change in District Reading Scores, 2015 to 2023",
     subtitle = paste0("n = ", nrow(score_change), " districts; about 79% scored lower in 2023 than in 2015"),
-    x = "Score change (grade-equivalents)",
+    x = "Score change (national standard deviations)",
     y = "Number of districts",
     caption = "Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."
   ) +
@@ -586,7 +586,7 @@ ggplot(score_change, aes(x = rla_change)) +
 
 ###
 
-79% of the 9,644 districts sit left of the dashed line. The *New York Times* got 83% over the longer 2015 to 2025 window, and its caption restricts the sample to "traditional public school districts." SEDA records special-education districts such as `Mo Schools For The Sev Disabled` (−2.44 in 2023) and `Specl. School Dst. St. Louis County` (−1.85) as ordinary rows, which is what fills your far left tail.
+79% of the 9,644 districts sit left of the dashed line. The *New York Times* got 83% over the longer 2015 to 2025 window, and its caption restricts the sample to "traditional public school districts." SEDA records charter schools as ordinary rows, and your far left tail is mostly charter schools and very small districts, whose averages can move a long way in either direction. The largest drop, −1.91, belongs to `Friendship Academy of the Arts`, a charter school in Minnesota.
 
 ![](images/us-ed-district-score-change-nyt.png){width=90%}
 
@@ -634,7 +634,7 @@ state_change |>
   labs(
     title = "State Reading Score Changes, 2015 to 2023",
     subtitle = "Arrows point left (decline) in 49 of 51 jurisdictions; only Mississippi and Hawaii gained",
-    x = "Reading score (grade-equivalents)",
+    x = "Reading score (national standard deviations)",
     y = NULL,
     caption = "Source: Reardon et al. (2026). Stanford Education Data Archive (SEDA 2025.1)."
   ) +
