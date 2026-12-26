@@ -11,6 +11,34 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -538,6 +566,21 @@ You may be asked to sign into GitHub. If so, select "Allow" then your GitHub acc
 
 Now you can name the GitHub repository and then select if you'd like to make it private or public. Name it `codespaces-jupyter` and choose public.
 
+<!-- SCREENSHOT TODO (retake): images/publish-cs.png
+Problem: shows another person's GitHub account name (ptweeet) on both rows.
+When: in this exercise (Jupyter Notebook Devcontainer, Exercise 13), right
+after pressing Publish Branch, before choosing private or public.
+State: the Codespace made from GitHub's Jupyter Notebook template, with the
+"Updated README" commit from Exercise 9 made and nothing published yet. If
+GitHub asks for a sign-in first, finish that and press Publish Branch again.
+Capture: only the drop-down box that opens at the top of the VS Code window.
+Must show: codespaces-jupyter in the text field, and the two choices, Publish to
+GitHub private repository and Publish to GitHub public repository, with a red
+box around the public one.
+Must not show: any account name other than davidkane9.
+Then: save over images/publish-cs.png and delete this comment.
+-->
+
 ![](images/publish-cs.png){width=90%}
 
 In the bash Terminal, run `git log --oneline`. CP/CR.
@@ -563,6 +606,20 @@ bf71a79 (HEAD -> main, origin/main) Updated README
 ```
 
 Also notice how the Graph section of the Source Control side bar shows the same information.
+
+<!-- SCREENSHOT TODO (retake): images/sc-graph.png
+Problem: shows another person's name (Alec) as the author of both commits.
+When: in this exercise (Jupyter Notebook Devcontainer, Exercise 13), after
+Publish Branch has finished.
+State: the Jupyter template Codespace, published to GitHub as
+codespaces-jupyter, Source Control side bar open, Graph section expanded.
+Capture: only the Graph section of the side bar.
+Must show: the two commits, "Updated README" above "Initial commit", and on the
+top row the blue main label and the purple cloud icon, with a red box around
+those two.
+Must not show: any name other than that of the davidkane9 account as author.
+Then: save over images/sc-graph.png and delete this comment.
+-->
 
 ![](images/sc-graph.png){width=90%}
 
@@ -766,6 +823,25 @@ This file is simpler than what the AI produced. Fewer fields means fewer things 
 
 Click the blue connection indicator in the bottom-left corner of VS Code (it shows text like **"Codespaces: ..."**). From the menu that appears, select **"Rebuild Container"**, then **"Full Rebuild"**. Wait for the rebuild to complete --- the window will reload when the new container is ready.
 
+<!-- SCREENSHOT TODO (new): images/rebuild-container.png
+Why: the student must find a small, unlabeled control in the bottom-left corner,
+and the menu it opens appears far away, at the top of the window. No earlier
+tutorial shows either one.
+When: in this exercise (New Devcontainer, Exercise 5), after clicking the blue
+connection indicator, before choosing Rebuild Container.
+State: the Codespace made from GitHub's Blank template, with
+.devcontainer/devcontainer.json saved with the contents from Exercise 4 and open
+in the Editor.
+Capture: the whole VS Code window, with the menu open.
+Must show: the blue connection indicator in the bottom-left corner and the
+Rebuild Container entry in the menu, with a red box around each.
+Must not show: any account name other than davidkane9, or any email address.
+Then: save as images/rebuild-container.png and replace this comment with
+![](images/rebuild-container.png){width=90%}
+If the menu entry has a different name now, fix the name in the sentence above
+and in the text of the question below.
+-->
+
 Once the Codespace has reloaded, in the bash Terminal run:
 
 ```bash
@@ -886,6 +962,26 @@ Extension IDs follow the format `publisher.extension-name`. `REditorSupport.r` p
 
 In the blank Codespace, go to the Source Control sidebar. Write a commit message like **"add R devcontainer"** and press the **Commit** button. Then press **"Publish Branch"**. Name the repository `r-devcontainer` and choose public.
 
+<!-- SCREENSHOT TODO (retake): images/publish-cs.png
+Problem: this second use of the picture shows the wrong repository name,
+codespaces-jupyter, where this exercise says r-devcontainer. It also shows a real
+person's account name. This place needs its own picture. The first use of
+images/publish-cs.png, in the Jupyter section, stays and has its own comment.
+When: in this exercise (New Devcontainer, Exercise 9), after pressing Commit and
+then Publish Branch, before choosing private or public.
+State: the Codespace made from GitHub's Blank template, already rebuilt, with the
+"add R devcontainer" commit made and nothing published yet. Replace the name in
+the text field with r-devcontainer.
+Capture: only the drop-down box that opens at the top of the VS Code window.
+Must show: r-devcontainer in the text field, and the private and public choices
+ending in /r-devcontainer, with a red box around Publish to GitHub public
+repository.
+Must not show: codespaces-jupyter, or any account name other than davidkane9.
+Then: save as images/publish-r-devcontainer.png, replace the image line below with
+![](images/publish-r-devcontainer.png){width=90%}
+and delete this comment. Do not overwrite images/publish-cs.png.
+-->
+
 ![](images/publish-cs.png){width=90%}
 
 In the bash Terminal, run `git log --oneline`. CP/CR.
@@ -904,11 +1000,14 @@ learnr2::question(
 
 Your log should look like this:
 
+
+<!-- WORDING NOTE: the folder name in the prompt below, /workspaces/codespaces-blank, is from memory. Check it in the Blank template Codespace and correct both prompt lines if it differs. Then delete this comment. -->
+
 ```{.output}
-@your-username ➜ /workspaces/blank (main) $ git log --oneline
+@your-username ➜ /workspaces/codespaces-blank (main) $ git log --oneline
 abc1234 (HEAD -> main, origin/main) add R devcontainer
 def5678 Initial commit
-@your-username ➜ /workspaces/blank (main) $
+@your-username ➜ /workspaces/codespaces-blank (main) $
 ```
 
 ###

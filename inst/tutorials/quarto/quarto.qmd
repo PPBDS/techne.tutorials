@@ -17,6 +17,34 @@ learnr2:
 library(tidyverse)
 ```
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -94,6 +122,20 @@ Select `Quarto Document` from the drop-down menu.
 
 The top of the new document is called the YAML header. It should look like:
 
+<!-- SCREENSHOT TODO (crop): images/q-3.png
+Problem: the point is the four-line YAML header, but the picture is the whole
+VS Code window, mostly empty, and the header is hard to read at page width.
+When: no Codespace needed. First do the q-3-dot.png crop described later in
+this exercise, because it needs the original 3200 x 2000 file.
+State: the existing images/q-3.png, uncropped.
+Capture: crop to the top left of the Editor, about x 700 to 2000 and y 70 to
+360 in pixels of the original file.
+Must show: the tab "Untitled-1" with its black dot, and lines 1 to 6 with
+their line numbers: the dashes, title: "Untitled", format: html, the dashes.
+Must not show: the Explorer, the Panel, or the Status Bar.
+Then: save over images/q-3.png and delete this comment.
+-->
+
 ![](images/q-3.png){width=90%}
 
 Change the title to "My First Quarto Document."
@@ -123,6 +165,22 @@ quarto $
 The repo holds only `AGENTS.md`, which `connect-repo` added when it created the repo, and the hidden `.git` directory, which `ls` does not show. Since we have not saved the new document yet, it does not appear in this listing.
 
 The black dot next to the name indicates that the file has unsaved changes. The dot disappears when you save the file.
+
+<!-- SCREENSHOT TODO (crop): images/q-3-dot.png
+Problem: the text is about the black dot next to the file name, but the
+picture is the whole VS Code window, so the dot is tiny. It also shows the
+title "Untitled", which the student has already changed by this point.
+When: no Codespace needed. Do this crop BEFORE the other q-3.png crop
+(earlier in this exercise), because it needs the original 3200 x 2000 file.
+State: the existing images/q-3.png, uncropped.
+Capture: crop images/q-3.png to the editor tab only, about x 700 to 1000 and
+y 70 to 140 in pixels of the original file.
+Must show: the tab "Untitled-1" with the black dot to its right.
+Must not show: the YAML header or the rest of the window.
+Then: save as the new file images/q-3-dot.png, leaving images/q-3.png alone.
+Replace the image line just below this comment with
+![](images/q-3-dot.png){width=30%} and delete this comment.
+-->
 
 ![](images/q-3.png){width=90%}
 
@@ -237,7 +295,7 @@ It's often better to preview the document in a separate browser window. VS Code 
 
 ![](images/q-5-a.png){width=90%}
 
-The Quarto Preview window shows what your Quarto document looks like now that it has been rendered as HTML. Its toolbar, shown above, has three controls. The circular arrow on the left is the "refresh" button, which re-renders the document, although this refresh generally happens automatically.
+The Quarto Preview window shows what your Quarto document looks like now that it has been rendered as HTML. Its toolbar, shown above, has several controls. The circular arrow, after the back and forward arrows, is the "refresh" button, which re-renders the document, although this refresh generally happens automatically.
 
 Next to it is the URL at which the rendered page is actually available (at least to you), via your Codespace.
 
@@ -258,6 +316,27 @@ Use `Cmd/Ctrl + Shift + K` to preview your Quarto documents. Professionals save 
 ###
 
 You can also open the HTML file in a browser window with `Cmd/Ctrl + click` on the "Browse at" link in that terminal. The "Listening on" address is the same page, so either link works.
+
+<!-- SCREENSHOT TODO (retake): images/q-5-d.png
+Problem: the text says to Cmd/Ctrl + click the "Browse at" link, but the red
+arrow points at the "Listening on" link, and the "Follow link" tooltip covers
+the "Browse at" link.
+When: Quarto 1, Exercise 3, just after rendering quarto-1.qmd with
+Cmd/Ctrl + Shift + K and before running ls.
+State: repo quarto connected and open as the folder; quarto-1.qmd saved with
+only its YAML header, title "My First Quarto Document"; the Quarto Preview
+terminal selected in the Panel. Do not hover over a link, so that no tooltip
+appears.
+Capture: the Panel only, from the row of view names down to the "Listening
+on" line.
+Must show: the prompt quarto $ and the quarto preview command; the lines
+"Output created: quarto-1.html", "Browse at http://localhost:NNNN/" and
+"Listening on http://127.0.0.1:NNNN/", all readable; a red arrow, added
+afterwards, whose tip touches the end of the "Browse at" link.
+Must not show: a tooltip over either link, or a warning icon on a terminal
+tab.
+Then: save over images/q-5-d.png and delete this comment.
+-->
 
 ![](images/q-5-d.png){width=90%}
 
@@ -563,6 +642,22 @@ The curly braces `{}` at the top of the chunk hold an `r`, which tells Quarto to
 You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe," followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
 
 Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: calculation`.
+
+<!-- SCREENSHOT TODO (crop): images/echo-false.png
+Problem: the Explorer shows a state the student cannot be in. There is no
+.gitignore (created in Quarto 1, Exercise 4), and AGENTS.md and the quarto-1
+files are marked U although they were committed in Quarto 1, Exercise 8. Half
+of the picture is also empty. The code itself is right.
+When: no Codespace needed; the existing file can be cropped.
+State: the existing images/echo-false.png, 1848 x 1200 pixels.
+Capture: crop to the text of quarto-2.qmd, about x 612 to 1500 and y 62 to
+580 in pixels.
+Must show: the "quarto-2.qmd" line at the top and lines 1 to 12, including
+"Run Cell" and the two options above 2 * 2.
+Must not show: the Explorer, or the row of editor tabs, where quarto-1.qmd
+is marked U.
+Then: save over images/echo-false.png and delete this comment.
+-->
 
 ![](images/echo-false.png){width=90%}
 

@@ -11,6 +11,34 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -27,6 +55,32 @@ This tutorial provides a tour of your Visual Studio Code (VS Code) workspace: th
 
 After starting the tutorial, your Codespace looks something like this:
 
+<!-- SCREENSHOT TODO (retake): images/gs-1.png
+Problem: the side bar shows the list of tutorials, which goes out of date
+every time a tutorial is added, renamed or re-ordered (this one lists
+"GitHub Introduction" and "GitHub Advanced"). House rule: a picture shows the
+tutorial list only when the list is its subject, and here it is not. The bash
+tab also carries a yellow warning icon, which a new Codespace no longer
+shows, and the Activity Bar is cut off on the left.
+When: at the very start of this tutorial, before Exercise 1 of "Bash Terminal".
+State: a new Codespace from PPBDS/codespace-starter; this tutorial just
+started from the R Tutorials side bar; nothing else opened or run. Then, in
+the R Tutorials side bar, collapse the techne.tutorials row (click its
+arrow) so that no tutorial names are listed. If the row cannot be collapsed,
+click the Explorer icon instead so the side bar shows the Explorer. Go back
+from the tutorial's browser tab to the VS Code tab to take the picture.
+Capture: the whole VS Code window (not the browser's own bars), including the
+Activity Bar on the far left.
+Must show: the Activity Bar; the Panel with the bash and R Tutorial tabs,
+R Tutorial selected; the Copilot Chat view on the right.
+Must not show: the name of any tutorial in the side bar; a warning icon on
+any terminal tab; any pop-up message; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save over images/gs-1.png and delete this comment.
+-->
+
 ![](images/gs-1.png){width=90%}
 
 ## Bash Terminal
@@ -37,6 +91,23 @@ The **bash Terminal** is a text-based interface in which you type commands to te
 
 The Panel at the bottom of VS Code already shows a bash Terminal. The banner printed in that terminal announces that your Codespace is READY and suggests running `connect-repo`. Do **not** run it in this tutorial. The next tutorial, "Workflow," is where you create your own repo. To open another bash Terminal at any time, press the plus button (`+`) on the right side of the Panel.
 
+
+<!-- SCREENSHOT TODO (retake): images/gs-2.png
+Problem: the bash tab carries a yellow warning icon, which a new Codespace no
+longer shows. The R Tutorial terminal is selected, so the picture does not
+show the bash Terminal and READY banner that the paragraph above describes.
+When: right after the retake of images/gs-1.png, before Exercise 1 of "Bash
+Terminal".
+State: a new Codespace from PPBDS/codespace-starter, this tutorial running,
+no command typed yet. Click the bash tab on the right side of the Panel.
+Capture: the Panel only, full width.
+Must show: the READY banner with its suggestion to run connect-repo, and the
+"codespace-starter $" prompt below it; the bash tab selected and the R Tutorial
+tab next to it; the plus button. Add a red arrow pointing at the plus button,
+as in the present picture.
+Must not show: a warning icon on any terminal tab; any account name other than davidkane9, or any email address.
+Then: save over images/gs-2.png and delete this comment.
+-->
 
 ![](images/gs-2.png){width=90%}
 
@@ -245,11 +316,46 @@ The bash Terminal lets you talk to the computer. The R Terminal lets you talk to
 Create a new R Terminal by pressing the down arrow next to the plus button on the right side of the Panel Toolbar and selecting "R Terminal."
 
 
+<!-- SCREENSHOT TODO (retake): images/gs-4.png
+Problem: the bash tab carries a yellow warning icon, which a new Codespace no
+longer shows. Everything else in the picture is right.
+When: at the start of the "R Terminal" section, before Exercise 1, at the
+moment the student opens the drop-down menu.
+State: Codespace from PPBDS/codespace-starter, this tutorial running, only the
+bash and R Tutorial terminals open. Click the down arrow next to the plus
+button and move the pointer onto "R Terminal" without clicking.
+Capture: the open menu and the right half of the Panel below it.
+Must show: the whole menu with "R Terminal" highlighted; the plus button and
+its down arrow; the bash and R Tutorial tabs. Add two red arrows, as in the
+present picture: one to the down arrow, one to "R Terminal".
+Must not show: a warning icon on any terminal tab.
+Then: save over images/gs-4.png and delete this comment.
+-->
+
 ![](images/gs-4.png){width=90%}
 
 ###
 
 You may need to click on the new "R Interactive" tab at the bottom of the list of terminals in order to bring it to the top of the Panel.
+
+<!-- SCREENSHOT TODO (new): images/r-interactive-tab.png
+Why: this is the first time a student has three terminals. The menu item is
+called "R Terminal" but the new tab is called "R Interactive", and it is easy
+to confuse with "R Tutorial". The next paragraph also describes two small
+icons, split and trash can, which appear only on hover.
+When: in the "R Terminal" section, right after selecting "R Terminal" from the
+drop-down menu, before Exercise 1.
+State: Codespace from PPBDS/codespace-starter, this tutorial running; bash,
+R Tutorial, and R Interactive terminals open; R Interactive selected and
+nothing typed in it. Hover over the R Interactive tab so that its icons appear.
+Capture: the Panel only, full width.
+Must show: the three tabs bash, R Tutorial, and R Interactive; the split and
+trash-can icons on the R Interactive tab; the R prompt, such as "R 4.6.1>", in
+the terminal. Add a red box around the R Interactive tab.
+Must not show: a warning icon on any terminal tab.
+Then: save as images/r-interactive-tab.png and replace this comment with
+![](images/r-interactive-tab.png){width=90%}
+-->
 
 ###
 
@@ -473,6 +579,25 @@ Your Codespace includes **GitHub Copilot**, an AI coding assistant that can answ
 ###
 
 Copilot Chat usually opens automatically when your Codespace starts. If it is not open, click the menu button in the top-left corner, marked with a red arrow below. Select **View**, and then click **Chat**, marked with another red arrow. You can also open Chat by pressing `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows.
+
+<!-- SCREENSHOT TODO (retake): images/cs-open-copilot-chat.png
+Problem: taken in another project. The folder name peeking out behind the
+menu ends in "R-D...", which is not codespace-starter, and the Source Control
+icon has a badge of 2, although the student has not made any file yet.
+When: at the start of the "GitHub Copilot" section, before Exercise 1.
+State: Codespace from PPBDS/codespace-starter with codespace-starter as the
+open folder; no files created yet; the Explorer selected in the Activity Bar;
+Copilot Chat closed. Click the menu button (three bars, top left), select
+View, and move the pointer onto Chat without clicking.
+Capture: the upper-left part of the window: the Activity Bar, the menu, and
+the open View submenu down to a little below Chat.
+Must show: the menu button; View highlighted; Chat highlighted in the
+submenu. Add two red arrows, as in the present picture: one to the menu
+button, one to Chat. The prose mentions both.
+Must not show: a badge on the Source Control icon; the name of any folder
+other than codespace-starter.
+Then: save over images/cs-open-copilot-chat.png and delete this comment.
+-->
 
 ![](images/cs-open-copilot-chat.png){width=90%}
 

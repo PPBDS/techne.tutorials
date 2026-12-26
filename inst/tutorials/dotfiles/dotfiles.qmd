@@ -11,6 +11,34 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -366,7 +394,7 @@ In the bash Terminal, run cat gitconfig. CP/CR.",
 ```{.output}
 dotfiles $ cat gitconfig
 [user]
-	name = David Kane
+	name = Your Name
 	email = your-username@users.noreply.github.com
 [init]
 	defaultBranch = main
@@ -406,7 +434,7 @@ learnr2::question(
 
 ```{.output}
 dotfiles $ git config --file gitconfig --list
-user.name=David Kane
+user.name=Your Name
 user.email=your-username@users.noreply.github.com
 init.defaultbranch=main
 alias.s=status --short --branch
@@ -578,7 +606,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/tokens-empty.png — the Personal access tokens (classic) page of a test account with no tokens. -->
+<!-- SCREENSHOT TODO (new): images/tokens-empty.png
+Why: shows the student the page the answer should show: the list of classic tokens before any exists.
+When: Exercise 1 of "What Does Not Belong In A Repo", before the token of Exercise 2 is created.
+State: a browser tab at https://github.com/settings/tokens, signed in to an account that has no classic tokens. Delete any that are left from an earlier run.
+Capture: the browser page, cropped to the left menu and the Personal access tokens (classic) section.
+Must show: the heading Personal access tokens (classic); the empty list; Tokens (classic) selected in the left menu.
+Must not show: any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/tokens-empty.png (create the images folder if it is missing) and replace this comment with ![](images/tokens-empty.png){width=90%}
+-->
 
 For most students the list is empty. A **token** is a password made for programs rather than people. It has a job description attached and an expiry date, and you can revoke it without changing anything else about your account.
 
@@ -604,7 +643,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/tokens-one.png — the same page showing one token named Codespaces with its expiration. -->
+<!-- SCREENSHOT TODO (new): images/tokens-one.png
+Why: shows the list the student should have after creating the token.
+When: Exercise 2 of "What Does Not Belong In A Repo", after generating the token, copying it, and then going back to the list.
+State: a browser tab at https://github.com/settings/tokens, opened afresh after the page that displays the token. The account has this one classic token only.
+Capture: the browser page, cropped to the Personal access tokens (classic) section.
+Must show: one token named Codespaces, its scopes (read:org, repo, workflow) and its expiration date.
+Must not show: the token itself (any text starting with ghp_) or the green box that displays it once; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/tokens-one.png (create the images folder if it is missing) and replace this comment with ![](images/tokens-one.png){width=90%}
+-->
 
 The list now shows a token named `Codespaces` with its expiration date, and nothing that starts with `ghp_`.
 
@@ -656,7 +706,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/secrets-one.png — the Codespaces secrets list showing GH_TOKEN with PPBDS/codespace-starter under repository access. -->
+<!-- SCREENSHOT TODO (new): images/secrets-one.png
+Why: shows the student the finished Codespaces secrets list, on a github.com settings page they have not visited before.
+When: Exercise 4 of "What Does Not Belong In A Repo", after adding GH_TOKEN and before adding CENSUS_API_KEY in Exercise 5.
+State: a browser tab at https://github.com/settings/codespaces, with GH_TOKEN as its only Codespaces secret.
+Capture: the browser page, cropped to the Codespaces secrets section.
+Must show: the heading Codespaces secrets; the New secret button; one row, GH_TOKEN, with its repository access, PPBDS/codespace-starter.
+Must not show: any secret value; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/secrets-one.png (create the images folder if it is missing) and replace this comment with ![](images/secrets-one.png){width=90%}
+-->
 
 The list shows one secret, `GH_TOKEN`, with `PPBDS/codespace-starter` under its repository access.
 
@@ -684,7 +745,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/secrets-two.png — the same list showing CENSUS_API_KEY and GH_TOKEN. -->
+<!-- SCREENSHOT TODO (new): images/secrets-two.png
+Why: shows the list the student should have after adding the second secret.
+When: Exercise 5 of "What Does Not Belong In A Repo", after adding CENSUS_API_KEY.
+State: a browser tab at https://github.com/settings/codespaces, with exactly two Codespaces secrets.
+Capture: the browser page, cropped to the Codespaces secrets section, the same crop as secrets-one.png.
+Must show: two rows, CENSUS_API_KEY and GH_TOKEN, each with its repository access, PPBDS/codespace-starter.
+Must not show: any secret value, or other secrets such as OPENROUTER_API_KEY; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/secrets-two.png (create the images folder if it is missing) and replace this comment with ![](images/secrets-two.png){width=90%}
+-->
 
 The list shows two secrets, `CENSUS_API_KEY` and `GH_TOKEN`.
 
@@ -720,7 +792,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/dotfiles-switch.png — the Dotfiles section with the box ticked and your-username/dotfiles selected. -->
+<!-- SCREENSHOT TODO (new): images/dotfiles-switch.png
+Why: shows the student the finished Dotfiles setting, one short section on a long settings page.
+When: Exercise 1 of "Turning It On", after ticking the box and choosing the repository.
+State: a browser tab at https://github.com/settings/codespaces, whose private dotfiles repo is already pushed.
+Capture: the browser page, cropped to the Dotfiles section.
+Must show: the heading Dotfiles; Automatically install dotfiles ticked; your dotfiles repository selected in the drop-down.
+Must not show: any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/dotfiles-switch.png (create the images folder if it is missing) and replace this comment with ![](images/dotfiles-switch.png){width=90%}
+-->
 
 The box is ticked and your `dotfiles` repository is selected.
 
@@ -748,7 +831,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/settings-sync.png — Settings Sync enabled, with PPBDS/codespace-starter under Selected repositories. -->
+<!-- SCREENSHOT TODO (new): images/settings-sync.png
+Why: shows two settings, in two sections of the same long page, that must both be right.
+When: Exercise 2 of "Turning It On", after enabling Settings Sync and adding the trusted repository.
+State: a browser tab at https://github.com/settings/codespaces, both changes made and saved.
+Capture: the browser page, cropped to the Settings Sync and Trusted repositories sections.
+Must show: Settings Sync set to Enable; Trusted repositories set to Selected repositories; PPBDS/codespace-starter in the list below it.
+Must not show: any other repository in the list; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/settings-sync.png (create the images folder if it is missing) and replace this comment with ![](images/settings-sync.png){width=90%}
+-->
 
 Settings Sync is enabled, and `PPBDS/codespace-starter` is a trusted repository.
 
@@ -858,7 +952,7 @@ learnr2::question(
 
 ```{.output}
 codespace-starter $ git config --get user.name
-David Kane
+Your Name
 ```
 
 ###
@@ -1013,7 +1107,18 @@ learnr2::question(
 
 ###
 
-<!-- TODO: images/codespaces-list.png — the Codespaces list showing only the Codespace running the tutorial. -->
+<!-- SCREENSHOT TODO (new): images/codespaces-list.png
+Why: shows the list the student should have once the test Codespace is deleted.
+When: Exercise 11 of "Turning It On", after deleting the Codespace made in Exercise 4.
+State: a browser tab at https://github.com/codespaces, with only the Codespace running this tutorial left. Refresh the page after the deletion.
+Capture: the browser page, cropped to the list of Codespaces.
+Must show: one row, from PPBDS/codespace-starter, branch main, marked Active.
+Must not show: the deleted Codespace or Codespaces from other repos; any account name other than davidkane9, or any email address.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save as images/codespaces-list.png (create the images folder if it is missing) and replace this comment with ![](images/codespaces-list.png){width=90%}
+-->
 
 The list shows the Codespace you are working in now, and no longer the one you made for this test.
 

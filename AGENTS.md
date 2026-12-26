@@ -113,6 +113,25 @@ The learnr2 behaviours an author here most often runs into:
   paraphrases it; the question just says what to capture. Ask for one specific
   screenshot, never a hedged choice.
 
+**Pictures stay out of date-prone territory.** A picture in a tutorial shows
+only what its sentence is about: crop to the Panel, the menu, the side bar or
+the button in question. In particular, no picture shows the list of tutorials
+in the R Tutorials side bar, since that list changes whenever a tutorial is
+added, renamed or re-ordered; collapse the `techne.tutorials` row or switch
+the side bar to the Explorer first. The only exception would be a picture
+whose subject is the list itself, and there is none today. The same goes for
+another tutorial's repo. The account `davidkane9` may appear in pictures: it
+is the one the tutorials are worked through with. No other person's account
+name and no email address may. A picture that
+must be taken or retaken is marked in the `.qmd` with a
+`<!-- SCREENSHOT TODO (retake|crop|new): images/<file> ... -->` comment
+saying when to take it, the state to be in, what to capture and what to do
+afterwards; `SCREENSHOTS.md` is an index of those comments. A
+`<!-- WORDING TODO ... -->` comment above `## Information` asks whoever next
+works through the tutorial in a Codespace to compare its button, link and
+menu names and its sample output with the live pages, fix what differs, and
+then delete the comment; a tutorial without that comment has been checked.
+
 **Never mention learnr or tutorial.helpers** --- in tutorial prose, examples,
 README, or package docs. Students know only learnr2: `show_file()` comes from
 **learnr2**, and a translated passage that named either old package is

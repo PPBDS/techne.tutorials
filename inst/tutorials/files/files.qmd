@@ -11,6 +11,34 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -397,6 +425,19 @@ You will now make one small file and then copy, rename, delete, and move.
 
 Make a file by hand. Open the Application Menu from the three horizontal bars at the top left of the VS Code window. Choose `File -> New File...`.
 
+<!-- SCREENSHOT TODO (crop): images/create-new-file.png
+Problem: the box at the top right shows the start of an old folder name,
+"getting-...", instead of files.
+When: any time; no Codespace is needed.
+State: the existing file, 1197 pixels wide and 267 high.
+Capture: cut off about the top 40 pixels, the strip that holds the two gray
+arrows and the "getting-" box. Keep everything below it at full width.
+Must show: all four sides of the red boxes around the menu button, File, and
+New File... (the highest one starts about 43 pixels from the top).
+Must not show: any part of "getting-".
+Then: save over images/create-new-file.png and delete this comment.
+-->
+
 ![](images/create-new-file.png){width=90%}
 
 When VS Code asks what kind of file to make, choose **Text File**.
@@ -412,6 +453,23 @@ Tokyo
 ```
 
 Press `Cmd/Ctrl + S` to save. VS Code suggests a name. Replace it, so that the full path in the box is `/workspaces/files/cities.txt`, and press **OK**.
+
+<!-- SCREENSHOT TODO (new): images/save-as-cities.png
+Why: this is the first file in the sequence that students save by hand. The
+save box at the top of a Codespace window does not look like the save window
+on their own computer, and it must hold the full path.
+When: "Files" section, Exercise 1, after pressing Cmd/Ctrl + S and replacing
+the suggested name, before pressing OK.
+State: repo files connected and open as the folder; data directory and
+AGENTS.md present; the new, unsaved text file holds Lagos, Lima, Tokyo.
+Capture: the save box only, from its title down through its list of files.
+Must show: /workspaces/files/cities.txt in the box; the OK button; AGENTS.md
+and data in the list below, if VS Code lists them. Add a red box around the
+path.
+Must not show: any other repo name.
+Then: save as images/save-as-cities.png and replace this comment with
+![](images/save-as-cities.png){width=90%}
+-->
 
 In the bash Terminal, run `ls`. CP/CR.
 
@@ -563,11 +621,53 @@ https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
 
 Click the "Download raw file" symbol --- the down-arrow icon to the right of the **Raw** button, at the top right of the file box --- to download `mountains.csv` to your computer's `Downloads` folder. (The screenshot shows a different file, but the button is in the same place.)
 
+<!-- SCREENSHOT TODO (retake): images/download-file.png
+Problem: shows a different file, TODO.txt.
+When: "Files in and out" section, Exercise 1, before clicking the button.
+State: a browser at
+https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/mountains.csv
+No Codespace is needed.
+Capture: the file box only: its top bar, with the Code and Blame buttons on
+the left and Raw and the icons on the right, and the rows of mountains.csv
+below. Start below the row that names the latest commit and its author.
+Must show: the whole top bar; the data, from the column names name, country,
+height_m through Mont Blanc. Add a red box around the "Download raw file"
+icon (down arrow, to the right of Raw), as in the present picture.
+Must not show: any account name other than davidkane9.
+Check: the names of buttons, links and headings in this exercise and in this
+comment were not compared with the live page. Correct any that differ, as the
+WORDING TODO comment at the top of this file describes.
+Then: save over images/download-file.png, delete this comment, and delete the
+sentence in parentheses above it, "The screenshot shows a different file, but
+the button is in the same place."
+-->
+
 ![](images/download-file.png){width=90%}
 
 ###
 
 Back in your Codespace, right-click the `data` directory in the Explorer. Near the bottom of the menu that appears are two entries, **Download...** and **Upload...**. (The screenshot was taken in a different repo, so the rest of your menu may differ a little.)
+
+<!-- SCREENSHOT TODO (retake): images/explorer-upload-menu.png
+Problem: taken in an old repo, github-introduction, with files that do not
+exist here (analysis-1.qmd and others). The menu is the one for the whole
+folder, not for the data directory, so its entries differ from what the
+student sees.
+When: "Files in and out" section, Exercise 1, after downloading mountains.csv
+and before selecting Upload...
+State: repo files connected and open as the folder; it holds only AGENTS.md
+and data, and data holds only cities.txt; no file open in the Editor. In the
+Explorer, right-click the data directory.
+Capture: the Explorer and the open menu, without the Editor. Keep the picture
+as short as the menu allows.
+Must show: FILES (or files) as the folder name; data highlighted as the item
+that was right-clicked; the whole menu. Add a red box around Upload...
+Must not show: any other repo name; mountains.csv, which is not there yet.
+Then: save over images/explorer-upload-menu.png, delete this comment, and
+delete the sentence in parentheses above it that begins "The screenshot was
+taken in a different repo". If Download... and Upload... are not near the
+bottom of the new menu, fix the words "Near the bottom of the menu" too.
+-->
 
 ![](images/explorer-upload-menu.png){width=45%}
 

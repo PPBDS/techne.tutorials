@@ -12,6 +12,34 @@ learnr2:
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -64,7 +92,30 @@ Always start a new data science project with a new GitHub repo.
 
 In the bash Terminal, run `quarto create project website . --no-open`. Don't forget the `.` --- it tells Quarto to place the new files in the current directory.
 
-The same command is also available from the Application Menu, though you do not need it here. Start by clicking the hamburger icon (three horizontal bars) in the Activity Bar:
+VS Code can also create a Quarto website from its menus, though you do not need that here: the menu route asks for a folder name and puts the site in a new folder, where the command above puts it in the current one. That route starts with the hamburger icon (three horizontal bars) in the Activity Bar:
+
+<!-- SCREENSHOT TODO (retake): images/make-quarto-website.gif
+Problem: every frame of this animation shows the old repo name 06-websites-1
+in the title bar and the Explorer, with a .devcontainer folder and no
+AGENTS.md. It also ends by typing a subfolder name, new-website, which
+contradicts this exercise: here the files go in the current directory.
+One still picture of the menu replaces the animation.
+When: at the start of this exercise (Creating files, Exercise 2), before
+running the quarto create command.
+State: repo websites-1 connected and open in the Explorer, holding only
+AGENTS.md. Click the hamburger icon at the top of the Activity Bar, then point
+at File so that its submenu opens. Take the picture, then press Escape. Do not
+create a project from the menu.
+Capture: the left part of the VS Code window, from the Activity Bar to the
+right edge of the File submenu, from the top down to about Open Folder.
+Must show: the hamburger icon, the File entry, and the New File... entry of the
+submenu, with red boxes around the hamburger icon and New File...
+Must not show: 06-websites-1, any other repo, any account name other than davidkane9, or any email address.
+Then: save as images/quarto-project-menu.png, replace the image line below with
+![](images/quarto-project-menu.png){width=90%}
+and delete this comment. The rest of the route (New File..., Quarto
+Project, Website Project) should be named in words after the picture.
+-->
 
 ![](images/make-quarto-website.gif){width=90%}
 

@@ -11,6 +11,34 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
+<!-- WORDING TODO: check this tutorial against the live pages
+Why: the names this tutorial gives to buttons, links, tabs, headings and menu
+items on web pages (github.com, openrouter.ai and others) and in VS Code were
+written from memory and have not been compared with the live pages. Sample
+output in the answers was not all taken from a real run either.
+What to do, as you work through the tutorial in a Codespace:
+1. At every step that sends the student to a web page or to a VS Code menu,
+compare what the tutorial says with what is on your screen: the name of each
+button, link, tab, heading, box and menu item, the order of the clicks, and
+where on the page the thing is said to be.
+2. Where they differ, correct the tutorial to match the screen. An exercise
+says the same thing in up to four places, and all must agree: the prose above
+the question chunk, the plain-text copy of it inside the chunk (the first
+argument of learnr2::question), the answer after the next ###, and any
+SCREENSHOT TODO comment in that exercise.
+3. Compare each sample answer in a {.output} block with what you got. Ignore
+differences that are yours alone (account name, dates, commit hashes,
+Codespace names, version numbers). Fix a difference of substance: a line that
+is missing, extra or worded differently, a command that fails as written.
+4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
+for words quoted from the screen, never change a chunk label, and keep
+your-username wherever the tutorial uses it.
+5. If you cannot tell which is right (the page may differ by account, plan or
+date), change nothing and leave a comment at that spot that starts with
+WORDING NOTE and says what you saw.
+Then: when the whole tutorial has been checked, delete this comment.
+-->
+
 ## Information
 
 ```{r}
@@ -63,6 +91,19 @@ An agent works in the folder where you start it. Starting in `antigravity` means
 
 Start the Antigravity CLI by running `agy` in the bash Terminal. The first screen asks for a login method. The default, "Continue with Google," is right. Hit `Enter`.
 
+<!-- SCREENSHOT TODO (crop): images/agy-1.png
+Problem: the list of terminals on the right shows a warning icon on the agy
+tab. New Codespaces no longer show that icon.
+When: no Codespace and no new sign-in needed; the existing file can be
+cropped.
+State: the existing images/agy-1.png, 1704 x 510 pixels.
+Capture: crop off the right side, keeping about x 0 to 1330 and y 8 to 510 in pixels.
+Must show: the Terminal view name, the logo, and the whole login-method
+menu with "1. Continue with Google" selected.
+Must not show: the list of terminals with the warning icon.
+Then: save over images/agy-1.png and delete this comment.
+-->
+
 ![](images/agy-1.png){width=90%}
 
 Antigravity now needs to send you to Google to sign in. VS Code will probably ask right away whether to open that website. Click "Open."
@@ -70,6 +111,19 @@ Antigravity now needs to send you to Google to sign in. VS Code will probably as
 ![](images/agy-3.png){width=90%}
 
 If VS Code does not ask, or you closed the question, look at the Terminal. `Cmd/Ctrl + Click` the big URL or the "Click here to authenticate" link, and the question appears.
+
+<!-- SCREENSHOT TODO (crop): images/agy-2.png
+Problem: the list of terminals on the right shows a warning icon on the agy
+tab. New Codespaces no longer show that icon.
+When: no Codespace and no new sign-in needed; the existing file can be
+cropped.
+State: the existing images/agy-2.png, 1698 x 848 pixels.
+Capture: crop off the right side, keeping about x 0 to 1326 and y 14 to 848 in pixels.
+Must show: the whole big URL, the "Click here to authenticate" link, and
+the empty "authorization code..." line.
+Must not show: the list of terminals with the warning icon.
+Then: save over images/agy-2.png and delete this comment.
+-->
 
 ![](images/agy-2.png){width=90%}
 
@@ -81,17 +135,69 @@ Eventually, Google will give you a verification code. Click "Copy to clipboard."
 
 Go back to your terminal and paste the code where the cursor is, then hit `Enter`. The code works only once and expires after a few minutes. If you see an `invalid_grant` error, press any key and sign in again to get a new one.
 
+<!-- SCREENSHOT TODO (crop): images/agy-5.png
+Problem: the list of terminals on the right shows a warning icon on the agy
+tab. New Codespaces no longer show that icon.
+When: no Codespace and no new sign-in needed; the existing file can be
+cropped.
+State: the existing images/agy-5.png, 1696 x 842 pixels.
+Capture: crop off the right side, keeping about x 0 to 1330 and y 12 to 842 in pixels.
+Must show: the whole big URL, the "Click here to authenticate" link, and
+the pasted code with the cursor at its end.
+Must not show: the list of terminals with the warning icon.
+Then: save over images/agy-5.png and delete this comment.
+-->
+
 ![](images/agy-5.png){width=90%}
 
 Antigravity then asks you to select a plan. Notice that Antigravity displays your signed-in email address at the top (e.g., `Signed in as your-name@ncf.edu`). If you see a personal `@gmail.com` address instead, press `Ctrl + C` twice to cancel and run `agy` again so you sign in with your NCF account.
 
 Do not accept the default plan. Press the down arrow to select "Other plan options" and hit `Enter`.
 
+<!-- SCREENSHOT TODO (retake): images/agy-6.png
+Problem: the line "Signed in as ..." shows a real person's email address, and
+the agy tab in the list of terminals shows a warning icon that new Codespaces
+no longer show.
+When: Signing in, Exercise 1, on the "Select plan" screen, after pressing the
+down arrow once and before pressing Enter.
+State: repo antigravity connected and open as the folder; agy running in a
+bash Terminal, just signed in.
+Capture: the Panel only, without the list of terminals on its right.
+Must show: the "Signed in as" line; the three plan choices, with the > mark
+on "2. Other plan options".
+Must not show: a real name or email. Cover the part of the address before
+the @ and write your-name there, so that it reads your-name@ncf.edu, as in
+the text above.
+Then: save over images/agy-6.png and delete this comment. If your account does not reach this screen, or its screen offers different plans, edit the
+existing file (1696 x 752 pixels) instead: crop to x 0 to 1330 and y 10 to
+752, which removes the warning icon, and replace the address in the same way.
+-->
+
 ![](images/agy-6.png){width=90%}
 
 Under "Other plan options," press the down arrow to select "Gemini platform API." Press `Tab` to move to "Provide Google Cloud Project." The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it in. Press `Tab` to move to "Choose Region" and leave it at "Global." Hit `Enter` to continue.
 
 <!-- MAINTAINER: the project ID changes each year. Update it here, in this exercise's text copy, and retake agy-7.png. -->
+
+<!-- SCREENSHOT TODO (retake): images/agy-7.png
+Problem: the line "Signed in as ..." shows a real person's email address.
+Everything else in the picture is right for 2026.
+When: Signing in, Exercise 1, on the "Other plan options" screen, after
+typing the project name and before pressing Enter.
+State: repo antigravity connected and open as the folder; agy running in a
+bash Terminal, signed in; Gemini platform API selected;
+this year's project name, the one given in the text above, typed in.
+Capture: the contents of the terminal only, from the logo down to the row of
+key hints.
+Must show: "Gemini platform API" selected, the project name, and "Global"
+selected under Choose Region.
+Must not show: a real name or email. Cover the part of the address before
+the @ and write your-name there, so that it reads your-name@ncf.edu.
+Then: save over images/agy-7.png and delete this comment, but keep the
+MAINTAINER comment above it. If your account does not reach this screen,
+edit the existing file instead, replacing the address in the same way; no
+crop is needed.
+-->
 
 ![](images/agy-7.png){width=90%}
 
@@ -126,7 +232,7 @@ antigravity $ agy
 
 
       ▄▀▀▄        Antigravity CLI 1.6.1
-     ▀▀▀▀▀▀       dakane@ncf.edu
+     ▀▀▀▀▀▀       your-name@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
   ▄▀▀      ▀▀▄    /workspaces/antigravity
@@ -165,7 +271,7 @@ Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
 Version 1.6.1
-dakane@ncf.edu
+your-name@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
 Log File:       ~/.gemini/antigravity-cli/log/cli-20260820_140552.log
@@ -331,6 +437,26 @@ Create a file called README.md containing two sentences that describe this repos
 ```
 
 Antigravity shows you the new file and asks whether to allow it. Choose `1`, "Yes, allow creation." Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat README.md`. CP/CR.
+
+<!-- SCREENSHOT TODO (new): images/two-terminals.png
+Why: from here to the end of the tutorial the student keeps Antigravity in
+one terminal and runs commands in a second bash Terminal. This is the first
+time they work that way, and it is easy to type a command into the wrong one.
+When: Using Antigravity, Exercise 3, after Antigravity has written README.md
+and the + button has opened the second terminal, before typing
+cat README.md in it.
+State: repo antigravity connected and open as the folder; agy still running
+in the first terminal; the new bash Terminal selected and empty. Close any
+other terminals, so that the list has exactly two entries.
+Capture: the Panel only, including the list of terminals on its right.
+Must show: the prompt antigravity $ with nothing typed after it; the list of
+terminals with agy and bash, bash selected; a red box, added afterwards,
+around the + button and another around the two entries in the list.
+Must not show: the contents of README.md, a warning icon on a terminal tab,
+or any account name other than davidkane9, or any email address.
+Then: save as images/two-terminals.png and replace this comment with
+![](images/two-terminals.png){width=90%}
+-->
 
 ```{r}
 #| label: antigravity-cli-5
