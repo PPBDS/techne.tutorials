@@ -7,42 +7,6 @@ afterwards. Find them all with
 `grep -n 'SCREENSHOT TODO' inst/tutorials/*/*.qmd`. Delete a comment
 when its picture is in place.
 
-## 1. Orientation
-
-**retake** `images/gs-1.png` ([line
-30](https://ppbds.github.io/techne.tutorials/inst/tutorials/orientation/orientation.qmd#L30)):
-the side bar shows the list of tutorials, which goes out of date every
-time a tutorial is added, renamed or re-ordered (this one lists “GitHub
-Introduction” and “GitHub Advanced”). House rule: a picture shows the
-tutorial list only when the list is its subject, and here it is not. The
-bash tab also carries a yellow warning icon, which a new Codespace no
-longer shows, and the Activity Bar is cut off on the left.
-
-**retake** `images/gs-2.png` ([line
-64](https://ppbds.github.io/techne.tutorials/inst/tutorials/orientation/orientation.qmd#L64)):
-the bash tab carries a yellow warning icon, which a new Codespace no
-longer shows. The R Tutorial terminal is selected, so the picture does
-not show the bash Terminal and READY banner that the paragraph above
-describes.
-
-**retake** `images/gs-4.png` ([line
-288](https://ppbds.github.io/techne.tutorials/inst/tutorials/orientation/orientation.qmd#L288)):
-the bash tab carries a yellow warning icon, which a new Codespace no
-longer shows. Everything else in the picture is right.
-
-**new** `images/r-interactive-tab.png` ([line
-310](https://ppbds.github.io/techne.tutorials/inst/tutorials/orientation/orientation.qmd#L310)):
-this is the first time a student has three terminals. The menu item is
-called “R Terminal” but the new tab is called “R Interactive”, and it is
-easy to confuse with “R Tutorial”. The next paragraph also describes two
-small icons, split and trash can, which appear only on hover.
-
-**retake** `images/cs-open-copilot-chat.png` ([line
-552](https://ppbds.github.io/techne.tutorials/inst/tutorials/orientation/orientation.qmd#L552)):
-taken in another project. The folder name peeking out behind the menu
-ends in “R-D…”, which is not codespace-starter, and the Source Control
-icon has a badge of 2, although the student has not made any file yet.
-
 ## 2. Workflow
 
 **retake** `images/wf-1.png` ([line

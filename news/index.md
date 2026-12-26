@@ -2,6 +2,12 @@
 
 ## techne.tutorials (development version)
 
+- Orientation: five screenshots retaken in a new Codespace (the opening
+  window, the bash Terminal with its READY banner, the new-terminal
+  menu, the Chat menu item, and the Run Source button) and one added,
+  showing the new “R Interactive” tab. The tutorial’s wording and sample
+  output were checked against the live screens.
+
 - The early sequence is re-cut from five tutorials to seven, each with
   one subject and about twenty exercises: Orientation, Workflow, Files,
   Code, Quarto, Publishing, Antigravity. Files is new: the working
