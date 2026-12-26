@@ -148,8 +148,7 @@ The Publishing tutorial is what completes this boundary: it teaches,
 slowly and once, the whole `work.qmd` routine the base guide’s standard
 Introduction/Summary sequences lean on — `quarto render` in the bash
 Terminal, Live Server, `.gitignore`, `#| cache: true`, commit and push,
-and `quarto publish gh-pages`. GitHub Introduction teaches them again
-later; that repetition is deliberate reinforcement.
+and `quarto publish gh-pages`. GitHub 2 looks underneath them later.
 
 The dependency runs both ways. The standard class workflow sends
 students from these six tutorials (and Antigravity) directly into
@@ -168,12 +167,12 @@ Each tool is taught twice. The first six tutorials give the **working
 minimum**, early, so students can do real work: Files has `cd`, `mkdir`,
 `cp`, `mv`, `rm` and paths; Workflow has `connect-repo`, commit and
 push; Publishing has the `work.qmd` routine. The **full detail** comes
-later in dedicated tutorials: Terminal 1 through 3, GitHub Introduction
-and GitHub Advanced, Websites 1 and 2. A detail tutorial must not
-present as new what the early pass taught, and a skill students need
-before its detail tutorial belongs in the early pass. Each of the first
-seven tutorials (through Antigravity) has **one subject and about 20
-exercises**; later tutorials aim for about 25.
+later in dedicated tutorials: Terminal 1 through 3, GitHub 1 through 3,
+Websites 1 and 2. A detail tutorial must not present as new what the
+early pass taught, and a skill students need before its detail tutorial
+belongs in the early pass. Each of the first seven tutorials (through
+Antigravity) has **one subject and about 20 exercises**; later tutorials
+aim for about 25.
 
 ### Voice questions
 
@@ -426,11 +425,9 @@ example $
   `~/.bashrc`, so a student’s dotfiles append below that block. The old
   subtlety (“only a newly opened bash Terminal gets the short prompt”)
   is retired; tutorials must not teach it or show the long prompt as
-  something a student might see in a `codespace-starter` Codespace. What
-  the first terminal *does* carry is a small ⚠ “extensions want to
-  relaunch the terminal” icon on its tab (as does any terminal created
-  before the R extension activates); it is harmless, and Orientation
-  says so once.
+  something a student might see in a `codespace-starter` Codespace. A
+  new Codespace’s terminals open with no warnings and no warning icon,
+  so tutorials must not mention one.
 
 ### Repo names derive from tutorial titles
 
@@ -487,11 +484,12 @@ label is the key its saved answer is stored under).
   `codespace-starter` is forbidden (that folder is always present).
 - There are no exceptions to one-title-one-repo: every tutorial uses
   exactly one repo, named from its title. All but one create it with
-  `connect-repo`. GitHub Advanced is the deliberate exception to *how*:
-  its subject is independence from `connect-repo`, so the student signs
-  in by hand and runs `gh repo create github-advanced --public --clone`.
-  The Dotfiles tutorial’s repo (`dotfiles`) differs only afterwards: an
-  early exercise makes it **private** with
+  `connect-repo`. GitHub 2 is the deliberate exception to *how*: its
+  subject is independence from `connect-repo`, so the student signs in
+  by hand and runs `gh repo create github-2 --public --clone`. (GitHub
+  3, after Dotfiles, uses `gh repo create` too, as any post-Dotfiles
+  tutorial may.) The Dotfiles tutorial’s repo (`dotfiles`) differs only
+  afterwards: an early exercise makes it **private** with
   `gh repo edit dotfiles --visibility private`, and — unlike every other
   tutorial repo — it is permanent: students keep it, and the OpenRouter
   tutorial builds on it. The same tutorial has the student store a
@@ -505,9 +503,9 @@ label is the key its saved answer is stored under).
 ### Refer to tutorials by title, not slug
 
 In prose — this file, and cross-references inside tutorials — refer to a
-tutorial by its **title** (“the Quarto tutorial”, “GitHub
-Introduction”), never by its directory slug. Reserve the slug for places
-that genuinely need it: paths, URLs, and `run_tutorial()` calls.
+tutorial by its **title** (“the Quarto tutorial”, “GitHub 2”), never by
+its directory slug. Reserve the slug for places that genuinely need it:
+paths, URLs, and `run_tutorial()` calls.
 
 When a title is written out as a title, quote it: *the next tutorial,
 “Models And Money,” teaches…*; *the “Orientation” tutorial*. Following
@@ -529,12 +527,13 @@ The R Tutorials extension lists tutorials by `ordering`, lowest first
 (tutorials without one sort after, by folder name). Current order:
 Orientation (1), Workflow, Files, Code, Quarto, Publishing, Antigravity
 (7), Analysis 1–3 (8–10), Terminal 1 (11), Analysis 4 (12), Terminal 2–3
-(13–14), GitHub Introduction (15), Analysis 5 (16), GitHub Advanced
-(17), Dotfiles (18), Websites 1–2, Devcontainers, Our Codespace Starter,
-The Devcontainer Dockerfile, Your Starter, OpenRouter, Models And Money
-(26). The Analysis tutorials sit where the course schedule assigns them.
-Dotfiles sits directly after the two GitHub tutorials because it builds
-on them and retires their once-per-machine login steps; the devcontainer
+(13–14), GitHub 1 (15), Analysis 5 (16), GitHub 2 (17), Dotfiles (18),
+GitHub 3 (19), Websites 1–2, Devcontainers, Our Codespace Starter, The
+Devcontainer Dockerfile, Your Starter, OpenRouter, Models And Money
+(27). The Analysis tutorials sit where the course schedule assigns them.
+Dotfiles sits directly after GitHub 1 and GitHub 2 because it builds on
+them and retires their once-per-machine login steps; GitHub 3 (undo,
+branches, conflicts, pull requests) follows Dotfiles; the devcontainer
 tutorials come late and may not be assigned at all. **Every tutorial
 must set an `ordering`.** Reordering means editing these numbers and
 nothing else.
@@ -558,12 +557,12 @@ out; update all of these together:
 4.  Files students download from GitHub (the
     `raw.githubusercontent.com/...` URLs in download exercises and in
     `tests/testthat/test-downloads.R`) must **not** live under a
-    tutorial directory. Keep them in `inst/extdata/` (`grepping.txt`) or
-    at the repo root (`TODO.txt`), so a rename never changes the URL. A
-    URL that embeds `inst/tutorials/<slug>/` breaks in both directions:
-    it 404s until the rename is pushed, and once pushed it 404s for
-    every student still on the previously installed package (how the
-    Terminal 3 `grepping.txt` link broke in September 2026).
+    tutorial directory. Keep them in `inst/extdata/` (`grepping.txt`,
+    `mountains.csv`), so a rename never changes the URL. A URL that
+    embeds `inst/tutorials/<slug>/` breaks in both directions: it 404s
+    until the rename is pushed, and once pushed it 404s for every
+    student still on the previously installed package (how the Terminal
+    3 `grepping.txt` link broke in September 2026).
 
 NEWS.md entries are historical records — never rewrite old names in
 them.
@@ -583,7 +582,7 @@ repo** (find them with
     the expected answer for the find-the-`"image"`-line exercise. CI’s
     “our-codespace-starter still matches codespace-starter’s
     devcontainer.json” job fails when this one drifts.
-2.  The GitHub Advanced tutorial (currently
+2.  The GitHub 2 tutorial (currently
     `inst/tutorials/github-2/github-2.qmd`) — the second-desk knowledge
     drop that names the image a new Codespace was built from.
 

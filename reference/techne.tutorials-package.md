@@ -65,18 +65,21 @@ development:
 - **Terminal 3** (terminal-3): Wildcards, regular expressions, grep, and
   pipes
 
-- **GitHub Introduction** (github-1): Git and GitHub basics within VS
-  Code
+- **GitHub 1** (github-1): What connect-repo does — signing in with gh,
+  credentials, creating a repo by hand, remotes
 
 - **Analysis 5** (analysis-5): Use DuckDB and dbplyr to analyze the
   Stanford Education Data Archive
 
-- **GitHub Advanced** (github-2): Advanced Git/GitHub workflows and
-  GitHub Pages
+- **GitHub 2** (github-2): Git by hand — staging, commit and push at the
+  command line, the gh-pages branch, clone and pull
 
 - **Dotfiles** (dotfiles): Graduate from connect-repo with a private
   dotfiles repo and Codespaces secrets for your GitHub token and Census
   API key, so every new Codespace is already signed in as you
+
+- **GitHub 3** (github-3): Undo and collaborate — git diff, restore,
+  revert, branches, a merge conflict, and a pull request
 
 - **Websites 1** (websites-1): Basic website construction using Quarto
   projects
@@ -113,7 +116,7 @@ To run a tutorial, use:
 Available tutorial names include: orientation, workflow, files, code,
 quarto, publishing, antigravity, analysis-1, analysis-2, analysis-3,
 terminal-1, analysis-4, terminal-2, terminal-3, github-1, analysis-5,
-github-2, dotfiles, websites-1, websites-2, devcontainers,
+github-2, dotfiles, github-3, websites-1, websites-2, devcontainers,
 our-codespace-starter, docker, your-starter, openrouter, and models.
 
 ## See also
