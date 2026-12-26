@@ -444,7 +444,7 @@ You have a key that cost nothing, and `aider` will use it. In this section you f
 You need the name of a model that is free *today*. Ask `aider` first. In the bash Terminal, in your `openrouter` repo:
 
 ```bash
-aider --list-models openrouter/ | grep ':free'
+aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 ```
 
 CP/CR.
@@ -453,7 +453,7 @@ CP/CR.
 #| label: aider-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, in your openrouter repo, run aider --list-models openrouter/ | grep ':free'. CP/CR.",
+  "In the bash Terminal, in your openrouter repo, run aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -462,7 +462,7 @@ learnr2::question(
 ###
 
 ```{.output}
-openrouter $ aider --list-models openrouter/ | grep ':free'
+openrouter $ aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 - openrouter/deepseek/deepseek-chat-v3-0324:free
 - openrouter/deepseek/deepseek-chat:free
 - openrouter/deepseek/deepseek-r1:free
@@ -476,6 +476,8 @@ Four models. **Every one of them is dead.**
 `aider` never asked OpenRouter anything. It printed a list that was built into the program when it was released. Those four models were free once. They have all been shut down since, and starting `aider` with one gets you an error. (This describes the version of `aider` installed in the course image. A newer version may carry a newer list.)
 
 A tool answered instantly, confidently, and wrongly, and nothing in the output warned you.
+
+The two `--no-` options turn off two questions `aider` asks when it starts: whether to add its own files to `.gitignore`, and whether it may collect usage data. With the output piped to `grep`, you would never see the questions, and the command would look frozen while it waited for your answers.
 
 ### Exercise 2
 

@@ -263,6 +263,8 @@ dbListTables(con_seda)
 
 The SEDA database has three tables: `district_scores` (one row per district per year), `district_demographics` (the same districts broken out by race, gender, and income), and `state_scores` (one row per state per year).
 
+If **duckdb** also printed a note about keeping its extensions and secrets in a temporary directory, ignore it: it does not affect your work. Add `#| message: false` as the first line of this chunk to keep the note out of your document.
+
 ### Exercise 4
 
 In the current working chunk, create a lazy reference to the `district_scores` table, assign it to `dbplyr_dist`, and print it. Render.
@@ -642,7 +644,7 @@ state_change |>
 
 ###
 
-`state_change` has 51 rows because SEDA reports the District of Columbia alongside the states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones: "improved" here means "declined by less than everyone else." Mississippi's 2013 Literacy-Based Promotion Act required phonics-based instruction, put literacy coaches in low-performing schools, and held back third graders who failed a reading screen.
+`state_change` has 51 rows because SEDA reports the District of Columbia alongside the states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Every other state lost ground. Mississippi's 2013 Literacy-Based Promotion Act required phonics-based instruction, put literacy coaches in low-performing schools, and held back third graders who failed a reading screen.
 
 ### Exercise 14
 
