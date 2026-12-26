@@ -312,7 +312,7 @@ CP/CR.
 #| label: billboard-hot-100-16
 #| echo: false
 learnr2::question(
-  "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates an work_cache/ directory next to your work.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
+  "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates a work_cache/ directory next to your work.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

@@ -322,7 +322,7 @@ CP/CR.
 #| label: births-6
 #| echo: false
 learnr2::question(
-  "Add #| cache: true as the first line inside the births_tibble chunk. Render. Rendering with caching turned on creates an work_cache/ directory next to your work.qmd, which holds the parsed result so Quarto can reload it on subsequent renders rather than re-parsing the Excel file each time. In the bash Terminal, run ls. CP/CR.",
+  "Add #| cache: true as the first line inside the births_tibble chunk. Render. Rendering with caching turned on creates a work_cache/ directory next to your work.qmd, which holds the parsed result so Quarto can reload it on subsequent renders rather than re-parsing the Excel file each time. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

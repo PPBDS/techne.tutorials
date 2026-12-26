@@ -643,6 +643,8 @@ In the Explorer, click `script.R` to open it in the Editor. Click the triangular
 
 The Run Source button is marked with a red arrow below.
 
+If VS Code asks you to choose where to run the code, it did not find an open R Terminal. Select **Create R terminal**.
+
 ![](images/gs-6-b.png){width=90%}
 
 CP/CR.

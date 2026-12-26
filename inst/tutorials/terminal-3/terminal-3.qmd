@@ -836,7 +836,7 @@ grepping $
 
 ###
 
-Print the file, keep lines starting with `a` (just `ate.txt`), count them. In the OpenRouter tutorial, you will run `aider --list-models openrouter/ | grep ':free'`, a program that lists hundreds of AI models, piped through `grep` to keep only the free ones.
+Print the file, keep lines starting with `a` (just `ate.txt`), count them. In the OpenRouter tutorial, you will run `aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'`, a program that lists hundreds of AI models, piped through `grep` to keep only the free ones.
 
 Compare the pipe with `&&`, which chains commands *sequentially*. `mkdir data && cd data` means "make the directory **and then**, if that worked, move into it." Pipes pass text between programs. `&&` just runs one program after another.
 

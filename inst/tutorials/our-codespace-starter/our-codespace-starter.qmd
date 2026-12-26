@@ -564,29 +564,25 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> install.packages("praise")
-Installing package into '/usr/local/lib/R/site-library'
-(as 'lib' is unspecified)
-trying URL 'https://cloud.r-project.org/src/contrib/praise_1.0.0.tar.gz'
-Content type 'application/x-gzip' length 6431 bytes
-downloaded 6431 bytes
+R 4.6.2> install.packages("praise")
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+trying URL 'https://p3m.dev/cran/__linux__/resolute/latest/src/contrib/praise_1.0.0.tar.gz'
+Content type 'binary/octet-stream' length 18025 bytes (17 KB)
+==================================================
+downloaded 17 KB
 
-* installing *source* package 'praise' ...
-** package 'praise' successfully unpacked and MD5 sums checked
-** using staged installation
-** R
-** byte-compile and prepare package for lazy loading
-** help
-*** installing help indices
-** building package indices
-** testing if installed package can be loaded from temporary location
-** testing if installed package can be loaded from final location
-** DONE (praise)
+* installing *binary* package ‘praise’ ...
+* package ‘praise’ successfully unpacked and SHA256 sums checked
+* DONE (praise)
+
+The downloaded source packages are in
+	‘/tmp/RtmpZESSwK/downloaded_packages’
 ```
 
 ###
 
-`install.packages()` is base R's package manager: it downloads one package from CRAN and compiles or unpacks it into your library, one call at a time. Contrast this with **pak**: pak resolves and installs entire dependency trees in parallel, which is why the image build uses `pak::pkg_install()` for the course packages.
+`install.packages()` is base R's package manager: it downloads a package, plus any packages that one needs, and unpacks or compiles them into your library. Here it unpacked a *binary*, one already compiled for this version of Linux, because the image takes its packages from Posit Package Manager (`p3m.dev`), a copy of CRAN. Contrast this with **pak**: pak resolves and installs entire dependency trees in parallel, which is why the image build uses `pak::pkg_install()` for the course packages.
 
 ### Exercise 20
 
@@ -607,9 +603,10 @@ learnr2::question(
 ```{.output}
 codespace-starter $ /opt/venv/bin/pip install emoji
 Collecting emoji
-  Downloading emoji-2.14.0-py3-none-any.whl (590 kB)
+  Downloading emoji-2.16.0-py3-none-any.whl.metadata (5.7 kB)
+Downloading emoji-2.16.0-py3-none-any.whl (610 kB)
 Installing collected packages: emoji
-Successfully installed emoji-2.14.0
+Successfully installed emoji-2.16.0
 ```
 
 ###
@@ -633,26 +630,16 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> install.packages("cowsay")
-Installing package into '/usr/local/lib/R/site-library'
-(as 'lib' is unspecified)
-trying URL 'https://cloud.r-project.org/src/contrib/cowsay_0.9.0.tar.gz'
-downloaded 22 KB
+The `cowsay` R package (version 1.2.2) has been installed and verified.
 
-* installing *source* package 'cowsay' ...
-** package 'cowsay' successfully unpacked and MD5 sums checked
-** using staged installation
-** R
-** byte-compile and prepare package for lazy loading
-** help
-*** installing help indices
-** building package indices
-** DONE (cowsay)
+Here is the exact command I ran to install it:
+
+Rscript -e 'install.packages("cowsay")'
 ```
 
 ###
 
-An AI agent installs cowsay by calling the same `install.packages()` you typed yourself in Exercise 19. Reading the exact command it reports back tells you what it changed in your library, just as reading your own output did.
+Your agent's words will differ. An AI agent installs cowsay by calling the same `install.packages()` you typed yourself in Exercise 19. Reading the exact command it reports back tells you what it changed in your library, just as reading your own output did.
 
 ### Exercise 22
 

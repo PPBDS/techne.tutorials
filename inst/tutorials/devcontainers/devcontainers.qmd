@@ -502,13 +502,13 @@ CSV (comma-separated values) is a plain-text format where each row is a record a
 
 ### Exercise 12
 
-In the Explorer, navigate to the `notebooks` directory, then `populations.ipynb`. Double click the heading of the document to open the editor for that section. Take a screenshot of that first cell, with its text open for editing, and paste it below.
+In the Explorer, navigate to the `notebooks` directory, then `population.ipynb`. Double click the heading of the document to open the editor for that section. Take a screenshot of that first cell, with its text open for editing, and paste it below.
 
 ```{r}
 #| label: devcontainers-11
 #| echo: false
 learnr2::question(
-  "In the Explorer, navigate to the notebooks directory, then populations.ipynb. Double click the heading of the document to open the editor for that section. Take a screenshot of that first cell, with its text open for editing, and paste it below.",
+  "In the Explorer, navigate to the notebooks directory, then population.ipynb. Double click the heading of the document to open the editor for that section. Take a screenshot of that first cell, with its text open for editing, and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -528,7 +528,7 @@ This notebooks reads sample population data from `data/atlantis.csv` and plots i
 
 ###
 
-A `.ipynb` file is a Jupyter notebook --- like a Quarto document, it mixes text, code, and output in runnable cells. `populations.ipynb` reads population data from `atlantis.csv` and plots it with **matplotlib**.
+A `.ipynb` file is a Jupyter notebook --- like a Quarto document, it mixes text, code, and output in runnable cells. `population.ipynb` reads population data from `atlantis.csv` and plots it with **matplotlib**.
 
 ### Exercise 13
 
@@ -791,7 +791,7 @@ learnr2::question(
 Your output should begin with something like:
 
 ```{.output}
-R version 4.6.1 (2026-06-13) -- "Reassured Reassurer"
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
 ```
 
 Note that your R version may differ as R releases new versions regularly.
