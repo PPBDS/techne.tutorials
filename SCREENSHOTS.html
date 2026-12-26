@@ -36,98 +36,12 @@
 
 <p>Generated from the <code>&lt;!-- SCREENSHOT TODO ... --&gt;</code> comments in the tutorials, which are the authority: each says when to take the picture, what state the Codespace must be in, what to capture and what to do afterwards. Find them all with <code>grep -n 'SCREENSHOT TODO' inst/tutorials/*/*.qmd</code>. Delete a comment when its picture is in place.</p>
 <div class="section level2">
-<h2 id="id_2-workflow">2. Workflow<a class="anchor" aria-label="anchor" href="#id_2-workflow"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/wf-1.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L39">line 39</a>): the side bar shows the list of tutorials, which goes out of date every time a tutorial is added, renamed or re-ordered (this one still lists GitHub Introduction and GitHub Advanced). The point of this picture is where the R Tutorials icon is, not what the list holds, so the list should not be in it. The bash tab also shows a warning icon, and the picture crops out the Activity Bar, which is where the sentence above tells the student to look.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/open-terminal-menu.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L92">line 92</a>): behind the menu, the Panel shows output from connect-repo (the “gh auth login” and “Authorize” lines), which the student does not run until the next section. The Panel is also already open, although the text is about what to do when it is not.</label></li>
-<li><label><input type="checkbox"><strong>crop</strong> <code>images/github-device-page.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L206">line 206</a>): the picture is 3200 by 2000 pixels and mostly empty page, so the boxes for the code are small at the size shown.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/github-authorize-cli.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L226">line 226</a>): the text says “If GitHub asks you to authorize, do so,” but the pictures show only the page where the code is typed. The student has never seen the page that comes after it, and has to find the right button there.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/connect-repo-connected-line.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L311">line 311</a>): it shows a warning icon on the bash tab.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/publish-branch.png</code> (<a href="inst/tutorials/workflow/workflow.qmd#L734">line 734</a>): this is the student’s first push. The Publish Branch button does not exist until the commit is made, when it takes the place of the Commit button, and the picture above shows only the state before the commit.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_3-files">3. Files<a class="anchor" aria-label="anchor" href="#id_3-files"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>crop</strong> <code>images/create-new-file.png</code> (<a href="inst/tutorials/files/files.qmd#L400">line 400</a>): the box at the top right shows the start of an old folder name, “getting-…”, instead of files.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/save-as-cities.png</code> (<a href="inst/tutorials/files/files.qmd#L429">line 429</a>): this is the first file in the sequence that students save by hand. The save box at the top of a Codespace window does not look like the save window on their own computer, and it must hold the full path.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/download-file.png</code> (<a href="inst/tutorials/files/files.qmd#L596">line 596</a>): shows a different file, TODO.txt.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/explorer-upload-menu.png</code> (<a href="inst/tutorials/files/files.qmd#L620">line 620</a>): taken in an old repo, github-introduction, with files that do not exist here (analysis-1.qmd and others). The menu is the one for the whole folder, not for the data directory, so its entries differ from what the student sees.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_5-quarto">5. Quarto<a class="anchor" aria-label="anchor" href="#id_5-quarto"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>crop</strong> <code>images/q-3.png</code> (<a href="inst/tutorials/quarto/quarto.qmd#L97">line 97</a>): the point is the four-line YAML header, but the picture is the whole VS Code window, mostly empty, and the header is hard to read at page width.</label></li>
-<li><label><input type="checkbox"><strong>crop</strong> <code>images/q-3-dot.png</code> (<a href="inst/tutorials/quarto/quarto.qmd#L141">line 141</a>): the text is about the black dot next to the file name, but the picture is the whole VS Code window, so the dot is tiny. It also shows the title “Untitled”, which the student has already changed by this point.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/q-5-d.png</code> (<a href="inst/tutorials/quarto/quarto.qmd#L292">line 292</a>): the text says to Cmd/Ctrl + click the “Browse at” link, but the red arrow points at the “Listening on” link, and the “Follow link” tooltip covers the “Browse at” link.</label></li>
-<li><label><input type="checkbox"><strong>crop</strong> <code>images/echo-false.png</code> (<a href="inst/tutorials/quarto/quarto.qmd#L618">line 618</a>): the Explorer shows a state the student cannot be in. There is no .gitignore (created in Quarto 1, Exercise 4), and AGENTS.md and the quarto-1 files are marked U although they were committed in Quarto 1, Exercise 8. Half of the picture is also empty. The code itself is right.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_6-publishing">6. Publishing<a class="anchor" aria-label="anchor" href="#id_6-publishing"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/live-server.png</code> (<a href="inst/tutorials/publishing/publishing.qmd#L305">line 305</a>): taken in the Quarto tutorial. It shows the repo quarto and the file quarto-1.qmd, not publishing and work.html, and the menu hides most of the file names.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_7-antigravity">7. Antigravity<a class="anchor" aria-label="anchor" href="#id_7-antigravity"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>crop</strong> <code>images/agy-1.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L66">line 66</a>): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.</label></li>
-<li><label><input type="checkbox"><strong>crop</strong> <code>images/agy-2.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L87">line 87</a>): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.</label></li>
-<li><label><input type="checkbox"><strong>crop</strong> <code>images/agy-5.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L110">line 110</a>): the list of terminals on the right shows a warning icon on the agy tab. New Codespaces no longer show that icon.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/agy-6.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L129">line 129</a>): the line “Signed in as …” shows a real person’s email address, and the agy tab in the list of terminals shows a warning icon that new Codespaces no longer show.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/agy-7.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L154">line 154</a>): the line “Signed in as …” shows a real person’s email address. Everything else in the picture is right for 2026.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/two-terminals.png</code> (<a href="inst/tutorials/antigravity/antigravity.qmd#L413">line 413</a>): from here to the end of the tutorial the student keeps Antigravity in one terminal and runs commands in a second bash Terminal. This is the first time they work that way, and it is easy to type a command into the wrong one.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_11-terminal-1">11. Terminal 1<a class="anchor" aria-label="anchor" href="#id_11-terminal-1"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/terminal-on-open.png</code> (<a href="inst/tutorials/terminal-1/terminal-1.qmd#L40">line 40</a>): the picture shows codespace-starter in the Explorer and the prompt, but by this point the student is connected to terminal-1. It also has a single terminal, so the tabs that the text above describes do not appear.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_14-terminal-3">14. Terminal 3<a class="anchor" aria-label="anchor" href="#id_14-terminal-3"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>crop</strong> <code>images/grepping-gh-webpage.png</code> (<a href="inst/tutorials/terminal-3/terminal-3.qmd#L566">line 566</a>): the row above the file shows a commit message with the old package name, vscode.tutorials. The rest is correct, including the red box around Raw.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_15-github-1">15. GitHub 1<a class="anchor" aria-label="anchor" href="#id_15-github-1"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/gh-repo-delete.png</code> (<a href="inst/tutorials/github-1/github-1.qmd#L756">line 756</a>): the command line that starts the exchange is cut off at the top.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/danger-zone.png</code> (<a href="inst/tutorials/github-1/github-1.qmd#L778">line 778</a>): this is the first time a student deletes a repo on github.com. The Danger Zone is far down a long Settings page, and several red buttons sit side by side in it.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/codespace-delete-menu.png</code> (<a href="inst/tutorials/github-1/github-1.qmd#L861">line 861</a>): this is the first tutorial in which a student deletes a Codespace. The … button is small, and the student must pick the right row.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_17-github-2">17. GitHub 2<a class="anchor" aria-label="anchor" href="#id_17-github-2"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/analysis-git-4.png</code> (<a href="inst/tutorials/github-2/github-2.qmd#L324">line 324</a>): the file is called analysis-1.qmd. This tutorial uses work.qmd in a repo named github-2, and the list here should hold two changed files, not one.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/analysis-1-post-commit.png</code> (<a href="inst/tutorials/github-2/github-2.qmd#L458">line 458</a>): the Graph shows two commits from an older tutorial (“added sentence”, “initial version”). At this point the student has three, with other messages.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/analysis-1-post-sync.png</code> (<a href="inst/tutorials/github-2/github-2.qmd#L517">line 517</a>): the Graph shows two commits from an older tutorial, where this repo has three with other messages.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/gh-pages-published.png</code> (<a href="inst/tutorials/github-2/github-2.qmd#L735">line 735</a>): the repo is github-introduction, its files are analysis-1.qmd, analysis-1.html and AGENTS.md.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/gh-pages-deployments.png</code> (<a href="inst/tutorials/github-2/github-2.qmd#L749">line 749</a>): the repo and the site address say github-introduction, and more than half of the picture is empty.</label></li>
-</ul></div>
-<div class="section level2">
 <h2 id="id_18-dotfiles">18. Dotfiles<a class="anchor" aria-label="anchor" href="#id_18-dotfiles"></a></h2>
 <ul class="task-list"><li><label><input type="checkbox"><strong>new</strong> <code>images/tokens-empty.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L581">line 581</a>): shows the student the page the answer should show: the list of classic tokens before any exists.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/tokens-one.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L615">line 615</a>): shows the list the student should have after creating the token.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/secrets-one.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L675">line 675</a>): shows the student the finished Codespaces secrets list, on a github.com settings page they have not visited before.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/secrets-two.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L711">line 711</a>): shows the list the student should have after adding the second secret.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/dotfiles-switch.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L755">line 755</a>): shows the student the finished Dotfiles setting, one short section on a long settings page.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/settings-sync.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L791">line 791</a>): shows two settings, in two sections of the same long page, that must both be right.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/codespaces-list.png</code> (<a href="inst/tutorials/dotfiles/dotfiles.qmd#L1064">line 1064</a>): shows the list the student should have once the test Codespace is deleted.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_19-github-3">19. GitHub 3<a class="anchor" aria-label="anchor" href="#id_19-github-3"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>new</strong> <code>images/settings-rename.png</code> (<a href="inst/tutorials/github-3/github-3.qmd#L509">line 509</a>): the student has to find the Repository name box on the long github.com Settings page, and has not used that box before.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/conflict-links.png</code> (<a href="inst/tutorials/github-3/github-3.qmd#L948">line 948</a>): the prose below names three small links that VS Code draws above a conflict. They are easy to miss, and they are gone once the conflict is resolved.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/pull-request-open.png</code> (<a href="inst/tutorials/github-3/github-3.qmd#L1107">line 1107</a>): this is the first pull request page the student has seen. The picture lets the student check the screenshot just submitted, and it shows the Files changed tab and the merge button that the next paragraphs mention.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_20-websites-1">20. Websites 1<a class="anchor" aria-label="anchor" href="#id_20-websites-1"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/make-quarto-website.gif</code> (<a href="inst/tutorials/websites-1/websites-1.qmd#L69">line 69</a>): every frame of this animation shows the old repo name 06-websites-1 in the title bar and the Explorer, with a .devcontainer folder and no AGENTS.md. It also ends by typing a subfolder name, new-website, which</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_22-devcontainers">22. Devcontainers<a class="anchor" aria-label="anchor" href="#id_22-devcontainers"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>retake</strong> <code>images/publish-cs.png</code> (<a href="inst/tutorials/devcontainers/devcontainers.qmd#L541">line 541</a>): shows another person’s GitHub account name (ptweeet) on both rows.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/sc-graph.png</code> (<a href="inst/tutorials/devcontainers/devcontainers.qmd#L582">line 582</a>): shows another person’s name (Alec) as the author of both commits.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/rebuild-container.png</code> (<a href="inst/tutorials/devcontainers/devcontainers.qmd#L798">line 798</a>): the student must find a small, unlabeled control in the bottom-left corner, and the menu it opens appears far away, at the top of the window. No earlier tutorial shows either one.</label></li>
-<li><label><input type="checkbox"><strong>retake</strong> <code>images/publish-cs.png</code> (<a href="inst/tutorials/devcontainers/devcontainers.qmd#L937">line 937</a>): this second use of the picture shows the wrong repository name, codespaces-jupyter, where this exercise says r-devcontainer. It also shows a real person’s account name. This place needs its own picture. The first use of images/publish-cs.png, in the Jupyter section, stays and has its own comment.</label></li>
-</ul></div>
-<div class="section level2">
-<h2 id="id_25-your-starter">25. Your Starter<a class="anchor" aria-label="anchor" href="#id_25-your-starter"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>new</strong> <code>images/package-settings.png</code> (<a href="inst/tutorials/your-starter/your-starter.qmd#L236">line 236</a>): the Package settings link is small and sits low in the right-hand column of a github.com page that no earlier tutorial visits.</label></li>
-<li><label><input type="checkbox"><strong>new</strong> <code>images/template-repository.png</code> (<a href="inst/tutorials/your-starter/your-starter.qmd#L436">line 436</a>): the Template repository checkbox is one small line on a long github.com Settings page, and no earlier tutorial uses it.</label></li>
 </ul></div>
 <div class="section level2">
 <h2 id="id_26-openrouter">26. OpenRouter<a class="anchor" aria-label="anchor" href="#id_26-openrouter"></a></h2>
-<ul class="task-list"><li><label><input type="checkbox"><strong>new</strong> <code>images/create-key.png</code> (<a href="inst/tutorials/openrouter/openrouter.qmd#L182">line 182</a>): the student must create a key on a website that no earlier tutorial visits, and the form has optional fields that this exercise does not explain.</label></li>
+<ul class="task-list"><li><label><input type="checkbox"><strong>new</strong> <code>images/create-key.png</code> (<a href="inst/tutorials/openrouter/openrouter.qmd#L210">line 210</a>): the student must create a key on a website that no earlier tutorial visits, and the form has optional fields that this exercise does not explain.</label></li>
 </ul></div>
 </div>
 
