@@ -886,29 +886,13 @@ Extension IDs follow the format `publisher.extension-name`. `REditorSupport.r` p
 
 ### Exercise 9
 
-In the blank Codespace, go to the Source Control sidebar. Write a commit message like **"add R devcontainer"** and press the **Commit** button. Then press **"Publish Branch"**. Name the repository `r-devcontainer` and choose public.
+In the blank Codespace, go to the Source Control side bar. There is no **Commit** button, because this folder is not a Git repo yet. Press **Publish to GitHub**. If VS Code asks to sign in using GitHub, select **Allow** and your account, then press **Publish to GitHub** again.
 
-<!-- SCREENSHOT TODO (retake): images/publish-cs.png
-Problem: this second use of the picture shows the wrong repository name,
-codespaces-jupyter, where this exercise says r-devcontainer. It also shows a real
-person's account name. This place needs its own picture. The first use of
-images/publish-cs.png, in the Jupyter section, stays and has its own comment.
-When: in this exercise (New Devcontainer, Exercise 9), after pressing Commit and
-then Publish Branch, before choosing private or public.
-State: the Codespace made from GitHub's Blank template, already rebuilt, with the
-"add R devcontainer" commit made and nothing published yet. Replace the name in
-the text field with r-devcontainer.
-Capture: only the drop-down box that opens at the top of the VS Code window.
-Must show: r-devcontainer in the text field, and the private and public choices
-ending in /r-devcontainer, with a red box around Publish to GitHub public
-repository.
-Must not show: codespaces-jupyter, or any account name other than davidkane9.
-Then: save as images/publish-r-devcontainer.png, replace the image line below with
+Replace the suggested name with `r-devcontainer` and choose public.
+
 ![](images/publish-r-devcontainer.png){width=90%}
-and delete this comment. Do not overwrite images/publish-cs.png.
--->
 
-![](images/publish-cs.png){width=90%}
+VS Code then lists what will go into the repo. `.devcontainer` is already ticked. Press **OK**.
 
 In the bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -916,7 +900,7 @@ In the bash Terminal, run `git log --oneline`. CP/CR.
 #| label: new-devcontainer-9
 #| echo: false
 learnr2::question(
-  "In the blank Codespace, go to the Source Control sidebar. Write a commit message like \"add R devcontainer\" and press the Commit button. Then press \"Publish Branch\". Name the repository r-devcontainer and choose public. In the bash Terminal, run git log --oneline. CP/CR.",
+  "In the blank Codespace, go to the Source Control side bar. Press Publish to GitHub. Name the repository r-devcontainer, choose public, and press OK. In the bash Terminal, run git log --oneline. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -926,19 +910,15 @@ learnr2::question(
 
 Your log should look like this:
 
-
-<!-- WORDING NOTE: the folder name in the prompt below, /workspaces/codespaces-blank, is from memory. Check it in the Blank template Codespace and correct both prompt lines if it differs. Then delete this comment. -->
-
 ```{.output}
 @your-username ➜ /workspaces/codespaces-blank (main) $ git log --oneline
-abc1234 (HEAD -> main, origin/main) add R devcontainer
-def5678 Initial commit
+abc1234 (HEAD -> main, origin/main) first commit
 @your-username ➜ /workspaces/codespaces-blank (main) $
 ```
 
 ###
 
-`(HEAD -> main, origin/main)` on the same commit means your local branch and GitHub are up to date with each other.
+One button did four things: it made the folder a Git repo, committed your file with the message `first commit`, created the repo on GitHub, and pushed. The Jupyter template came with a Git repo and an "Initial commit," so there you committed by hand and only had to publish the branch.
 
 ### Exercise 10
 
@@ -964,7 +944,7 @@ https://github.com/your-username/r-devcontainer
 
 ###
 
-This Codespace was created directly from a template, so there was no GitHub repo yet. "Publish Branch" is what creates it.
+This Codespace was created directly from a template, so there was no GitHub repo until you pressed **Publish to GitHub**. The folder in the Codespace is still called `codespaces-blank`. A local folder and its GitHub repo do not need the same name.
 
 ### Exercise 11
 
