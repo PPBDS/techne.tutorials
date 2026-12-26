@@ -11,34 +11,6 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -322,16 +294,16 @@ learnr2::question(
 
 ```{.output}
 wildcards $ ls -l
-total 16
--rw-rw-rw- 1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 ate.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 cat.txt
--rw-rw-rw- 1 rstudio rstudio    1 Oct 12 12:00 hat.txt
-drwxrwxrwx 2 rstudio rstudio 4096 Oct 12 12:00 seuss
+total 20
+-rw-rw-rw-  1 rstudio rstudio   24 Oct 12 12:00 afiles.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 ate.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 cat.txt
+-rw-rw-rw-  1 rstudio rstudio    1 Oct 12 12:00 hat.txt
+drwxrwxrwx+ 2 rstudio rstudio 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 
-As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory.
+As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory. (The `+` at the end of its permissions means that the Codespace has set extra access rules on it. You can ignore it.)
 
 ### Exercise 11
 
@@ -400,10 +372,11 @@ Your answer should look like:
 
 ```{.output}
 wildcards $ ls -R
-afiles.txt      ate.txt         seuss
+.:
+afiles.txt  ate.txt  seuss
 
 ./seuss:
-cat.txt hat.txt
+cat.txt  hat.txt
 wildcards $
 ```
 
@@ -591,16 +564,6 @@ https://github.com/PPBDS/techne.tutorials/blob/main/inst/extdata/grepping.txt
 
 Then click the **Raw** button at the top right of the file box to open the raw text file.
 
-<!-- SCREENSHOT TODO (crop): images/grepping-gh-webpage.png
-Problem: the row above the file shows a commit message with the old package name, vscode.tutorials. The rest is correct, including the red box around Raw.
-When: any time. No Codespace is needed.
-State: the existing file, 1280 by 627 pixels.
-Capture: keep only the file box and the line above it: from about x = 385 to 1270 and y = 145 to 435, measured from the top left corner.
-Must show: the line "7 lines (7 loc)"; the whole file box with Code, Blame and all seven lines of the file; the Raw button with its red box.
-Must not show: the commit row, or the file list on the left.
-Then: save over images/grepping-gh-webpage.png and delete this comment.
--->
-
 ![](images/grepping-gh-webpage.png){width=90%}
 
 Copy the URL in your address bar. It should begin with `https://raw.githubusercontent.com/`.
@@ -662,7 +625,7 @@ learnr2::question(
 ```{.output}
 terminal-3 $ cd grepping
 grepping $ wc grepping.txt
-       7       7      38 grepping.txt
+ 7  7 38 grepping.txt
 grepping $
 ```
 
@@ -901,7 +864,7 @@ grepping $
 
 ###
 
-You ran `ls --help` in the Files tutorial and got pages of text. Here `rm --help` printed `rm`'s documentation, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
+Most commands print pages of documentation when you add `--help`. Here `rm --help` printed `rm`'s, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
 
 ### Exercise 5
 

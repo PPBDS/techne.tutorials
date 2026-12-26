@@ -11,34 +11,6 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -660,15 +632,15 @@ learnr2::question(
 
 ```{.output}
 terminal-2 $ echo $PATH
-/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/rstudio/.local/bin
+/home/rstudio/.local/bin:/opt/quarto/bin:/vscode/bin/linux-x64/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/remote-cli:/home/rstudio/.local/bin:/home/rstudio/.local/bin:/home/rstudio/.cargo/bin:/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/rstudio/.local/bin
 terminal-2 $
 ```
 
-It is one long line, with directories separated by colons. `/home/rstudio/.local/bin` may appear a different number of times on your machine --- each setup script that adds it does so without checking whether it is already there --- and the repetition is harmless. What matters is the order.
+It is one long line, with directories separated by colons. `/home/rstudio/.local/bin` may appear a different number of times on your machine --- each setup script that adds it does so without checking whether it is already there --- and the repetition is harmless. VS Code adds a few long entries of its own, which change from version to version. What matters is the order.
 
 ###
 
-`PATH` is an environment variable holding an ordered list of directories. When you type a command, the shell walks the list left to right and runs the program from the **first directory that contains one** by that name. `/home/rstudio/.local/bin` is where `connect-repo` lives, and `/home/rstudio/.cargo/bin` is another small tool directory. Neither has a `python`. The next entry, `/opt/venv/bin`, does, and it comes before `/usr/bin`, where the operating system's own Python sits. So plain `python` always means the venv's Python: no setup, no activation. That is a deliberate choice baked into our Codespace image.
+`PATH` is an environment variable holding an ordered list of directories. When you type a command, the shell walks the list left to right and runs the program from the **first directory that contains one** by that name. `/home/rstudio/.local/bin` is where `connect-repo` lives, `/opt/quarto/bin` holds Quarto, and `/home/rstudio/.cargo/bin` is another small tool directory. None of them has a `python`. The next entry, `/opt/venv/bin`, does, and it comes before `/usr/bin`, where the operating system's own Python sits. So plain `python` always means the venv's Python: no setup, no activation. That is a deliberate choice baked into our Codespace image.
 
 ### Exercise 7
 
@@ -688,7 +660,7 @@ learnr2::question(
 
 ```{.output}
 terminal-2 $ uv --version
-uv 0.13.0 (x86_64-unknown-linux-musl)
+uv 0.14.0 (x86_64-unknown-linux-musl)
 terminal-2 $
 ```
 

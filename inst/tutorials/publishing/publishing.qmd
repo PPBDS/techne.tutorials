@@ -17,34 +17,6 @@ learnr2:
 library(tidyverse)
 ```
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -328,27 +300,7 @@ You wrote `work.qmd`. The render made the other two: `work.html`, which is the p
 
 The **Live Server** extension opens an HTML file in its own browser tab and refreshes that tab whenever the file changes.
 
-In the Explorer, right-click `work.html` and select **Open with Live Server**. The picture shows the same menu for a different file.
-
-<!-- SCREENSHOT TODO (retake): images/live-server.png
-Problem: taken in the Quarto tutorial. It shows the repo quarto and the file
-quarto-1.qmd, not publishing and work.html, and the menu hides most of the
-file names.
-When: "Render" section, Exercise 3, before selecting Open with Live Server.
-State: repo publishing connected and open as the folder; work.qmd rendered
-once with quarto render work.qmd, so that work_files, AGENTS.md, work.html,
-and work.qmd are present; no .gitignore yet; nothing committed. In the
-Explorer, right-click work.html, near the right end of its row so that the
-menu does not cover the names.
-Capture: the Explorer and the open menu, from the folder name down through at
-least the first few menu entries.
-Must show: publishing as the folder name; work.html highlighted, with its name
-readable; Open with Live Server in the menu. Add a red box around Open with
-Live Server, as in the present picture.
-Must not show: any other repo name; .gitignore or work_cache, which come later.
-Then: save over images/live-server.png, delete this comment, and delete the
-sentence above it, "The picture shows the same menu for a different file."
--->
+In the Explorer, right-click `work.html` and select **Open with Live Server**.
 
 ![](images/live-server.png){width=60%}
 

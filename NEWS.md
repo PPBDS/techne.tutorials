@@ -1,5 +1,15 @@
 # techne.tutorials (development version)
 
+* The other tutorials' screenshots and wording were checked in live Codespaces
+  and on github.com. Every picture in the screenshot list is now retaken,
+  cropped, added or removed except two: the empty token list in Dotfiles and
+  the create-key form in OpenRouter. OpenRouter and Models And Money still
+  need their OpenRouter pages checked. In Devcontainers, publishing the blank
+  Codespace now follows the real steps: that folder is not a Git repo, so its
+  button is "Publish to GitHub". In Your Starter, the published package is
+  already public. Dotfiles and OpenRouter use GitHub's own heading, "Codespace
+  user secrets". Sample output was corrected where it differed.
+
 * Orientation: five screenshots retaken in a new Codespace (the opening
   window, the bash Terminal with its READY banner, the new-terminal menu, the
   Chat menu item, and the Run Source button) and one added, showing the new

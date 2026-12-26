@@ -11,34 +11,6 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -63,31 +35,6 @@ You will:
 ###
 
 Every tutorial begins in the same place: a Codespace on the `main` branch of [`PPBDS/codespace-starter`](https://github.com/PPBDS/codespace-starter). You then start the tutorial from the R Tutorials extension in the Activity Bar in VS Code.
-
-<!-- SCREENSHOT TODO (retake): images/wf-1.png
-Problem: the side bar shows the list of tutorials, which goes out of date
-every time a tutorial is added, renamed or re-ordered (this one still lists
-GitHub Introduction and GitHub Advanced). The point of this picture is where
-the R Tutorials icon is, not what the list holds, so the list should not be
-in it. The bash tab also shows a warning icon, and the picture crops out the
-Activity Bar, which is where the sentence above tells the student to look.
-When: at the very start of this tutorial, before Exercise 1 of "Git and
-GitHub".
-State: a new Codespace from PPBDS/codespace-starter. Click R Tutorials in the
-Activity Bar and start Workflow from the list. Then collapse the
-techne.tutorials row (click its arrow) so that no tutorial names are listed.
-No file open in the Editor, connect-repo not yet run.
-Capture: the VS Code window from the left edge of the Activity Bar to the
-right edge of the Panel. Close the Chat side bar first. If the R Tutorials
-icon is hidden behind the three dots in the Activity Bar, make the window
-taller until it appears.
-Must show: the R Tutorials icon, selected, in the Activity Bar, with a red box
-around it; the R Tutorials side bar with only the collapsed techne.tutorials
-row; the Panel with a bash tab and an R Tutorial tab, R Tutorial selected.
-Must not show: the name of any tutorial in the side bar; a warning icon on
-either terminal tab.
-Then: save over images/wf-1.png and delete this comment.
--->
 
 ![](images/wf-1.png){width=90%}
 
@@ -116,25 +63,6 @@ You can make a part bigger or smaller by dragging its edge. If you close somethi
 ###
 
 Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**.
-
-<!-- SCREENSHOT TODO (retake): images/open-terminal-menu.png
-Problem: behind the menu, the Panel shows output from connect-repo (the
-"gh auth login" and "Authorize" lines), which the student does not run until
-the next section. The Panel is also already open, although the text is about
-what to do when it is not.
-When: in the Introduction, before Exercise 1 of "Git and GitHub".
-State: a new Codespace from PPBDS/codespace-starter, Explorer selected, no
-file open, connect-repo not yet run. Close the Panel with the X at its right
-end. Click the menu button (three lines) in the top left corner, then View,
-so that the View submenu is open.
-Capture: the top left part of the window, from the menu button down through
-the Terminal entry of the View submenu, and as wide as both menus.
-Must show: the menu button, the View entry, and the Terminal entry with its
-keyboard shortcut. Draw a red box around each of those three, as in the
-present picture.
-Must not show: any terminal output.
-Then: save over images/open-terminal-menu.png and delete this comment.
--->
 
 ![](images/open-terminal-menu.png){width=90%}
 
@@ -231,46 +159,15 @@ Your code will be different from ours, and different each time. Copy the entire 
 
 In the bash Terminal, press `Enter`. A new browser tab opens on GitHub's device page.
 
-<!-- SCREENSHOT TODO (crop): images/github-device-page.png
-Problem: the picture is 3200 by 2000 pixels and mostly empty page, so the
-boxes for the code are small at the size shown.
-When: no Codespace needed; crop the existing file.
-State: not applicable.
-Capture: keep only the white "Authorize your device" card with a narrow margin
-around it, about x from 1060 to 2140 and y from 610 to 1450 in the pixels of
-the original file.
-Must show: the heading, the "Signed in as" line, the eight empty boxes, and
-the green Continue button.
-Must not show: the GitHub logo above the card or the footer links.
-Then: save over images/github-device-page.png and delete this comment.
--->
-
 ![](images/github-device-page.png){width=90%}
 
-Paste your code into the boxes and press **Continue**. If GitHub asks you to authorize, do so. Then return to the VS Code tab.
+Paste your code into the boxes and press **Continue**.
 
 ![](images/authorize.png){width=90%}
 
-<!-- SCREENSHOT TODO (new): images/github-authorize-cli.png
-Why: the text says "If GitHub asks you to authorize, do so," but the pictures
-show only the page where the code is typed. The student has never seen the
-page that comes after it, and has to find the right button there.
-When: Exercise 2 of "Git and GitHub", just after pasting the code and pressing
-Continue on the device page, before pressing the authorize button.
-State: a Codespace that has not signed in yet, with connect-repo workflow
-waiting in the bash Terminal; the browser signed in to GitHub.
-Capture: the browser page only, cropped to the authorization card. Leave out
-the address bar.
-Must show: the heading that names GitHub CLI and the green authorize button.
-If the button is below the edge of the window, zoom the browser out until both
-fit. Draw a red box around the button.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/github-authorize-cli.png and replace this comment with
-![](images/github-authorize-cli.png){width=90%}
--->
+GitHub then shows a page headed **Authorize GitHub CLI**. Scroll to the bottom of it and press the green **Authorize** button. If GitHub asks for your password or passkey, give it. Then return to the VS Code tab.
+
+![](images/github-authorize-cli.png){width=70%}
 
 ###
 
@@ -302,7 +199,7 @@ CP/CR.
 #| label: git-and-github-6
 #| echo: false
 learnr2::question(
-  "Copy your one-time code, dash and all. In the bash Terminal, press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, authorize if GitHub asks, and return to the VS Code tab. Most of the time the window then switches to the workflow folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: click the menu button in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, at the workflow $ prompt, run gh auth status. CP/CR.",
+  "Copy your one-time code, dash and all. In the bash Terminal, press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, press the green Authorize button at the bottom of the next page, and return to the VS Code tab. Most of the time the window then switches to the workflow folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: click the menu button in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, at the workflow $ prompt, run gh auth status. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -338,33 +235,6 @@ After you signed in, `connect-repo` printed a few more lines. If your window swi
 
 workflow $ 
 ```
-
-<!-- SCREENSHOT TODO (retake): images/connect-repo-connected-line.png
-Problem: it shows a warning icon on the bash tab.
-When: Exercise 2 of "Git and GitHub", at the moment connect-repo finishes
-after the browser sign-in. (The picture is shown in Exercise 3 because the
-lines usually vanish when the window switches folders.)
-State: a new Codespace from PPBDS/codespace-starter that has not signed in to
-GitHub yet, and an account that has no repo named workflow (delete the repo
-first if a run of this tutorial already made it). If the repo already exists, connect-repo clones it and prints
-different lines. To keep the window from switching before you can capture it,
-run these two lines in the bash Terminal in place of the plain command:
-mkdir -p /tmp/nocode; ln -sf /bin/true /tmp/nocode/code
-PATH=/tmp/nocode:$PATH connect-repo workflow
-Then sign in as the exercise describes.
-Capture: the Panel only, with the Terminal view selected.
-Must show: everything from the "git config" line through the "Connected:" line
-and the new prompt, workflow $, matching the transcript above the picture,
-with your account name where the transcript has your-username.
-Must not show: a warning icon on the bash tab; the PATH
-line used to stop the switch (scroll or crop it away).
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save over images/connect-repo-connected-line.png and delete this
-comment. Afterwards open /workspaces/workflow with File, Open Folder, to go on
-with the tutorial.
--->
 
 ![](images/connect-repo-connected-line.png){width=90%}
 
@@ -765,23 +635,7 @@ Now commit and push:
 3. Press **Commit**. The Codespace is set up to include all the displayed changes.
 4. Press **Publish Branch** to push the commit to GitHub.
 
-<!-- SCREENSHOT TODO (new): images/publish-branch.png
-Why: this is the student's first push. The Publish Branch button does not
-exist until the commit is made, when it takes the place of the Commit button,
-and the picture above shows only the state before the commit.
-When: Exercise 5 of "Script 1: GitHub Copilot", after step 3 (Commit) and
-before step 4 (Publish Branch).
-State: the workflow folder open; AGENTS.md, diamonds-1.png and script-1.R just
-committed with the message "Add script-1 and diamonds plot"; nothing pushed to
-this repo yet.
-Capture: the Activity Bar and the Source Control Side Bar, from the top down
-through the button, the same framing as images/source-control.png.
-Must show: the Source Control icon selected, the empty message box, and the
-blue Publish Branch button, with no files left under Changes.
-Must not show: any account name other than davidkane9, or any email address.
-Then: save as images/publish-branch.png and replace this comment with
 ![](images/publish-branch.png){width=90%}
--->
 
 ###
 

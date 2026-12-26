@@ -11,34 +11,6 @@ learnr2:
 
 {{< include _extensions/r-wasm/live/_knitr.qmd >}}
 
-<!-- WORDING TODO: check this tutorial against the live pages
-Why: the names this tutorial gives to buttons, links, tabs, headings and menu
-items on web pages (github.com, openrouter.ai and others) and in VS Code were
-written from memory and have not been compared with the live pages. Sample
-output in the answers was not all taken from a real run either.
-What to do, as you work through the tutorial in a Codespace:
-1. At every step that sends the student to a web page or to a VS Code menu,
-compare what the tutorial says with what is on your screen: the name of each
-button, link, tab, heading, box and menu item, the order of the clicks, and
-where on the page the thing is said to be.
-2. Where they differ, correct the tutorial to match the screen. An exercise
-says the same thing in up to four places, and all must agree: the prose above
-the question chunk, the plain-text copy of it inside the chunk (the first
-argument of learnr2::question), the answer after the next ###, and any
-SCREENSHOT TODO comment in that exercise.
-3. Compare each sample answer in a {.output} block with what you got. Ignore
-differences that are yours alone (account name, dates, commit hashes,
-Codespace names, version numbers). Fix a difference of substance: a line that
-is missing, extra or worded differently, a command that fails as written.
-4. Change only what is wrong. Keep the sentence otherwise as it is, keep bold
-for words quoted from the screen, never change a chunk label, and keep
-your-username wherever the tutorial uses it.
-5. If you cannot tell which is right (the page may differ by account, plan or
-date), change nothing and leave a comment at that spot that starts with
-WORDING NOTE and says what you saw.
-Then: when the whole tutorial has been checked, delete this comment.
--->
-
 ## Information
 
 ```{r}
@@ -534,18 +506,7 @@ Your Explorer is still open on `github-3`, so nothing changed there. When you re
 
 Now rename the repo by hand. In your browser, go to `https://github.com/your-username/scratch-renamed`, with your own username, and click **Settings** in the top menu. The **Repository name** box is at the top of the page. Change the name to `scratch-final` and click **Rename**.
 
-<!-- SCREENSHOT TODO (new): images/settings-rename.png
-Why: the student has to find the Repository name box on the long github.com Settings page, and has not used that box before.
-When: Exercise 4 of "Renaming a repo", after typing the new name and before clicking Rename.
-State: a browser tab at the Settings page (General) of your scratch-renamed repo, which Exercise 2 renamed from Github-Three-Scratch.
-Capture: the top of the browser page: the row of tabs that ends in Settings, and the General section down to the Rename button.
-Must show: the Settings tab selected; scratch-renamed as the repo name at the top; scratch-final typed in the Repository name box; a red rectangle around the box and the Rename button together.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/settings-rename.png (create the images folder if it is missing) and replace this comment with ![](images/settings-rename.png){width=90%}
--->
+![](images/settings-rename.png){width=90%}
 
 Click the **Code** tab. Paste a screenshot of the repo's page, showing its new name.
 
@@ -976,17 +937,9 @@ github-3 $
 
 ###
 
-<!-- SCREENSHOT TODO (new): images/conflict-links.png
-Why: the prose below names three small links that VS Code draws above a conflict. They are easy to miss, and they are gone once the conflict is resolved.
-When: between Exercise 2 and Exercise 4 of "A conflict": after git merge hotter reports the conflict and before notes.md is edited. Take it then, even though the picture goes here.
-State: VS Code open on /workspaces/github-3, branch main, merge paused, notes.md open in the Editor.
-Capture: the Editor only, cropped to the text of notes.md.
-Must show: all of notes.md, with the five conflict lines in color; the links Accept Current Change, Accept Incoming Change and Accept Both Changes above them; a red rectangle around the row of links.
-Must not show: any account name other than davidkane9, or any email address.
-Then: save as images/conflict-links.png (create the images folder if it is missing) and replace this comment with ![](images/conflict-links.png){width=70%} followed by a blank line.
--->
+![](images/conflict-links.png){width=70%}
 
-You may have noticed small links above the conflict in the Editor: **Accept Current Change**, **Accept Incoming Change**, and **Accept Both Changes**. "Current" is the branch you are on, and "Incoming" is the one you are merging. They are handy when one side is simply right. Here the best answer was a new line, so you had to write it. Either way, make sure that none of the marker lines are left.
+While the conflict lasted, there were small links above it in the Editor. You may have noticed the first three: **Accept Current Change**, **Accept Incoming Change**, and **Accept Both Changes**. "Current" is the branch you are on, and "Incoming" is the one you are merging. They are handy when one side is simply right. Here the best answer was a new line, so you had to write it. Either way, make sure that none of the marker lines are left.
 
 ### Exercise 5
 
@@ -1135,18 +1088,7 @@ learnr2::question(
 
 Your screenshot should show the title, **Add Nairobi**, with a green **Open** label below it, and a sentence saying that you want to merge 1 commit into `main` from `add-nairobi`.
 
-<!-- SCREENSHOT TODO (new): images/pull-request-open.png
-Why: this is the first pull request page the student has seen. The picture lets the student check the screenshot just submitted, and it shows the Files changed tab and the merge button that the next paragraphs mention.
-When: Exercise 3 of "A pull request", after Exercise 2 has created the pull request and before Exercise 4 merges it.
-State: a browser tab at pull request 1 of your github-3 repo, Conversation tab, once GitHub has finished checking that the branch can be merged.
-Capture: the browser page, cropped from the title down to the green merge button.
-Must show: the title Add Nairobi; the green Open label; the sentence about merging 1 commit into main from add-nairobi; the Files changed tab; the green Merge pull request button.
-Must not show: any account name other than davidkane9, or any email address.
-Check: the names of buttons, links and headings in this exercise and in this
-comment were not compared with the live page. Correct any that differ, as the
-WORDING TODO comment at the top of this file describes.
-Then: save as images/pull-request-open.png (create the images folder if it is missing) and replace this comment with ![](images/pull-request-open.png){width=90%}
--->
+![](images/pull-request-open.png){width=90%}
 
 ###
 
