@@ -150,12 +150,12 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.7",
+"image": "ghcr.io/ppbds/devcontainer:1.4.8",
 ```
 
 ###
 
-`codespace-starter` uses a pinned version of a custom image, `ghcr.io/ppbds/devcontainer`, so every student gets the exact same setup, pre-loaded with Quarto, R, Python, the four course tutorial packages, and several AI tools.
+`codespace-starter` uses a pinned version of a custom image, `ghcr.io/ppbds/devcontainer`, so every student gets the exact same setup, pre-loaded with Quarto, R, Python, the course tutorial packages, and several AI tools.
 
 ### Exercise 3
 
@@ -174,12 +174,12 @@ learnr2::question(
 ###
 
 ```{.output}
-"reditorsupport.r@3.6.0",
+"reditorsupport.r@3.8.0",
 ```
 
 ###
 
-`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.6.0` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. The image bakes in this exact version, together with the R package `sess` that the extension needs to attach to a running R session, which is what gets plots into the plot pane. Any other version would be installed over the baked one, and every student would be asked to install `sess`. An uninvited update could break plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
+`reditorsupport.r` is the extension that gives VS Code R syntax highlighting, code completion, and the R Terminal. The `@3.8.0` **pins** it to one exact version. Without a pin, the Marketplace would update every student's Codespace the day a new release appeared. The comment above this line explains why that matters here. The image bakes in this exact version, together with the R package `sess` that the extension needs to attach to a running R session, which is what gets plots into the plot pane. Any other version would be installed over the baked one, and every student would be asked to install `sess`. An uninvited update could break plotting mid-semester. Pinning lets the course decide *when* to take a change like that.
 
 ### Exercise 4
 
