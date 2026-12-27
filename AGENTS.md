@@ -84,28 +84,6 @@ works through the tutorial in a Codespace to compare its button, link and menu
 names and its sample output with the live pages, fix what differs, and then
 delete the comment; a tutorial without that comment has been checked.
 
-### Waiting to move to making-tutorials
-
-These rules apply to many tutorials, but the base guide does not have them yet.
-Follow them here, and delete each one from this list once it is there.
-
-- A bare `###` is a Continue stop. Never put one directly under a `##` or `###`
-  heading, which gives a Continue button with no text above it.
-- When it is not obvious where a command runs, label its block:
-  ```` ```{.bash filename="bash Terminal"} ````.
-- Use a screenshot question, too, when nothing else can verify a step (signed
-  in, a window open), or when a run of small steps ends in one screen that looks
-  right only if all of them were done. Ask for one specific screenshot, never a
-  choice.
-- Crop a picture to what its sentence is about. It shows no email address and no
-  other person's account name.
-- Commas and periods go inside a closing quotation mark.
-- Never mention learnr or tutorial.helpers in anything a student reads. Students
-  know only learnr2.
-- A tutorial about tools may also use a voice question that asks students to
-  describe terminal output, a file, or a web page on their screen. The guide's
-  other rules for voice questions apply unchanged.
-
 ### What downstream packages assume
 
 Later packages (`misc.tutorials`, the Primer) do **not** assume a student has done
