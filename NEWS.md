@@ -5,6 +5,9 @@
   of knowledge drops. The 15 tutorials that had none now have three each, and
   GitHub 3 has a third.
 
+* The Devcontainer Dockerfile no longer asks students to type explanations. What
+  those five questions taught is now in knowledge drops.
+
 * Every voice question is now followed by a knowledge drop. Code, Publishing,
   and GitHub 2 each have a new voice question that asks students to put a recent
   point in their own words.
