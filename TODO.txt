@@ -1,24 +1,17 @@
-## Ideas not yet acted on
-
-* Do we need an AI Getting Started tutorial which would highlight generic lessons for working with AI? (The Quarto tutorial already says never to put install.packages() in a document.)
+## Open items
 
 * A real image, not a text diagram, of the filesystem for the Files tutorial.
 
 * For when we revisit the details of the terminal: https://code.visualstudio.com/docs/terminal/basics
 
+* Screenshots to retake are tracked in SCREENSHOTS.md.
 
 ## Needs work outside this package
 
 * The default width of our answer boxes does not match the display width in a rendered tutorial. Output that looks fine in the source, such as the three-column result of `search()`, wraps badly in the HTML. This belongs to the package that renders the tutorials.
 
-* Screenshots to retake are tracked in SCREENSHOTS.md.
-
-
-## Still open
-
-What other infrastructure should we teach? The fork-a-broken-repo idea (create
+* What other infrastructure should we teach? The fork-a-broken-repo idea (create
 complex PPBDS repos with planted problems, have students fork, understand, and
 fix them) is the strongest remaining candidate, but it is assessment rather
 than instruction and needs its own spec plus a set of maintained repos.
 
-AI could do all the example repos in PPBDS and then leave them up forever, so they would be available to students doing the work.
