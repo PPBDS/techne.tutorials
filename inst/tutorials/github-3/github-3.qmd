@@ -889,6 +889,10 @@ learnr2::question(
 
 The file shows my travel notes with two versions of the line about Lagos, set off by marker lines. The version from `main`, "Lagos is humid.", comes first, and the version from `hotter`, "Lagos is hot.", comes second, while the lines about Lima, Tokyo, and Oslo appear only once. That means the two branches disagree about one line and agree about everything else.
 
+###
+
+`HEAD`, in the first marker line, is Git's name for the commit you are on, which here is the newest one on `main`. The last marker line names the branch being merged, `hotter`.
+
 ### Exercise 4
 
 Resolve the conflict by editing the file. In the Editor, replace all five lines, from `<<<<<<< HEAD` through `>>>>>>> hotter`, with this one:

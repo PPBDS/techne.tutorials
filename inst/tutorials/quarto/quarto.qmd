@@ -390,6 +390,10 @@ learnr2::question(
 
 The page shows the title, "My First Quarto Document," and below it one code chunk, `6 + 3`, followed by its result, 9. The code comes first and the result sits directly beneath it, so a reader can see exactly how the number was produced.
 
+###
+
+Nobody typed the 9. Quarto ran the code and put the result on the page, so if you change the code and render again, the result changes with it.
+
 ### Exercise 7
 
 In Quarto documents, you can use [Markdown syntax](https://quarto.org/docs/authoring/markdown-basics.html). You can use this to create **bold** or *italic* text (and even text that's both ***bold and italic***), and headers.
@@ -609,6 +613,10 @@ learnr2::question(
 ###
 
 The page now shows only the title and the result, 4. The code, `2 * 2`, was there before and is gone, while the result is the same. A reader sees the answer without the code that produced it.
+
+###
+
+The code is hidden, not deleted. It is still in `quarto-2.qmd`, and it still runs every time you render.
 
 ### Exercise 5
 
@@ -873,6 +881,10 @@ learnr2::question(
 ###
 
 The scatterplot shows sepal width and sepal length for three species of iris, with one color for each species. Setosa flowers sit apart from the others, with short, wide sepals, while virginica flowers tend to have the longest sepals. The species differ in the shape of their sepals, although versicolor and virginica overlap a good deal.
+
+###
+
+The data cover 150 flowers, 50 of each species. Edgar Anderson measured them, and Ronald Fisher made them famous in a 1936 paper, which is why the caption names him.
 
 ### Exercise 11
 

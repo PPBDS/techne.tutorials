@@ -322,6 +322,10 @@ learnr2::question(
 
 The answer lists each item in the repository, with a short description beside it. There are only two: `.git`, where Git keeps its records, and `AGENTS.md`, the instructions for AI tools. The repository is nearly empty, because we have not made anything in it yet.
 
+###
+
+The names in the answer should match what `ls -a` printed, because that is where they came from. If a summary and the output of a command disagree, believe the output.
+
 ### Exercise 3
 
 Ask Antigravity to write a file. Type:
@@ -694,6 +698,10 @@ learnr2::question(
 
 The bar chart shows the number of diamonds of each cut, from Fair, the worst, to Ideal, the best. The bars get taller as the cut gets better, from fewer than 2,000 Fair diamonds to more than 20,000 Ideal ones. Most of the diamonds in this dataset are well cut.
 
+###
+
+The bars run from worst to best because the data store the cuts in that order. Otherwise the bars would be in alphabetical order, with Ideal in the middle.
+
 ### Exercise 5
 
 Rendering created `work_files`, which does not belong on GitHub. Ask Antigravity:
@@ -814,6 +822,10 @@ learnr2::question(
 ###
 
 The page shows the title "Diamonds," my name, and one bar chart of the number of diamonds of each cut. The bars rise from Fair to Ideal, and none of the code appears. A reader sees only the finished result: most of these diamonds are well cut.
+
+###
+
+GitHub Pages gives each repo its own address. Publishing this page did not touch the one you published in the Publishing tutorial.
 
 ## Summary
 

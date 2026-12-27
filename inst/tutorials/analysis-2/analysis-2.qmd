@@ -34,6 +34,8 @@ This tutorial is practice with our basic tools — Quarto documents, the Termina
 
 You will use AI to explore a sample of the Million Song Dataset: a plain CSV that looks complete at first glance and turns out to be missing most of what it claims to hold. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
@@ -538,6 +540,31 @@ The dataset skews heavily toward recent music: over half the songs are from the 
 
 ### Exercise 12
 
+Look at the histogram in your rendered page. Describe what this graphic shows.
+
+```{r}
+#| label: million-song-dataset-20
+#| echo: false
+learnr2::question(
+  "Look at the histogram in your rendered page. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows the release years of the 4,680 songs that have one. The bars are tiny before 1960, grow through the 1980s and 1990s, and are tallest in the 2000s. Most of the songs in this dataset are recent.
+
+###
+
+Only 46 of these songs were released before 1960, and the oldest is from 1926. The most common year is 2006, with 320 songs.
+
+### Exercise 13
+
 Several other columns also use placeholders. Count how many rows have placeholder values in `artist.location`, `release.name`, `song.title`, `song.year`, `artist.familiarity`, and `artist.hotttnesss`. For the numeric scores, treat any value of 0 as a placeholder. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
@@ -571,7 +598,7 @@ music |>
 
 Missingness in this file is wildly uneven: `artist.location` (9,999), `song.title` (9,992), and `release.name` (9,989) are placeholders in nearly every one of the 10,000 rows, so those columns are useless. `artist.familiarity` has only 24 zero values (less than 1%) while `artist.hotttnesss` has 496 (nearly 5%).
 
-### Exercise 13
+### Exercise 14
 
 Artist locations are also stored as latitude and longitude. Make a world map showing every artist's location, exactly as the file records it, using the **[maps](https://cran.r-project.org/package=maps)** package for the world background.
 
@@ -623,7 +650,7 @@ music |>
 
 Most of the points sit in a single blob in the Gulf of Guinea, off the west coast of Africa, where the equator crosses the prime meridian — latitude 0, longitude 0, a spot sometimes called Null Island. No artist lives there. That is where every unknown location landed.
 
-### Exercise 14
+### Exercise 15
 
 Count how many songs (rows) have usable coordinates versus placeholder coordinates, where placeholder means both latitude and longitude equal 0. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
@@ -654,7 +681,32 @@ music |>
 
 6,258 of the 10,000 rows (63%) sit at (0, 0), so the blob held most of the data and the rest of the map was drawn from the other 3,742. Storing "unknown" as 0 rather than `NA` is a classic data-quality trap, because 0 is a perfectly valid coordinate and nothing in the file marks those rows as missing.
 
-### Exercise 15
+### Exercise 16
+
+In your own words, explain what the last few exercises said about the number 0 in this file.
+
+```{r}
+#| label: million-song-dataset-21
+#| echo: false
+learnr2::question(
+  "In your own words, explain what the last few exercises said about the number 0 in this file.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+This file writes 0 when a value is unknown. That is a trap for coordinates, because 0 is also a real latitude and a real longitude. More than 6,000 songs with no known location landed on the map at one spot off the coast of Africa.
+
+###
+
+The most common real location in the file is New York City, with 202 songs. Los Angeles is next, with 173.
+
+### Exercise 17
 
 Iterate the map. Filter out artists where both latitude and longitude equal 0, and add a title and subtitle that note the coverage limitation.
 
@@ -707,7 +759,32 @@ music |>
 
 The map reveals a strong geographic bias: most artists with usable coordinates are from the United States and Western Europe. Maps built on incomplete location data are still useful — they show where the data is and is not, which is itself an analytical finding.
 
-### Exercise 16
+### Exercise 18
+
+Look at your new map. Describe what this graphic shows.
+
+```{r}
+#| label: million-song-dataset-22
+#| echo: false
+learnr2::question(
+  "Look at your new map. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The map shows where the artists behind 3,742 songs are located. The points crowd together in the United States and Western Europe, with only a few scattered across the rest of the world. The artists we can locate come mostly from two regions.
+
+###
+
+Only 139 of the 3,742 mapped songs, fewer than 4%, have an artist south of the equator. The map has one point for each song, so an artist with several songs makes a darker spot than an artist with one.
+
+### Exercise 19
 
 Commit and push the Million Song work. Use the commit message:
 

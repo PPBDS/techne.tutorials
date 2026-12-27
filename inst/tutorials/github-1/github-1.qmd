@@ -225,6 +225,10 @@ learnr2::question(
 
 The output shows that I am logged in to github.com under my own username, with the login stored in a file called `hosts.yml`. Below that are the details of the login: it is active, it uses https, its token is hidden behind asterisks, and the token has four scopes. So `gh` in this Codespace acts as me, and it has permission to work with my repos.
 
+###
+
+A token is safer than a password. If a token leaks, you cancel that one token on github.com, and your password and your other sign-ins keep working.
+
 ### Exercise 4
 
 Now make the raw Codespace match, one step at a time. First, get rid of the built-in token. In the raw Codespace, run these two commands, one at a time, in the bash Terminal. Keep using this same bash Terminal until the end of the tutorial.
@@ -436,6 +440,10 @@ learnr2::question(
 ###
 
 The line shows one file, `.git-credentials`, in my home directory. It gives the permissions, the owner, `rstudio`, the size, 75 bytes, and the date it was last changed. The permissions, `-rw-------`, have letters only in the first group, which means that the owner can read and write the file and nobody else can do either.
+
+###
+
+The permissions keep other users out, but the file is not encrypted. Any program you run in this Codespace runs as you, so it can read the token too.
 
 ### Exercise 4
 
@@ -724,6 +732,10 @@ learnr2::question(
 ###
 
 The listing shows four entries: `.` and `..`, which stand for this directory and its parent, a hidden directory named `.git`, and one ordinary file, `AGENTS.md`. Every name except `AGENTS.md` starts with a dot. So this is a Git repo with a single visible file in it.
+
+###
+
+`.git` is what makes this directory a repo. If you deleted it, `AGENTS.md` would still be here, but its history and the connection to GitHub would be gone.
 
 ## Cleaning up
 

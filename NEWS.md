@@ -1,5 +1,16 @@
 # techne.tutorials (development version)
 
+* Analysis 1 through 5 now have three voice questions each. Students describe a
+  graphic or a table they just made, or put a recent point in their own words.
+
+* Every voice question is now followed by a knowledge drop. Code, Publishing,
+  and GitHub 2 each have a new voice question that asks students to put a recent
+  point in their own words.
+
+* `AGENTS.md` no longer repeats the rules that apply to many tutorials. It
+  points to learnr2-tutorials/making-tutorials and keeps only what is specific
+  to this package.
+
 * Analysis 5 no longer calls SEDA's reading scores grade-equivalents. The file
   is on the YS scale, where 1 is one national standard deviation, about three
   grade levels; the text, the axis labels and the data's README now say so. It

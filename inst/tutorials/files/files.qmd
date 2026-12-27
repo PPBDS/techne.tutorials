@@ -147,6 +147,10 @@ learnr2::question(
 
 The listing shows the four items in my `files` directory: dot, dot-dot, `.git`, and `AGENTS.md`. Three of the four names begin with a dot, and only `AGENTS.md` does not. That means `AGENTS.md` is the only ordinary file here, and the rest are items which plain `ls` hides.
 
+###
+
+The leading dot is only a naming convention. It keeps clutter out of sight, but it does not protect anything, because anyone can run `ls -a`.
+
 ## Directories
 
 A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`.
@@ -685,6 +689,10 @@ learnr2::question(
 ###
 
 The output shows that I am on the `main` branch, that there are no commits yet, and that two items are untracked: `AGENTS.md` and the `data` directory. Everything in the repo is on the untracked list. That means Git can see my work but has not saved any of it.
+
+###
+
+Git tracks files, not directories. `data/` is in the list only because there is a file inside it, and Git would not mention an empty directory.
 
 ### Exercise 3
 

@@ -288,6 +288,10 @@ learnr2::question(
 
 Ours shows five hit songs and their positions on the Billboard chart during 2000, with one line for each song and first place at the top. Every line climbs quickly, stays near the top for some weeks, and then falls away. A hit song spends only part of the year among the most popular songs. (Your graphic will differ.)
 
+###
+
+In our plot, the y-axis runs backwards on purpose. First place is the smallest number, so we flipped the axis to put the best songs at the top.
+
 ### Exercise 4
 
 Stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Add plot to home page`, and push. Then, in the bash Terminal, run `quarto publish gh-pages`. When it asks whether to publish, press `Enter` to accept "Yes."
@@ -576,6 +580,10 @@ learnr2::question(
 
 The bar runs across the top of the page and shows the site title, "Websites 2," followed by Home, Sources, and About. Sources has a small arrow beside it and opens to show Source 1 and Source 2. The bar is the same on every page, so a reader can get from any page to any other.
 
+###
+
+The bar comes from `_quarto.yml`, not from any one page. Change it there, render, and it changes on every page.
+
 ### Exercise 4
 
 Click through every page of the site to check the links. Then stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message `Add source pages`, and push. In the bash Terminal, run `quarto publish`, and press `Enter` to confirm the address. CP/CR.
@@ -840,6 +848,10 @@ learnr2::question(
 ###
 
 The tibble shows 158 rows and 6 columns, with one row for each week that a song was on the chart. In the first ten rows, "Try Again" by Aaliyah climbs from 59th place to 10th. These are the numbers behind the lines in the plot. (Your tibble will differ.)
+
+###
+
+An `.rds` file keeps the type of every column. A CSV file is plain text, so R has to guess the types again each time it reads one.
 
 ### Exercise 6
 

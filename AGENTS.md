@@ -8,13 +8,22 @@ rest of the working setup.
 
 ## Relationship to the base tutorial guide
 
-The base guide
-(in the [learnr2-tutorials/making-tutorials](https://github.com/learnr2-tutorials/making-tutorials) repo)
-is the default contract for tutorials across the project, and **`techne.tutorials`
-mostly *follows* it.** Its rules for question types, knowledge drops, the
-Introduction/Summary structure, submission evidence (CP/CR, `show_file()`), and the
-syntactic conventions all apply here. Read the base guide first; it is the default,
-not an outside reference. Two things set this package apart:
+**The rules for tutorials are in one place:
+[learnr2-tutorials/making-tutorials](https://github.com/learnr2-tutorials/making-tutorials).**
+Read its [`guide.md`](https://github.com/learnr2-tutorials/making-tutorials/blob/main/guide.md)
+(the *base guide*) and
+[`style.md`](https://github.com/learnr2-tutorials/making-tutorials/blob/main/style.md)
+before you write or change anything here. They cover question types, voice
+questions, knowledge drops, submission evidence, the Introduction and Summary,
+code blocks, chunk options, alt text, prose, and checking, and they are the
+default for this package.
+
+This file does not repeat them. It holds only what is specific to
+`techne.tutorials`: how it departs from the base guide, and facts about its own
+tutorials and environment. **A rule that applies to many tutorials goes in
+making-tutorials, never here.**
+
+Two things set this package apart:
 
 1. **No build-two-graphics-and-publish arc.** The one structural piece of a normal
    tutorial these lack is its analysis path — get data, explore it, build a plot or
@@ -45,99 +54,57 @@ not an outside reference. Two things set this package apart:
    invoke it for any later tutorial just because the file happens to live in this
    package. (It may yet be removed entirely.)
 
-### Tutorial format: learnr2
+### Tutorial format
 
-Every tutorial is a **learnr2** Quarto document,
-`inst/tutorials/<slug>/<slug>.qmd`, rendered to a static page. The
-mechanics --- YAML, labels, `echo: false` on widget chunks, question types,
-screenshot questions, `{verbatim}` blocks --- are in learnr2's vignettes
-"Translating learnr Tutorials" and "Tutorials in the Age of AI"; follow them.
-Two house choices on top of those: each question's prompt stays in the prose
-above its chunk, with a plain-text copy in `text` and `show_text = FALSE`, and
-the boilerplate sits under `## Information` (`information-1`) and
-`## Download answers` (`download-answers-1`, `download-answers-2`). Check with
-`learnr2::check_tutorials("techne.tutorials")`, which runs the static checks
-on every tutorial (warning-level ones included: bare code fences, mentions
-of the old packages), renders each, and confirms the rendered page's
-download file names this package, its version and the tutorial; it is what
-`tests/testthat/test-tutorials.R` calls. For one tutorial while editing,
-`learnr2::check_tutorial("inst/tutorials/<slug>")` and
-`learnr2::render_tutorials("inst/tutorials/<slug>")`. The version before the
-move to learnr2 is the git tag `last-learnr-version`.
+The file format is the base guide's, with these house choices:
 
-The learnr2 behaviours an author here most often runs into:
+- The boilerplate sections are named `## Information` (`information-1`) and
+  `## Download answers` (`download-answers-1`, `download-answers-2`).
+- A new question gets the next unused number for its section's label, and
+  existing labels are never renumbered, so labels need not match exercise
+  numbers.
+- How to take a screenshot is taught in Orientation and Workflow only, and how
+  to record a spoken answer in Orientation only.
+- The one place that may name the packages that came before learnr2 is The
+  Devcontainer Dockerfile tutorial's embedded copy of the PPBDS Dockerfile,
+  which must match the real file line for line.
 
-- **Every code block names what it is** (October 2026; the vignette's "Code,
-  commands and output"). Something to type gets its language: ```` ```bash ````
-  for the bash Terminal, ```` ```r ```` for the R Terminal, ```` ```yaml ````,
-  ```` ```json ````, ```` ```dockerfile ````, ```` ```ini ```` as the content
-  demands, and ```` ```markdown ```` for text destined for a `.qmd`. Text to
-  type that is not in any language --- a prompt for an AI, a commit message,
-  lines for `.gitignore` --- is ```` ```default ````, which boxes it with a
-  copy button and no colouring. Anything the student *compares against* ---
-  a transcript (`code $ ls` and what follows), the answer shown after
-  Continue, an error message --- is ```` ```{.output} ````, which renders
-  lighter and without a copy button. A bare ```` ``` ```` fence is a
-  `check_tutorial()` warning. When it is not obvious where a command runs,
-  label it: ```` ```{.bash filename="bash Terminal"} ````.
-- **Questions lock on submit.** Every text or image question is
-  `type = "reflection"`: one Submit, then the box is locked and our answer
-  appears, so a student cannot copy it back. The exceptions are
-  `reflection_editable`: the minutes question, and **every question whose
-  answer is a URL** (a repo page, a Codespace address, a published site),
-  because students often paste the wrong one and must be able to fix it. `student_info()` and the minutes question get an
-  Edit/Submit cycle instead (Edit reopens, Submit resubmits); a submitted
-  screenshot gets an "Edit Answer" button that reopens only the image box.
-- **Continue is gated by default.** `tutorial_options()` (the hidden chunk at
-  the top of every tutorial) defaults to `require_submission = TRUE`, so a
-  section's Continue stays disabled until every question above it is
-  submitted, and `allow_skip = FALSE`, which dims the TOC entries for
-  sections not yet reached. Tutorial-wide switches go through
-  `tutorial_options()`, never a new YAML key. A bare `###` divider is a
-  Continue stop; never put one directly under a `##` or `###` heading, since
-  a Continue button with no text above it is a reported annoyance.
-- **Screenshot questions** are `allow_image = TRUE, allow_text = FALSE`: no
-  text box, and Submit refuses an empty box, because a typed answer there
-  proves nothing. Use them in the vignette's four cases: the student would
-  otherwise copy text out of a *web page* (settings they turned on, a row in
-  the Codespaces list, a help page); the student produced an image; nothing
-  else can verify the step (signed in, a window open); or a run of small
-  steps ends in one screen that only looks right if all of them were done.
-  Copying a line out of a file in the Editor or output from the Terminal is
-  *not* a screenshot case: that text copies cleanly, so those stay text
-  questions. How to take a screenshot is taught in the first two tutorials
-  only: Orientation and Workflow each carry the one-sentence how-to
-  (`Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows,
-  `Ctrl + Shift + Show windows` on a Chromebook, then click in the answer box
-  and paste). No later tutorial, here or in any other package, repeats or
-  paraphrases it; the question just says what to capture. Ask for one specific
-  screenshot, never a hedged choice.
+The version before the move to learnr2 is the git tag `last-learnr-version`.
 
-**Pictures stay out of date-prone territory.** A picture in a tutorial shows
-only what its sentence is about: crop to the Panel, the menu, the side bar or
-the button in question. In particular, no picture shows the list of tutorials
-in the R Tutorials side bar, since that list changes whenever a tutorial is
-added, renamed or re-ordered; collapse the `techne.tutorials` row or switch
-the side bar to the Explorer first. The only exception would be a picture
-whose subject is the list itself, and there is none today. The same goes for
-another tutorial's repo. The account `davidkane9` may appear in pictures: it
-is the one the tutorials are worked through with. No other person's account
-name and no email address may. A picture that
-must be taken or retaken is marked in the `.qmd` with a
-`<!-- SCREENSHOT TODO (retake|crop|new): images/<file> ... -->` comment
-saying when to take it, the state to be in, what to capture and what to do
-afterwards; `SCREENSHOTS.md` is an index of those comments. A
+**No picture shows the list of tutorials** in the R Tutorials side bar, because
+that list changes whenever a tutorial is added, renamed or re-ordered. Collapse
+the `techne.tutorials` row or switch the side bar to the Explorer first. The
+account `davidkane9` may appear in pictures: it is the one the tutorials are
+worked through with. A picture that must be taken or retaken is marked in the
+`.qmd` with a `<!-- SCREENSHOT TODO (retake|crop|new): images/<file> ... -->`
+comment saying when to take it, the state to be in, what to capture and what to
+do afterwards; `SCREENSHOTS.md` is an index of those comments. A
 `<!-- WORDING TODO ... -->` comment above `## Information` asks whoever next
-works through the tutorial in a Codespace to compare its button, link and
-menu names and its sample output with the live pages, fix what differs, and
-then delete the comment; a tutorial without that comment has been checked.
+works through the tutorial in a Codespace to compare its button, link and menu
+names and its sample output with the live pages, fix what differs, and then
+delete the comment; a tutorial without that comment has been checked.
 
-**Never mention learnr or tutorial.helpers** --- in tutorial prose, examples,
-README, or package docs. Students know only learnr2: `show_file()` comes from
-**learnr2**, and a translated passage that named either old package is
-rewritten around learnr2 or dropped. The one exception is the Devcontainer
-Dockerfile tutorial's embedded copy of the PPBDS Dockerfile, which must match
-the real file line for line.
+### Waiting to move to making-tutorials
+
+These rules apply to many tutorials, but the base guide does not have them yet.
+Follow them here, and delete each one from this list once it is there.
+
+- A bare `###` is a Continue stop. Never put one directly under a `##` or `###`
+  heading, which gives a Continue button with no text above it.
+- When it is not obvious where a command runs, label its block:
+  ```` ```{.bash filename="bash Terminal"} ````.
+- Use a screenshot question, too, when nothing else can verify a step (signed
+  in, a window open), or when a run of small steps ends in one screen that looks
+  right only if all of them were done. Ask for one specific screenshot, never a
+  choice.
+- Crop a picture to what its sentence is about. It shows no email address and no
+  other person's account name.
+- Commas and periods go inside a closing quotation mark.
+- Never mention learnr or tutorial.helpers in anything a student reads. Students
+  know only learnr2.
+- **Open question:** many voice questions here ask students to describe terminal
+  output, a file, or a web page, which is not one of the base guide's three
+  types. Leave them as they are until that is settled there.
 
 ### What downstream packages assume
 
@@ -175,18 +142,6 @@ Websites 1 and 2. A detail tutorial must not present as new what the early
 pass taught, and a skill students need before its detail tutorial belongs in
 the early pass. Each of the first seven tutorials (through Antigravity) has
 **one subject and about 20 exercises**; later tutorials aim for about 25.
-
-### Voice questions
-
-About three exercises in each of the first seven tutorials are **voice
-questions** (`allow_audio = TRUE, allow_text = FALSE, max_seconds = 45`),
-following the base guide's *Voice questions* rules: each is its own exercise,
-placed after the exercise whose result it is about, and asks the student to
-describe or explain what is on their screen (a listing, a `git status` report,
-a rendered page, a graphic) --- never "why", never a definition. Our model
-answer is one to three sentences of prose after the first `###`. Orientation
-alone teaches how to record; every tutorial with a voice question tells
-students in its Introduction to use Chrome or Edge.
 
 ### The universal entry point
 
@@ -299,49 +254,17 @@ namespace is" (salvaged from the retired Primer §12.6 Theme 2):
    (packages, sourced scripts), reach for the namespace prefix rather than relying on
    load order.
 
-## Authoring conventions
-
-The project-wide *syntactic* conventions apply here exactly as in the base guide and
-every other tutorial package. In particular:
-
-- **Per-chunk options use Quarto's `#| key: value` syntax on lines inside the chunk,
-  not inline `, key = value` on the header.** So an answer chunk is
-
-  ````markdown
-  ```{r}
-  #| label: section-name-N-answer
-  #| echo: true
-  # our code
-  ```
-  ````
-
-  not `{r section-name-N-answer, echo = TRUE}`. The label, too, goes on a
-  `#| label:` line, and nothing stays inline on the header. This is the
-  canonical style across every tutorial package in the project (the Primer,
-  `misc.tutorials`, and this one). Use it for `label`, `echo`, `message`,
-  `warning`, `cache`, `eval`, and every other chunk option.
+## Conventions
 
 ### Terminal terminology
 
-VS Code's own terminal vocabulary is confusing, so the tutorials use one fixed
-system, taught in Getting Started, Orientation, and Terminal 1 and applied
-everywhere (including the primer's Getting Started chapter):
+The style rules (§3) give the vocabulary: Panel, the Terminal, terminal, bash
+Terminal, R Terminal. This package is where students learn it, in Orientation
+and Terminal 1, so it adds:
 
-- **Panel** --- the bottom region of the VS Code window, holding several *views*
-  (Problems, Output, Terminal, Ports). Never call the region "the Terminal" or
-  "the Terminal panel."
-- **the Terminal** (bare, capital T) --- the Terminal *view* in the Panel, and only
-  that. Not "Terminal pane," "Terminal panel," or (for the view) "Terminal tab."
-- **terminal** (lowercase) --- the generic noun: one interactive session inside the
-  Terminal view, or the concept in general ("a terminal-based assistant"). Each
-  terminal is selected by its **tab** on the right side of the Panel; "tab" refers
-  to those instance tabs only, never to the Panel's view labels.
-- **bash Terminal** / **R Terminal** --- a terminal running the bash shell /
-  running R. **Instructions must always name which one** --- "In the bash Terminal,
-  run `ls`" --- never bare "From the Terminal, run ...". (Typing bash commands
-  into the R Terminal is the classic student error this prevents.) Where the
-  prose is far from the block, the block can carry the name too:
-  ```` ```{.bash filename="bash Terminal"} ````.
+- The Panel's views are Problems, Output, Terminal and Ports. "Tab" refers only
+  to the tabs that select a terminal, on the right side of the Panel, never to
+  the Panel's view labels.
 - Bold verbatim UI strings (**TERMINAL**, **bash**, **R Terminal**,
   **R Interactive**) only when pointing the student at something on screen. Wrinkle
   worth a parenthetical where it bites: the drop-down item is labeled "R Terminal"
@@ -454,18 +377,6 @@ its saved answer is stored under).
   the secret `CENSUS_API_KEY`, which tidycensus reads from the environment.
   Its `bashrc` fragment also defines `agyd` as
   `agy --dangerously-skip-permissions`.
-
-### Refer to tutorials by title, not slug
-
-In prose — this file, and cross-references inside tutorials — refer to a
-tutorial by its **title** ("the Quarto tutorial", "GitHub 2"), never
-by its directory slug. Reserve the slug for places that genuinely need it:
-paths, URLs, and `run_tutorial()` calls.
-
-When a title is written out as a title, quote it: *the next tutorial, "Models
-And Money," teaches…*; *the "Orientation" tutorial*. Following American
-style, commas and periods go inside the closing quote. Short attributive
-references (the Quarto tutorial, the Code tutorial) stay unquoted.
 
 ### Tutorial order and directory names
 

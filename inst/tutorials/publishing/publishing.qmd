@@ -353,6 +353,10 @@ learnr2::question(
 
 The graphic shows the engine size and highway mileage of 234 cars, with one color for each class of car. The points slope downward: most cars with small engines get at least 25 miles per gallon, while most cars with engines above 5 liters get 20 or fewer. Cars with bigger engines generally use more fuel, although a few two-seaters on the right do better than other cars with engines that large.
 
+###
+
+The five two-seaters all have engines of 5.7 liters or more, and yet they average about 25 miles per gallon. The 33 pickups average about 17.
+
 ### Exercise 5
 
 Now change something. Edit your plotting code, by hand or with AI, so that the plot has this caption:
@@ -523,6 +527,10 @@ learnr2::question(
 
 The output shows a repo on the `main` branch with no commits yet and four untracked files: `.gitignore`, `AGENTS.md`, `work.html`, and `work.qmd`. The two directories that rendering made, `work_files` and `work_cache`, are not in the list. That means `.gitignore` is working, and these four files are the ones that will go into the first commit.
 
+###
+
+`.gitignore` is a file in the repo like any other, so it gets committed too. Anyone who clones the repo then ignores the same directories that you do.
+
 ### Exercise 5
 
 Commit and push through the Source Control view: type `Add work.qmd` as the message, press **Commit**, then press **Publish Branch**.
@@ -686,6 +694,10 @@ learnr2::question(
 
 The page shows the title, "Fuel Economy," with my name below it, and then a scatterplot of highway mileage against engine size for 234 cars. The points slope downward, from small engines with high mileage to large engines with low mileage, and no code appears anywhere. A reader sees only the finished result: bigger engines generally mean fewer miles per gallon.
 
+###
+
+The page does not need R. Rendering ran your code once and saved the plot as a picture, so a reader's browser only has to display it.
+
 ### Exercise 4
 
 Now go around the whole loop a second time. Edit your plotting code, by hand or with AI, to give the plot a subtitle that states something you notice in it. Ours is:
@@ -725,6 +737,31 @@ Reload your published page. The subtitle is not there. Pushing updates your repo
 
 ### Exercise 5
 
+In your own words, explain the difference between pushing and publishing.
+
+```{r}
+#| label: the-web-7
+#| echo: false
+learnr2::question(
+  "In your own words, explain the difference between pushing and publishing.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Pushing sends my commits to the repo on GitHub, where my files are kept. Publishing updates the web page that other people read. If I push a change but do not publish, the page stays the same.
+
+###
+
+The two commands update different branches. A push updates `main`, which holds your files, and publishing updates `gh-pages`, which holds the page.
+
+### Exercise 6
+
 Publish again. In the bash Terminal, run:
 
 ```bash
@@ -761,7 +798,7 @@ The question was a little different this time:
 
 Quarto found the site you had already published and replaced it. The address stays the same however many times you publish.
 
-### Exercise 6
+### Exercise 7
 
 Your web page shows the result. Your repo shows how you made it.
 

@@ -242,6 +242,10 @@ learnr2::question(
 
 The message lists the nine core packages that were just loaded, each with its version number, and then two conflicts. Each conflict is a function name that exists in two packages, like `filter()` in **dplyr** and **stats**. The last-loaded package wins, so `filter()` now means `dplyr::filter()`.
 
+###
+
+A masked function is still there. To use the other version, put the name of its package in front: `stats::filter()`.
+
 ## Script 1
 
 It is difficult to type more than a few lines of code into the R Terminal at once. One solution is to use **R scripts**, plain-text files that contain a permanent copy of our code. Creating or opening a script does not run it.
@@ -424,6 +428,10 @@ learnr2::question(
 
 The output of `ls()` shows one name, `"x"`, and the output of `x` shows one number, 10. There is only one object in this R session, and it holds the sum from the first line of the script. The result of `6 * 3` is not listed, because the script never gave it a name.
 
+###
+
+Look in the environment, not only at the script, when something seems wrong. An object keeps its old value until you run the line that changes it.
+
 ### Exercise 6
 
 You can also run a script without using the R Terminal at all. In the bash Terminal, run:
@@ -457,6 +465,31 @@ code $
 `Rscript` starts a new R session, runs every line of the file, and closes that session when the script finishes. This run created its own `x`, which disappeared when its session closed. Objects made by `Rscript` never appear in your R Terminal. The `x` you see there came from sourcing the script.
 
 ### Exercise 7
+
+In your own words, explain what happens to the objects a script creates when you run it with `Rscript`.
+
+```{r}
+#| label: script-1-11
+#| echo: false
+learnr2::question(
+  "In your own words, explain what happens to the objects a script creates when you run it with Rscript.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+`Rscript` starts a new R session, and the script's objects live in that session. When the script finishes, the session closes and the objects are gone. They never appear in my R Terminal.
+
+###
+
+Anything you want to keep from such a run must be written to a file. A plot saved as an image is still there after the session closes.
+
+### Exercise 8
 
 `script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `AGENTS.md` and `script-1.R` listed under **Changes**. (`AGENTS.md` is the file `connect-repo` added when it created this repo, as in the Workflow tutorial. Commit it along with your script.) Type a commit message, such as "Add script-1," and click to commit. 
 
@@ -718,6 +751,10 @@ learnr2::question(
 ###
 
 The histogram shows the weights, in carats, of more than 50,000 diamonds. Most weigh about one carat or less, and the counts jump at round numbers like 1 and 1.5. Small diamonds are far more common than large ones, and there are many more diamonds just at or above a round weight than just below it.
+
+###
+
+Only 23 of these diamonds weigh 0.99 carats, while 1,558 weigh exactly 1 carat. The most common weight of all is 0.3 carats.
 
 ### Exercise 6
 

@@ -41,6 +41,8 @@ This tutorial is practice with our basic tools — Quarto documents, the Termina
 
 You will learn about working with tabular data from Excel files using **[readxl](https://readxl.tidyverse.org/)** and **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include calendar heatmaps with `geom_tile()`, ordered factors for correct axis sorting, grouped summaries as the foundation for visualizations, and a linear model whose residuals isolate a holiday effect.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 Use AI however you like.
 
 ### Exercise 1
@@ -445,6 +447,31 @@ A calendar heatmap lays a year out as a matrix — day of month across, month do
 
 ### Exercise 9
 
+Look at the heatmap in your rendered page. Describe what this graphic shows.
+
+```{r}
+#| label: births-19
+#| echo: false
+learnr2::question(
+  "Look at the heatmap in your rendered page. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The heatmap shows the average number of births on each day of the year, with darker tiles for more births. September is the darkest month. A few holidays, such as Christmas, New Year's Day, and July 4, are much lighter than the days around them.
+
+###
+
+The busiest date is September 9, with an average of 12,344 births. The quietest is December 25, with 6,601, barely more than half as many.
+
+### Exercise 10
+
 Compute, for each year, the number of births on December 25 and the average number of births on the surrounding days (December 20–24 and 27–30), then express December 25 as a percentage of that baseline. Render.
 
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
@@ -490,7 +517,32 @@ christmas_data |>
 
 `pct_of_baseline` runs from 48.1% to 70.8% across the 21 Christmases, with a median of 60.7% — a 23-point spread too large to be noise alone. The `weekday` column shows Christmas falling on a different day each year — Sunday in 1994, Monday in 1995, Wednesday in 1996. The table alone cannot say how much of the swing comes from the weekday, from year-to-year differences in overall birth rates, or from noise.
 
-### Exercise 10
+### Exercise 11
+
+Look at the table in your rendered page. Describe what this table shows.
+
+```{r}
+#| label: births-20
+#| echo: false
+learnr2::question(
+  "Look at the table in your rendered page. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table has one row for each Christmas from 1994 to 2014. It gives the births on December 25, the average on the surrounding days, the first as a share of the second, and the weekday. Every Christmas falls far below the surrounding days, at between about 50% and 70% of their average.
+
+###
+
+December 25 never reached 7,200 births in any of these years. The average for the surrounding days never fell below 10,000.
+
+### Exercise 12
 
 Make a line and point chart of `pct_of_baseline` by year. Render.
 
@@ -533,7 +585,7 @@ christmas_data |>
 
 There seems to be a general downward trend as well as an oscillating pattern. Two things vary year to year that could cause this: which weekday Christmas falls on, and the underlying level of US births — 2007 was a near-record birth year while 2011–2012 were noticeably lower.
 
-### Exercise 11
+### Exercise 13
 
 Update the plot to color each point by the weekday that December 25 fell on that year. Render.
 
@@ -578,7 +630,7 @@ christmas_data |>
 
 Saturday and Sunday years sit at the bottom of every vertical slice and Wednesday and Thursday years at the top, so the confound is the day of the week. Weekend days already average roughly a third fewer births than weekdays, because scheduled inductions and cesareans are booked on working days, so a Saturday Christmas compounds the holiday effect while a Wednesday Christmas barely adds to it.
 
-### Exercise 12
+### Exercise 14
 
 The FiveThirtyEight graphic at the top of this section removes both confounds — weekday and year — plus a third, season, before measuring what is left.
 
@@ -614,7 +666,7 @@ summary(births_model)$r.squared
 
 The model's R² of roughly 0.88 means year, month, and weekday together explain about 88% of the day-to-day variation in US birth counts. The remaining 12% holds the holiday signal, isolated from season and schedule.
 
-### Exercise 13
+### Exercise 15
 
 Add a column to `births_tibble` named `pct_resid` holding each day's residual from `births_model`, expressed as a percentage of the overall mean birth count, and assign the result to `births_adjusted`. Then collapse `births_adjusted` to one row per calendar position — 365 of them, with February 29 dropped — holding the mean `pct_resid` for that date. Add a date column that pins each position to 2001, a non-leap year, so the whole calendar can go on a date axis. Assign the result to `calendar_resid` and display it. Render.
 
@@ -656,7 +708,7 @@ calendar_resid
 
 `pct_resid` is how many percentage points a day sits above or below the model's prediction for its year, season, and weekday. The largest negative values belong to the major holidays: Christmas, New Year's Day, July 4, and Thanksgiving. In `calendar_resid` the December 25 row shows −39.4 — Christmas averages about 39 points below the adjusted baseline — while typical September dates sit near zero, because the September peak is fully captured by the month predictor.
 
-### Exercise 14
+### Exercise 16
 
 Plot `calendar_resid` as a line chart with `calendar_date` on the x-axis and `mean_pct_resid` on the y-axis. Add a horizontal reference line at zero and annotate at least three of the deepest holiday dips by name. Render.
 
@@ -707,7 +759,32 @@ Original FiveThirtyEight graphic for comparison:
 
 The pattern matches the FiveThirtyEight original: deep dips at Christmas, New Year's Day, and July 4, with the rest of the year near zero. After removing year, month, and weekday effects, the September peak disappears — it was entirely seasonal.
 
-### Exercise 15
+### Exercise 17
+
+Look at your final plot. Describe what this graphic shows.
+
+```{r}
+#| label: births-21
+#| echo: false
+learnr2::question(
+  "Look at your final plot. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The line shows how far births on each day of the year fall above or below what the model expects. It stays near zero for most of the year and drops sharply on a few dates, with the deepest dip, about 39%, at Christmas. Fewer babies are born on holidays.
+
+###
+
+The highest point on the line comes just three days after the lowest. December 28 is almost 10% above the baseline.
+
+### Exercise 18
 
 Commit `work.qmd` with the message `"Add births analysis"` and push to GitHub.
 
