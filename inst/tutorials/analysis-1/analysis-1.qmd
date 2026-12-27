@@ -33,6 +33,8 @@ This tutorial is practice with our basic tools — Quarto documents, the Termina
 
 You will use AI to analyze a year of Billboard Hot 100 chart rankings. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
@@ -449,6 +451,31 @@ Rankings run backwards from most numeric measures: rank 1 is more popular than r
 
 ### Exercise 9
 
+Look at the histogram in your rendered page. Describe what this graphic shows.
+
+```{r}
+#| label: billboard-hot-100-19
+#| echo: false
+learnr2::question(
+  "Look at the histogram in your rendered page. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows the week 1 rank of all 317 songs. Nearly every song entered in the bottom half of the chart, and most entered between 70 and 100. Only a handful started in the top 40.
+
+###
+
+The best debut belongs to "Maria, Maria" by Santana, which entered at #15. Not one of the 317 songs started in the top 10.
+
+### Exercise 10
+
 Create a small table showing how many rankings are missing and present for `wk1`, `wk4`, `wk10`, `wk20`, `wk40`, and `wk76`. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
@@ -487,7 +514,7 @@ billboard |>
 
 `wk1` has no missing rankings because every song is on the chart in its first week, while later weeks have more missing values because songs drop off the Hot 100. Of the 280 songs still charting in week 6, 251 had improved on their week-1 rank, so the chart is thinning out and the survivors are rising at the same time.
 
-### Exercise 10
+### Exercise 11
 
 Reshape `billboard` so the week columns become two columns, `week` and `rank`, then plot each song's ranking over time. Update your working chunk, render, and inspect the plot in the rendered HTML.
 
@@ -535,7 +562,7 @@ billboard |>
 
 Most lines stop at week 20. The chart holds 146 of these songs in week 20 and only 65 in week 21, a cliff that none of the summaries so far gave any hint of.
 
-### Exercise 11
+### Exercise 12
 
 Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
@@ -576,7 +603,32 @@ billboard |>
 
 Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 weeks and has fallen below #50 is removed from the chart, however steadily it is still selling. That rule, not a sudden loss of popularity, is why the lines stop in a cliff at week 20 rather than tapering off.
 
-### Exercise 12
+### Exercise 13
+
+In your own words, explain what Billboard's recurrent rule says.
+
+```{r}
+#| label: billboard-hot-100-20
+#| echo: false
+learnr2::question(
+  "In your own words, explain what Billboard's recurrent rule says.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The rule removes a song from the Hot 100 once it has been on the chart for 20 weeks and has fallen below #50. The song may still be selling. That is why so many of the lines in the plot stop at week 20.
+
+###
+
+The rule shapes the later weeks, too. After week 20, 97% of the rankings in this file are #50 or better.
+
+### Exercise 14
 
 The full trajectory plot is useful, but it is too dense to explain individual stories. Focus on songs that reached the top 10 and look for different kinds of hit trajectories.
 
@@ -636,7 +688,7 @@ bind_rows(
 
 Madonna's "Music" entered at #41 and hit #1 in its sixth week, while Lonestar's "Amazed" entered at #81 and needed 40 weeks to get there. Creed's "Higher" never rose above #7 but stayed on the chart for 57 weeks, the longest run of any top-10 song.
 
-### Exercise 13
+### Exercise 15
 
 Plot only the songs that reached the top 10. Show all top-10 songs in gray, then highlight the three notable songs from the previous exercise in color, with a legend showing their names. Render and inspect the plot in the rendered HTML.
 
@@ -743,7 +795,32 @@ billboard_top10_longer |>
 
 Drawing the whole population in gray and a few named songs in color is a standard layering move. The gray lines give context, and the colored lines carry the story.
 
-### Exercise 14
+### Exercise 16
+
+Look at your final plot. Describe what this graphic shows.
+
+```{r}
+#| label: billboard-hot-100-21
+#| echo: false
+learnr2::question(
+  "Look at your final plot. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows the chart run of every song that reached the top 10, with three of them in color. Madonna's "Music" reaches #1 in its sixth week, Lonestar's "Amazed" needs 40 weeks, and Creed's "Higher" stays on the chart the longest. Hits take very different paths to the top.
+
+###
+
+Of the 317 songs, 53 reached the top 10 and 17 reached #1. The median top-10 song spent 27 weeks on the chart, against 18 weeks for all the songs together.
+
+### Exercise 17
 
 Commit and push the Billboard work. Use the commit message:
 

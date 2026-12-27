@@ -466,6 +466,10 @@ learnr2::question(
 
 The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.1>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
 
+###
+
+The two terminals look alike, so check the prompt before you type. `R 4.6.1>` means that R is waiting for you, and `$` means that bash is.
+
 ## GitHub Copilot
 
 Your Codespace includes **GitHub Copilot**, an AI coding assistant that can answer questions, explain code, create and edit files, and run commands for you. 
@@ -601,6 +605,10 @@ learnr2::question(
 
 The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, while the file is new and has a `U` next to its name. The `U` means that Git is not yet tracking the file.
 
+###
+
+The letter next to a file name is its Git status. Later you will also see `M`, for a file that Git already tracks and that has been **m**odified.
+
 ### Exercise 4
 
 Ask Copilot to create a very small R program. Send this message:
@@ -721,6 +729,10 @@ learnr2::question(
 ###
 
 The Chat view shows my message, "Run script.R," followed by Copilot's reply, which reports the result, `4`. My message is in plain English, and the reply comes directly below it. The result matches the one in the R Terminal, which means that Copilot ran the same script and got the same answer.
+
+###
+
+What an AI tells you is a report, not proof. When a result matters, run the code yourself or open the file and look.
 
 ## Summary
 

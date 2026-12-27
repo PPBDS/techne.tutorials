@@ -45,6 +45,8 @@ This tutorial is practice with our basic tools — Quarto documents, the Termina
 
 You will read a spreadsheet of top-ranked high school basketball recruits with **[readxl](https://readxl.tidyverse.org/)**, turn its text columns into factors with a meaningful level order, and use **[ggplot2](https://ggplot2.tidyverse.org/)** to ask whether being a top-ranked teenager predicts an NBA career. Key techniques include ordered factors for correct axis sorting, proportional bar charts, and scatter plots with annotated outliers.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 Use AI however you like.
 
 ### Exercise 1
@@ -498,6 +500,31 @@ With the "Outside top 100" group removed, the four bars represent comparable coh
 
 ### Exercise 10
 
+Look at the bar chart in your rendered page. Describe what this graphic shows.
+
+```{r}
+#| label: basketball-recruits-16
+#| echo: false
+learnr2::question(
+  "Look at the bar chart in your rendered page. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The chart shows how the careers of top-100 recruits turned out, with one bar for each of four groups. More than 80% of the recruits ranked 51 to 100 never played in the NBA, against fewer than 20% of the top ten. The better the ranking, the better the chance of an NBA career.
+
+###
+
+Stardom is rare even at the top: 12 of the 158 "#1–10" recruits became superstars, about 8%. In the "#51–100" group it was 4 of 763.
+
+### Exercise 11
+
 Replace the code in that chunk with a table of the ten players with the highest career WS48, showing each one's name, recruit rank, recruit group, and WS48. Render.
 
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
@@ -528,7 +555,32 @@ basketball_tibble |>
 
 Three of the ten — Stephen Curry (5th), Hassan Whiteside (7th), and Jimmy Butler (10th) — have a missing `rank` and sit in the "Outside top 100" group: the ranking services never rated any of them as a top-100 high school prospect. Chris Paul (#6) tops the list ahead of LeBron James (#1).
 
-### Exercise 11
+### Exercise 12
+
+Look at the table in your rendered page. Describe what this table shows.
+
+```{r}
+#| label: basketball-recruits-17
+#| echo: false
+learnr2::question(
+  "Look at the table in your rendered page. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table shows the ten players with the highest career Win Shares per 48 minutes, along with how each was ranked in high school. Chris Paul is first and LeBron James is second. Four of the ten were top-10 recruits, and three have no rank at all.
+
+###
+
+Dwight Powell is ninth on the strength of 4 seasons, while LeBron James is second after 15. An average does not show how much playing time is behind it.
+
+### Exercise 13
 
 Replace the code in that chunk with a scatter plot of peak Wins Added against recruit rank, colored by career tier, with a straight-line trend added and at least four notable players labelled by name. Only players who have both a rank and a peak Wins Added value belong in the plot. Render.
 
@@ -591,7 +643,32 @@ basketball_tibble |>
 
 The trendline is nearly flat — the correlation between recruit rank and peak Wins Added among the 267 players with both values is about −0.09 — and career WS48 tells the same story: only 369 of the 1,873 players have career stats at all, and across recruit groups their distributions overlap almost completely. Draymond Green (#95), Klay Thompson (#58), and Gilbert Arenas (#99) sit at the top right, while Stephen Curry and Damian Lillard are missing because their `rank` is `NA`.
 
-### Exercise 12
+### Exercise 14
+
+Look at your scatter plot. Describe what this graphic shows.
+
+```{r}
+#| label: basketball-recruits-18
+#| echo: false
+learnr2::question(
+  "Look at your scatter plot. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows peak Wins Added against high school rank for 267 players, with a color for each career tier. The points are spread out at every rank, and the trend line is almost flat. Among players with an NBA career, high school rank says little about how good they became.
+
+###
+
+The four highest peaks belong to LeBron James, Chris Paul, Kevin Durant, and Dwight Howard, all top-10 recruits. The fifth belongs to Draymond Green, who was ranked #95.
+
+### Exercise 15
 
 Commit `work.qmd` with the message `"Add basketball recruits analysis"` and push to GitHub.
 

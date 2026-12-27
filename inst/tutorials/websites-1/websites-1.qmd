@@ -701,6 +701,10 @@ learnr2::question(
 
 The listing shows the files on the `gh-pages` branch: two HTML pages, `index.html` and `about.html`, along with a style file, a search file, and a folder of supporting files. There are no QMD files and no `_quarto.yml`. This branch holds only the finished website, and the files I edit are somewhere else, on `main`.
 
+###
+
+`search.json` holds the text of your pages, so that visitors can search the site. Quarto writes it for you, and you never edit it.
+
 ### Exercise 6
 
 From your `websites-1` repo's page on GitHub, click **Settings** in the top menu, and then **Pages** in the left-hand menu. Paste a screenshot of the sentence near the top which says where your site is live.

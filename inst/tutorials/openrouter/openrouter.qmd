@@ -51,6 +51,8 @@ learnr2::student_info()
 
 Every AI tool you have used so far --- Copilot, Antigravity, Claude Code --- locks you to one company's models. [OpenRouter](https://openrouter.ai/) does not. It is a **router**: one account and one key, with hundreds of models behind it. To use a different model, you type a different name.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 OpenRouter matters for two reasons.
@@ -405,6 +407,31 @@ One catch: GitHub hands over secrets when a Codespace **starts**, and this one i
 
 ### Exercise 8
 
+In your own words, how is a Codespaces secret different from a key you set with `export`?
+
+```{r}
+#| label: key-9
+#| echo: false
+learnr2::question(
+  "In your own words, how is a Codespaces secret different from a key you set with export?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A key I set with `export` exists only in the terminal where I typed it. GitHub stores a secret encrypted, and hands it to every new Codespace I start.
+
+###
+
+The name matters as much as the value. `aider` and the R package **[ellmer](https://ellmer.tidyverse.org/)**, which you will use in the next tutorial, both look for exactly `OPENROUTER_API_KEY`.
+
+### Exercise 9
+
 Ask AI to create a `.gitignore` in your `openrouter` repo containing `.env` on its own line.
 
 In the bash Terminal, run `cat .gitignore`. CP/CR.
@@ -529,6 +556,31 @@ In `google/gemma-4-31b-it:free`, `google` is the company that made it, `gemma-4-
 
 ### Exercise 3
 
+In your own words, what was wrong with the list of free models that `aider` printed?
+
+```{r}
+#| label: aider-10
+#| echo: false
+learnr2::question(
+  "In your own words, what was wrong with the list of free models that aider printed?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The list was out of date. It was built into `aider` when that version was released, and the free models on it have since been shut down. OpenRouter's own list is current.
+
+###
+
+The same problem affects what a model tells you. Its training ended on some past date, so it can recommend packages or quote prices that have changed since then.
+
+### Exercise 4
+
 Pick any model from the list you just printed and start `aider` with it. We used `nvidia/nemotron-3-ultra-550b-a55b:free`. If it is gone, substitute one from your Exercise 2 list. Note the `openrouter/` on the front --- that part tells `aider` which service to route through.
 
 Run this in your first bash Terminal, the one where you typed the `export` line. The second one, which you opened to see that the key was missing, still has no key.
@@ -570,7 +622,7 @@ Without `--no-auto-commits`, `aider` commits every change it makes for you. That
 
 The `>` at the bottom is a prompt. `aider` is now waiting for you inside your first bash Terminal. The slash commands you are about to type belong to `aider`, not to bash.
 
-### Exercise 4
+### Exercise 5
 
 At the `aider` prompt, ask for a script:
 
@@ -604,7 +656,7 @@ A model that cost you nothing just wrote a working file and saved it. A few year
 
 A free model handles a two-line script easily and struggles badly with a big change across six files. Knowing which job to give which model is the skill, and the next tutorial gives you numbers for deciding.
 
-### Exercise 5
+### Exercise 6
 
 Go back to your first bash Terminal, where `aider` is running. At the `aider` prompt, run `/tokens`. CP/CR.
 
@@ -644,7 +696,32 @@ Your file is 24 tokens. The `system messages` are 471. Before you typed anything
 
 The dollar column is all zeros because this model is free. On a paid model those fill in.
 
-### Exercise 6
+### Exercise 7
+
+Look at the table that `/tokens` printed. Describe what this table shows.
+
+```{r}
+#| label: aider-11
+#| echo: false
+learnr2::question(
+  "Look at the table that /tokens printed. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table shows what is in the model's context window. The system messages take 471 tokens and `hello.R` takes 24, for a total of 495. Nearly all of the million-token window is still empty, and the cost is zero.
+
+###
+
+Those 495 tokens fill about 0.05% of the window. At three-quarters of a word per token, the whole window could hold around 750,000 words.
+
+### Exercise 8
 
 Switch models without leaving the session. Pick a *different* model from the live list you printed in Exercise 2, and put `openrouter/` on the front of it. At the `aider` prompt:
 
@@ -686,7 +763,7 @@ The banner now shows **two** models: a *main model*, which you just changed, and
 
 One warning. `aider` has a `/models` command for searching model names, and in the version installed here it reads the same out-of-date built-in list that fooled you in Exercise 1. Use your Exercise 2 list instead.
 
-### Exercise 7
+### Exercise 9
 
 Ask the new model a question about the code, without letting it edit anything. Still at the `aider` prompt:
 
@@ -727,7 +804,7 @@ it would not exist either way.
 
 That last one is the money-saving trick. Thinking is the part worth paying for. Writing out the resulting code is easy, and a cheap model does it just as well.
 
-### Exercise 8
+### Exercise 10
 
 Leave `aider` by typing `/quit`. That gives you back your first bash Terminal, the one that has the key. There, check what all that cost you:
 
@@ -763,7 +840,7 @@ When you run out, requests fail with `HTTP 429 Too Many Requests`. You then have
 
 "Models And Money" takes the second of those. It asks you to buy the $10, with a real credit card, because the questions it answers --- what a good model costs, and how much better than a free one it actually is --- cannot be answered on an account that has never spent anything.
 
-### Exercise 9
+### Exercise 11
 
 Commit and push your work --- `hello.R`, `.gitignore`, and the `AGENTS.md` that `connect-repo` added.
 

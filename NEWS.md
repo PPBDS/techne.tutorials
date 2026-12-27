@@ -1,5 +1,21 @@
 # techne.tutorials (development version)
 
+* Every tutorial now has about three voice questions. Students describe the
+  graphic or the table they just made, or answer a question from the last couple
+  of knowledge drops. The 15 tutorials that had none now have three each, and
+  GitHub 3 has a third.
+
+* The Devcontainer Dockerfile no longer asks students to type explanations. What
+  those five questions taught is now in knowledge drops.
+
+* Every voice question is now followed by a knowledge drop. Code, Publishing,
+  and GitHub 2 each have a new voice question that asks students to put a recent
+  point in their own words.
+
+* `AGENTS.md` no longer repeats the rules that apply to many tutorials. It
+  points to learnr2-tutorials/making-tutorials and keeps only what is specific
+  to this package.
+
 * Analysis 5 no longer calls SEDA's reading scores grade-equivalents. The file
   is on the YS scale, where 1 is one national standard deviation, about three
   grade levels; the text, the axis labels and the data's README now say so. It

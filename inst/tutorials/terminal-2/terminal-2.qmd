@@ -25,6 +25,8 @@ This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`
 
 In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and your job is to understand what you are approving.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 You should be doing this tutorial in a repo named `terminal-2`. If you are not, create one and then connect to it.
@@ -202,6 +204,31 @@ The blank line is not an error. Bash treats a variable nobody has set as the emp
 An `export` belongs to the one shell you typed it in. The new terminal is a new shell, started fresh, and it has never heard of `FAVORITE_ANIMAL`. The prompt shows that the new shell opened in `terminal-2`, the root of your repo, where `connect-repo` arranged for every new terminal to start, not in `options`. Later in the course you will store an API key --- a kind of password --- in an environment variable, and it will exist only in the terminal where you set it.
 
 Close the new terminal (the trash-can icon) and click back to your original tab, which is still sitting in `options` with the variable still set.
+
+### Exercise 7
+
+In your own words, where can you use a variable that you set with `export`?
+
+```{r}
+#| label: options-7
+#| echo: false
+learnr2::question(
+  "In your own words, where can you use a variable that you set with export?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+I can use it only in the terminal where I ran `export`. A new terminal is a new shell, started fresh, so it knows nothing about the variable.
+
+###
+
+Programs that you start from that terminal also get a copy of the variable. That is how a program can find your API key without your typing it in.
 
 ## Looking inside files
 
@@ -421,6 +448,31 @@ Adelie,Torgersen,39.5,17.4,186,3800,female,2007
 Make a `data/` directory, fetch a file into it, and `head` it to confirm it is what you expect. This sequence opens nearly every data science project, whether you type it or an AI agent does. The first line of a CSV file names the columns. Every following line is one observation.
 
 ### Exercise 2
+
+Look at the three lines that `head` printed from `data/penguins.csv`. Describe what they show.
+
+```{r}
+#| label: files-in-and-out-5
+#| echo: false
+learnr2::question(
+  "Look at the three lines that head printed from data/penguins.csv. Describe what they show.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The first line names the eight columns, such as species, island, and body mass. Each of the next two lines describes one penguin. Both are Adelie penguins from Torgersen island, measured in 2007, one male and one female.
+
+###
+
+The whole file describes 344 penguins of three species. Adelie is the most common, with 152, followed by Gentoo, with 124, and Chinstrap, with 68.
+
+### Exercise 3
 
 Your repo now has files scattered across several directories. When you know a file's name but not where you put it, `find` is the answer. In the bash Terminal, from `/workspaces/terminal-2`, run `find . -name AUTHORS` and then `find . -name penguins.csv`. CP/CR.
 
@@ -672,6 +724,31 @@ Your version number may differ.
 
 ### Exercise 8
 
+In your own words, what is a virtual environment?
+
+```{r}
+#| label: running-programs-11
+#| echo: false
+learnr2::question(
+  "In your own words, what is a virtual environment?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+It is a private Python installation with its own packages. Each project can have one, so that one project's packages cannot conflict with another's.
+
+###
+
+R projects can do something similar. The **[renv](https://rstudio.github.io/renv/)** package gives a project its own library of R packages.
+
+### Exercise 9
+
 Prove the venv came stocked. In the bash Terminal, run:
 
 ```bash
@@ -705,7 +782,7 @@ Your version number may differ.
 
 **pandas** is Python's rough equivalent of the tidyverse's data-manipulation tools, and it was already installed --- along with **numpy**, **matplotlib**, **seaborn**, **scikit-learn**, and the rest of the standard Python data science stack --- because uv baked them into the venv when the image was built. On a random laptop, `python -c 'import pandas'` might fail with `ModuleNotFoundError`. In our Codespaces it works.
 
-### Exercise 9
+### Exercise 10
 
 One more program you already rely on: `quarto`, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like `Rscript` and `python`. In the bash Terminal, run `quarto check`. CP/CR the first ten or so lines.
 
@@ -740,7 +817,7 @@ The version numbers of the dependencies may differ.
 
 `quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. You already drove it directly in the Publishing tutorial, with `quarto render` and `quarto publish`. The Websites tutorials add `quarto create` and `quarto preview`.
 
-### Exercise 10
+### Exercise 11
 
 Every program on this machine is a file that someone marked as runnable. In the bash Terminal, run these commands, one at a time:
 

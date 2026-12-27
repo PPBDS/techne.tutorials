@@ -61,6 +61,8 @@ This tutorial is practice with our basic tools — Quarto documents, the Termina
 
 You will use the **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** packages to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*: reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 Use AI however you like.
 
 ### Exercise 1
@@ -360,6 +362,31 @@ Scores drift slightly above zero from 2012 through 2018, peaking at 0.064 in 201
 
 ### Exercise 7
 
+Look at the table in your rendered page. Describe what this table shows.
+
+```{r}
+#| label: us-education-19
+#| echo: false
+learnr2::question(
+  "Look at the table in your rendered page. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table shows the average district reading score in each of 15 years. The averages stay close to zero from 2009 to 2019, and then fall well below zero from 2022 on. The lowest is the most recent, −0.124 in 2025.
+
+###
+
+On this scale, 1 is about three grade levels. The fall from 0.064 in 2014 to −0.124 in 2025 is therefore a little more than half a grade level.
+
+### Exercise 8
+
 Databases do not run R. Instead of the result, display the query that the database will actually execute for the year-by-year average you just built. Render.
 
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
@@ -391,7 +418,7 @@ dbplyr_dist |>
 
 You never wrote SQL, but SQL is what ran. **dbplyr** turns the pipeline into a query string, hands the string to the database, and lets the database do the work: the row filter becomes a `WHERE` clause, the grouping and averaging become `GROUP BY` and `AVG`, and the sort becomes `ORDER BY`.
 
-### Exercise 8
+### Exercise 9
 
 For each district, compute the change in reading score from 2015 to 2023, where a positive value means improvement, keeping only districts with data in both years, and assign the result to `score_change`. Then build `state_change` the same way from the `state_scores` table — the same structure, aggregated at the state level — and print it. Render.
 
@@ -433,11 +460,11 @@ state_change
 
 In 2015 the district scores had a standard deviation of 0.36 and ran from −1.69 to +1.76. The state scores had a standard deviation of 0.14 and ran from −0.27 to +0.36. Averaging cancels the extremes, which is why a state-level chart looks calm even when the districts inside it do not.
 
-### Exercise 9
+### Exercise 10
 
 Now clean up the working chunk — but split it in two rather than leaving it as one.
 
-`score_change` and `state_change` are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the `dbplyr_dist` reference in their own chunk, and leave a second chunk — now the last chunk in the file — holding only the `score_change` and `state_change` computations. Delete everything exploratory from Exercises 4 through 7.
+`score_change` and `state_change` are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the `dbplyr_dist` reference in their own chunk, and leave a second chunk — now the last chunk in the file — holding only the `score_change` and `state_change` computations. Delete everything exploratory from Exercises 4 through 8.
 
 Render.
 
@@ -447,7 +474,7 @@ In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 #| label: us-education-10
 #| echo: false
 learnr2::question(
-  "Now clean up the working chunk, but split it in two rather than leaving it as one. score_change and state_change are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the dbplyr_dist reference in their own chunk, and leave a second chunk, now the last chunk in the file, holding only the score_change and state_change computations. Delete everything exploratory from Exercises 4 through 7. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
+  "Now clean up the working chunk, but split it in two rather than leaving it as one. score_change and state_change are ordinary tibbles: once computed, they can be saved to disk and reloaded. A database connection cannot. Put the connection and the dbplyr_dist reference in their own chunk, and leave a second chunk, now the last chunk in the file, holding only the score_change and state_change computations. Delete everything exploratory from Exercises 4 through 8. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -488,7 +515,7 @@ state_change <- tbl(con_seda, "state_scores") |>
 
 The connection is the one part of this analysis that must be rebuilt on every render. It is a live handle to a running database process, an *external pointer* in R's vocabulary, and external pointers do not survive being written to disk and read back.
 
-### Exercise 10
+### Exercise 11
 
 Add these two lines as the first lines of the last chunk:
 
@@ -521,7 +548,7 @@ AGENTS.md  data  work_cache  work_files  work.html  work.qmd
 
 The first render with caching writes `work_cache/` to disk, and later renders read `score_change` and `state_change` back from those files instead of re-querying SEDA. The second line keys the cache on the database file's modification time, so a newer `seda_2025.duckdb` dropped into `data/` invalidates it.
 
-### Exercise 11
+### Exercise 12
 
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
@@ -547,7 +574,32 @@ work_cache
 
 The two tibbles in that cache are small, 9,644 district rows and 51 state rows, because the year filter ran inside DuckDB and only the survivors crossed into R. That is the central discipline of working with a database: push the work to the database and `collect()` only what you need.
 
-### Exercise 12
+### Exercise 13
+
+In your own words, explain what it means to push the work to the database.
+
+```{r}
+#| label: us-education-20
+#| echo: false
+learnr2::question(
+  "In your own words, explain what it means to push the work to the database.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+It means letting the database do the filtering and the averaging, and bringing only the small result into R. The full tables stay in the database file, and `collect()` fetches just the rows we need.
+
+###
+
+This is how analysts work with tables too big for their computer's memory. **[arrow](https://arrow.apache.org/docs/r/)** brings the same approach to large files that are not in a database.
+
+### Exercise 14
 
 Start a new working chunk. Plot the distribution of `rla_change` from `score_change` as a histogram, coloring bars differently for positive and negative changes. Add a vertical reference line at 0. Include the district count in the subtitle. Give the plot a title, subtitle, and caption. Render.
 
@@ -590,7 +642,7 @@ ggplot(score_change, aes(x = rla_change)) +
 
 ![](images/us-ed-district-score-change-nyt.png){width=90%}
 
-### Exercise 13
+### Exercise 15
 
 Let's reconstruct the *New York Times* arrow chart from the beginning of this section. Recall:
 
@@ -646,7 +698,32 @@ state_change |>
 
 `state_change` has 51 rows because SEDA reports the District of Columbia alongside the states. Only two arrows point right, Mississippi (+0.061) and Hawaii (+0.043), and both are short next to the red ones. Every other state lost ground. Mississippi's 2013 Literacy-Based Promotion Act required phonics-based instruction, put literacy coaches in low-performing schools, and held back third graders who failed a reading screen.
 
-### Exercise 14
+### Exercise 16
+
+Look at your arrow chart. Describe what this graphic shows.
+
+```{r}
+#| label: us-education-21
+#| echo: false
+learnr2::question(
+  "Look at your arrow chart. Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The chart has one arrow for each state, running from its 2015 reading score to its 2023 score, with the states sorted by their 2023 score. Nearly every arrow points left, which means a decline. Only Mississippi and Hawaii point right, so reading scores fell almost everywhere.
+
+###
+
+Vermont's arrow is the longest, a fall of 0.37, or about one grade level. Mississippi moved from 49th of 51 in 2015 to 26th in 2023, because it gained while so many others fell.
+
+### Exercise 17
 
 Commit `work.qmd` with the message `"Add SEDA district reading analysis"` and push to GitHub. You may use your AI agent, the VS Code Source Control view, or the bash Terminal.
 

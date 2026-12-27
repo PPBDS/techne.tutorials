@@ -23,6 +23,8 @@ learnr2::student_info()
 
 This tutorial explores devcontainers --- configuration files that define how a GitHub Codespace is set up. You will examine a `devcontainer.json` file to understand how it specifies the starting image, installed packages, VS Code extensions, and startup commands that make a Codespace ready to use. You will also compare two different Codespace configurations side by side.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ### Exercise 1
 
 You should be doing this tutorial in a repo named `devcontainers`. If you are not, create one and then connect to it.
@@ -264,6 +266,31 @@ This block lists which VS Code extensions to pre-install. `ms-toolsai.jupyter` e
 
 ### Exercise 5
 
+In your own words, what do the `image` and `extensions` parts of `devcontainer.json` do?
+
+```{r}
+#| label: devcontainers-16
+#| echo: false
+learnr2::question(
+  "In your own words, what do the image and extensions parts of devcontainer.json do?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The image part chooses the setup that the Codespace starts from, with its software already installed. The extensions part lists the VS Code extensions to add to it.
+
+###
+
+The format of this file is an [open standard](https://containers.dev/), not something that works only on GitHub. VS Code on your own computer can use the same file, if you have Docker.
+
+### Exercise 6
+
 Find the line beginning with `"updateContentCommand"` in `devcontainer.json`. Copy and paste it.
 
 ```{r}
@@ -288,7 +315,7 @@ Your answer should look like this:
 
 `updateContentCommand` runs when the Codespace is first created and again whenever the repo's files change. `pip` is Python's package installer, and `-r requirements.txt` tells it to install every package listed in that file.
 
-### Exercise 6
+### Exercise 7
 
 Navigate to `requirements.txt` in the Explorer. Copy and paste the entire file.
 
@@ -324,7 +351,7 @@ Pygments==2.20.0
 `requirements.txt` lists the Python packages a project needs, one per line, and `==` pins each to an exact version so every Codespace gets the same one. `pandas` and `matplotlib` are the Python equivalents of the tidyverse tools you have been using in R.
 
 
-### Exercise 7
+### Exercise 8
 
 Tell AI to edit `devcontainer.json` so it installs and configures the environment for using R instead of Python. 
 
@@ -371,7 +398,7 @@ Here is what the AI gave us. Yours will differ.
 
 You can describe what you want from a configuration file in plain English, just as you can for analysis code, but read what comes back. Our AI left `"ms-toolsai.jupyter"` in the `extensions` list. That is the Jupyter notebook extension from the Python setup, and it does not belong in a Codespace meant for R. You can also publish your own repo as a template and reuse it for future projects.
 
-### Exercise 8
+### Exercise 9
 
 Revert the changes to `devcontainer.json`. Go to the Source Control side bar and press the revert button on the right.
 
@@ -405,7 +432,7 @@ nothing to commit, working tree clean
 Until you commit, changes exist only in your local files and can be discarded at any time. The revert button worked because the change to `devcontainer.json` was never committed. Once a change is committed, undoing it requires a new commit rather than a simple discard.
 
 
-### Exercise 9
+### Exercise 10
 
 Replace the first paragraph of `README.md` with:
 
@@ -446,7 +473,7 @@ bf71a79 (HEAD -> main) Updated README
 
 This pop-up never appears in a Codespace started from `codespace-starter`, whose `devcontainer.json` enables smart commit, a VS Code setting that stages every changed file when you press Commit. The Jupyter template's `devcontainer.json` does not turn it on, so VS Code asks.
 
-### Exercise 10
+### Exercise 11
 
 Navigate to `.gitignore` in the Explorer. Copy and paste the entire file.
 
@@ -472,7 +499,7 @@ notebooks/cifar_net.pth
 
 Each line names files Git should not track, either because they may be very large (`notebooks/data`, `notebooks/cifar_net.pth`) or because they are temporary (`.ipynb_checkpoints/`).
 
-### Exercise 11
+### Exercise 12
 
 Navigate to the `data` directory and open `atlantis.csv`. Paste the top 5 lines.
 
@@ -500,7 +527,32 @@ year,population
 
 CSV (comma-separated values) is a plain-text format where each row is a record and each column is separated by a comma --- `atlantis.csv` contains simulated year-by-year population data for a fictional city.
 
-### Exercise 12
+### Exercise 13
+
+Look at the top lines of `atlantis.csv`. Describe what they show.
+
+```{r}
+#| label: devcontainers-17
+#| echo: false
+learnr2::question(
+  "Look at the top lines of atlantis.csv. Describe what they show.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The file has two columns, a year and a population, with one row for each year. The rows we pasted run from 2000 to 2003. The population grows from 12,400 to 13,800 in 2002, and then slips to 13,600.
+
+###
+
+A CSV file is plain text, so almost any program can read it. In R, `read_csv("data/atlantis.csv")` would give you a tibble with these same two columns.
+
+### Exercise 14
 
 In the Explorer, navigate to the `notebooks` directory, then `population.ipynb`. Double click the heading of the document to open the editor for that section. Take a screenshot of that first cell, with its text open for editing, and paste it below.
 
@@ -530,7 +582,7 @@ This notebooks reads sample population data from `data/atlantis.csv` and plots i
 
 A `.ipynb` file is a Jupyter notebook --- like a Quarto document, it mixes text, code, and output in runnable cells. `population.ipynb` reads population data from `atlantis.csv` and plots it with **matplotlib**.
 
-### Exercise 13
+### Exercise 15
 
 Go to the Source Control side bar and press the "Publish Branch" button.
 
@@ -571,7 +623,7 @@ Also notice how the Graph section of the Source Control side bar shows the same 
 
 `(HEAD -> main, origin/main)` on the same commit means your local branch and GitHub are up to date with each other. In the graph, a purple cloud icon marks a commit that has been pushed to GitHub.
 
-### Exercise 14
+### Exercise 16
 
 Go to GitHub. In the upper-right corner, click your profile picture, then select "Repositories". Click the repository named `codespaces-jupyter`. Paste the URL of the repo.
 
@@ -596,7 +648,7 @@ https://github.com/your-username/codespaces-jupyter
 
 Codespaces started from `codespace-starter` are backed by an existing GitHub repo, so pushing just sends commits to a remote that already exists. This Codespace was created directly from a template, so there was no GitHub repo yet. "Publish Branch" is what creates it.
 
-### Exercise 15
+### Exercise 17
 
 If you haven't already, stop the Jupyter Notebook Codespace. Open the Command Palette with `Cmd/Ctrl + Shift + P`, type `>stop`, and select **"Codespaces: Stop Current Codespace"**.
 
@@ -967,6 +1019,31 @@ learnr2::question(
 ###
 
 Stopped codespaces don't use compute hours but still occupy storage --- they can be restarted at any time. Deleting a codespace frees the storage entirely but cannot be undone.
+
+### Exercise 12
+
+In your own words, what is the difference between stopping a Codespace and deleting it?
+
+```{r}
+#| label: new-devcontainer-12
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between stopping a Codespace and deleting it?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A stopped Codespace uses no compute hours, but it still takes up storage, and I can start it again. Deleting a Codespace frees the storage, and it cannot be undone.
+
+###
+
+GitHub does both for you if you forget. By default, it stops a Codespace after 30 minutes without activity, and [deletes one that has been inactive for 30 days](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle).
 
 ## Summary
 

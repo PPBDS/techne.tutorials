@@ -23,6 +23,8 @@ learnr2::student_info()
 
 In the Our Codespace Starter tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS. This tutorial reads through that real, current Dockerfile, section by section, to understand what it does and why it is written the way it is.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 This is a **reading tour, not a building exercise**. You will not build this image yourself. It cannot be built inside the course Codespace. Each exercise asks you to find and quote a specific line or block from the Dockerfile, then explains what that piece does and why it exists. You will also write one tiny Dockerfile of your own and read the workflow that turns Dockerfiles like it into published images.
@@ -558,6 +560,31 @@ Docker caches each instruction as its own layer. It reuses every cached layer un
 
 ### Exercise 7
 
+In your own words, how does Docker decide which layers to rebuild?
+
+```{r}
+#| label: the-devcontainer-image-23
+#| echo: false
+learnr2::question(
+  "In your own words, how does Docker decide which layers to rebuild?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Docker reuses its saved layers until it reaches the first instruction that changed. Then it rebuilds that layer and every layer after it. So the parts that change most often go last.
+
+###
+
+The two `cache-` lines you copied from the workflow serve this same purpose. `cache-to` saves the layers at the end of a build, and `cache-from` brings them back for the next one.
+
+### Exercise 8
+
 Find the four `ARG` lines that pin the versions of four AI command-line tools (`CLAUDE_CODE_VERSION`, `CODEX_VERSION`, `GROK_VERSION`, `AIDER_VERSION`). Copy and paste them.
 
 ```{r}
@@ -585,7 +612,7 @@ Pinning versions with `ARG` means every build installs the *exact same* Claude C
 
 The pins are scattered through the file on purpose. The first rule in the header comment explains: an `ARG` invalidates the cache of every `RUN` below it, so each one sits just above the step that uses it. A pin declared at the top would turn any version bump into a full rebuild.
 
-### Exercise 8
+### Exercise 9
 
 A fifth AI tool, the Antigravity CLI (`agy`), is pinned in its own block a little further down. Find its three `ARG` lines. Copy and paste them.
 
@@ -611,7 +638,32 @@ ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf
 
 `agy` comes from no package registry, and its own installer always fetches whatever is latest. So the Dockerfile skips the installer and downloads one exact file, named by a version and a build id. The third `ARG` is a **checksum**: `sha512sum -c` in the `RUN` below compares the download against it and stops the build if even one byte differs. A version number says which file you asked for. A checksum proves which file you got.
 
-### Exercise 9
+### Exercise 10
+
+In your own words, what is the difference between a version number and a checksum?
+
+```{r}
+#| label: the-devcontainer-image-24
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between a version number and a checksum?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A version number says which file I asked for. A checksum is computed from the file itself, so it proves which file I got. If even one byte is different, the checksum does not match.
+
+###
+
+The digest in the `FROM` line works the same way. It is computed from the image's contents, so it can never come to mean a different image, as a tag can.
+
+### Exercise 11
 
 The first `RUN` instruction installs system libraries with `apt-get`. Copy and paste its last line, the one beginning `&& rm -rf`.
 
@@ -635,7 +687,7 @@ learnr2::question(
 
 R packages such as **sf** and **magick** are thin layers over system libraries written in C and C++, so those libraries go in first. To install them, `apt-get update` downloads an index of every package Ubuntu offers. The index is useless once the install is done, so the same `RUN` deletes it. This is the second rule from the header comment at work, and you will see the pattern at the end of almost every `RUN` in the file.
 
-### Exercise 10
+### Exercise 12
 
 Find the line inside the `libnode-dev-virtual` package's control file that lists what it `Provides`. Copy and paste it.
 
@@ -659,29 +711,15 @@ learnr2::question(
 
 `Provides:` is how a Debian package declares that it stands in for another package. This one ships no files at all, so it coexists with NodeSource's `nodejs`, and `dpkg` still records that `libnode-dev` and `libv8-dev` are present. The `dpkg-query` line at the end of the block is a smoke test: the build fails if the `Provides` did not register.
 
-### Exercise 11
+###
 
-Explain in one sentence why the `libnode-dev-virtual` trick exists.
-
-```{r}
-#| label: the-devcontainer-image-18
-#| echo: false
-learnr2::question(
-  "Explain in one sentence why the libnode-dev-virtual trick exists.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
+`pak` thinks the **V8** R package needs `libnode-dev`. It does not, because the **V8** binary carries its own copy, and the real `libnode-dev` would conflict with the `nodejs` installed earlier.
 
 ###
 
-`pak` thinks the **V8** R package needs the Debian package `libnode-dev`, but the **V8** binary is statically linked and needs no system library, and a real `libnode-dev` would conflict with the NodeSource `nodejs` installed earlier.
+Without the fake package, every install that touches **V8** (such as **gt**) printed a false "Missing 1 system package: libnode-dev" warning. The trick satisfies `pak`'s check without installing anything real.
 
-###
-
-Without the fake package, every install that touches **V8** (such as `gt`) printed a false "Missing 1 system package: libnode-dev" warning. The trick satisfies `pak`'s check without installing anything real.
-
-### Exercise 12
+### Exercise 13
 
 Find the `RUN` instruction that installs the R packages listed in `image/r-packages.txt`. Copy and paste its `chmod` line.
 
@@ -705,7 +743,7 @@ learnr2::question(
 
 The build runs as `root`, the all-powerful user, so every file it creates belongs to `root`. A student is the ordinary user `rstudio`. Without this line, a student's `install.packages()` would fail, because `rstudio` could not write into a library that `root` owns. `chmod -R g+rwX` gives the library's **group** permission to read and write, and `rstudio` is a member of that group. The line before it deletes `_cache`, where `pak` keeps lock files that `root` would otherwise leave behind unreadable.
 
-### Exercise 13
+### Exercise 14
 
 Find the `ENV` instruction near the top of the file, the one that sets `PKG_SYSREQS`. Copy and paste it.
 
@@ -731,7 +769,7 @@ ENV OTEL_R_TRACES_EXPORTER=none \
 
 `ENV` sets an environment variable for the rest of the build and for every container started from the image. Without `PKG_SYSREQS=false`, `pak` would try `sudo apt-get install` whenever it thinks a system library is missing. The `rstudio` user cannot `sudo`, so that attempt fails. Like the **V8**/`libnode-dev` case, `pak` sometimes *mis-detects* a baked-in library as missing. With this off, `pak` still prints any requirements it finds but installs nothing at the system level. The other two variables silence an error message from R and tell programs there is no desktop browser to open.
 
-### Exercise 14
+### Exercise 15
 
 Find the `RUN` block that installs the PPBDS course packages from GitHub, the last install step in the file. Copy and paste it.
 
@@ -764,27 +802,9 @@ The `echo` line and the `COURSE_PKG_REFRESH` `ARG` just above the block are a ca
 
 The third line renders every tutorial ahead of time, which is why this tutorial opened quickly. The last line deletes what `pak` leaves behind: a temporary directory and a download cache.
 
-### Exercise 15
-
-In that block, which argument to `pak::pkg_install()` is not part of the package list?
-
-```{r}
-#| label: the-devcontainer-image-19
-#| echo: false
-learnr2::question(
-  "In that block, which argument to pak::pkg_install() is not part of the package list?",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
 ###
 
-`dependencies = TRUE`
-
-###
-
-`dependencies = TRUE` also installs each course package's **Suggests**. That is a deliberate contract: a tutorial package's Suggests list *is* the set of packages students need at tutorial runtime, loaded with `library()` or named as tidymodels engine strings. The tests at the end of the build re-read those lists from the installed packages and load every entry, so the contract is checked on every build.
+The argument `dependencies = TRUE` also installs each course package's **Suggests**, which lists the packages that students need while a tutorial runs. The tests at the end of the build load every package on those lists, so a missing one stops the build.
 
 ### Exercise 16
 
@@ -810,27 +830,38 @@ ARG P3M_SNAPSHOT=2026-12-22
 
 This date picks the snapshot from Exercise 5. P3M is Posit Package Manager, a public server that keeps a copy of CRAN for every day and offers each package as a ready-built binary. The `RUN` below the `ARG` rewrites one line of R's startup file so that every install in the build asks for packages as they stood on that day. Moving every R package forward is a one-line change: a later date.
 
+###
+
+The comment above that line says the repository entry must stay named `CRAN`. If it has any other name, `pak` adds a live CRAN mirror of its own, finds newer versions there, and compiles them from source.
+
+###
+
+That happened to this image. One package alone took an hour to compile and came out over a gigabyte, so a test at the end of the build now checks the size of that package's compiled file.
+
 ### Exercise 17
 
-The comment above that line says the repository entry must stay named `CRAN`. Explain in one sentence what goes wrong if it is not.
+In your own words, what does this image gain by taking its R packages from one dated snapshot?
 
 ```{r}
-#| label: the-devcontainer-image-20
+#| label: the-devcontainer-image-25
 #| echo: false
 learnr2::question(
-  "The comment above that line says the repository entry must stay named CRAN. Explain in one sentence what goes wrong if it is not.",
+  "In your own words, what does this image gain by taking its R packages from one dated snapshot?",
   type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
 ###
 
-`pak` adds a live CRAN mirror of its own, finds newer versions there, and compiles them from source.
+Every build installs the same versions, because the snapshot is a copy of all the packages as they stood on one day. The packages also come ready built, so nothing has to be compiled.
 
 ###
 
-That happened to this image. Its installs once named the snapshot something other than `CRAN`. `pak` quietly added the live mirror, saw versions newer than the snapshot's, and built them from source. One package alone took an hour to compile and came out over a gigabyte. A test at the end of the build now checks the size of that package's compiled file, so the mistake cannot return unnoticed.
+The snapshot applies only while the image is being built. Near its end, the Dockerfile points R back at `latest`, so your own `install.packages()` gets current versions.
 
 ### Exercise 18
 
@@ -883,29 +914,11 @@ RUN npm install -g @observablehq/framework@1.13.4 && observable --version \
 
 The `&& observable --version` is the smoke test. If the CLI did not install, the version check fails and the build stops at this layer. The `rm -rf /root/.npm` deletes npm's download cache, which nothing needs once the install is done.
 
+###
+
+Interactive Observable charts inside a Quarto document do not need this tool, because Quarto already supports `{ojs}` cells. The `observable` command is only for building a standalone Observable Framework data app or dashboard, which is its own kind of project.
+
 ### Exercise 20
-
-When does a student actually need the `observable` CLI, and when is Quarto enough by itself?
-
-```{r}
-#| label: the-devcontainer-image-21
-#| echo: false
-learnr2::question(
-  "When does a student actually need the observable CLI, and when is Quarto enough by itself?",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-Interactive Observable charts *inside* an existing Quarto document need nothing extra, because Quarto already bundles support for `{ojs}` cells. The `observable` CLI is only for building a standalone Observable Framework data app or dashboard.
-
-###
-
-An Observable Framework app (`observable create`, `observable preview`, `observable build`) is its own kind of project, separate from any Quarto site.
-
-### Exercise 21
 
 Find the last `RUN` instruction in the file, under the comment that begins `Image-size guard`. Copy and paste the line that lists the directories it checks, the one beginning `for d in`.
 
@@ -929,27 +942,13 @@ for d in /root/.cache/R/pkgcache /home/rstudio/.cache/R/pkgcache /root/.npm /roo
 
 Each directory is a place where an installer leaves things behind: `pak`'s download cache, npm's, pip's, uv's, a duplicate binary, temporary files. The loop measures each one with `du` and fails the build if any holds more than 10 MB (50 MB for `/tmp`).
 
-### Exercise 22
+###
 
-The guard's error message says to delete debris "in the RUN that created it". Explain why one cleanup step at the end of the Dockerfile would not make the image smaller.
-
-```{r}
-#| label: the-devcontainer-image-22
-#| echo: false
-learnr2::question(
-  "The guard's error message says to delete debris \"in the RUN that created it\". Explain why one cleanup step at the end of the Dockerfile would not make the image smaller.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
+The guard's error message says to delete debris "in the RUN that created it." Each `RUN` is saved as its own layer, so deleting a file in a later layer only hides it. The earlier layer that contains it is still downloaded.
 
 ###
 
-Each `RUN` is saved as its own layer, and layers only add. Deleting a file in a later layer hides it, but the earlier layer that contains it is still part of the image and still downloaded.
-
-###
-
-This is not a hypothetical. Version 1.3.7 of this image was 8.2 GB to download, and most of that was install debris sitting in layers that later steps could not shrink. Cleaning up inside each `RUN` brought it under 3 GB. Like the tests in the step before it, the guard catches the problem during the image build, not the first time a student waits for a Codespace.
+Version 1.3.7 of this image was 8.2 GB to download, and most of that was install debris in layers that later steps could not shrink. Cleaning up inside each `RUN` brought it under 3 GB.
 
 ## Summary
 
