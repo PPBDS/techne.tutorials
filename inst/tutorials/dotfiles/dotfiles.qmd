@@ -25,6 +25,8 @@ Every Codespace you have opened so far has been identical to every other one. A 
 
 This tutorial retires those commands. A **dotfile** is a configuration file whose name starts with a dot, which hides it from an ordinary `ls` command. `.bashrc` configures the bash shell. `.gitconfig` configures Git. And so on.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 The plan, in four parts:
@@ -475,6 +477,31 @@ printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
 
 ### Exercise 11
 
+In your own words, what does `install.sh` do to `~/.bashrc` and `~/.gitconfig`?
+
+```{r}
+#| label: repo-15
+#| echo: false
+learnr2::question(
+  "In your own words, what does install.sh do to ~/.bashrc and ~/.gitconfig?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+It adds my two fragments to the ends of those files. My `bashrc` goes at the end of `~/.bashrc`, and my `gitconfig` goes at the end of `~/.gitconfig`. Whatever was already in them stays.
+
+###
+
+Run the script twice on one machine and your lines appear twice. GitHub runs it once, when it creates the Codespace.
+
+### Exercise 12
+
 In the bash Terminal, run `ls -l install.sh`. CP/CR.
 
 ```{r}
@@ -498,7 +525,7 @@ dotfiles $ ls -l install.sh
 
 The ten characters at the left are the file's permissions. The first is `-` for a plain file. Then come three groups of three: what the owner may do, what the owner's group may do, and what everyone else may do. `r` is read, `w` is write, and `x` is execute. `-rw-rw-rw-` means anyone may read or write this file and nobody may run it. If yours already begins `-rwxrwxrwx`, the AI made the file executable for you. Carry on.
 
-### Exercise 12
+### Exercise 13
 
 GitHub runs the script only if it is executable. In the bash Terminal, run these commands, one at a time:
 
@@ -531,7 +558,7 @@ dotfiles $ ls -l install.sh
 
 `chmod +x` sets the execute bit for everyone, and the `x` characters appear. A missing execute bit is the most common way a dotfiles repo silently does nothing. Git stores this bit, so it survives the trip to a new machine.
 
-### Exercise 13
+### Exercise 14
 
 Commit and push, with the message `Add install script and fragments`. Then, in the bash Terminal, run `git log --oneline`. CP/CR.
 
@@ -704,6 +731,31 @@ The list shows two secrets, `CENSUS_API_KEY` and `GH_TOKEN`.
 
 Two boxes on one page. **Dotfiles** deliver files you wrote: your name, your aliases, your prompt. Things you would not mind anyone reading. **Secrets** deliver values GitHub holds encrypted: your GitHub token, your Census key. Things you may one day need to revoke in a hurry. Part three is done.
 
+### Exercise 6
+
+In your own words, what is the difference between dotfiles and secrets?
+
+```{r}
+#| label: secrets-7
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between dotfiles and secrets?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Dotfiles are files I wrote, such as my aliases and my Git settings, and it would not matter if someone read them. Secrets are values that must stay private, such as my GitHub token. GitHub stores those encrypted.
+
+###
+
+You can replace a secret without touching any file. Give it a new value on the same settings page, and each Codespace gets that value the next time it starts.
+
 ## Turning It On
 
 Part four. The repo is pushed and the secrets are stored. GitHub does not install dotfiles until you turn that on, and the switch is on the same settings page as the secrets.
@@ -791,6 +843,31 @@ Still empty, and it will stay empty here. Dotfiles are installed when a Codespac
 
 ### Exercise 4
 
+In your own words, when does GitHub install your dotfiles?
+
+```{r}
+#| label: switch-13
+#| echo: false
+learnr2::question(
+  "In your own words, when does GitHub install your dotfiles?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+GitHub installs them when it creates a Codespace. A Codespace that already exists, such as this one, does not get them.
+
+###
+
+The same goes for later changes. If you push a new alias to your `dotfiles` repo next month, only the Codespaces you create after that will have it.
+
+### Exercise 5
+
 Open a **second browser tab** and go to <https://github.com/codespaces>. Click **New codespace**, choose repository `PPBDS/codespace-starter` and branch `main`, and create it. Wait for it to start.
 
 **Leave this tab open.** The tutorial and your answers live in this Codespace.
@@ -818,7 +895,7 @@ Preceptor
 
 GitHub built the container, cloned your private `dotfiles` repo onto it, found `install.sh`, saw that it was executable, and ran it. The script appended your two lines to `~/.bashrc`.
 
-### Exercise 5
+### Exercise 6
 
 Still in the **new** Codespace, in its bash Terminal, run `gh auth status`. CP/CR.
 
@@ -848,7 +925,7 @@ github.com
 
 Signed in as yourself on a brand new machine, and the parentheses say how: `(GH_TOKEN)`, the secret. Not `hosts.yml`, which does not exist here, and not the built-in `(GITHUB_TOKEN)`. The once-per-machine login just happened with nobody running it.
 
-### Exercise 6
+### Exercise 7
 
 Still in the new Codespace, in its bash Terminal, run `git config --get user.name`. CP/CR.
 
@@ -873,7 +950,7 @@ Your Name
 
 Git knows your name because `install.sh` appended your `gitconfig` to `~/.gitconfig`. You can create a repo and commit to it without Git stopping to ask who you are.
 
-### Exercise 7
+### Exercise 8
 
 Still in the new Codespace, in its bash Terminal, run `alias agyd`. CP/CR.
 
@@ -898,7 +975,7 @@ alias agyd='agy --dangerously-skip-permissions'
 
 The alias exists in every terminal on this machine. An agent that never asks permission is fine in a disposable Codespace whose work is already on GitHub. Do not use it on a machine you care about.
 
-### Exercise 8
+### Exercise 9
 
 Still in the new Codespace, in its bash Terminal, run `tail -2 ~/.bashrc`. CP/CR.
 
@@ -924,7 +1001,7 @@ alias agyd='agy --dangerously-skip-permissions'
 
 The last two lines of `.bashrc` are yours, and everything the starter put there is still above them. That is appending at work, and it is why your prompt still reads `codespace-starter $`. More aliases, a `.gitignore_global`, R options: anything you would otherwise redo on every machine belongs in the same fragment.
 
-### Exercise 9
+### Exercise 10
 
 Still in the new Codespace, open an R Terminal and run these two lines:
 
@@ -959,7 +1036,7 @@ R 4.6.1>
 
 R has your Census key and there is no `.Renviron` to hold it. The key came through the environment, from the secret, the same way `GH_TOKEN` reached `gh`. Every `get_acs()` call on this machine will work.
 
-### Exercise 10
+### Exercise 11
 
 When the new Codespace started, VS Code asked "Do you trust the authors of the files in this folder?", as it has in every Codespace so far. You can turn the question off.
 
@@ -1001,7 +1078,7 @@ This is a **user** setting, the kind Settings Sync carries. It cannot come from 
 
 The setting follows you to any VS Code where you turn on Settings Sync, your own computer included. A Codespace is disposable, so trusting everything in it costs little. On a computer you care about, think before you open a folder you did not write.
 
-### Exercise 11
+### Exercise 12
 
 Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub 2.
 

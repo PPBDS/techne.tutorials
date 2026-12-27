@@ -367,6 +367,31 @@ The mistake is still in the history, and so is its correction. Nothing was erase
 
 Two other commands, `git reset --hard` and `git push --force`, rewrite history instead of adding to it, and they can destroy work. You do not need them here. If an AI wants to run one, stop and ask it why.
 
+### Exercise 4
+
+In your own words, what is the difference between `git restore` and `git revert`?
+
+```{r}
+#| label: undo-5
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between git restore and git revert?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+`git restore` throws away changes that I have not committed, and they are gone for good. `git revert` undoes a commit by adding a new commit that does the opposite, so the history keeps both.
+
+###
+
+A revert is a commit like any other, so you can revert that, too. The line about Cairo would then come back.
+
 ## Renaming a repo
 
 Sooner or later you will give a repo the wrong name: a capital letter, a missing dash, a typo. The name matters, because the folder, the prompt, and every URL in a tutorial are built from it. Our rule is lowercase words with dashes between them, as in `github-3`. You will now break the rule on purpose, in a scratch repo, and then rename that repo twice: once with a command, and once on the website.

@@ -1,7 +1,9 @@
 # techne.tutorials (development version)
 
-* Analysis 1 through 5 now have three voice questions each. Students describe a
-  graphic or a table they just made, or put a recent point in their own words.
+* Every tutorial now has about three voice questions. Students describe the
+  graphic or the table they just made, or answer a question from the last couple
+  of knowledge drops. The 15 tutorials that had none now have three each, and
+  GitHub 3 has a third.
 
 * Every voice question is now followed by a knowledge drop. Code, Publishing,
   and GitHub 2 each have a new voice question that asks students to put a recent

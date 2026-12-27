@@ -23,6 +23,8 @@ learnr2::student_info()
 
 This tutorial builds on Terminal 1 and Terminal 2. You know the core bash commands, paths, options, and how programs run. Here we cover three final topics. **Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together. These are the grammar of the compound commands you will constantly read --- and approve or reject --- when AI agents work on your behalf.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 You should be doing this tutorial in a repo named `terminal-3`. If you are not, create one and then connect to it.
@@ -218,6 +220,31 @@ Read this wildcard pattern --- `*t.*` --- as matching any string that includes a
 
 ### Exercise 8
 
+In your own words, what does the `*` wildcard match?
+
+```{r}
+#| label: wildcards-16
+#| echo: false
+learnr2::question(
+  "In your own words, what does the * wildcard match?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+It matches any characters at all, and any number of them, including none. So `a*` matches names that start with a, and `*a*` matches names with an a anywhere in them.
+
+###
+
+The `?` wildcard is stricter, because it matches exactly one character. `?at.txt` matches `cat.txt` and `hat.txt`, but not `ate.txt`.
+
+### Exercise 9
+
 In the bash Terminal, save the output of our list of all the file names that contain `a` to a new file named `afiles.txt`. As in the Files tutorial, use the **up** arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: `ls *a*`. Then add `> afiles.txt` afterward and run the command. That is, you are running `ls *a* > afiles.txt`.
 
 Then, run `ls` to confirm that it worked.
@@ -245,7 +272,7 @@ wildcards $
 
 Bringing back an old command and adding to it is quicker, and less error-prone, than typing it again. As in Terminal 1, `>` redirects the output of the left-hand command into the named file.
 
-### Exercise 9
+### Exercise 10
 
 Wildcards can be used with more than `ls`. Let's move `hat.txt` and `cat.txt` together into one directory.
 
@@ -276,7 +303,7 @@ wildcards $
 
 `wildcards` now holds five items, one of which is the `seuss` directory.
 
-### Exercise 10
+### Exercise 11
 
 In the bash Terminal, run `ls -l`. CP/CR.
 
@@ -305,7 +332,7 @@ wildcards $
 
 As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory. (The `+` at the end of its permissions means that the Codespace has set extra access rules on it. You can ignore it.)
 
-### Exercise 11
+### Exercise 12
 
 In the bash Terminal, run `ls *t.*`. CP/CR.
 
@@ -329,7 +356,7 @@ wildcards $
 
 Before moving or otherwise acting on a group of files, we often want to ensure that we have the correct group. Running `ls` with the appropriate wildcard pattern is an easy way to test.
 
-### Exercise 12
+### Exercise 13
 
 In the bash Terminal, use the previous command (since we have confirmed that it generates the list of files we want to move), but replace `ls` with `mv` and then add `seuss`, which indicates where we want to move the files. In other words, run `mv *t.* seuss`. CP/CR.
 
@@ -352,7 +379,7 @@ wildcards $
 
 The `mv` command, like `mkdir`, does not produce any output. You need to check by hand to ensure it has done what you wanted.
 
-### Exercise 13
+### Exercise 14
 
 In the bash Terminal, run `ls -R`. CP/CR.
 
@@ -382,7 +409,7 @@ wildcards $
 
 The `-R` option to the `ls` command stands for **r**ecursive. We see not simply the contents of the current directory (two files and the `seuss` directory) but also the contents of the `seuss` directory itself.
 
-### Exercise 14
+### Exercise 15
 
 In the bash Terminal, use `cd ..` to move out of the `wildcards` directory, one level up. Run `pwd`. CP/CR.
 
@@ -407,7 +434,7 @@ terminal-3 $
 
 You cannot delete a directory while you are inside it. We are about to remove `wildcards`, since this tutorial cleans up every temporary file and directory it creates.
 
-### Exercise 15
+### Exercise 16
 
 In the bash Terminal, run `rm wildcards`. That command will fail because, as in the Files tutorial, plain `rm` refuses to remove a directory. Then run `rm -r wildcards`. CP/CR.
 
@@ -722,6 +749,31 @@ You will also see agents run `grep -E`, which turns on *extended* regular expres
 
 ### Exercise 10
 
+In your own words, what do `^` and `$` mean in a regular expression?
+
+```{r}
+#| label: grep-11
+#| echo: false
+learnr2::question(
+  "In your own words, what do ^ and $ mean in a regular expression?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The caret means the beginning of a line, and the dollar sign means the end of a line. So `^R` finds lines that begin with R, and `e$` finds lines that end with e.
+
+###
+
+Use both to match a whole line. `grep '^R$' grepping.txt` finds only the line that is exactly `R`, and skips `Robert`.
+
+### Exercise 11
+
 So far, `grep` has searched one file that you named. Its real power --- and the way AI agents almost always use it --- is searching *every* file at once. In the bash Terminal, run these commands, one at a time:
 
 ```bash
@@ -842,6 +894,31 @@ Compare the pipe with `&&`, which chains commands *sequentially*. `mkdir data &&
 
 ### Exercise 4
 
+In your own words, what is the difference between `|` and `&&`?
+
+```{r}
+#| label: pipes-7
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between | and &&?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A pipe sends the output of one program into the next program. The double ampersand passes nothing along. It just runs the second command after the first one succeeds.
+
+###
+
+The programs in a pipeline run at the same time, and each handles the text as it arrives. That is how `grep` can search a file too large to fit in the computer's memory.
+
+### Exercise 5
+
 One more pipeline --- this one about safety. In the bash Terminal, run `rm --help | grep -w force`. CP/CR.
 
 ```{r}
@@ -866,7 +943,7 @@ grepping $
 
 Most commands print pages of documentation when you add `--help`. Here `rm --help` printed `rm`'s, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
 
-### Exercise 5
+### Exercise 6
 
 In the bash Terminal, use `cd ..` to change the working directory to the directory that is one level above your current location. This should be the default working directory from which we started. Run `pwd`. CP/CR.
 
@@ -891,7 +968,7 @@ terminal-3 $
 
 This tutorial uses `/workspaces/terminal-3` as the default working directory.
 
-### Exercise 6
+### Exercise 7
 
 In the bash Terminal, use `rm -r` to remove `grepping`. CP/CR.
 

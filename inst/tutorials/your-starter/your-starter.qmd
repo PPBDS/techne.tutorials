@@ -27,6 +27,8 @@ In the Devcontainers and Our Codespace Starter tutorials you worked with `devcon
 
 You never run `docker` yourself. A machine does, exactly as in The Devcontainer Dockerfile tutorial. And you keep this repo. Most tutorial repos are finished when the tutorial is. This one, like your `dotfiles` repo, is a tool you will go on using.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ### Exercise 1
 
 You should be doing this tutorial in a repo named `your-starter`. If you are not, create one and connect to it with `connect-repo --clean your-starter`. The `--clean` option skips the `AGENTS.md` that `connect-repo` adds to every new repo. A starter is a tool you keep and hand to future projects, so it should hold only what you put there. (If you made the repo without `--clean`, delete its `AGENTS.md`.)
@@ -232,6 +234,31 @@ Creating the release pushes a git tag `v1.0.0`. That matches the workflow's `tag
 
 ### Exercise 5
 
+In your own words, what two events make your workflow build an image?
+
+```{r}
+#| label: your-starter-13
+#| echo: false
+learnr2::question(
+  "In your own words, what two events make your workflow build an image?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A push to `main` makes it build an image tagged `latest`. A new version tag, such as the `v1.0.0` that my release created, makes it build an image tagged `1.0.0`.
+
+###
+
+A workflow can run on a timer, too. With a `schedule` entry under `on:`, GitHub would rebuild the image every week, even if you pushed nothing.
+
+### Exercise 6
+
 A Codespace pulls its image before you are logged in to anything, so a private image would fail. Yours should already be public, because a public repo's workflow built it. Check. On github.com, open your profile, click **Packages**, and open `your-starter`. The label beside the name should say **Public**. If it says **Private**, click **Package settings** (right side), scroll to **Danger Zone**, and use **Change visibility** to make it public.
 
 ![](images/package-settings.png){width=90%}
@@ -258,7 +285,7 @@ https://github.com/your-username/your-starter/pkgs/container/your-starter
 
 The package page lists two tags: `latest` from the push build and `1.0.0` from the release build.
 
-### Exercise 6
+### Exercise 7
 
 Now the file that ties it together. In the bash Terminal, at the top level of your repo, create its folder:
 
@@ -314,7 +341,7 @@ your-starter $ cat .devcontainer/devcontainer.json
 
 `"image"` pins **your** image at an exact version, never `latest`. A floating tag would change your environment without you deciding it should. The R extension is pinned at `@2.8.8` for the same reason. `r.plot.useHttpgd` works because the Rocker base already includes `httpgd`. `files.autoSave` and `editor.wordWrap` are the two beginner-protection settings. `postAttachCommand` is the simplest possible ready signal, a one-line `echo` in place of `welcome.sh`.
 
-### Exercise 7
+### Exercise 8
 
 Commit and push. Then, in the bash Terminal, run `git log --oneline -n 3`. CP/CR.
 
@@ -340,7 +367,7 @@ e4f5a6b Add Dockerfile and build workflow
 
 The older commit says what the image contains and how it gets built. The newer one says how a Codespace uses it. (Yours may show more lines if you committed more often.) This push triggered one more `latest` build. It is harmless, since `devcontainer.json` is not part of the image and nothing in the Dockerfile changed.
 
-### Exercise 8
+### Exercise 9
 
 On github.com, open your `your-starter` repo, click the green **Code** button, choose the **Codespaces** tab, and click **Create codespace on main**. It will take several minutes: your repo has no prebuild, so the container is built from scratch, pulling your image from GHCR. When the terminal appears, a line should print. Copy and paste it.
 
@@ -364,7 +391,32 @@ your-starter is ready
 
 That line came from your `postAttachCommand`, which means the whole chain held: GitHub read your `devcontainer.json`, pulled `ghcr.io/…/your-starter:1.0.0` from the registry, started it, attached the editor, and ran your command. The slow start is what `codespace-starter` avoids with a prebuild (Settings → Codespaces on github.com). A prebuild costs storage, so leave it off until you use this starter often.
 
-### Exercise 9
+### Exercise 10
+
+In your own words, what did GitHub do between your click on **Create codespace on main** and the line that says `your-starter is ready`?
+
+```{r}
+#| label: your-starter-14
+#| echo: false
+learnr2::question(
+  "In your own words, what did GitHub do between your click on Create codespace on main and the line that says your-starter is ready?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+It read my `devcontainer.json`, downloaded my image from the registry, and started it. Then it connected the editor and ran my `postAttachCommand`, which printed the line.
+
+###
+
+A `postAttachCommand` runs every time the editor connects, not just the first time. Close this Codespace and open it again, and the line prints again.
+
+### Exercise 11
 
 In your new Codespace, open an R Terminal (**Cmd/Ctrl + Shift + P**, then "R: Create R Terminal"). Run `library(praise)` and then `praise()`. CP/CR.
 
@@ -390,7 +442,7 @@ learnr2::question(
 
 `praise` is not part of any Rocker image. It exists in this Codespace for one reason: your Dockerfile installed it. That proves you are running **your** image.
 
-### Exercise 10
+### Exercise 12
 
 Still in the new Codespace, in its bash Terminal, run `R --version | head -n 1`. CP/CR.
 
@@ -415,7 +467,7 @@ R version 4.5.3 (2026-03-11) -- "Reassured Reassurer"
 
 R 4.5, as you chose in the `FROM` line (your exact `4.5.x` patch version may differ). Notice the long bash prompt too: this Codespace has no `setup.sh`, so it shows GitHub's default prompt rather than `codespace-starter`'s short one. When you are ready to move to a newer R series: bump the `FROM` tag (and the R extension version if needed), push, release `v1.1.0`, and repin.
 
-### Exercise 11
+### Exercise 13
 
 Back in your original Codespace, make `your-starter` a template. On github.com, open the repo's **Settings**, and near the top of **General**, check **Template repository**. Then, in the bash Terminal, run `gh repo view your-starter --json isTemplate`. CP/CR.
 
@@ -442,7 +494,32 @@ your-starter $ gh repo view your-starter --json isTemplate
 
 A template repo gains a green **Use this template** button. Each project you start that way gets its own repo, owned by you, that inherits `.devcontainer/`, so launching a Codespace from any of them gives you your environment. That also retires `connect-repo`. That script exists only because students launch from a repo they do not own.
 
-### Exercise 12
+### Exercise 14
+
+In your own words, what does each project that starts from your template get?
+
+```{r}
+#| label: your-starter-15
+#| echo: false
+learnr2::question(
+  "In your own words, what does each project that starts from your template get?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Each project gets its own repo, owned by me, with a copy of the template's files. That includes the `.devcontainer` folder, so a Codespace opened from any of them has my environment.
+
+###
+
+GitHub copies the files of a template, not its history. A repo made from a template [starts with a single commit](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+
+### Exercise 15
 
 In the bash Terminal of your original Codespace, run `gh release list`. CP/CR.
 
@@ -468,7 +545,7 @@ v1.0.0  Latest  v1.0.0    about 20 minutes ago
 
 The release is the durable record of what you published, and every future change runs through it: edit the Dockerfile, push, `gh release create v1.0.1`, wait for the build, change the `1.0.0` in your `devcontainer.json` to `1.0.1`, push again.
 
-The test Codespace you launched in Exercise 8 is still running. **Go to <https://github.com/codespaces>, find the Codespace on `your-starter`, and stop or delete it now.** You will start fresh ones from your template projects.
+The test Codespace you launched in Exercise 9 is still running. **Go to <https://github.com/codespaces>, find the Codespace on `your-starter`, and stop or delete it now.** You will start fresh ones from your template projects.
 
 ## Summary
 

@@ -25,6 +25,8 @@ You have used the bash Terminal since the Orientation tutorial, and you met `pwd
 
 This is the first of three Terminal tutorials. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 You should be doing this tutorial in a repo named `terminal-1`. If you are not, create one and then connect to it. (Recall the rule: a tutorial's repo is named after its title, all in lower case, with spaces replaced by dashes --- "Terminal 1" becomes `terminal-1`.)
@@ -290,6 +292,31 @@ terminal-1 $
 
 Don't leave junk files lying around.
 
+### Exercise 10
+
+In your own words, what is the difference between `rm -r` and `rmdir`?
+
+```{r}
+#| label: terminal-10
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between rm -r and rmdir?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+`rm -r` deletes a directory along with everything inside it. `rmdir` deletes a directory only if it is empty, so it is the more cautious of the two.
+
+###
+
+When `rmdir` refuses, it says so. Here it would have printed `rmdir: failed to remove 'example': Directory not empty`.
+
 ## Paths
 
 You will practice using paths both inside and outside the current working directory.
@@ -470,6 +497,31 @@ fruits $
 
 ### Exercise 8
 
+In your own words, what does a relative path use as its starting point?
+
+```{r}
+#| label: paths-14
+#| echo: false
+learnr2::question(
+  "In your own words, what does a relative path use as its starting point?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A relative path starts from the working directory, which is the directory I am in now. From `fruits`, the path to our file is just `pineapple.txt`. From `paths`, it is `lessons/fruits/pineapple.txt`.
+
+###
+
+An absolute path does not depend on where you are. `/workspaces/terminal-1/paths/lessons/fruits/pineapple.txt` names the same file from any directory in this Codespace.
+
+### Exercise 9
+
 In the bash Terminal, use `echo` to make two more text files inside `fruits`, named `pear.txt` and `does-not-belong`. That is, run `echo "" > pear.txt && echo "" > does-not-belong`. Confirm by running `ls`. CP/CR.
 
 ```{r}
@@ -493,7 +545,7 @@ fruits $
 
 As you saw in the Antigravity tutorial, `&&` joins two commands on one line: the shell runs the first, and then runs the second only if the first succeeded. (A single `&` means something quite different --- it sends the command before it to the background --- so be careful to type both ampersands.)
 
-### Exercise 9
+### Exercise 10
 
 Let's change our working directory to `lessons`. In the bash Terminal, run `cd ..` to go to the folder immediately above the working directory. Use `pwd` to confirm that you are in the right directory. CP/CR.
 
@@ -522,7 +574,7 @@ lessons $
 
 Each `cd ..` moves you up exactly one level. You are now in `lessons`, not all the way back in `paths`.
 
-### Exercise 10
+### Exercise 11
 
 In the bash Terminal, use `mkdir` to make a directory within `lessons`, named `tbd`. Run `ls` to confirm. CP/CR.
 
@@ -547,7 +599,7 @@ lessons $
 
 In the same way that `..` refers to the directory above the current directory, `.` --- a single period --- refers to the current directory.
 
-### Exercise 11
+### Exercise 12
 
 In the bash Terminal, use `mv` to **m**o**v**e the file `does-not-belong` from the `fruits` directory to the `tbd` directory by running `mv fruits/does-not-belong tbd`. Run `ls tbd` to confirm.
 
@@ -576,7 +628,7 @@ lessons $
 
 We can act on files that are not in the working directory as long as we provide a path --- either relative, as here, or absolute --- to those files. Here neither `mv` nor `ls` acts on the current directory. Both act on directories below it, `fruits` and `tbd`.
 
-### Exercise 12
+### Exercise 13
 
 In the bash Terminal, use `cd` to change the working directory up to `paths` by running `cd ..`. Confirm with `pwd`. Use `mv` and the `.` shorthand to move the directory `tbd` directly inside of `paths` by running `mv lessons/tbd .`. Confirm with `ls`. CP/CR.
 
@@ -604,7 +656,7 @@ paths $
 
 When using `mv`, there is no difference between moving a directory and moving a file. `mv lessons/tbd .` moves the `tbd` directory, located inside `lessons`, to `.`, the current directory.
 
-### Exercise 13
+### Exercise 14
 
 In the bash Terminal, move up one more directory, back to the original working directory, by running `cd ..`. Confirm with `pwd`. Run `rm -r paths` to remove all the directories and files that we have been working with. CP/CR.
 
@@ -784,6 +836,31 @@ In Codespaces, the home directory is usually `/home/rstudio`. After `cd`, the pr
 
 ### Exercise 6
 
+In your own words, what do the symbols `.`, `..`, and `~` stand for?
+
+```{r}
+#| label: important-symbols-8
+#| echo: false
+learnr2::question(
+  "In your own words, what do the symbols ., .., and ~ stand for?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A single dot stands for the current directory. Two dots stand for the directory one level up. The tilde stands for my home directory.
+
+###
+
+All three can begin a longer path. `~/.bashrc` is a file in your home directory, and from `/workspaces/terminal-1`, `../codespace-starter` is the folder next door.
+
+### Exercise 7
+
 In the bash Terminal, use `cd`, along with the full path to the `symbols` directory that you determined above, to change the working directory back to the `symbols` directory. Run `pwd` to confirm. CP/CR.
 
 ```{r}
@@ -807,7 +884,7 @@ symbols $
 
 An absolute path works from anywhere, because it starts at the root of the file system rather than at the working directory.
 
-### Exercise 7
+### Exercise 8
 
 In the bash Terminal, confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. The `-f` option, for **f**orce, tells `rm` never to ask for confirmation and to ignore files that do not exist. CP/CR.
 

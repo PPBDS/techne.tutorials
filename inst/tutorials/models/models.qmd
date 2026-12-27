@@ -51,6 +51,8 @@ learnr2::student_info()
 
 In the OpenRouter tutorial, `aider` talked to the model for you. Now you will take `aider` away and talk to the model yourself --- first from the bash Terminal, then from R.
 
+Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
 ###
 
 **It stops being magic.** Underneath every AI tool is one ordinary web request.
@@ -292,6 +294,31 @@ Prices move, so yours may not match ours. When they differ, trust the ones you p
 
 Output on Opus costs forty-two times what it costs on the Qwen model. Not forty-two percent more. Forty-two *times*.
 
+### Exercise 4
+
+Look at the prices you just printed. Describe what this table shows.
+
+```{r}
+#| label: api-4
+#| echo: false
+learnr2::question(
+  "Look at the prices you just printed. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table shows what three models charge for a million tokens, with the input price first and the output price second. Claude Opus is by far the most expensive, at $5 for input and $25 for output. The other two charge well under a dollar for either.
+
+###
+
+Neither of the two cheap models is cheaper at everything. Qwen charges less for input, $0.15 against $0.26, and DeepSeek charges less for output, $0.38 against $0.60.
+
 ## Open Weights
 
 Why should two things that both answer questions in English differ in price by a factor of forty? The answer is mostly not about quality. It is about who is allowed to sell them.
@@ -413,6 +440,31 @@ So you are usually not paying forty-two times more for something forty-two times
 
 ### Exercise 3
 
+In your own words, what is the difference between an open weights model and a closed model?
+
+```{r}
+#| label: weights-7
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between an open weights model and a closed model?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+An open weights model is published as files that anyone can download and run, so many companies can compete to offer it. A closed model runs only on its owner's computers, so the owner sets the price.
+
+###
+
+Most open weights models are published on [Hugging Face](https://huggingface.co/models). The smaller ones run on an ordinary laptop, with no key and no bill.
+
+### Exercise 4
+
 This is the credit card exercise.
 
 Go to <https://openrouter.ai/settings/credits> and buy **$10** of credits. Ten dollars is the minimum, and it is far more than this tutorial will spend. Do not buy more.
@@ -456,7 +508,7 @@ Your daily free-model limit went from 50 requests to 1,000. Everything you did i
 
 And you can go back to <https://openrouter.ai/settings/privacy> and turn **off** the two data-training switches you turned on last time. Paid models do not want your prompts as payment, so you no longer have to offer them. For many professionals that alone is what the $10 is for.
 
-### Exercise 4
+### Exercise 5
 
 Now run the request that was refused. Same model as Exercise 2, and this time pull out the answer and the cost rather than the whole reply:
 
@@ -513,7 +565,7 @@ OpenRouter reserves the cost of the worst case before it starts, so a request th
 
 Set `max_tokens` on anything you run in a loop. It is the cheapest insurance there is.
 
-### Exercise 5
+### Exercise 6
 
 Work out what a real hour of work costs. A busy hour with a coding assistant uses roughly 500,000 input tokens (remember, the whole conversation is resent every message) and 50,000 output tokens.
 
@@ -539,7 +591,7 @@ qwen3-coder-30b:  0.5 * 0.15 + 0.05 * 0.60  = $0.105
 
 About ten cents for a busy hour. Over a semester of daily use, that is about ten dollars.
 
-### Exercise 6
+### Exercise 7
 
 Have AI work out the cost of the same hour on `anthropic/claude-opus-4.8`. Copy and paste the figure.
 
@@ -701,6 +753,31 @@ The cheap paid model did not invent a table the way the free model did. Neither 
 A model writes code. You run it. No price point removes that step, and no model is expensive enough to be trusted with it.
 
 ### Exercise 4
+
+Look at the table that `count(cut)` printed. Describe what this table shows.
+
+```{r}
+#| label: cheap-5
+#| echo: false
+learnr2::question(
+  "Look at the table that count(cut) printed. Describe what this table shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The table shows how many diamonds have each of the five cuts, from Fair to Ideal. Ideal is the most common, with 21,551, and Fair is the rarest, with 1,610. The better the cut, the more diamonds there are.
+
+###
+
+Ideal diamonds make up about 40% of the 53,940 in the data. Fair diamonds make up about 3%.
+
+### Exercise 5
 
 If the cheap model matched Opus on that task, why would anyone pay a hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here --- we are after your guess before we give you ours.
 
