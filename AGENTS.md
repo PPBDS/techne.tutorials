@@ -102,9 +102,9 @@ Follow them here, and delete each one from this list once it is there.
 - Commas and periods go inside a closing quotation mark.
 - Never mention learnr or tutorial.helpers in anything a student reads. Students
   know only learnr2.
-- **Open question:** many voice questions here ask students to describe terminal
-  output, a file, or a web page, which is not one of the base guide's three
-  types. Leave them as they are until that is settled there.
+- A tutorial about tools may also use a voice question that asks students to
+  describe terminal output, a file, or a web page on their screen. The guide's
+  other rules for voice questions apply unchanged.
 
 ### What downstream packages assume
 
