@@ -2,6 +2,23 @@
 
 ## techne.tutorials (development version)
 
+- Antigravity no longer teaches `agy --dangerously-skip-permissions`.
+  Our Codespace now has a settings file that makes plain `agy` act
+  without asking permission for each step. A new exercise has students
+  `cat` that file, and explains what to do in a Codespace that lacks it.
+  Websites 2 uses plain `agy`.
+
+- Dotfiles no longer defines the `agyd` alias, and is two exercises
+  shorter. A knowledge drop mentions what an alias is.
+
+- Every question’s label is now its section’s name and its exercise
+  number (`turning-it-on-3`), in all 27 tutorials. Labels are renumbered
+  when exercises move, so answers saved under an old label do not carry
+  over.
+
+- The tutorials follow image 1.4.8: the development version of learnr2
+  at a pinned commit, and vscode-R 3.8.0.
+
 - Terminal 2 has a new section, “The Terminal window”: clicking paths
   and addresses in output, searching the Terminal, dragging a file in
   from the Explorer, opening a terminal in a chosen directory, and the
