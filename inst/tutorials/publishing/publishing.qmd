@@ -740,7 +740,7 @@ Reload your published page. The subtitle is not there. Pushing updates your repo
 In your own words, explain the difference between pushing and publishing.
 
 ```{r}
-#| label: the-web-7
+#| label: the-web-5
 #| echo: false
 learnr2::question(
   "In your own words, explain the difference between pushing and publishing.",
@@ -773,7 +773,7 @@ Press `Enter` to accept "Yes." Wait a minute or two after it finishes, then relo
 Paste a screenshot of your published page, including its address at the top of the browser.
 
 ```{r}
-#| label: the-web-5
+#| label: the-web-6
 #| echo: false
 learnr2::question(
   "Publish again. In the bash Terminal, run quarto publish gh-pages work.qmd. Press Enter to accept Yes. Wait a minute or two after it finishes, then reload your published page until the subtitle appears. Paste a screenshot of your published page, including its address at the top of the browser.",
@@ -805,7 +805,7 @@ Your web page shows the result. Your repo shows how you made it.
 Open your repo on GitHub, at `https://github.com/your-username/publishing`. Click `work.qmd`. Copy/paste the URL of that page.
 
 ```{r}
-#| label: the-web-6
+#| label: the-web-7
 #| echo: false
 learnr2::question(
   "Open your repo on GitHub, at https://github.com/your-username/publishing. Click work.qmd. Copy/paste the URL of that page.",

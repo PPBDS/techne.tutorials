@@ -500,7 +500,7 @@ fruits $
 In your own words, what does a relative path use as its starting point?
 
 ```{r}
-#| label: paths-14
+#| label: paths-8
 #| echo: false
 learnr2::question(
   "In your own words, what does a relative path use as its starting point?",
@@ -525,7 +525,7 @@ An absolute path does not depend on where you are. `/workspaces/terminal-1/paths
 In the bash Terminal, use `echo` to make two more text files inside `fruits`, named `pear.txt` and `does-not-belong`. That is, run `echo "" > pear.txt && echo "" > does-not-belong`. Confirm by running `ls`. CP/CR.
 
 ```{r}
-#| label: paths-8
+#| label: paths-9
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use echo to make two more text files inside fruits, named pear.txt and does-not-belong. That is, run echo \"\" > pear.txt && echo \"\" > does-not-belong. Confirm by running ls. CP/CR.",
@@ -550,7 +550,7 @@ As you saw in the Antigravity tutorial, `&&` joins two commands on one line: the
 Let's change our working directory to `lessons`. In the bash Terminal, run `cd ..` to go to the folder immediately above the working directory. Use `pwd` to confirm that you are in the right directory. CP/CR.
 
 ```{r}
-#| label: paths-9
+#| label: paths-10
 #| echo: false
 learnr2::question(
   "Let's change our working directory to lessons. In the bash Terminal, run cd .. to go to the folder immediately above the working directory. Use pwd to confirm that you are in the right directory. CP/CR.",
@@ -579,7 +579,7 @@ Each `cd ..` moves you up exactly one level. You are now in `lessons`, not all t
 In the bash Terminal, use `mkdir` to make a directory within `lessons`, named `tbd`. Run `ls` to confirm. CP/CR.
 
 ```{r}
-#| label: paths-10
+#| label: paths-11
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use mkdir to make a directory within lessons, named tbd. Run ls to confirm. CP/CR.",
@@ -606,7 +606,7 @@ In the bash Terminal, use `mv` to **m**o**v**e the file `does-not-belong` from t
 CP/CR.
 
 ```{r}
-#| label: paths-11
+#| label: paths-12
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use mv to move the file does-not-belong from the fruits directory to the tbd directory by running mv fruits/does-not-belong tbd. Run ls tbd to confirm. CP/CR.",
@@ -633,7 +633,7 @@ We can act on files that are not in the working directory as long as we provide 
 In the bash Terminal, use `cd` to change the working directory up to `paths` by running `cd ..`. Confirm with `pwd`. Use `mv` and the `.` shorthand to move the directory `tbd` directly inside of `paths` by running `mv lessons/tbd .`. Confirm with `ls`. CP/CR.
 
 ```{r}
-#| label: paths-12
+#| label: paths-13
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use cd to change the working directory up to paths by running cd .. (two dots). Confirm with pwd. Use mv and the . shorthand to move the directory tbd directly inside of paths by running mv lessons/tbd . (single dot). Confirm with ls. CP/CR.",
@@ -661,7 +661,7 @@ When using `mv`, there is no difference between moving a directory and moving a 
 In the bash Terminal, move up one more directory, back to the original working directory, by running `cd ..`. Confirm with `pwd`. Run `rm -r paths` to remove all the directories and files that we have been working with. CP/CR.
 
 ```{r}
-#| label: paths-13
+#| label: paths-14
 #| echo: false
 learnr2::question(
   "In the bash Terminal, move up one more directory, back to the original working directory, by running cd .. (two dots). Confirm with pwd. Run rm -r paths to remove all the directories and files that we have been working with. CP/CR.",
@@ -839,7 +839,7 @@ In Codespaces, the home directory is usually `/home/rstudio`. After `cd`, the pr
 In your own words, what do the symbols `.`, `..`, and `~` stand for?
 
 ```{r}
-#| label: important-symbols-8
+#| label: important-symbols-6
 #| echo: false
 learnr2::question(
   "In your own words, what do the symbols ., .., and ~ stand for?",
@@ -864,7 +864,7 @@ All three can begin a longer path. `~/.bashrc` is a file in your home directory,
 In the bash Terminal, use `cd`, along with the full path to the `symbols` directory that you determined above, to change the working directory back to the `symbols` directory. Run `pwd` to confirm. CP/CR.
 
 ```{r}
-#| label: important-symbols-6
+#| label: important-symbols-7
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use cd, along with the full path to the symbols directory that you determined above, to change the working directory back to the symbols directory. Run pwd to confirm. CP/CR.",
@@ -889,7 +889,7 @@ An absolute path works from anywhere, because it starts at the root of the file 
 In the bash Terminal, confirm that you are currently located in the `symbols` directory by running `pwd`. Run `cd ..` to move one directory up, out of the `symbols` directory. Delete the `symbols` directory with `rm -rf symbols`. The `-f` option, for **f**orce, tells `rm` never to ask for confirmation and to ignore files that do not exist. CP/CR.
 
 ```{r}
-#| label: important-symbols-7
+#| label: important-symbols-8
 #| echo: false
 learnr2::question(
   "In the bash Terminal, confirm that you are currently located in the symbols directory by running pwd. Run cd .. to move one directory up, out of the symbols directory. Delete the symbols directory with rm -rf symbols. The -f option, for force, tells rm never to ask for confirmation and to ignore files that do not exist. CP/CR.",

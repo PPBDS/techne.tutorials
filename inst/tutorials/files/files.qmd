@@ -196,7 +196,7 @@ pwd
 CP/CR.
 
 ```{r}
-#| label: directories-4
+#| label: directories-2
 #| echo: false
 learnr2::question(
   "cd changes the working directory. Two dots stand for the directory one level up. In the bash Terminal, run these four commands, one at a time: cd data, then pwd, then cd .. (cd, a space, and two dots), then pwd. CP/CR.",
@@ -232,7 +232,7 @@ cd /workspaces/files
 The first is `cd` with nothing after it. CP/CR.
 
 ```{r}
-#| label: directories-6
+#| label: directories-3
 #| echo: false
 learnr2::question(
   "Now get lost, and find your way back. In the bash Terminal, run these three commands, one at a time: cd (with nothing after it), then pwd, then cd /workspaces/files. CP/CR.",
@@ -266,7 +266,7 @@ Each time you run `connect-repo`, it makes a new folder under `/workspaces` and 
 You can list any directory without going there. In the bash Terminal, run `ls /workspaces`. CP/CR.
 
 ```{r}
-#| label: many-repos-1
+#| label: one-codespace-many-repos-1
 #| echo: false
 learnr2::question(
   "You can list any directory without going there. In the bash Terminal, run ls /workspaces. CP/CR.",
@@ -289,19 +289,9 @@ Yours may list more. If you did the Workflow tutorial in this same Codespace, `w
 
 Here is a picture of the filesystem in your Codespace, with only the parts that matter to you:
 
-```{.output}
-/
-├── home
-│   └── rstudio            your home directory (~)
-└── workspaces
-    ├── codespace-starter  the folder every Codespace starts with
-    ├── workflow           the repo from the last tutorial
-    └── files              the repo for this tutorial
-        ├── AGENTS.md
-        └── data
-```
+![](images/filesystem.png){width=90%}
 
-Everything hangs from the single slash at the top. An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want.
+Everything hangs from the single slash on the left, which is called the root. The blue boxes are directories, the gold one is the directory you are working in, and the white one is a file. An absolute path, such as `/workspaces/files/data`, is the route from that slash down to the thing you want.
 
 ### Exercise 2
 
@@ -315,7 +305,7 @@ ls -a
 CP/CR.
 
 ```{r}
-#| label: many-repos-2
+#| label: one-codespace-many-repos-2
 #| echo: false
 learnr2::question(
   "Visit the folder next door. In the bash Terminal, run these two commands, one at a time: cd /workspaces/codespace-starter, then ls -a. CP/CR.",
@@ -340,7 +330,7 @@ If this is the Codespace you used for the Orientation tutorial, you will also se
 Your prompt now says `codespace-starter $`. Look at the Explorer. Describe what it shows.
 
 ```{r}
-#| label: directories-3
+#| label: one-codespace-many-repos-3
 #| echo: false
 learnr2::question(
   "Your prompt now says codespace-starter. Look at the Explorer. Describe what it shows.",
@@ -372,7 +362,7 @@ code /workspaces/codespace-starter/.devcontainer/devcontainer.json
 A tab named `devcontainer.json` opens in the Editor. Look, but do not change anything, and then close the tab. In the bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
-#| label: many-repos-3
+#| label: one-codespace-many-repos-4
 #| echo: false
 learnr2::question(
   "code opens a file in the Editor, and the file can be anywhere. In the bash Terminal, run cd /workspaces/files and then run code /workspaces/codespace-starter/.devcontainer/devcontainer.json. A tab named devcontainer.json opens in the Editor. Look, but do not change anything, and then close the tab. In the bash Terminal, run pwd. CP/CR.",
@@ -508,7 +498,7 @@ files $
 In the bash Terminal, run `rm extra.txt`. Then run `ls`. CP/CR.
 
 ```{r}
-#| label: files-6
+#| label: files-4
 #| echo: false
 learnr2::question(
   "rm removes a file. This is permanent. The bash Terminal has no trash can, and there is no undo. In the bash Terminal, run rm extra.txt. Then run ls. CP/CR.",

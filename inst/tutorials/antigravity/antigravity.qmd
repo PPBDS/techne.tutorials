@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files, asking your permission at each step. This tutorial gets you signed in, has you use it for a few small jobs, and then has you direct it as it builds and saves a document with a plot, which you publish.
+You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files. In our Codespace, it does all of this without stopping to ask your permission for each step. This tutorial gets you signed in, has you use it for a few small jobs, and then has you direct it as it builds and saves a document with a plot, which you publish.
 
 Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
@@ -110,7 +110,7 @@ The last step is Antigravity's own trust prompt, "Do you trust the contents of t
 When you are done, CP/CR the first several lines of terminal output, enough to show the `>` prompt that appears after you successfully log in.
 
 ```{r}
-#| label: antigravity-cli-1
+#| label: signing-in-1
 #| echo: false
 learnr2::question(
   "Start the Antigravity CLI by running agy in the bash Terminal. On the login-method screen, accept the default Continue with Google. Open the authentication link, confirm with your NCF Google account, copy the verification code, and paste it back into the terminal. On the plan screen, select Other plan options, choose Gemini platform API, and enter the project ID techne-fall-2026. Accept the defaults at the remaining screens (color scheme, terms of service, and the trust prompt). When you are done, CP/CR the first several lines of terminal output, enough to show the > prompt that appears after you successfully log in.",
@@ -146,7 +146,7 @@ The banner shows the account you signed in with, the model Antigravity will use,
 In the Antigravity CLI, type `/help` and press `Enter`. CP/CR.
 
 ```{r}
-#| label: antigravity-cli-2
+#| label: signing-in-2
 #| echo: false
 learnr2::question(
   "In the Antigravity CLI, type /help and press Enter. CP/CR.",
@@ -187,7 +187,7 @@ Slash commands control the program itself. `/help` tells the *program* to print 
 In the Antigravity CLI, type `/model` and press `Enter`. CP/CR.
 
 ```{r}
-#| label: antigravity-cli-3
+#| label: signing-in-3
 #| echo: false
 learnr2::question(
   "In the Antigravity CLI, type /model and press Enter. CP/CR.",
@@ -247,26 +247,13 @@ Ask Antigravity what is in the repository. Type:
 Please explain the contents of this repository. Run ls -a to check the contents.
 ```
 
-Antigravity will ask permission to run `ls -a`:
-
-```{.output}
-Requesting permission for:
-   ls -a
-
-Run this command?
-> 1. Yes, run command
-  2. Yes, and always allow in this conversation for commands that start with 'ls'
-  3. Yes, and always allow for commands that start with 'ls' (Persist to settings.json)
-  4. No, cancel
-```
-
-Select `2`. (If your screen looks different, select the option that allows Antigravity to run `ls` without asking again.) CP/CR the output.
+CP/CR the output.
 
 ```{r}
-#| label: antigravity-cli-4
+#| label: using-antigravity-1
 #| echo: false
 learnr2::question(
-  "Ask Antigravity: Please explain the contents of this repository. Run ls -a to check the contents. When it asks permission, select 2, or whichever option allows it to run ls without asking again. CP/CR the output.",
+  "Ask Antigravity: Please explain the contents of this repository. Run ls -a to check the contents. CP/CR the output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -334,15 +321,15 @@ Ask Antigravity to write a file. Type:
 Create a file called README.md containing two sentences that describe this repository.
 ```
 
-Antigravity shows you the new file and asks whether to allow it. Choose `1`, "Yes, allow creation." Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat README.md`. CP/CR.
+Antigravity is occupying your bash Terminal, so open a second one with the `+` button on the right side of the Panel. In that bash Terminal, run `cat README.md`. CP/CR.
 
 ![](images/two-terminals.png){width=90%}
 
 ```{r}
-#| label: antigravity-cli-5
+#| label: using-antigravity-3
 #| echo: false
 learnr2::question(
-  "Ask Antigravity: Create a file called README.md containing two sentences that describe this repository. Accept the file edit if asked. Then open a second bash Terminal with the + button on the right side of the Panel. In it, run cat README.md. CP/CR.",
+  "Ask Antigravity: Create a file called README.md containing two sentences that describe this repository. Then open a second bash Terminal with the + button on the right side of the Panel. In it, run cat README.md. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -368,10 +355,10 @@ Now a job that needs a command. Ask Antigravity:
 How many lines are in README.md? Use wc -l.
 ```
 
-Choose `2` if it asks permission to run `wc`. CP/CR its answer.
+CP/CR its answer.
 
 ```{r}
-#| label: antigravity-cli-6
+#| label: using-antigravity-4
 #| echo: false
 learnr2::question(
   "Ask Antigravity: How many lines are in README.md? Use wc -l. CP/CR its answer.",
@@ -407,13 +394,13 @@ Ask Antigravity to save your work:
 Please commit everything in this repo with a good message, and push to GitHub.
 ```
 
-Choose `1` (Yes) if it asks permission along the way. CP/CR the complete output.
+CP/CR the complete output.
 
 ```{r}
-#| label: git-with-antigravity-4
+#| label: using-antigravity-5
 #| echo: false
 learnr2::question(
-  "Ask Antigravity: Please commit everything in this repo with a good message, and push to GitHub. Choose 1 (Yes) if it asks permission along the way. CP/CR the complete output.",
+  "Ask Antigravity: Please commit everything in this repo with a good message, and push to GitHub. CP/CR the complete output.",
   type = "reflection",
   show_text = FALSE
 )
@@ -449,7 +436,7 @@ Antigravity ran `git add`, `git commit`, and `git push`: staging, recording, and
 Check the agent's work yourself. In your second bash Terminal, run `git log --oneline`. CP/CR.
 
 ```{r}
-#| label: antigravity-cli-7
+#| label: using-antigravity-6
 #| echo: false
 learnr2::question(
   "In your second bash Terminal, run git log --oneline. CP/CR.",
@@ -475,7 +462,7 @@ antigravity $
 Quit Antigravity: in its terminal, type `/quit` and press `Enter`, or press `Ctrl + C` twice. Then, in that same terminal, run `agy --version`. CP/CR.
 
 ```{r}
-#| label: antigravity-cli-8
+#| label: using-antigravity-7
 #| echo: false
 learnr2::question(
   "Quit Antigravity with /quit, or Ctrl + C twice. Then, in that same terminal, run agy --version. CP/CR.",
@@ -498,25 +485,19 @@ This number may be higher than the one in the banner from Exercise 1, because An
 
 ### Exercise 8
 
-So far, Antigravity has asked before each new kind of action. You can also start it in a mode that does not ask. In that same terminal, run:
+Antigravity read your repo, wrote a file, ran commands, and pushed to GitHub without once asking whether it could. A settings file tells it not to ask. In that same terminal, run:
 
 ```bash
-agy --dangerously-skip-permissions
+cat ~/.gemini/antigravity-cli/settings.json
 ```
 
-At the `>` prompt, type:
-
-```default
-Add a third sentence to README.md that says Antigravity wrote this file. Then commit and push.
-```
-
-When it finishes, CP/CR the output.
+CP/CR.
 
 ```{r}
-#| label: antigravity-cli-9
+#| label: using-antigravity-8
 #| echo: false
 learnr2::question(
-  "In that same terminal, run agy --dangerously-skip-permissions. At the > prompt, type: Add a third sentence to README.md that says Antigravity wrote this file. Then commit and push. When it finishes, CP/CR the output.",
+  "In that same terminal, run cat ~/.gemini/antigravity-cli/settings.json. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -525,25 +506,44 @@ learnr2::question(
 ###
 
 ```{.output}
-> Add a third sentence to README.md that says Antigravity wrote this file. Then commit and push.
-
-○ Thought for 7.5s (Synthesizing README Content)
-● Explored 1 file (README.md)
-● Ran (git status)
-● Edited 1 file (README.md)
-● Ran (git add README.md && git commit -m "Add third sentence to README.md" && git push) (ctrl+o to expand)
-
-  Updated README.md with the third sentence (Antigravity wrote this file.), then committed and
-  pushed to main.
+antigravity $ cat ~/.gemini/antigravity-cli/settings.json
+{
+  "gcp": {
+    "project": "techne-fall-2026",
+    "location": "global"
+  },
+  "toolPermission": "always-proceed",
+  "trustedWorkspaces": [
+    "/workspaces/antigravity"
+  ]
+}
+antigravity $
 ```
 
 ###
 
-It edited a file, made a commit, and pushed to GitHub without asking once. This is how we start Antigravity from now on, because approving every step gets slow.
+The line `"toolPermission": "always-proceed"` tells Antigravity to act without asking permission for each step, just as if you had started it with `agy --dangerously-skip-permissions`, so you never need to type that. Antigravity added the other two entries when you signed in: `gcp` holds the Google Cloud project and region you chose, and `trustedWorkspaces` lists the folders where you answered "Yes, I trust this folder."
 
 ###
 
-The word "dangerously" is there for a reason. In this mode, Antigravity can delete files or push a mistake to GitHub before you notice. A Codespace limits the damage, because it is a separate machine and holds none of the files on your own computer. Your GitHub repositories are still within reach, so check the work with `git log` and `cat`, as you did above. Do not use this mode on your own computer, or in a folder whose contents you do not trust. Type `/quit` to leave Antigravity.
+This file exists only because our Codespace writes it when the Codespace is created, so in a different Codespace, or on your own computer, Antigravity stops and asks before it edits a file or runs a command:
+
+```{.output}
+Requesting permission for:
+   ls -a
+
+Run this command?
+> 1. Yes, run command
+  2. Yes, and always allow in this conversation for commands that start with 'ls'
+  3. Yes, and always allow for commands that start with 'ls' (Persist to settings.json)
+  4. No, cancel
+```
+
+There, you can answer each prompt, start Antigravity with `agy --dangerously-skip-permissions`, or add the same `"toolPermission": "always-proceed"` line to that machine's `~/.gemini/antigravity-cli/settings.json`.
+
+###
+
+The word "dangerously" is there because, without the prompts, Antigravity can delete files or push a mistake to GitHub before you notice. A Codespace limits the damage, because it is a separate machine that holds none of the files on your own computer, but your GitHub repositories are still within reach, so keep checking its work with `cat` and `git log`. On your own computer, or in a folder whose contents you do not trust, answering the prompts is the safer choice.
 
 ## A first analysis
 
@@ -551,10 +551,10 @@ In the Publishing tutorial, you built `work.qmd` by hand. Now you will ask Antig
 
 ### Exercise 1
 
-If you left Antigravity, start it again in the same terminal:
+Start Antigravity again in the same terminal:
 
 ```bash
-agy --dangerously-skip-permissions
+agy
 ```
 
 At the `>` prompt, type the following, with your own name in place of `Your Name`:
@@ -569,7 +569,7 @@ When it finishes, run `cat work.qmd` in your second bash Terminal. CP/CR.
 #| label: a-first-analysis-1
 #| echo: false
 learnr2::question(
-  "If you left Antigravity, start it again in the same terminal with agy --dangerously-skip-permissions. At the > prompt, type, with your own name in place of Your Name: Create a file called work.qmd with the title \"Diamonds\" and the author \"Your Name\". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else. When it finishes, run cat work.qmd in your second bash Terminal. CP/CR.",
+  "Start Antigravity again in the same terminal with agy. At the > prompt, type, with your own name in place of Your Name: Create a file called work.qmd with the title \"Diamonds\" and the author \"Your Name\". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else. When it finishes, run cat work.qmd in your second bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -761,7 +761,6 @@ learnr2::question(
 ```{.output}
 antigravity $ git log --oneline -3
 b72c4d9 (HEAD -> main, origin/main, origin/HEAD) Add diamonds analysis and .gitignore
-5e01a3f Add third sentence to README.md
 368fa1e Initial commit: add AGENTS.md and README.md
 antigravity $
 ```
@@ -770,7 +769,7 @@ Your codes and messages will differ.
 
 ###
 
-The `-3` shows only the three most recent commits. As before, look for `origin/main` on the top line: it means that your newest commit is on GitHub, whatever Antigravity said.
+The `-3` limits the list to the three most recent commits, and this repo has only two so far. As before, look for `origin/main` on the top line: it means that your newest commit is on GitHub, whatever Antigravity said.
 
 ### Exercise 7
 
@@ -829,7 +828,7 @@ GitHub Pages gives each repo its own address. Publishing this page did not touch
 
 ## Summary
 
-You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and then started it with `agy --dangerously-skip-permissions`, which does not stop to ask.
+You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and read the settings file that lets it act without stopping to ask your permission for each step.
 
 Then you directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub. You published the page yourself. At each step you checked the result with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
 

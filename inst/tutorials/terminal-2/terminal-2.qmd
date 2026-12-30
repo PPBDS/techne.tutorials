@@ -21,7 +21,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, fetching files from the web and finding them again, and running programs --- both R scripts and Python scripts.
+This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, fetching files from the web and finding them again, what the Terminal view itself can do, and running programs --- both R scripts and Python scripts.
 
 In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and your job is to understand what you are approving.
 
@@ -425,7 +425,7 @@ curl -o data/penguins.csv https://raw.githubusercontent.com/allisonhorst/palmerp
 The lowercase `-o` option, unlike `-O`, lets you choose the downloaded file's name, including a path, so the file lands directly in `data/`. Then run `head -n 3 data/penguins.csv`. CP/CR.
 
 ```{r}
-#| label: files-in-and-out-3
+#| label: getting-and-finding-files-1
 #| echo: false
 learnr2::question(
   "Now fetch a data file directly into a data/ directory. In the bash Terminal, run cd /workspaces/terminal-2, mkdir data, and curl -o data/penguins.csv https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv, one at a time. The lowercase -o option, unlike -O, lets you choose the downloaded file's name, including a path, so the file lands directly in data/. Then run head -n 3 data/penguins.csv. CP/CR.",
@@ -452,7 +452,7 @@ Make a `data/` directory, fetch a file into it, and `head` it to confirm it is w
 Look at the three lines that `head` printed from `data/penguins.csv`. Describe what they show.
 
 ```{r}
-#| label: files-in-and-out-5
+#| label: getting-and-finding-files-2
 #| echo: false
 learnr2::question(
   "Look at the three lines that head printed from data/penguins.csv. Describe what they show.",
@@ -477,7 +477,7 @@ The whole file describes 344 penguins of three species. Adelie is the most commo
 Your repo now has files scattered across several directories. When you know a file's name but not where you put it, `find` is the answer. In the bash Terminal, from `/workspaces/terminal-2`, run `find . -name AUTHORS` and then `find . -name penguins.csv`. CP/CR.
 
 ```{r}
-#| label: files-in-and-out-4
+#| label: getting-and-finding-files-3
 #| echo: false
 learnr2::question(
   "Your repo now has files scattered across several directories. When you know a file's name but not where you put it, find is the answer. In the bash Terminal, from /workspaces/terminal-2, run find . -name AUTHORS and then find . -name penguins.csv. CP/CR.",
@@ -501,6 +501,218 @@ terminal-2 $
 `find` searches a directory --- here `.`, the current one --- and everything beneath it, printing the path of every match. Where `ls` shows you one directory at a time, `find` sweeps the whole tree.
 
 `find` is one of the first commands an AI runs in an unfamiliar project, because it answers "what is here and where?" in one stroke.
+
+## The Terminal window
+
+So far you have typed into the Terminal and read what came back. The Terminal view itself can do more than show text: it knows a path when it prints one, it can search its own output, and it works together with the Explorer.
+
+### Exercise 1
+
+In the bash Terminal, run `find . -name penguins.csv` again. Point at the path in the answer, `./data/penguins.csv`, hold down `Cmd` on a Mac or `Ctrl` on Windows or a Chromebook, and click. The file opens in the Editor.
+
+<!-- SCREENSHOT TODO (new): images/link-file.png
+Why: the student has never been told that text in the Terminal can be clicked,
+and the underline appears only while the key is held down.
+When: Exercise 1 of "The Terminal window", after running the find command and
+before clicking.
+State: VS Code open on /workspaces/terminal-2, with data/penguins.csv present;
+find . -name penguins.csv just run in the bash Terminal; Cmd or Ctrl held down
+with the pointer over ./data/penguins.csv, so that the path is underlined.
+Capture: the Panel only, with the Terminal view selected.
+Must show: the command, the answer ./data/penguins.csv underlined, and the
+small hint VS Code shows beside the pointer.
+Must not show: any account name other than davidkane9, or any email address.
+Then: save as images/link-file.png (create the images folder if it is missing)
+and replace this comment with
+![](images/link-file.png){width=90%}
+-->
+
+Paste a screenshot of the VS Code window with `penguins.csv` open in the Editor.
+
+```{r}
+#| label: the-terminal-window-1
+#| echo: false
+learnr2::question(
+  "In the bash Terminal, run find . -name penguins.csv again. Point at the path in the answer, ./data/penguins.csv, hold down Cmd on a Mac or Ctrl on Windows or a Chromebook, and click. The file opens in the Editor. Paste a screenshot of the VS Code window with penguins.csv open in the Editor.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+Your screenshot should show a `penguins.csv` tab in the Editor, with the column names on line 1, above the Terminal in which you ran `find`.
+
+###
+
+The same click works on a web address. When `quarto publish` prints the address of your site, or `gh repo create` prints the address of a new repo, you do not need to copy it: hold the key and click. It works on error messages too. Many programs report an error as a file name, a colon, and a line number, and clicking that opens the file at that line.
+
+### Exercise 2
+
+A long answer scrolls past faster than you can read it. In the bash Terminal, run `cat data/penguins.csv`, which prints all 345 lines. Click anywhere in the Terminal, then press `Cmd + F` on a Mac or `Ctrl + F` on Windows or a Chromebook. A small search box appears at the top right of the Terminal. Type `Chinstrap` in it.
+
+Paste a screenshot of the Terminal that shows the search box and the highlighted matches.
+
+```{r}
+#| label: the-terminal-window-2
+#| echo: false
+learnr2::question(
+  "A long answer scrolls past faster than you can read it. In the bash Terminal, run cat data/penguins.csv, which prints all 345 lines. Click anywhere in the Terminal, then press Cmd + F on a Mac or Ctrl + F on Windows or a Chromebook. A small search box appears at the top right of the Terminal. Type Chinstrap in it. Paste a screenshot of the Terminal that shows the search box and the highlighted matches.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+Your screenshot should show `Chinstrap` in the search box and the same word highlighted on every line of the Terminal that holds it.
+
+<!-- SCREENSHOT TODO (new): images/terminal-find.png
+Why: shows the student what the answer should look like: the search box and
+the highlighted matches.
+When: Exercise 2 of "The Terminal window", after typing Chinstrap in the
+search box.
+State: VS Code open on /workspaces/terminal-2; cat data/penguins.csv just run
+in the bash Terminal; the Terminal's search box open with Chinstrap typed in
+it.
+Capture: the Panel only, made tall enough to show ten or more lines.
+Must show: the search box with Chinstrap in it and the count of matches
+beside it; several highlighted Chinstrap lines.
+Check: the answer and the paragraph below say where the search box appears,
+what the arrows in it do and that it counts the matches. Correct them if the
+screen differs.
+Then: save as images/terminal-find.png (create the images folder if it is
+missing) and replace this comment with
+![](images/terminal-find.png){width=90%}
+-->
+
+###
+
+The arrows in the search box step from one match to the next, and the box tells you how many matches there are. Press `Esc` to close it. Search is the quick way to find the one line that says `Error` in several screens of output from a render or an install.
+
+The Terminal keeps only its most recent lines, 1,000 unless someone changes the setting. Older output is gone, and search cannot find it. When you need to keep a long answer, redirect it to a file with `>`, as you did in Terminal 1.
+
+### Exercise 3
+
+The Explorer can type a path for you. Open the `data` directory in the Explorer so that you can see `penguins.csv`. In the bash Terminal, type `wc -l` and a space, but do not press `Enter`. Now drag `penguins.csv` from the Explorer and drop it on the Terminal. The file's path appears after your command. Press `Enter`. CP/CR.
+
+```{r}
+#| label: the-terminal-window-3
+#| echo: false
+learnr2::question(
+  "The Explorer can type a path for you. Open the data directory in the Explorer so that you can see penguins.csv. In the bash Terminal, type wc -l and a space, but do not press Enter. Now drag penguins.csv from the Explorer and drop it on the Terminal. The file's path appears after your command. Press Enter. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+<!-- WORDING NOTE: this transcript was not taken from a real run. Check whether VS Code puts quotation marks around the dropped path, and correct the transcript and the paragraph below it to match. Then delete this comment. -->
+
+```{.output}
+terminal-2 $ wc -l '/workspaces/terminal-2/data/penguins.csv'
+345 /workspaces/terminal-2/data/penguins.csv
+terminal-2 $
+```
+
+###
+
+`wc -l` counts the lines in a file: 344 penguins and one line of column names. VS Code dropped in the absolute path, which is correct whatever your working directory is, and put quotation marks around it, so that the command would still work if the path held a space.
+
+### Exercise 4
+
+You can also start a terminal in the directory you want, with no `cd`. In the Explorer, right-click the `data` directory and choose **Open in Integrated Terminal**. A new bash Terminal opens. Run `pwd` in it. CP/CR.
+
+<!-- SCREENSHOT TODO (new): images/open-in-terminal.png
+Why: the menu that a right-click opens in the Explorer is long, and the student
+has to find one item in it.
+When: Exercise 4 of "The Terminal window", after right-clicking the data
+directory and before choosing the item.
+State: VS Code open on /workspaces/terminal-2, Explorer showing AGENTS.md,
+data and options; the menu for data open.
+Capture: the Explorer and the open menu only.
+Must show: data selected in the Explorer; the menu, with a red box around
+Open in Integrated Terminal.
+Check: the name of the menu item in the exercise above. Correct the prose and
+the text of the question if the menu words it differently.
+Then: save as images/open-in-terminal.png (create the images folder if it is
+missing) and replace this comment with
+![](images/open-in-terminal.png){width=60%}
+-->
+
+```{r}
+#| label: the-terminal-window-4
+#| echo: false
+learnr2::question(
+  "You can also start a terminal in the directory you want, with no cd. In the Explorer, right-click the data directory and choose Open in Integrated Terminal. A new bash Terminal opens. Run pwd in it. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+data $ pwd
+/workspaces/terminal-2/data
+data $
+```
+
+###
+
+The prompt says `data`, not `terminal-2`, because this terminal began its life in that directory. Your first terminal has not moved: each terminal keeps its own working directory, as each keeps its own `export`ed variables.
+
+You now have one more terminal than you need. Close the new one with its trash can, and check that the prompt of the terminal that remains says `terminal-2 $`.
+
+### Exercise 5
+
+The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had.
+
+Paste a screenshot of the whole VS Code window with the Panel at full size.
+
+```{r}
+#| label: the-terminal-window-5
+#| echo: false
+learnr2::question(
+  "The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word TERMINAL. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had. Paste a screenshot of the whole VS Code window with the Panel at full size.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+Your screenshot should show the Terminal filling the window from just below the top bar to the Status Bar, with no Editor above it. The arrowhead now points down.
+
+<!-- SCREENSHOT TODO (new): images/maximize-panel.png
+Why: the icon is small and unlabeled, and no earlier tutorial points at it.
+When: Exercise 5 of "The Terminal window", before clicking the icon.
+State: VS Code open on /workspaces/terminal-2, one bash Terminal, the Panel at
+its usual size.
+Capture: the top edge of the Panel only, from the word TERMINAL to the icons
+at its right end.
+Must show: the row of icons, with a red box around the one that makes the
+Panel larger.
+Check: the exercise calls the icon an arrowhead that points up and says it
+points down afterwards. Correct the prose, the text of the question and the
+answer if the icon looks different.
+Then: save as images/maximize-panel.png (create the images folder if it is
+missing) and replace this comment with
+![](images/maximize-panel.png){width=90%}
+and move the picture up, to just above the sentence that begins "Paste a
+screenshot of the whole VS Code window".
+-->
+
+###
+
+Click the arrowhead again to bring the Editor back. Two keys are worth knowing as well. `` Ctrl + ` `` (the backtick, at the top left of most keyboards) hides the Panel and shows it again. `Cmd + Up` on a Mac, or `Ctrl + Up` elsewhere, jumps back to the previous command in the Terminal, which is a fast way to find where a long answer began.
 
 ## Running programs
 
@@ -727,7 +939,7 @@ Your version number may differ.
 In your own words, what is a virtual environment?
 
 ```{r}
-#| label: running-programs-11
+#| label: running-programs-8
 #| echo: false
 learnr2::question(
   "In your own words, what is a virtual environment?",
@@ -758,7 +970,7 @@ python -c 'import pandas; print(pandas.__version__)'
 Then clean up your scripts: run `rm add.R add.py`. CP/CR.
 
 ```{r}
-#| label: running-programs-8
+#| label: running-programs-9
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run python -c 'import pandas; print(pandas.__version__)', then clean up your scripts with rm add.R add.py. CP/CR.",
@@ -787,7 +999,7 @@ Your version number may differ.
 One more program you already rely on: `quarto`, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like `Rscript` and `python`. In the bash Terminal, run `quarto check`. CP/CR the first ten or so lines.
 
 ```{r}
-#| label: running-programs-9
+#| label: running-programs-10
 #| echo: false
 learnr2::question(
   "One more program you already rely on: quarto, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like Rscript and python. In the bash Terminal, run quarto check. CP/CR the first ten or so lines.",
@@ -831,7 +1043,7 @@ chmod +x hello.sh
 CP/CR.
 
 ```{r}
-#| label: running-programs-10
+#| label: running-programs-11
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run echo 'echo \"I am a program.\"' > hello.sh, then ./hello.sh, then chmod +x hello.sh, then ./hello.sh again, one at a time. CP/CR.",
@@ -862,7 +1074,7 @@ Clean up: in the bash Terminal, run `rm hello.sh`, and then `rm -r options` to r
 
 ## Summary
 
-This tutorial covered command options, environment variables (reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal), looking inside files with `head`, `tail`, `cat`, the `less` pager, and `diff`, fetching files from the web with `curl` (including straight into a `data/` directory), finding files with `find`, and running programs: `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable. You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
+This tutorial covered command options, environment variables (reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal), looking inside files with `head`, `tail`, `cat`, the `less` pager, and `diff`, fetching files from the web with `curl` (including straight into a `data/` directory), finding files with `find`, the Terminal view's own tools (links you can click, search, paths dragged from the Explorer, a terminal opened in a chosen directory, and a Panel at full size), and running programs: `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable. You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
 
 You will type some of these commands yourself. But mostly you will *read* them, in the transcripts of AI agents working on your behalf.
 

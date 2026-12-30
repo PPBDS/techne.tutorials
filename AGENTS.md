@@ -60,9 +60,12 @@ The file format is the base guide's, with these house choices:
 
 - The boilerplate sections are named `## Information` (`information-1`) and
   `## Download answers` (`download-answers-1`, `download-answers-2`).
-- A new question gets the next unused number for its section's label, and
-  existing labels are never renumbered, so labels need not match exercise
-  numbers.
+- A question's label is its section's name, in lower case with hyphens, and
+  its exercise number: Exercise 3 of `## Turning it on` is `turning-it-on-3`.
+  A helper chunk in the same exercise adds a suffix (`turning-it-on-3-answer`).
+  When an exercise is added, removed or moved, or a section renamed, renumber
+  the labels after it to match. (This departs from the base guide's "never
+  rename a label": saved answers are not carried between semesters.)
 - How to take a screenshot is taught in Orientation and Workflow only, and how
   to record a spoken answer in Orientation only.
 - The one place that may name the packages that came before learnr2 is The
@@ -333,8 +336,7 @@ embed the repo name):
 
 Do **not** change: the tutorial's directory name under `inst/tutorials/` (it
 also names the `.qmd` and the page URL that saved answers are keyed on, and a
-title change does not touch it), or chunk labels (a question's label is the key
-its saved answer is stored under).
+title change does not touch it).
 
 - A title must not collide with a directory that already exists under
   `/workspaces` — in particular, a title that would map to `codespace-starter`
@@ -353,8 +355,6 @@ its saved answer is stored under).
   secret `GH_TOKEN`, so that `gh` and `git` are signed in as the student on
   every new Codespace without `gh auth login`, and their Census API key as
   the secret `CENSUS_API_KEY`, which tidycensus reads from the environment.
-  Its `bashrc` fragment also defines `agyd` as
-  `agy --dangerously-skip-permissions`.
 
 ### Tutorial order and directory names
 

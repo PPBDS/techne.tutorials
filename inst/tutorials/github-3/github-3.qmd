@@ -199,7 +199,7 @@ When the output is long, `git diff` and `git log` open it in a pager, as you saw
 Describe what the output of `git diff` shows.
 
 ```{r}
-#| label: what-changed-3
+#| label: what-changed-2
 #| echo: false
 learnr2::question(
   "Describe what the output of git diff shows.",
@@ -276,7 +276,7 @@ git log --oneline
 CP/CR.
 
 ```{r}
-#| label: undo-3
+#| label: undo-2
 #| echo: false
 learnr2::question(
   "In the Editor, add this line at the end of notes.md, press Enter after it, and save: Cairo is dusty. Commit and push it. In the bash Terminal, run these commands, one at a time: git add notes.md, then git commit -m \"Add Cairo\", then git push, then git log --oneline. CP/CR.",
@@ -322,7 +322,7 @@ git log --oneline
 CP/CR.
 
 ```{r}
-#| label: undo-4
+#| label: undo-3
 #| echo: false
 learnr2::question(
   "Suppose that the line about Cairo was a mistake. It is already on GitHub, so git restore cannot help. git revert can. In the bash Terminal, run these commands, one at a time: git revert --no-edit HEAD, then cat notes.md, then git push, then git log --oneline. CP/CR.",
@@ -372,7 +372,7 @@ Two other commands, `git reset --hard` and `git push --force`, rewrite history i
 In your own words, what is the difference between `git restore` and `git revert`?
 
 ```{r}
-#| label: undo-5
+#| label: undo-4
 #| echo: false
 learnr2::question(
   "In your own words, what is the difference between git restore and git revert?",
@@ -673,7 +673,7 @@ git log --oneline --all --graph
 CP/CR.
 
 ```{r}
-#| label: branches-2
+#| label: branches-1
 #| echo: false
 learnr2::question(
   "git switch moves you to another branch. The -c option creates the branch first. In the bash Terminal, run git switch -c add-cities. In the Editor, add this line at the end of notes.md, press Enter after it, and save: Oslo is quiet. In the bash Terminal, run these commands, one at a time: git add notes.md, then git commit -m \"Add Oslo\", then git branch, which lists your branches, then git log --oneline --all --graph. CP/CR.",
@@ -713,7 +713,7 @@ github-3 $
 Keep `notes.md` open in the Editor, where you can see it. In the bash Terminal, run `git switch main`. Then run `cat notes.md`. CP/CR.
 
 ```{r}
-#| label: branches-3
+#| label: branches-2
 #| echo: false
 learnr2::question(
   "Keep notes.md open in the Editor, where you can see it. In the bash Terminal, run git switch main. Then run cat notes.md. CP/CR.",
@@ -752,7 +752,7 @@ git log --oneline
 CP/CR.
 
 ```{r}
-#| label: branches-4
+#| label: branches-3
 #| echo: false
 learnr2::question(
   "You like the new line, so bring it into main. git merge brings the commits from another branch into the branch you are on. After that, the other branch has done its job, so delete it. In the bash Terminal, run these commands, one at a time: git merge add-cities, then git branch -d add-cities, then git log --oneline. CP/CR.",
@@ -857,7 +857,7 @@ Each commit line begins with the branch that the commit went to. The two branche
 In the bash Terminal, run `git merge hotter`. Then run `cat notes.md`. CP/CR.
 
 ```{r}
-#| label: a-conflict-3
+#| label: a-conflict-2
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run git merge hotter. Then run cat notes.md. CP/CR.",
@@ -898,7 +898,7 @@ If you ever want to back out at this point, `git merge --abort` returns everythi
 Describe what `notes.md` shows now.
 
 ```{r}
-#| label: a-conflict-4
+#| label: a-conflict-3
 #| echo: false
 learnr2::question(
   "Describe what notes.md shows now.",
@@ -937,7 +937,7 @@ git commit -m "Merge hotter into main"
 CP/CR.
 
 ```{r}
-#| label: a-conflict-5
+#| label: a-conflict-4
 #| echo: false
 learnr2::question(
   "Resolve the conflict by editing the file. In the Editor, replace all five lines, from <<<<<<< HEAD through >>>>>>> hotter, with this one: Lagos is hot and humid. Save. In the bash Terminal, run these commands, one at a time: cat notes.md, then git add notes.md, then git commit -m \"Merge hotter into main\". CP/CR.",
@@ -983,7 +983,7 @@ git log --oneline --graph
 CP/CR.
 
 ```{r}
-#| label: a-conflict-6
+#| label: a-conflict-5
 #| echo: false
 learnr2::question(
   "Clean up, push, and look at the result. In the bash Terminal, run these commands, one at a time: git branch -d hotter, then git push, then git log --oneline --graph. CP/CR.",

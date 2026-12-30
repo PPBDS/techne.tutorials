@@ -237,7 +237,7 @@ Creating the release pushes a git tag `v1.0.0`. That matches the workflow's `tag
 In your own words, what two events make your workflow build an image?
 
 ```{r}
-#| label: your-starter-13
+#| label: your-starter-5
 #| echo: false
 learnr2::question(
   "In your own words, what two events make your workflow build an image?",
@@ -266,7 +266,7 @@ A Codespace pulls its image before you are logged in to anything, so a private i
 Copy and paste the URL of the package page.
 
 ```{r}
-#| label: your-starter-5
+#| label: your-starter-6
 #| echo: false
 learnr2::question(
   "A Codespace pulls its image before you are logged in to anything, so a private image would fail. Yours should already be public, because a public repo's workflow built it. Check. On github.com, open your profile, click Packages, and open your-starter. The label beside the name should say Public. If it says Private, click Package settings (right side), scroll to Danger Zone, and use Change visibility to make it public. Copy and paste the URL of the package page.",
@@ -318,7 +318,7 @@ Then, in the Editor, create a new file with `File -> New File...` and save it as
 In the bash Terminal, run `cat .devcontainer/devcontainer.json`. CP/CR.
 
 ```{r}
-#| label: your-starter-6
+#| label: your-starter-7
 #| echo: false
 learnr2::question(
   "Now the file that ties it together. In the bash Terminal, at the top level of your repo, run mkdir -p .devcontainer. Then, in the Editor, create a new file with File -> New File... and save it as /workspaces/your-starter/.devcontainer/devcontainer.json with this content, again replacing YOUR_USERNAME with your lowercase GitHub username: name your-starter; image ghcr.io/YOUR_USERNAME/your-starter:1.0.0; under customizations, vscode, the extension reditorsupport.r@2.8.8 and the settings r.plot.useHttpgd true, files.autoSave afterDelay, and editor.wordWrap on; and postAttachCommand echo 'your-starter is ready'. In the bash Terminal, run cat .devcontainer/devcontainer.json. CP/CR.",
@@ -346,7 +346,7 @@ your-starter $ cat .devcontainer/devcontainer.json
 Commit and push. Then, in the bash Terminal, run `git log --oneline -n 3`. CP/CR.
 
 ```{r}
-#| label: your-starter-7
+#| label: your-starter-8
 #| echo: false
 learnr2::question(
   "Commit and push. Then, in the bash Terminal, run git log --oneline -n 3. CP/CR.",
@@ -372,7 +372,7 @@ The older commit says what the image contains and how it gets built. The newer o
 On github.com, open your `your-starter` repo, click the green **Code** button, choose the **Codespaces** tab, and click **Create codespace on main**. It will take several minutes: your repo has no prebuild, so the container is built from scratch, pulling your image from GHCR. When the terminal appears, a line should print. Copy and paste it.
 
 ```{r}
-#| label: your-starter-8
+#| label: your-starter-9
 #| echo: false
 learnr2::question(
   "On github.com, open your your-starter repo, click the green Code button, choose the Codespaces tab, and click Create codespace on main. It will take several minutes: your repo has no prebuild, so the container is built from scratch, pulling your image from GHCR. When the terminal appears, a line should print. Copy and paste it.",
@@ -396,7 +396,7 @@ That line came from your `postAttachCommand`, which means the whole chain held: 
 In your own words, what did GitHub do between your click on **Create codespace on main** and the line that says `your-starter is ready`?
 
 ```{r}
-#| label: your-starter-14
+#| label: your-starter-10
 #| echo: false
 learnr2::question(
   "In your own words, what did GitHub do between your click on Create codespace on main and the line that says your-starter is ready?",
@@ -421,7 +421,7 @@ A `postAttachCommand` runs every time the editor connects, not just the first ti
 In your new Codespace, open an R Terminal (**Cmd/Ctrl + Shift + P**, then "R: Create R Terminal"). Run `library(praise)` and then `praise()`. CP/CR.
 
 ```{r}
-#| label: your-starter-9
+#| label: your-starter-11
 #| echo: false
 learnr2::question(
   "In your new Codespace, open an R Terminal (Cmd/Ctrl + Shift + P, then \"R: Create R Terminal\"). Run library(praise) and then praise(). CP/CR.",
@@ -447,7 +447,7 @@ learnr2::question(
 Still in the new Codespace, in its bash Terminal, run `R --version | head -n 1`. CP/CR.
 
 ```{r}
-#| label: your-starter-10
+#| label: your-starter-12
 #| echo: false
 learnr2::question(
   "Still in the new Codespace, in its bash Terminal, run R --version | head -n 1. CP/CR.",
@@ -474,7 +474,7 @@ Back in your original Codespace, make `your-starter` a template. On github.com, 
 ![](images/template-repository.png){width=90%}
 
 ```{r}
-#| label: your-starter-11
+#| label: your-starter-13
 #| echo: false
 learnr2::question(
   "Back in your original Codespace, make your-starter a template. On github.com, open the repo's Settings, and near the top of General, check Template repository. Then, in the bash Terminal, run gh repo view your-starter --json isTemplate. CP/CR.",
@@ -499,7 +499,7 @@ A template repo gains a green **Use this template** button. Each project you sta
 In your own words, what does each project that starts from your template get?
 
 ```{r}
-#| label: your-starter-15
+#| label: your-starter-14
 #| echo: false
 learnr2::question(
   "In your own words, what does each project that starts from your template get?",
@@ -524,7 +524,7 @@ GitHub copies the files of a template, not its history. A repo made from a templ
 In the bash Terminal of your original Codespace, run `gh release list`. CP/CR.
 
 ```{r}
-#| label: your-starter-12
+#| label: your-starter-15
 #| echo: false
 learnr2::question(
   "In the bash Terminal of your original Codespace, run gh release list. CP/CR.",

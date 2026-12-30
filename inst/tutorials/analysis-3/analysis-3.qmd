@@ -242,7 +242,7 @@ show_file("work.qmd")
 CP/CR.
 
 ```{r}
-#| label: births-4
+#| label: births-3
 #| echo: false
 learnr2::question(
   "Build a tibble named births_tibble from the spreadsheet in which day_of_week is an ordered factor running \"Sun\", \"Mon\", \"Tues\", \"Wed\", \"Thurs\", \"Fri\", \"Sat\", then display its structure. Render. In the R Terminal, run: show_file(\"work.qmd\") CP/CR.",
@@ -255,7 +255,7 @@ learnr2::question(
 
 
 ```{r}
-#| label: births-4-answer
+#| label: births-3-answer
 #| echo: true
 births_tibble <- read_excel("data/us_births_1994_2014.xlsx") |>
   mutate(
@@ -286,7 +286,7 @@ show_file("work.qmd")
 CP/CR.
 
 ```{r}
-#| label: births-5
+#| label: births-4
 #| echo: false
 learnr2::question(
   "births_tibble is worth keeping around, so the chunk that builds it should do nothing else. Delete the display line from that chunk, leaving only the definition of births_tibble. Render. In the R Terminal, run: show_file(\"work.qmd\") CP/CR.",
@@ -321,7 +321,7 @@ In the bash Terminal, run `ls`.
 CP/CR.
 
 ```{r}
-#| label: births-6
+#| label: births-5
 #| echo: false
 learnr2::question(
   "Add #| cache: true as the first line inside the births_tibble chunk. Render. Rendering with caching turned on creates a work_cache/ directory next to your work.qmd, which holds the parsed result so Quarto can reload it on subsequent renders rather than re-parsing the Excel file each time. In the bash Terminal, run ls. CP/CR.",
@@ -347,7 +347,7 @@ The Source Control change count just jumped, because `work_cache/` and everythin
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
-#| label: births-7
+#| label: births-6
 #| echo: false
 learnr2::question(
   "Add work_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
@@ -374,7 +374,7 @@ In a new code chunk, compute the average number of births for each calendar posi
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: births-8
+#| label: births-7
 #| echo: false
 learnr2::question(
   "In a new code chunk, compute the average number of births for each calendar position — each combination of month and date_of_month — averaged across all 21 years. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -387,7 +387,7 @@ learnr2::question(
 
 
 ```{r}
-#| label: births-8-answer
+#| label: births-7-answer
 #| echo: true
 births_tibble |>
   group_by(month, date_of_month) |>
@@ -405,7 +405,7 @@ Turn that summary into a calendar heatmap: one colored tile per calendar positio
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: births-9
+#| label: births-8
 #| echo: false
 learnr2::question(
   "Turn that summary into a calendar heatmap: one colored tile per calendar position, with day of month running across the bottom, months running down the side from January, and tile color showing mean births. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -420,7 +420,7 @@ learnr2::question(
 
 
 ```{r}
-#| label: births-9-answer
+#| label: births-8-answer
 #| echo: true
 births_tibble |>
   group_by(month, date_of_month) |>
@@ -450,7 +450,7 @@ A calendar heatmap lays a year out as a matrix — day of month across, month do
 Look at the heatmap in your rendered page. Describe what this graphic shows.
 
 ```{r}
-#| label: births-19
+#| label: births-9
 #| echo: false
 learnr2::question(
   "Look at the heatmap in your rendered page. Describe what this graphic shows.",
@@ -522,7 +522,7 @@ christmas_data |>
 Look at the table in your rendered page. Describe what this table shows.
 
 ```{r}
-#| label: births-20
+#| label: births-11
 #| echo: false
 learnr2::question(
   "Look at the table in your rendered page. Describe what this table shows.",
@@ -673,7 +673,7 @@ Add a column to `births_tibble` named `pct_resid` holding each day's residual fr
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: births-16
+#| label: births-15
 #| echo: false
 learnr2::question(
   "Add a column to births_tibble named pct_resid holding each day's residual from births_model, expressed as a percentage of the overall mean birth count, and assign the result to births_adjusted. Then collapse births_adjusted to one row per calendar position — 365 of them, with February 29 dropped — holding the mean pct_resid for that date. Add a date column that pins each position to 2001, a non-leap year, so the whole calendar can go on a date axis. Assign the result to calendar_resid and display it. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -686,7 +686,7 @@ learnr2::question(
 
 
 ```{r}
-#| label: births-16-answer
+#| label: births-15-answer
 #| echo: true
 births_model <- lm(births ~ factor(year) + factor(month) + day_of_week,
                    data = births_tibble)
@@ -715,7 +715,7 @@ Plot `calendar_resid` as a line chart with `calendar_date` on the x-axis and `me
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: births-17
+#| label: births-16
 #| echo: false
 learnr2::question(
   "Plot calendar_resid as a line chart with calendar_date on the x-axis and mean_pct_resid on the y-axis. Add a horizontal reference line at zero and annotate at least three of the deepest holiday dips by name. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -730,7 +730,7 @@ learnr2::question(
 
 
 ```{r}
-#| label: births-17-answer
+#| label: births-16-answer
 #| echo: true
 calendar_resid |>
   ggplot(aes(x = calendar_date, y = mean_pct_resid)) +
@@ -764,7 +764,7 @@ The pattern matches the FiveThirtyEight original: deep dips at Christmas, New Ye
 Look at your final plot. Describe what this graphic shows.
 
 ```{r}
-#| label: births-21
+#| label: births-17
 #| echo: false
 learnr2::question(
   "Look at your final plot. Describe what this graphic shows.",

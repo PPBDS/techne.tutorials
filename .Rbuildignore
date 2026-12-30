@@ -28,3 +28,4 @@
 # it does not report that .tar.qz file size, which is what matters
 # to CRAN.
 # ^inst/tutorials/.*/data(/.*)?$
+^data-raw$

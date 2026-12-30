@@ -292,7 +292,7 @@ In the R Terminal, run `getwd()`. This stands for **g**et **w**orking **d**irect
 CP/CR.
 
 ```{r}
-#| label: r-terminal-3
+#| label: r-terminal-2
 #| echo: false
 learnr2::question(
   "In the R Terminal, run getwd(). This stands for get working directory, the directory in which the R process is currently located. CP/CR.",
@@ -320,7 +320,7 @@ In the R Terminal, run `R.version.string`.
 CP/CR.
 
 ```{r}
-#| label: r-terminal-4
+#| label: r-terminal-3
 #| echo: false
 learnr2::question(
   "In the R Terminal, run R.version.string. CP/CR.",
@@ -358,7 +358,7 @@ learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
 CP/CR.
 
 ```{r}
-#| label: r-terminal-5
+#| label: r-terminal-4
 #| echo: false
 learnr2::question(
   "show_file() is a commonly used function from the learnr2 package. It makes it easy for you to share the contents of another file with your instructor, especially a file that you have edited. You can generally call a function by giving its name followed by parentheses, as with getwd(). However, we often prefix the function name with the name of the package in which the function is found, separated by two colons. Since show_file() is in the learnr2 package, we can call it using this \"double-colon\" notation: learnr2::show_file(). In the R Terminal, run this command: learnr2::show_file(file.path(R.home(), \"COPYING\"), end = 7). CP/CR.",
@@ -370,7 +370,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: r-terminal-5-answer
+#| label: r-terminal-4-answer
 #| echo: false
 learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
 ```
@@ -390,7 +390,7 @@ A Codespace is a complete computer that runs in the cloud. You can close your la
 Paste it into the answer box below and press "Submit Answer." You are copying from this tutorial, not from a terminal.
 
 ```{r}
-#| label: r-terminal-6
+#| label: r-terminal-5
 #| echo: false
 learnr2::question(
   "Copy exactly this passage, both sentences and nothing else: A Codespace is a complete computer that runs in the cloud. You can close your laptop and your saved work will still be there when you come back. Paste it into the answer box below and press \"Submit Answer.\" You are copying from this tutorial, not from a terminal.",
@@ -426,7 +426,7 @@ When we want to evaluate a webpage which you have created, we ask for a screensh
 Go to [the homepage](https://ppbds.github.io/learnr2/) of the **learnr2** package and take a screenshot of the browser window from "learnr2" in the upper-left corner through the end of the first paragraph. Paste it below.
 
 ```{r}
-#| label: r-terminal-7
+#| label: r-terminal-6
 #| echo: false
 learnr2::question(
   "Go to the homepage of the learnr2 package and take a screenshot of the browser window from \"learnr2\" in the upper-left corner through the end of the first paragraph. Paste it below.",
@@ -450,7 +450,7 @@ Some questions ask you to speak instead of type. Click **Record**, say your answ
 Return to your Codespace and look at the R Terminal. Describe what it shows.
 
 ```{r}
-#| label: r-terminal-8
+#| label: r-terminal-7
 #| echo: false
 learnr2::question(
   "Return to your Codespace and look at the R Terminal. Describe what it shows.",
@@ -589,7 +589,7 @@ The Explorer icon is marked with a red square below.
 Look at the Explorer. Describe the files and folders it shows.
 
 ```{r}
-#| label: github-copilot-11
+#| label: github-copilot-3
 #| echo: false
 learnr2::question(
   "Look at the Explorer. Describe the files and folders it shows.",
@@ -626,7 +626,7 @@ learnr2::show_file("script.R")
 CP/CR.
 
 ```{r}
-#| label: github-copilot-3
+#| label: github-copilot-4
 #| echo: false
 learnr2::question(
   "Ask Copilot to create a very small R program. Send this message: Create an R script called script.R containing only this line: 2 + 2. Do not run the script. If Copilot asks you to keep or accept the file, do so. Then run this command in the R Terminal: learnr2::show_file(\"script.R\"). CP/CR.",
@@ -658,7 +658,7 @@ If VS Code asks you to choose where to run the code, it did not find an open R T
 CP/CR.
 
 ```{r}
-#| label: github-copilot-4
+#| label: github-copilot-5
 #| echo: false
 learnr2::question(
   "In the Explorer, click script.R to open it in the Editor. Click the triangular Run Source button in the upper-right corner of the Editor. Look in the R Terminal for the generated source() command, the line of code, and its result. CP/CR.",
@@ -692,7 +692,7 @@ Run script.R
 Copilot will usually choose a command such as `Rscript script.R`. If it asks for permission, provide it. Copilot should report the result in the Chat view. Enter that result in the box below.
 
 ```{r}
-#| label: github-copilot-8
+#| label: github-copilot-6
 #| echo: false
 learnr2::question(
   "AI can also run files for you. Return to Copilot Chat and tell your AI: Run script.R. Copilot will usually choose a command such as Rscript script.R. If it asks for permission, provide it. Copilot should report the result in the Chat view. Enter that result in the box below.",
@@ -714,7 +714,7 @@ You have now run the same script in two ways: by clicking the Run Source button 
 Look at the end of your conversation in the Copilot Chat view. Describe what it shows.
 
 ```{r}
-#| label: github-copilot-12
+#| label: github-copilot-7
 #| echo: false
 learnr2::question(
   "Look at the end of your conversation in the Copilot Chat view. Describe what it shows.",

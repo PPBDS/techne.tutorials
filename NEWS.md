@@ -1,5 +1,13 @@
 # techne.tutorials (development version)
 
+* Terminal 2 has a new section, "The Terminal window": clicking paths and
+  addresses in output, searching the Terminal, dragging a file in from the
+  Explorer, opening a terminal in a chosen directory, and the Panel at full
+  size. Four pictures for it are still to be taken.
+
+* Files shows the Codespace's filesystem as a drawn picture in place of a text
+  diagram. `data-raw/filesystem-diagram.R` draws it.
+
 * Every tutorial now has about three voice questions. Students describe the
   graphic or the table they just made, or answer a question from the last couple
   of knowledge drops. The 15 tutorials that had none now have three each, and

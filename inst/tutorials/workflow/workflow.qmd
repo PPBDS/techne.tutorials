@@ -196,7 +196,7 @@ gh auth status
 CP/CR.
 
 ```{r}
-#| label: git-and-github-6
+#| label: git-and-github-2
 #| echo: false
 learnr2::question(
   "Copy your one-time code, dash and all. In the bash Terminal, press Enter to open https://github.com/login/device in your browser. Paste the code into the boxes, press Continue, press the green Authorize button at the bottom of the next page, and return to the VS Code tab. Most of the time the window then switches to the workflow folder by itself; click Trust Folder & Continue when VS Code asks whether you trust the authors of the files in this folder. If nothing switches and the Explorer still says CODESPACE-STARTER, open the folder yourself: click the menu button in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, at the workflow $ prompt, run gh auth status. CP/CR.",
@@ -251,7 +251,7 @@ git remote -v
 CP/CR.
 
 ```{r}
-#| label: git-and-github-7
+#| label: git-and-github-3
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run git remote -v. CP/CR.",
@@ -276,7 +276,7 @@ A **remote** is a copy of your repo that lives somewhere else, in this case on G
 In the bash Terminal, run `ls`. CP/CR.
 
 ```{r}
-#| label: git-and-github-8
+#| label: git-and-github-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls. CP/CR.",
@@ -311,7 +311,7 @@ The first supplied the Codespace and the tutorial. The second is yours and will 
 If you need a new bash Terminal, click the `+` at the right of the Panel. Because the Explorer is now open on `workflow`, every new terminal starts in `/workspaces/workflow`, not in `codespace-starter`. In the bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
-#| label: git-and-github-2
+#| label: git-and-github-5
 #| echo: false
 learnr2::question(
   "If you need a new bash Terminal, click the + at the right of the Panel. In the bash Terminal, run pwd. CP/CR.",
@@ -337,7 +337,7 @@ If your result still ends in `codespace-starter` even though the Explorer shows 
 In the bash Terminal, run `ls -a`. CP/CR.
 
 ```{r}
-#| label: git-and-github-3
+#| label: git-and-github-6
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls -a. CP/CR.",
@@ -375,7 +375,7 @@ This is your repository's page. Your username appears in the address bar, like `
 Take a screenshot of the page, from the repository name at the top down through the blue "Quick setup" box, and paste it below. To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook, select the area, then click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
 
 ```{r}
-#| label: git-and-github-4
+#| label: git-and-github-7
 #| echo: false
 learnr2::question(
   "Open a new browser tab and go to github.com. Click your profile picture in the top-right corner and choose Repositories, and click the repo named workflow. Take a screenshot of the page, from the repository name at the top down through the blue \"Quick setup\" box, and paste it below.",
@@ -395,7 +395,7 @@ Your screenshot should show `your-username / workflow` at the top and the "Quick
 Go back to the bash Terminal in your Codespace and run `git status`. CP/CR.
 
 ```{r}
-#| label: git-and-github-5
+#| label: git-and-github-8
 #| echo: false
 learnr2::question(
   "Go back to the bash Terminal in your Codespace and run git status. CP/CR.",
@@ -600,7 +600,7 @@ This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot t
 Click `diamonds-1.png` in the Explorer to open your plot in the Editor. Explain what this graphic shows.
 
 ```{r}
-#| label: script-1-github-copilot-5
+#| label: script-1-github-copilot-4
 #| echo: false
 learnr2::question(
   "Click diamonds-1.png in the Explorer to open your plot in the Editor. Explain what this graphic shows.",
@@ -648,7 +648,7 @@ When the push finishes, open your `workflow` repository on GitHub and refresh th
 In the bash Terminal, run `git log`. CP/CR.
 
 ```{r}
-#| label: script-1-github-copilot-4
+#| label: script-1-github-copilot-5
 #| echo: false
 learnr2::question(
   "Click the Source Control icon in the Activity Bar. Review the files under Changes, type Add script-1 and diamonds plot as the commit message, press Commit, and then press Publish Branch to push the commit to GitHub. When the push finishes, open your workflow repository on GitHub and refresh the page. Then, in the bash Terminal, run git log. CP/CR.",

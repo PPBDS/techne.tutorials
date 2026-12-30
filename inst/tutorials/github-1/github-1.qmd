@@ -44,7 +44,7 @@ You should be doing this tutorial in a repo named `github-1`. If you are not, cr
 Copy and paste the URL of your `github-1` repository on GitHub. To find it, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `github-1`, as in the Workflow tutorial.
 
 ```{r}
-#| label: using-git-1
+#| label: two-codespaces-1
 #| echo: false
 learnr2::question(
   "You should be doing this tutorial in a repo named github-1. If you are not, create one and then connect to it. Copy and paste the URL of your github-1 repository on GitHub. To find it, go to github.com, click your profile picture at the top right, choose Repositories, and click github-1.",
@@ -70,7 +70,7 @@ Open a **second browser tab** and go to <https://github.com/codespaces>. Click *
 Copy and paste the URL of this second Codespace.
 
 ```{r}
-#| label: using-git-26
+#| label: two-codespaces-2
 #| echo: false
 learnr2::question(
   "Open a second browser tab and go to github.com/codespaces. Click New codespace, choose repository PPBDS/codespace-starter and branch main, and create it. Wait for it to start. Do not run connect-repo in it. Copy and paste the URL of this second Codespace.",
@@ -94,7 +94,7 @@ A Codespace is a desk: you sit at it to open, edit and run files. It is set up o
 In the raw Codespace, run `pwd` in the bash Terminal. Copy the output, come back to this tab, and paste it.
 
 ```{r}
-#| label: using-git-27
+#| label: two-codespaces-3
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run pwd in the bash Terminal. Copy the output, come back to this tab, and paste it.",
@@ -119,7 +119,7 @@ A new Codespace opens inside the repo it was built from. `codespace-starter` is 
 In your `github-1` Codespace, run `pwd` in the bash Terminal. CP/CR.
 
 ```{r}
-#| label: using-git-2
+#| label: two-codespaces-4
 #| echo: false
 learnr2::question(
   "In your github-1 Codespace, run pwd in the bash Terminal. CP/CR.",
@@ -148,7 +148,7 @@ The first difference is who each Codespace thinks you are. GitHub does not ask f
 In the raw Codespace, run `gh auth status`. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-28
+#| label: signing-in-1
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run gh auth status. Copy the output and paste it here.",
@@ -179,7 +179,7 @@ The parentheses say where the login came from: `GITHUB_TOKEN`, a token GitHub pl
 In your `github-1` Codespace, run `gh auth status`. CP/CR.
 
 ```{r}
-#| label: using-git-6
+#| label: signing-in-2
 #| echo: false
 learnr2::question(
   "In your github-1 Codespace, run gh auth status. CP/CR.",
@@ -341,7 +341,7 @@ The options answer in advance questions that `gh` would otherwise ask: which sit
 In the raw Codespace, run `gh auth status` again. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-29
+#| label: signing-in-7
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run gh auth status again. Copy the output and paste it here.",
@@ -375,7 +375,7 @@ Compare this with your first `gh auth status` in the raw Codespace. The parenthe
 In the raw Codespace, run `ls -l ~/.git-credentials`. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-30
+#| label: saving-the-token-1
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run ls -l ~/.git-credentials. Copy the output and paste it here.",
@@ -400,7 +400,7 @@ ls: cannot access '/home/rstudio/.git-credentials': No such file or directory
 In your `github-1` Codespace, run `ls -l ~/.git-credentials`. CP/CR.
 
 ```{r}
-#| label: using-git-31
+#| label: saving-the-token-2
 #| echo: false
 learnr2::question(
   "In your github-1 Codespace, run ls -l ~/.git-credentials. CP/CR.",
@@ -525,7 +525,7 @@ ls -l ~/.git-credentials
 Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-32
+#| label: saving-the-token-6
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run chmod 600 ~/.git-credentials, then ls -l ~/.git-credentials. Copy the output and paste it here.",
@@ -562,7 +562,7 @@ gh repo create scratch-repo --public --clone
 Then run `ls`. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-7
+#| label: a-repo-by-hand-1
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run cd /workspaces, then gh repo create scratch-repo --public --clone. Then run ls. Copy the output and paste it here.",
@@ -600,7 +600,7 @@ git log
 Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-8
+#| label: a-repo-by-hand-2
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run cd scratch-repo, then git remote -v, then git log. Copy the output and paste it here.",
@@ -632,7 +632,7 @@ scratch-repo $
 Still in `scratch-repo` in the raw Codespace, run `ls -a`. The `a` option shows hidden files, whose names start with a dot. Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-35
+#| label: a-repo-by-hand-3
 #| echo: false
 learnr2::question(
   "Still in scratch-repo in the raw Codespace, run ls -a. Copy the output and paste it here.",
@@ -691,7 +691,7 @@ The `[remote "origin"]` lines are the whole connection between this folder and G
 In your `github-1` Codespace, run `ls -a`. CP/CR.
 
 ```{r}
-#| label: using-git-4
+#| label: a-repo-by-hand-5
 #| echo: false
 learnr2::question(
   "In your github-1 Codespace, run ls -a. CP/CR.",
@@ -746,7 +746,7 @@ The listing shows four entries: `.` and `..`, which stand for this directory and
 We do not need `scratch-repo`. In the raw Codespace, try to delete it from the command line. Run `gh repo delete scratch-repo`. Copy whatever happens, including a refusal, and paste it here.
 
 ```{r}
-#| label: using-git-9
+#| label: cleaning-up-1
 #| echo: false
 learnr2::question(
   "In the raw Codespace, run gh repo delete scratch-repo. Copy whatever happens, including a refusal, and paste it here.",
@@ -789,7 +789,7 @@ gh repo view scratch-repo
 Copy the output and paste it here.
 
 ```{r}
-#| label: using-git-10
+#| label: cleaning-up-2
 #| echo: false
 learnr2::question(
   "Delete scratch-repo from its Settings page on GitHub (Danger Zone, Delete this repository), typing the full name of the repository to confirm. Then, in the raw Codespace, run cd /workspaces, then gh repo view scratch-repo. Copy the output and paste it here.",
@@ -857,7 +857,7 @@ The raw Codespace has done its job. Go to <https://github.com/codespaces>, find 
 Once it is gone, take a screenshot of the Codespaces list and paste it below.
 
 ```{r}
-#| label: using-git-37
+#| label: cleaning-up-4
 #| echo: false
 learnr2::question(
   "Delete the raw Codespace from the ... menu at github.com/codespaces. Once it is gone, take a screenshot of the Codespaces list and paste it below.",

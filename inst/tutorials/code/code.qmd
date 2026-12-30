@@ -44,7 +44,7 @@ If a sign-in message appears, follow it as you did in the Workflow tutorial. The
 In a bash Terminal, run `pwd` again. CP/CR.
 
 ```{r}
-#| label: introduction-2
+#| label: introduction-1
 #| echo: false
 learnr2::question(
   "You should be doing this tutorial in a repo called code. In the bash Terminal, run pwd. If the answer is not /workspaces/code, run connect-repo code. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder..., type /workspaces/code, and press OK. In a bash Terminal, run pwd again. CP/CR.",
@@ -155,7 +155,7 @@ show_file(file.path(R.home(), "COPYING"), end = 7)
 It fails. Run `library(learnr2)`, and then run the `show_file()` command again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.
 
 ```{r}
-#| label: packages-4
+#| label: packages-3
 #| echo: false
 learnr2::question(
   "To restart R, close the current R Terminal: hover over the R Interactive tab on the right side of the Panel and click its trash icon. Then, open a new R Terminal. In the new R Terminal, run show_file(file.path(R.home(), \"COPYING\"), end = 7). It fails. Run library(learnr2), and then run the show_file() command again. (Press the up arrow in the R Terminal to bring back a command you ran earlier.) CP/CR.",
@@ -193,7 +193,7 @@ Load the **tidyverse** package into your R Terminal using the `library()` functi
 CP/CR.
 
 ```{r}
-#| label: packages-6
+#| label: packages-4
 #| echo: false
 learnr2::question(
   "Load the tidyverse package into your R Terminal using the library() function. CP/CR.",
@@ -226,7 +226,7 @@ Most packages, like **learnr2**, print nothing when they load. The **tidyverse**
 Describe what the message from `library(tidyverse)` shows.
 
 ```{r}
-#| label: packages-7
+#| label: packages-5
 #| echo: false
 learnr2::question(
   "Describe what the message from library(tidyverse) shows.",
@@ -412,7 +412,7 @@ R 4.6.1>
 Describe what the output of `ls()` and `x` shows.
 
 ```{r}
-#| label: script-1-9
+#| label: script-1-5
 #| echo: false
 learnr2::question(
   "Describe what the output of ls() and x shows.",
@@ -443,7 +443,7 @@ Rscript script-1.R
 CP/CR.
 
 ```{r}
-#| label: script-1-10
+#| label: script-1-6
 #| echo: false
 learnr2::question(
   "You can also run a script without using the R Terminal at all. In the bash Terminal, run Rscript script-1.R. CP/CR.",
@@ -469,7 +469,7 @@ code $
 In your own words, explain what happens to the objects a script creates when you run it with `Rscript`.
 
 ```{r}
-#| label: script-1-11
+#| label: script-1-7
 #| echo: false
 learnr2::question(
   "In your own words, explain what happens to the objects a script creates when you run it with Rscript.",
@@ -506,7 +506,7 @@ From the bash Terminal, run `git log`.
 CP/CR.
 
 ```{r}
-#| label: script-1-6
+#| label: script-1-8
 #| echo: false
 learnr2::question(
   "From the bash Terminal, run git log. CP/CR.",
@@ -557,7 +557,7 @@ hist_p
 Start with a clean slate. Restart R: click the trash icon on the **R Interactive** tab, and then open a new R Terminal. In the new R Terminal, run `ls()`. CP/CR.
 
 ```{r}
-#| label: script-2-3
+#| label: script-2-1
 #| echo: false
 learnr2::question(
   "Start with a clean slate. Restart R: click the trash icon on the R Interactive tab, and then open a new R Terminal. In the new R Terminal, run ls(). CP/CR.",
@@ -601,7 +601,7 @@ Run the entire file with `Cmd/Ctrl + Shift + S`. The "Attaching core tidyverse p
 Run `search()` in the R Terminal. CP/CR.
 
 ```{r}
-#| label: script-2-4
+#| label: script-2-2
 #| echo: false
 learnr2::question(
   "Create a second R script with File -> New File ... -> R Document. Save it with Cmd/Ctrl + S as script-2.R, inside the code repo. At the top of script-2.R, type library(tidyverse). Run the entire file with Cmd/Ctrl + Shift + S. Run search() in the R Terminal. CP/CR.",
@@ -634,7 +634,7 @@ CP/CR.
 
 
 ```{r}
-#| label: script-2-5
+#| label: script-2-3
 #| echo: false
 learnr2::question(
   "Skip a line and add a comment to the file: a one-sentence description of one of your recent meals, preceded by a hash (#). For example: # Had an OK filet mignon at Cheesecake Factory. Save the file. In the bash Terminal, run cat script-2.R. CP/CR.",
@@ -674,7 +674,7 @@ x <- x + 1    # Account for borders
 In the Workflow tutorial, you asked AI for any nice plot. This time, match this exact one, and run the code yourself, line by line.
 
 ```{r}
-#| label: script-2-7-plot
+#| label: script-2-4-plot
 #| echo: false
 hist_p
 ```
@@ -698,7 +698,7 @@ cat script-2.R
 CP/CR.
 
 ```{r}
-#| label: script-2-7
+#| label: script-2-4
 #| echo: false
 learnr2::question(
   "In the Workflow tutorial, you asked AI for any nice plot. This time, match the exact one shown (a histogram of carat, the weight, among the 50,000 diamonds in the diamonds dataset), and run the code yourself, line by line. Skip a line after your comment. Ask AI to recreate this chart in script-2.R, describing it in words or showing AI the image itself. Advice you should feel free to give to the AI: the title should mention the key variables, the subjects of the plot; the subtitle should provide the key takeaway, the one sentence that you want viewers to remember; the caption should mention the data source. Run the script interactively, line by line, using Cmd/Ctrl + Enter. If there are problems, show AI the errors and let it fix them. It will probably take a few iterations to get something close. In the bash Terminal, run cat script-2.R. CP/CR.",
@@ -736,7 +736,7 @@ Your AI's code will differ from ours. What matters is the plot. The `subtitle` i
 Explain what your histogram of `carat` shows.
 
 ```{r}
-#| label: script-2-10
+#| label: script-2-5
 #| echo: false
 learnr2::question(
   "Explain what your histogram of carat shows.",
@@ -763,7 +763,7 @@ Right now, the plot is not saved anywhere on disk. `ggsave()` writes a plot to a
 In the bash Terminal, run `ls`. CP/CR.
 
 ```{r}
-#| label: script-2-9
+#| label: script-2-6
 #| echo: false
 learnr2::question(
   "Right now, the plot is not saved anywhere on disk. ggsave() writes a plot to a file. Tell AI to save your plot as an image file: assign the plot to an object named hist_p, and then use ggsave(), setting plot to hist_p and file to \"diamonds.png\". Source the script. In the bash Terminal, run ls. CP/CR.",

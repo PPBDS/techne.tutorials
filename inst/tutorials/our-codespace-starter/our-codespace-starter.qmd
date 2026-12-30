@@ -114,7 +114,7 @@ Exercise 1 opens `devcontainer.json` in an editor tab. Keep that tab open, becau
 In the bash Terminal, run `cd /workspaces/codespace-starter`, then `code .devcontainer/devcontainer.json` to open the whole file in an editor tab. (The Explorer is showing your `our-codespace-starter` repo, not `codespace-starter`, but `code` opens any file by its path.) Find the line beginning with `"name"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-1
+#| label: codespace-starter-devcontainer-1
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run cd /workspaces/codespace-starter, then code .devcontainer/devcontainer.json to open the whole file in an editor tab. Find the line beginning with \"name\". Copy and paste it.",
@@ -138,7 +138,7 @@ The `name` field is purely cosmetic --- it is the label GitHub shows for this co
 Find the line beginning with `"image"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-2
+#| label: codespace-starter-devcontainer-2
 #| echo: false
 learnr2::question(
   "Find the line beginning with \"image\". Copy and paste it.",
@@ -162,7 +162,7 @@ learnr2::question(
 Find the `"extensions"` array. Find the line containing `"reditorsupport.r"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-3
+#| label: codespace-starter-devcontainer-3
 #| echo: false
 learnr2::question(
   "Find the \"extensions\" array. Find the line containing \"reditorsupport.r\". Copy and paste it.",
@@ -186,7 +186,7 @@ learnr2::question(
 Find the line containing `"quarto.quarto"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-4
+#| label: codespace-starter-devcontainer-4
 #| echo: false
 learnr2::question(
   "Find the line containing \"quarto.quarto\". Copy and paste it.",
@@ -210,7 +210,7 @@ learnr2::question(
 One extension is missing from the `"extensions"` array: `PPBDS.vscode-r-tutorials`, the extension this tutorial is running in. The comment just above `"extensions"` says why. Copy and paste that three-line comment.
 
 ```{r}
-#| label: codespace-starter-5
+#| label: codespace-starter-devcontainer-5
 #| echo: false
 learnr2::question(
   "One extension is missing from the \"extensions\" array: PPBDS.vscode-r-tutorials, the extension this tutorial is running in. The comment just above \"extensions\" says why. Copy and paste that three-line comment.",
@@ -236,7 +236,7 @@ Every extension in the array is already baked into the image, so the list instal
 Scroll back up to the `"image"` line from Exercise 2. Copy and paste the three-line comment just above it.
 
 ```{r}
-#| label: codespace-starter-6
+#| label: codespace-starter-devcontainer-6
 #| echo: false
 learnr2::question(
   "Scroll back up to the \"image\" line from Exercise 2. Copy and paste the three-line comment just above it.",
@@ -262,7 +262,7 @@ Standard JSON does not allow comments, but `devcontainer.json` is **JSONC** (JSO
 In your own words, what does it mean to pin a version?
 
 ```{r}
-#| label: codespace-starter-23
+#| label: codespace-starter-devcontainer-7
 #| echo: false
 learnr2::question(
   "In your own words, what does it mean to pin a version?",
@@ -287,7 +287,7 @@ Pinning has a cost. A pinned tool gets no fixes until someone changes the number
 Find the line containing `"ritwickdey.LiveServer"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-7
+#| label: codespace-starter-devcontainer-8
 #| echo: false
 learnr2::question(
   "Find the line containing \"ritwickdey.LiveServer\". Copy and paste it.",
@@ -311,7 +311,7 @@ learnr2::question(
 Find the line containing `"tomoki1207.pdf"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-21
+#| label: codespace-starter-devcontainer-9
 #| echo: false
 learnr2::question(
   "Find the line containing \"tomoki1207.pdf\". Copy and paste it.",
@@ -335,7 +335,7 @@ learnr2::question(
 Find the line containing `"mechatroner.rainbow-csv"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-22
+#| label: codespace-starter-devcontainer-10
 #| echo: false
 learnr2::question(
   "Find the line containing \"mechatroner.rainbow-csv\". Copy and paste it.",
@@ -359,7 +359,7 @@ learnr2::question(
 Find the line containing `"r.consolePath"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-8
+#| label: codespace-starter-devcontainer-11
 #| echo: false
 learnr2::question(
   "Find the line containing \"r.consolePath\". Copy and paste it.",
@@ -383,7 +383,7 @@ learnr2::question(
 Find the line containing `"r.plot.backend"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-9
+#| label: codespace-starter-devcontainer-12
 #| echo: false
 learnr2::question(
   "Find the line containing \"r.plot.backend\". Copy and paste it.",
@@ -407,7 +407,7 @@ By default, R opens plots in a separate window that would be invisible in a Code
 Find the line containing `"r.source.echo"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-10
+#| label: codespace-starter-devcontainer-13
 #| echo: false
 learnr2::question(
   "Find the line containing \"r.source.echo\". Copy and paste it.",
@@ -431,7 +431,7 @@ The Run Source button (▷ in the editor title bar) normally runs a file silentl
 Find the line containing `"git.enableSmartCommit"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-11
+#| label: codespace-starter-devcontainer-14
 #| echo: false
 learnr2::question(
   "Find the line containing \"git.enableSmartCommit\". Copy and paste it.",
@@ -455,7 +455,7 @@ Smart commit automatically includes all changed files in the commit when you cli
 Find the line containing `"files.autoSave"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-12
+#| label: codespace-starter-devcontainer-15
 #| echo: false
 learnr2::question(
   "Find the line containing \"files.autoSave\". Copy and paste it.",
@@ -479,7 +479,7 @@ With `"afterDelay"`, VS Code automatically saves open files a short time after y
 Find the line containing `"editor.wordWrap"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-13
+#| label: codespace-starter-devcontainer-16
 #| echo: false
 learnr2::question(
   "Find the line containing \"editor.wordWrap\". Copy and paste it.",
@@ -503,7 +503,7 @@ Word wrap causes long lines to wrap to the next line visually rather than extend
 Find the line containing `"workbench.editor.enablePreview"`. Copy and paste it.
 
 ```{r}
-#| label: codespace-starter-14
+#| label: codespace-starter-devcontainer-17
 #| echo: false
 learnr2::question(
   "Find the line containing \"workbench.editor.enablePreview\". Copy and paste it.",
@@ -527,7 +527,7 @@ By default, VS Code opens files in "preview" mode --- clicking a second file rep
 Choose one of the last three settings: autosave, word wrap, or preview. In your own words, what does it do?
 
 ```{r}
-#| label: codespace-starter-24
+#| label: codespace-starter-devcontainer-18
 #| echo: false
 learnr2::question(
   "Choose one of the last three settings: autosave, word wrap, or preview. In your own words, what does it do?",
@@ -552,7 +552,7 @@ The names of settings follow a pattern. The part before the first dot says what 
 Now leave the `"settings"` block and scroll back up. Find the `"onCreateCommand"` field. Copy and paste that one line.
 
 ```{r}
-#| label: codespace-starter-15
+#| label: codespace-starter-devcontainer-19
 #| echo: false
 learnr2::question(
   "Now leave the \"settings\" block and scroll back up. Find the \"onCreateCommand\" field. Copy and paste that one line.",
@@ -576,7 +576,7 @@ This line is behind the "✅ YOUR CODESPACE IS READY" banner that greeted you in
 You might expect a `"postCreateCommand"` field --- a command that runs every time a Codespace is created. There isn't one. The last sentence of the three-line comment just above `"onCreateCommand"` is the reason. Copy and paste that comment.
 
 ```{r}
-#| label: codespace-starter-16
+#| label: codespace-starter-devcontainer-20
 #| echo: false
 learnr2::question(
   "You might expect a \"postCreateCommand\" field -- a command that runs every time a Codespace is created. There isn't one. The last sentence of the three-line comment just above \"onCreateCommand\" is the reason. Copy and paste that comment.",
@@ -604,7 +604,7 @@ Notice why any per-create refresh would have to be a `postCreateCommand` rather 
 In your own words, when does the `onCreateCommand` in this file run?
 
 ```{r}
-#| label: codespace-starter-25
+#| label: codespace-starter-devcontainer-21
 #| echo: false
 learnr2::question(
   "In your own words, when does the onCreateCommand in this file run?",
@@ -629,7 +629,7 @@ A **prebuild** is a Codespace setup that GitHub prepares ahead of time. When you
 In the R Terminal, run `install.packages("praise")`. CP/CR.
 
 ```{r}
-#| label: codespace-starter-17
+#| label: codespace-starter-devcontainer-22
 #| echo: false
 learnr2::question(
   "In the R Terminal, run install.packages(\"praise\"). CP/CR.",
@@ -666,7 +666,7 @@ The downloaded source packages are in
 In the bash Terminal, run `/opt/venv/bin/pip install emoji`. CP/CR.
 
 ```{r}
-#| label: codespace-starter-18
+#| label: codespace-starter-devcontainer-23
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run /opt/venv/bin/pip install emoji. CP/CR.",
@@ -695,7 +695,7 @@ Successfully installed emoji-2.16.0
 Ask AI to install the R package `cowsay` for you, and to tell you exactly what command it ran. CP/CR.
 
 ```{r}
-#| label: codespace-starter-19
+#| label: codespace-starter-devcontainer-24
 #| echo: false
 learnr2::question(
   "Ask AI to install the R package cowsay for you, and to tell you exactly what command it ran. CP/CR.",
@@ -723,7 +723,7 @@ Your agent's words will differ. An AI agent installs cowsay by calling the same 
 Ask AI to install the Python library `pyfiglet` into this Codespace's Python environment, and to tell you exactly what command it ran. CP/CR.
 
 ```{r}
-#| label: codespace-starter-20
+#| label: codespace-starter-devcontainer-25
 #| echo: false
 learnr2::question(
   "Ask AI to install the Python library pyfiglet into this Codespace's Python environment, and to tell you exactly what command it ran. CP/CR.",

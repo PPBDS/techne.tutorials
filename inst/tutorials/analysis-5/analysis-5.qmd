@@ -213,7 +213,7 @@ Every state gives a different test, and those raw scores are not comparable to e
 `seda_2025.duckdb` is 27 MB, far too big to commit. Add `data/*.duckdb` to your `.gitignore` on its own line, so that Git never offers to track it. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
-#| label: us-education-18
+#| label: us-education-2
 #| echo: false
 learnr2::question(
   "seda_2025.duckdb is 27 MB, far too big to commit. Add data/*.duckdb to your .gitignore on its own line, so that Git never offers to track it. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
@@ -240,7 +240,7 @@ Create a new working chunk in `work.qmd`. Connect to the database file and displ
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: us-education-2
+#| label: us-education-3
 #| echo: false
 learnr2::question(
   "Create a new working chunk in work.qmd. Connect to the database file and display the names of the tables it contains. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -252,7 +252,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-2-answer
+#| label: us-education-3-answer
 #| echo: true
 con_seda <- dbConnect(duckdb::duckdb(),
                       dbdir = "data/seda_2025.duckdb",
@@ -274,7 +274,7 @@ In the current working chunk, create a lazy reference to the `district_scores` t
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: us-education-3
+#| label: us-education-4
 #| echo: false
 learnr2::question(
   "In the current working chunk, create a lazy reference to the district_scores table, assign it to dbplyr_dist, and print it. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -286,7 +286,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-3-answer
+#| label: us-education-4-answer
 #| echo: true
 dbplyr_dist <- tbl(con_seda, "district_scores")
 dbplyr_dist
@@ -303,7 +303,7 @@ Count the number of district-year observations per year in `dbplyr_dist`. Collec
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: us-education-4
+#| label: us-education-5
 #| echo: false
 learnr2::question(
   "Count the number of district-year observations per year in dbplyr_dist. Collect and arrange by year. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -315,7 +315,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-4-answer
+#| label: us-education-5-answer
 #| echo: true
 dbplyr_dist |>
   count(year) |>
@@ -365,7 +365,7 @@ Scores drift slightly above zero from 2012 through 2018, peaking at 0.064 in 201
 Look at the table in your rendered page. Describe what this table shows.
 
 ```{r}
-#| label: us-education-19
+#| label: us-education-7
 #| echo: false
 learnr2::question(
   "Look at the table in your rendered page. Describe what this table shows.",
@@ -392,7 +392,7 @@ Databases do not run R. Instead of the result, display the query that the databa
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: us-education-7
+#| label: us-education-8
 #| echo: false
 learnr2::question(
   "Databases do not run R. Instead of the result, display the query that the database will actually execute for the year-by-year average you just built. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -404,7 +404,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-7-answer
+#| label: us-education-8-answer
 #| echo: true
 dbplyr_dist |>
   filter(!is.na(rla_score)) |>
@@ -425,7 +425,7 @@ For each district, compute the change in reading score from 2015 to 2023, where 
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: us-education-8
+#| label: us-education-9
 #| echo: false
 learnr2::question(
   "For each district, compute the change in reading score from 2015 to 2023, where a positive value means improvement, keeping only districts with data in both years, and assign the result to score_change. Then build state_change the same way from the state_scores table, the same structure, aggregated at the state level, and print it. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -437,7 +437,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-8-answer
+#| label: us-education-9-answer
 #| echo: true
 score_change <- dbplyr_dist |>
   filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
@@ -579,7 +579,7 @@ The two tibbles in that cache are small, 9,644 district rows and 51 state rows, 
 In your own words, explain what it means to push the work to the database.
 
 ```{r}
-#| label: us-education-20
+#| label: us-education-13
 #| echo: false
 learnr2::question(
   "In your own words, explain what it means to push the work to the database.",
@@ -653,7 +653,7 @@ Build a state-level arrow chart of reading score changes from 2015 to 2023. Sort
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: us-education-16
+#| label: us-education-15
 #| echo: false
 learnr2::question(
   "Build a state-level arrow chart of reading score changes from 2015 to 2023. Sort states by their 2023 reading score. For each state, draw an arrow from its 2015 score to its 2023 score, colored by direction of change. Add a gray dot at the 2015 starting point. Give the plot a title, subtitle, and caption with no y-axis label. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -667,7 +667,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: us-education-16-answer
+#| label: us-education-15-answer
 #| echo: true
 #| fig.height: 10
 state_change |>
@@ -703,7 +703,7 @@ state_change |>
 Look at your arrow chart. Describe what this graphic shows.
 
 ```{r}
-#| label: us-education-21
+#| label: us-education-16
 #| echo: false
 learnr2::question(
   "Look at your arrow chart. Describe what this graphic shows.",

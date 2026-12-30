@@ -374,7 +374,7 @@ Browse at http://localhost:3807/
 Describe what your rendered document shows.
 
 ```{r}
-#| label: quarto-1-10
+#| label: quarto-1-6
 #| echo: false
 learnr2::question(
   "Describe what your rendered document shows.",
@@ -462,7 +462,7 @@ Your first Quarto document is done, so commit it. Through the Source Control vie
 In the bash Terminal, run `git log -1`. CP/CR.
 
 ```{r}
-#| label: quarto-1-9
+#| label: quarto-1-8
 #| echo: false
 learnr2::question(
   "Commit your work through the Source Control view: review Changes, type Add quarto-1 as the message, press Commit, then Publish Branch. In the bash Terminal, run git log -1. CP/CR.",
@@ -534,7 +534,7 @@ format: html
 `Cmd/Ctrl + Shift + K`. Take a screenshot of the entire rendered document and paste it below.
 
 ```{r}
-#| label: quarto-2-3
+#| label: quarto-2-2
 #| echo: false
 learnr2::question(
   "Add a code cell to quarto-2.qmd by using the shortcut key combination Cmd/Ctrl + Shift + I. Put 2 * 2 within the code chunk. Cmd/Ctrl + Shift + K. Take a screenshot of the entire rendered document and paste it below.",
@@ -573,7 +573,7 @@ Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: c
 `Cmd/Ctrl + Shift + K`. Paste a screenshot of the HTML below.
 
 ```{r}
-#| label: quarto-2-4
+#| label: quarto-2-3
 #| echo: false
 learnr2::question(
   "Add two options above the 2 * 2 calculation: #| echo: false and #| label: calculation. Cmd/Ctrl + Shift + K. Paste a screenshot of the HTML below.",
@@ -598,7 +598,7 @@ My Second Quarto Document
 Describe what changed in the rendered document after you added `echo: false`.
 
 ```{r}
-#| label: quarto-2-13
+#| label: quarto-2-4
 #| echo: false
 learnr2::question(
   "Describe what changed in the rendered document after you added echo: false.",
@@ -640,7 +640,7 @@ Delete the current code chunk. Add a new one. In this new code chunk, put `libra
 Add `#| message: false` at the top of the code chunk, above `library(tidyverse)`. `Cmd/Ctrl + Shift + K`. Paste a screenshot of the entire rendered file below.
 
 ```{r}
-#| label: quarto-2-6
+#| label: quarto-2-5
 #| echo: false
 learnr2::question(
   "Delete the current code chunk. Add a new one. In this new code chunk, put library(tidyverse). Cmd/Ctrl + Shift + K. A message about Attaching core tidyverse packages should appear in the HTML file. Then add #| message: false at the top of the code chunk, above library(tidyverse). Cmd/Ctrl + Shift + K. Paste a screenshot of the entire rendered file below.",
@@ -682,7 +682,7 @@ YAML is very fussy about formatting. Let's confirm this by breaking it: edit the
 Copy/paste the error that appears.
 
 ```{r}
-#| label: quarto-2-7
+#| label: quarto-2-6
 #| echo: false
 learnr2::question(
   "Add execute: echo: false to the bottom of the YAML header, with execute: on one line and echo: false on the next line, indented with two spaces. Cmd/Ctrl + Shift + K. The rendered file should now be empty except for the title. YAML is very fussy about formatting. Confirm this by breaking it: edit the YAML header so that echo: false is no longer indented. Cmd/Ctrl + Shift + K. Copy/paste the error that appears.",
@@ -724,7 +724,7 @@ cat quarto-2.qmd
 CP/CR.
 
 ```{r}
-#| label: quarto-2-8
+#| label: quarto-2-7
 #| echo: false
 learnr2::question(
   "Add another code chunk option to the chunk with library(tidyverse): label: setup. Don't forget to preface it with the hash-pipe: #|. Cmd/Ctrl + Shift + K. In the bash Terminal, run cat quarto-2.qmd. CP/CR.",
@@ -770,7 +770,7 @@ Right now, the **tidyverse** package has not been loaded into the current R sess
 Run the code chunk. Then, run `pull(mtcars, 1)` in the R Terminal. CP/CR.
 
 ```{r}
-#| label: quarto-2-9
+#| label: quarto-2-8
 #| echo: false
 learnr2::question(
   "Place your cursor inside the code chunk that contains library(tidyverse) and run it with Cmd/Ctrl + Shift + Enter. Then, run pull(mtcars, 1) in the R Terminal. CP/CR.",
@@ -797,7 +797,7 @@ If you run this command without running `library(tidyverse)` in the R Terminal, 
 Let's create the following scatterplot in our Quarto document:
 
 ```{r}
-#| label: quarto-2-10-plot
+#| label: quarto-2-9-plot
 #| echo: false
 scat_p <- ggplot(data = iris,
                  mapping = aes(x = Sepal.Width,
@@ -825,7 +825,7 @@ Preview the file. You should see your plot --- but not the code that made it. Th
 Paste a screenshot of the rendered document.
 
 ```{r}
-#| label: quarto-2-10
+#| label: quarto-2-9
 #| echo: false
 learnr2::question(
   "Create a new code chunk. Use AI to recreate the scatterplot shown above (the iris data, with Sepal.Width on the x-axis, Sepal.Length on the y-axis, points colored by Species, and the title \"Measurements for Different Species of Iris\") using R. You can describe it in words, or even use the image of the chart itself. Then paste the code you get back into your new code chunk. Preview the file. You should see your plot but not the code that made it. Paste a screenshot of the rendered document.",
@@ -866,7 +866,7 @@ The pipe `|>` replaced the older `%>%`, but AI often still writes `%>%`. If your
 Explain what your scatterplot shows.
 
 ```{r}
-#| label: quarto-2-14
+#| label: quarto-2-10
 #| echo: false
 learnr2::question(
   "Explain what your scatterplot shows.",
@@ -895,7 +895,7 @@ Commit and push. Use the commit message `Add quarto-2`.
 Then, in the bash Terminal, run `git status`. CP/CR.
 
 ```{r}
-#| label: quarto-2-12
+#| label: quarto-2-11
 #| echo: false
 learnr2::question(
   "Add quarto-2_files to .gitignore on its own line, below quarto-1_files. Save the file. Commit and push. Use the commit message Add quarto-2. Then, in the bash Terminal, run git status. CP/CR.",
@@ -924,7 +924,7 @@ quarto $
 Copy and paste the URL for your `quarto` repository on GitHub. This is the last question in the tutorial.
 
 ```{r}
-#| label: quarto-2-15
+#| label: quarto-2-12
 #| echo: false
 learnr2::question(
   "Copy and paste the URL for your quarto repository on GitHub. This is the last question in the tutorial.",

@@ -277,7 +277,7 @@ show_file("work.qmd")
 CP/CR.
 
 ```{r}
-#| label: basketball-recruits-5
+#| label: basketball-recruits-4
 #| echo: false
 learnr2::question(
   "Build a tibble named basketball_tibble from the spreadsheet in which tier is an ordered factor running \"Never played\", \"Brief career\", \"Solid career\", \"All-Star level\", \"Superstar\" and recruit_group is an ordered factor running \"#1–10\", \"#11–25\", \"#26–50\", \"#51–100\", \"Outside top 100\". Count the players in each tier, then count the players in each recruit group. Render. In the R Terminal, run: show_file(\"work.qmd\") CP/CR.",
@@ -289,7 +289,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: basketball-recruits-5-answer
+#| label: basketball-recruits-4-answer
 #| echo: true
 basketball_tibble <- read_excel("data/nba_recruits.xlsx") |>
   mutate(
@@ -326,7 +326,7 @@ show_file("work.qmd")
 CP/CR.
 
 ```{r}
-#| label: basketball-recruits-7
+#| label: basketball-recruits-5
 #| echo: false
 learnr2::question(
   "basketball_tibble is the object the rest of this tutorial is built on, so the chunk that creates it should do nothing else. Delete the two counting lines from that chunk, leaving only the definition of basketball_tibble. Render. In the R Terminal, run: show_file(\"work.qmd\") CP/CR.",
@@ -365,7 +365,7 @@ In the bash Terminal, run `ls`.
 CP/CR.
 
 ```{r}
-#| label: basketball-recruits-8
+#| label: basketball-recruits-6
 #| echo: false
 learnr2::question(
   "Add #| cache: true as the first line inside the basketball_tibble chunk. Render. In the bash Terminal, run ls. CP/CR.",
@@ -391,7 +391,7 @@ The Source Control change count just jumped, because `work_cache/` and everythin
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
-#| label: basketball-recruits-15
+#| label: basketball-recruits-7
 #| echo: false
 learnr2::question(
   "Add work_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
@@ -418,7 +418,7 @@ Add a new code chunk to your QMD that creates a bar chart from `basketball_tibbl
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: basketball-recruits-9
+#| label: basketball-recruits-8
 #| echo: false
 learnr2::question(
   "Add a new code chunk to your QMD that creates a bar chart from basketball_tibble showing the proportion of players in each career tier broken down by recruit group, with recruit groups on the y-axis and career tier as the fill color. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -432,7 +432,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: basketball-recruits-9-answer
+#| label: basketball-recruits-8-answer
 #| echo: true
 basketball_tibble |>
   ggplot(aes(x = fct_rev(recruit_group), fill = tier)) +
@@ -461,7 +461,7 @@ Replace the code in the previous chunk to filter `basketball_tibble` to the four
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: basketball-recruits-10
+#| label: basketball-recruits-9
 #| echo: false
 learnr2::question(
   "Replace the code in the previous chunk to filter basketball_tibble to the four ranked groups (excluding \"Outside top 100\") before plotting the proportional bar chart, so all groups share the same data structure. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -475,7 +475,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: basketball-recruits-10-answer
+#| label: basketball-recruits-9-answer
 #| echo: true
 basketball_tibble |>
   filter(recruit_group != "Outside top 100") |>
@@ -503,7 +503,7 @@ With the "Outside top 100" group removed, the four bars represent comparable coh
 Look at the bar chart in your rendered page. Describe what this graphic shows.
 
 ```{r}
-#| label: basketball-recruits-16
+#| label: basketball-recruits-10
 #| echo: false
 learnr2::question(
   "Look at the bar chart in your rendered page. Describe what this graphic shows.",
@@ -530,7 +530,7 @@ Replace the code in that chunk with a table of the ten players with the highest 
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: basketball-recruits-12
+#| label: basketball-recruits-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a table of the ten players with the highest career WS48, showing each one's name, recruit rank, recruit group, and WS48. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -542,7 +542,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: basketball-recruits-12-answer
+#| label: basketball-recruits-11-answer
 #| echo: true
 basketball_tibble |>
   filter(!is.na(nba_mean_ws48)) |>
@@ -560,7 +560,7 @@ Three of the ten — Stephen Curry (5th), Hassan Whiteside (7th), and Jimmy Butl
 Look at the table in your rendered page. Describe what this table shows.
 
 ```{r}
-#| label: basketball-recruits-17
+#| label: basketball-recruits-12
 #| echo: false
 learnr2::question(
   "Look at the table in your rendered page. Describe what this table shows.",
@@ -648,7 +648,7 @@ The trendline is nearly flat — the correlation between recruit rank and peak W
 Look at your scatter plot. Describe what this graphic shows.
 
 ```{r}
-#| label: basketball-recruits-18
+#| label: basketball-recruits-14
 #| echo: false
 learnr2::question(
   "Look at your scatter plot. Describe what this graphic shows.",
@@ -681,7 +681,7 @@ git log --oneline -3
 CP/CR.
 
 ```{r}
-#| label: basketball-recruits-14
+#| label: basketball-recruits-15
 #| echo: false
 learnr2::question(
   "Commit work.qmd with the message \"Add basketball recruits analysis\" and push to GitHub. In the bash Terminal, run: git log --oneline -3 CP/CR.",

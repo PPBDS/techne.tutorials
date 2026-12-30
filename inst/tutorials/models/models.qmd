@@ -155,7 +155,7 @@ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print
 CP/CR.
 
 ```{r}
-#| label: api-1
+#| label: the-request-underneath-1
 #| echo: false
 learnr2::question(
   "Ask OpenRouter how many models it offers. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print(len(json.load(sys.stdin)['data']))\". CP/CR.",
@@ -194,7 +194,7 @@ curl -s https://openrouter.ai/api/v1/chat/completions \
 CP/CR.
 
 ```{r}
-#| label: api-2
+#| label: the-request-underneath-2
 #| echo: false
 learnr2::question(
   "In the bash Terminal, send a prompt to OpenRouter (substituting another active :free model if google/gemma-4-31b-it:free is gone): curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"google/gemma-4-31b-it:free\", \"messages\": [{\"role\": \"user\", \"content\": \"In one sentence, what is a tibble?\"}]}' | python -m json.tool. CP/CR.",
@@ -267,7 +267,7 @@ anthropic/claude-opus-4.8
 Run it. CP/CR.
 
 ```{r}
-#| label: api-3
+#| label: the-request-underneath-3
 #| echo: false
 learnr2::question(
   "Have AI write you a command that reads https://openrouter.ai/api/v1/models and prints the input and output price per million tokens for qwen/qwen3-coder-30b-a3b-instruct, deepseek/deepseek-v3.2, and anthropic/claude-opus-4.8. Run it. CP/CR.",
@@ -299,7 +299,7 @@ Output on Opus costs forty-two times what it costs on the Qwen model. Not forty-
 Look at the prices you just printed. Describe what this table shows.
 
 ```{r}
-#| label: api-4
+#| label: the-request-underneath-4
 #| echo: false
 learnr2::question(
   "Look at the prices you just printed. Describe what this table shows.",
@@ -340,7 +340,7 @@ curl -s https://openrouter.ai/api/v1/chat/completions \
 CP/CR.
 
 ```{r}
-#| label: weights-1
+#| label: open-weights-1
 #| echo: false
 learnr2::question(
   "In the bash Terminal, ask a free open-weights model (substituting another active :free model if google/gemma-4-31b-it:free is gone): curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"google/gemma-4-31b-it:free\", \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content'] if 'choices' in d else d)\". CP/CR.",
@@ -398,7 +398,7 @@ curl -s https://openrouter.ai/api/v1/chat/completions \
 This one is **not** free, and your account has no credits, so it will fail. Copy and paste the error.
 
 ```{r}
-#| label: weights-2
+#| label: open-weights-2
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run the same request against anthropic/claude-opus-4.8: curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"anthropic/claude-opus-4.8\", \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -m json.tool. This one is not free, and your account has no credits, so it will fail. Copy and paste the error.",
@@ -443,7 +443,7 @@ So you are usually not paying forty-two times more for something forty-two times
 In your own words, what is the difference between an open weights model and a closed model?
 
 ```{r}
-#| label: weights-7
+#| label: open-weights-3
 #| echo: false
 learnr2::question(
   "In your own words, what is the difference between an open weights model and a closed model?",
@@ -478,7 +478,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 CP/CR.
 
 ```{r}
-#| label: weights-3
+#| label: open-weights-4
 #| echo: false
 learnr2::question(
   "Go to https://openrouter.ai/settings/credits and buy $10 of credits. When the purchase has gone through, check it from the bash Terminal: curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\". CP/CR.",
@@ -523,7 +523,7 @@ curl -s https://openrouter.ai/api/v1/chat/completions \
 CP/CR.
 
 ```{r}
-#| label: weights-4
+#| label: open-weights-5
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run the request against anthropic/claude-opus-4.8 with max_tokens 400 and print the content and cost: curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"anthropic/claude-opus-4.8\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])\". CP/CR.",
@@ -572,7 +572,7 @@ Work out what a real hour of work costs. A busy hour with a coding assistant use
 Using the prices you printed earlier, have AI work out the cost of that hour on `qwen/qwen3-coder-30b-a3b-instruct`. Copy and paste the figure.
 
 ```{r}
-#| label: weights-5
+#| label: open-weights-6
 #| echo: false
 learnr2::question(
   "Work out what a real hour of work costs. A busy hour with a coding assistant uses roughly 500,000 input tokens (remember, the whole conversation is resent every message) and 50,000 output tokens. Using the prices you printed earlier, have AI work out the cost of that hour on qwen/qwen3-coder-30b-a3b-instruct. Copy and paste the figure.",
@@ -596,7 +596,7 @@ About ten cents for a busy hour. Over a semester of daily use, that is about ten
 Have AI work out the cost of the same hour on `anthropic/claude-opus-4.8`. Copy and paste the figure.
 
 ```{r}
-#| label: weights-6
+#| label: open-weights-7
 #| echo: false
 learnr2::question(
   "Have AI work out the cost of the same hour on anthropic/claude-opus-4.8. Copy and paste the figure.",
@@ -630,7 +630,7 @@ Have AI write you a command that reads <https://openrouter.ai/api/v1/models> and
 Run it. CP/CR.
 
 ```{r}
-#| label: cheap-1
+#| label: cheap-models-1
 #| echo: false
 learnr2::question(
   "Have AI write you a command that reads https://openrouter.ai/api/v1/models and prints the ten cheapest models that are not free, sorted by output price, showing input and output price per million tokens. Run it. CP/CR.",
@@ -679,7 +679,7 @@ curl -s https://openrouter.ai/api/v1/chat/completions \
 CP/CR.
 
 ```{r}
-#| label: cheap-2
+#| label: cheap-models-2
 #| echo: false
 learnr2::question(
   "Give the cheap model the same job you gave Opus. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/chat/completions -H \"Authorization: Bearer $OPENROUTER_API_KEY\" -H \"Content-Type: application/json\" -d '{\"model\": \"qwen/qwen3-coder-30b-a3b-instruct\", \"max_tokens\": 400, \"messages\": [{\"role\": \"user\", \"content\": \"Write R code to count rows per cut in the diamonds data set.\"}]}' | python -c \"import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])\". CP/CR.",
@@ -722,7 +722,7 @@ diamonds |> count(cut)
 CP/CR.
 
 ```{r}
-#| label: cheap-3
+#| label: cheap-models-3
 #| echo: false
 learnr2::question(
   "You have now had three models write essentially the same code, and not one of them ran it. Do that part yourself. In the R Terminal, run library(ggplot2), then library(dplyr), then diamonds |> count(cut). CP/CR.",
@@ -757,7 +757,7 @@ A model writes code. You run it. No price point removes that step, and no model 
 Look at the table that `count(cut)` printed. Describe what this table shows.
 
 ```{r}
-#| label: cheap-5
+#| label: cheap-models-4
 #| echo: false
 learnr2::question(
   "Look at the table that count(cut) printed. Describe what this table shows.",
@@ -782,7 +782,7 @@ Ideal diamonds make up about 40% of the 53,940 in the data. Fair diamonds make u
 If the cheap model matched Opus on that task, why would anyone pay a hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here --- we are after your guess before we give you ours.
 
 ```{r}
-#| label: cheap-4
+#| label: cheap-models-5
 #| echo: false
 learnr2::question(
   "If the cheap model matched Opus on that task, why would anyone pay a hundred times more? Write down what you think, in a sentence or two. There is no wrong answer here -- we are after your guess before we give you ours.",
@@ -826,7 +826,7 @@ Everything so far has been about writing code. But the reason a data scientist c
 In the R Terminal, run `library(ellmer)`. CP/CR.
 
 ```{r}
-#| label: ellmer-1
+#| label: models-from-r-1
 #| echo: false
 learnr2::question(
   "In the R Terminal, run library(ellmer). CP/CR.",
@@ -874,7 +874,7 @@ chat$chat("In one sentence, what is a tibble?")
 CP/CR.
 
 ```{r}
-#| label: ellmer-2
+#| label: models-from-r-2
 #| echo: false
 learnr2::question(
   "Still in the R Terminal, create a chat and ask it something (substituting another active :free model if google/gemma-4-31b-it:free is gone): run chat <- chat_openrouter(model = \"google/gemma-4-31b-it:free\") and chat$chat(\"In one sentence, what is a tibble?\"). CP/CR.",
@@ -924,7 +924,7 @@ chat$chat(paste("Label each line positive, negative, or mixed. One label per lin
 CP/CR.
 
 ```{r}
-#| label: ellmer-3
+#| label: models-from-r-3
 #| echo: false
 learnr2::question(
   "In the R Terminal (substituting another active :free model if google/gemma-4-31b-it:free is gone), define reviews <- c(\"the room was filthy\", \"staff went out of their way for us\", \"fine, but overpriced\", \"would absolutely stay again\"), then run chat <- chat_openrouter(model = \"google/gemma-4-31b-it:free\") and chat$chat(paste(\"Label each line positive, negative, or mixed. One label per line, nothing else:\", paste(reviews, collapse = \"\\n\"))). CP/CR.",
@@ -978,7 +978,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 CP/CR.
 
 ```{r}
-#| label: paying-1
+#| label: what-it-cost-1
 #| echo: false
 learnr2::question(
   "In the bash Terminal, check what you have spent: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -c \"import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])\". CP/CR.",
@@ -1009,7 +1009,7 @@ Go back to <https://openrouter.ai/workspaces/default/keys>, edit your `codespace
 Take a screenshot of the keys page showing the `codespace` key and its new limit, and paste it below.
 
 ```{r}
-#| label: paying-2
+#| label: what-it-cost-2
 #| echo: false
 learnr2::question(
   "Go back to https://openrouter.ai/workspaces/default/keys, edit your codespace key, and set a credit limit of $2. Take a screenshot of the keys page showing the codespace key and its new limit, and paste it below.",
@@ -1039,7 +1039,7 @@ Have AI create a short `README.md` in your `models-and-money` repo summarizing i
 In the bash Terminal, run `git log --oneline`. CP/CR.
 
 ```{r}
-#| label: paying-3
+#| label: what-it-cost-3
 #| echo: false
 learnr2::question(
   "Have AI create a short README.md in your models-and-money repo summarizing in two sentences what you learned about model pricing, then commit and push your work. In the bash Terminal, run git log --oneline. CP/CR.",

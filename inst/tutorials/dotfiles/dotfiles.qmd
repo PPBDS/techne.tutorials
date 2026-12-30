@@ -23,7 +23,7 @@ learnr2::student_info()
 
 Every Codespace you have opened so far has been identical to every other one. A machine built from `codespace-starter` knows nothing about you as an individual. That is why GitHub 2 ended with commands you run "once per machine," and why `connect-repo` exists.
 
-This tutorial retires those commands. A **dotfile** is a configuration file whose name starts with a dot, which hides it from an ordinary `ls` command. `.bashrc` configures the bash shell. `.gitconfig` configures Git. And so on.
+This tutorial retires those commands. A **dotfile** is a configuration file whose name starts with a dot, which hides it from an ordinary `ls` command. `.bashrc` configures the bash shell, which runs it every time you open a bash Terminal. `.gitconfig` configures Git. And so on.
 
 Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
@@ -31,7 +31,7 @@ Open this tutorial in Chrome or Edge, because some exercises ask you to record a
 
 The plan, in four parts:
 
-1. Look at two settings a fresh Codespace lacks.
+1. Look at a setting a fresh Codespace lacks.
 2. Make your `dotfiles` repo private, put three small files in it, and push.
 3. Store two secrets, your GitHub token and your Census API key, where GitHub keeps secrets.
 4. Turn dotfiles and Settings Sync on, build a new Codespace, and check that everything arrived.
@@ -72,38 +72,6 @@ dotfiles $
 
 Nothing. A blank line, and then your prompt again. **It did not fail.** Bash treats a variable nobody has set as the empty string. By the end of this tutorial, that command will print `Preceptor` on a machine which does not exist yet.
 
-### Exercise 2
-
-At the end of the Antigravity tutorial, you started the agent with `agy --dangerously-skip-permissions`, a mode that does not ask before it acts. We will give that long command a short name, `agyd`. First, check that no such name exists. In the bash Terminal, run:
-
-```bash
-alias agyd
-```
-
-CP/CR.
-
-```{r}
-#| label: introduction-3
-#| echo: false
-learnr2::question(
-  "In the bash Terminal, run alias agyd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-dotfiles $ alias agyd
-bash: alias: agyd: not found
-```
-
-###
-
-An **alias** is a short name for a longer command. This alias does not exist, yet. Aliases live in `.bashrc`, a file which runs every time you open a bash Terminal.
-
-
 ## Your Dotfiles Repo
 
 Part two. `connect-repo` just did three things to this machine that a new Codespace will not have. Look at each of them first.
@@ -113,7 +81,7 @@ Part two. `connect-repo` just did three things to this machine that a new Codesp
 In the bash Terminal, run `gh auth status`. CP/CR.
 
 ```{r}
-#| label: repo-1
+#| label: your-dotfiles-repo-1
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run gh auth status. CP/CR.",
@@ -143,7 +111,7 @@ The parentheses say where the login came from: `hosts.yml`, the file `gh auth lo
 In the bash Terminal, run `cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh`. CP/CR.
 
 ```{r}
-#| label: repo-11
+#| label: your-dotfiles-repo-2
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run cat ~/.config/codespace-starter/bashrc.d/30-github-token.sh. CP/CR.",
@@ -172,7 +140,7 @@ dotfiles $
 In the bash Terminal, run `ls -l ~/.git-credentials`. CP/CR.
 
 ```{r}
-#| label: repo-13
+#| label: your-dotfiles-repo-3
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls -l ~/.git-credentials. CP/CR.",
@@ -204,7 +172,7 @@ gh repo view dotfiles --json visibility --jq .visibility
 CP/CR.
 
 ```{r}
-#| label: repo-2
+#| label: your-dotfiles-repo-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run gh repo edit dotfiles --visibility private --accept-visibility-change-consequences, then gh repo view dotfiles --json visibility --jq .visibility. CP/CR.",
@@ -231,7 +199,7 @@ GitHub reads a dotfiles repo with your own permissions, so a private one works e
 See what the new repo holds so far. In the bash Terminal, run `ls -a`. CP/CR.
 
 ```{r}
-#| label: repo-14
+#| label: your-dotfiles-repo-5
 #| echo: false
 learnr2::question(
   "See what the new repo holds so far. In the bash Terminal, run ls -a. CP/CR.",
@@ -255,20 +223,19 @@ Nothing but `.git`. With `--clean`, `connect-repo` creates the repo and puts no 
 
 GitHub sets up your machine in one of two ways. If the repo has an **install script**, named `install.sh`, GitHub runs it and stops. If not, GitHub **symlinks** every dotted file in the repo into your home directory. We use a script, and the script appends small **fragments** to files that already exist.
 
-Create the first fragment, a file called `bashrc`, with exactly these two lines:
+Create the first fragment, a file called `bashrc`, with exactly this one line:
 
 ```bash
 export COOLEST_TEACHER=Preceptor
-alias agyd='agy --dangerously-skip-permissions'
 ```
 
 In the bash Terminal, run `cat bashrc`. CP/CR.
 
 ```{r}
-#| label: repo-3
+#| label: your-dotfiles-repo-6
 #| echo: false
 learnr2::question(
-  "Create a file called bashrc in the dotfiles repo with exactly two lines: export COOLEST_TEACHER=Preceptor, and alias agyd='agy --dangerously-skip-permissions'. In the bash Terminal, run cat bashrc. CP/CR.",
+  "Create a file called bashrc in the dotfiles repo with exactly one line: export COOLEST_TEACHER=Preceptor. In the bash Terminal, run cat bashrc. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -279,7 +246,6 @@ learnr2::question(
 ```{.output}
 dotfiles $ cat bashrc
 export COOLEST_TEACHER=Preceptor
-alias agyd='agy --dangerously-skip-permissions'
 ```
 
 ###
@@ -298,7 +264,7 @@ echo $COOLEST_TEACHER
 CP/CR.
 
 ```{r}
-#| label: repo-6
+#| label: your-dotfiles-repo-7
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run source bashrc, then echo $COOLEST_TEACHER. CP/CR.",
@@ -340,7 +306,7 @@ Create the second fragment, `gitconfig`. Put your real name after `name =` and y
 In the bash Terminal, run `cat gitconfig`. CP/CR.
 
 ```{r}
-#| label: repo-7
+#| label: your-dotfiles-repo-8
 #| echo: false
 learnr2::question(
   "Create a file called gitconfig in the dotfiles repo with these contents, putting your real name after name = and your GitHub username in the email address:
@@ -395,7 +361,7 @@ git config --file gitconfig --list
 CP/CR.
 
 ```{r}
-#| label: repo-8
+#| label: your-dotfiles-repo-9
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run git config --file gitconfig --list. CP/CR.",
@@ -437,7 +403,7 @@ printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
 In the bash Terminal, run `cat install.sh`. CP/CR.
 
 ```{r}
-#| label: repo-9
+#| label: your-dotfiles-repo-10
 #| echo: false
 learnr2::question(
   "Create a file called install.sh in the dotfiles repo with these contents:
@@ -480,7 +446,7 @@ printf '\n%s\n' "$(cat gitconfig)" >> ~/.gitconfig
 In your own words, what does `install.sh` do to `~/.bashrc` and `~/.gitconfig`?
 
 ```{r}
-#| label: repo-15
+#| label: your-dotfiles-repo-11
 #| echo: false
 learnr2::question(
   "In your own words, what does install.sh do to ~/.bashrc and ~/.gitconfig?",
@@ -505,7 +471,7 @@ Run the script twice on one machine and your lines appear twice. GitHub runs it 
 In the bash Terminal, run `ls -l install.sh`. CP/CR.
 
 ```{r}
-#| label: repo-10
+#| label: your-dotfiles-repo-12
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls -l install.sh. CP/CR.",
@@ -537,7 +503,7 @@ ls -l install.sh
 CP/CR.
 
 ```{r}
-#| label: repo-4
+#| label: your-dotfiles-repo-13
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run chmod +x install.sh, then ls -l install.sh. CP/CR.",
@@ -563,7 +529,7 @@ dotfiles $ ls -l install.sh
 Commit and push, with the message `Add install script and fragments`. Then, in the bash Terminal, run `git log --oneline`. CP/CR.
 
 ```{r}
-#| label: repo-5
+#| label: your-dotfiles-repo-14
 #| echo: false
 learnr2::question(
   "Commit and push with the message \"Add install script and fragments\". In the bash Terminal, run git log --oneline. CP/CR.",
@@ -592,7 +558,7 @@ Part three. Everything in `gitconfig` is a **setting**: true for years, and harm
 Go to <https://github.com/settings/tokens>. This page lists your classic personal access tokens. Take a screenshot of it and paste it below.
 
 ```{r}
-#| label: secrets-4
+#| label: what-does-not-belong-in-a-repo-1
 #| echo: false
 learnr2::question(
   "Go to https://github.com/settings/tokens, the list of your classic personal access tokens. Take a screenshot of the page and paste it below.",
@@ -626,7 +592,7 @@ GitHub shows the token once, on the next page. Copy it somewhere safe for Exerci
 Then go back to <https://github.com/settings/tokens>, take a screenshot of the list, and paste it below.
 
 ```{r}
-#| label: secrets-1
+#| label: what-does-not-belong-in-a-repo-2
 #| echo: false
 learnr2::question(
   "Create a classic personal access token at https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&description=Codespaces. Set Expiration to a date after the end of this course and click Generate token. Copy the token somewhere safe, but never paste it into this tutorial. Then take a screenshot of the token list at github.com/settings/tokens and paste it below.",
@@ -652,7 +618,7 @@ The list now shows a token named `Codespaces` with its expiration date, and noth
 Your second secret is a Census API key, which the **tidycensus** package reads from the environment whenever you pull US Census data. Request a free one at <https://api.census.gov/data/key_signup.html> and click the activation link in the message that arrives; the key is in that same email. Paste the **first ten characters** of the key below, and no more. We never put a whole key anywhere that is saved.
 
 ```{r}
-#| label: secrets-5
+#| label: what-does-not-belong-in-a-repo-3
 #| echo: false
 learnr2::question(
   "Request a free Census API key at https://api.census.gov/data/key_signup.html and click the activation link in the email that arrives. Paste the first ten characters of the key, and no more.",
@@ -678,7 +644,7 @@ Go to <https://github.com/settings/codespaces>. Under **Codespace user secrets**
 Take a screenshot of the **Codespace user secrets** list and paste it below. The list shows names only, never values, so it is safe to submit.
 
 ```{r}
-#| label: secrets-2
+#| label: what-does-not-belong-in-a-repo-4
 #| echo: false
 learnr2::question(
   "At github.com/settings/codespaces, add a Codespaces secret named GH_TOKEN with your GitHub token as the value and PPBDS/codespace-starter under Repository access. Take a screenshot of the Codespace user secrets list and paste it below.",
@@ -706,7 +672,7 @@ Add a second secret the same way. Name it `CENSUS_API_KEY`, paste your whole Cen
 Take a screenshot of the **Codespace user secrets** list and paste it below.
 
 ```{r}
-#| label: secrets-6
+#| label: what-does-not-belong-in-a-repo-5
 #| echo: false
 learnr2::question(
   "At github.com/settings/codespaces, add a second Codespaces secret named CENSUS_API_KEY with your Census key as the value and PPBDS/codespace-starter under Repository access. Take a screenshot of the Codespace user secrets list and paste it below.",
@@ -729,14 +695,14 @@ The list shows two secrets, `CENSUS_API_KEY` and `GH_TOKEN`.
 
 ###
 
-Two boxes on one page. **Dotfiles** deliver files you wrote: your name, your aliases, your prompt. Things you would not mind anyone reading. **Secrets** deliver values GitHub holds encrypted: your GitHub token, your Census key. Things you may one day need to revoke in a hurry. Part three is done.
+Two boxes on one page. **Dotfiles** deliver files you wrote: your name, your Git settings, your shell settings. Things you would not mind anyone reading. **Secrets** deliver values GitHub holds encrypted: your GitHub token, your Census key. Things you may one day need to revoke in a hurry. Part three is done.
 
 ### Exercise 6
 
 In your own words, what is the difference between dotfiles and secrets?
 
 ```{r}
-#| label: secrets-7
+#| label: what-does-not-belong-in-a-repo-6
 #| echo: false
 learnr2::question(
   "In your own words, what is the difference between dotfiles and secrets?",
@@ -750,7 +716,7 @@ learnr2::question(
 
 ###
 
-Dotfiles are files I wrote, such as my aliases and my Git settings, and it would not matter if someone read them. Secrets are values that must stay private, such as my GitHub token. GitHub stores those encrypted.
+Dotfiles are files I wrote, such as my shell and Git settings, and it would not matter if someone read them. Secrets are values that must stay private, such as my GitHub token. GitHub stores those encrypted.
 
 ###
 
@@ -767,7 +733,7 @@ Go to <https://github.com/settings/codespaces>. Under **Dotfiles**, tick **Autom
 Take a screenshot of the **Dotfiles** section and paste it below.
 
 ```{r}
-#| label: switch-1
+#| label: turning-it-on-1
 #| echo: false
 learnr2::question(
   "At github.com/settings/codespaces, under Dotfiles, tick Automatically install dotfiles and choose your dotfiles repository. Take a screenshot of the Dotfiles section and paste it below.",
@@ -795,7 +761,7 @@ One more switch on the same page. Under **Settings Sync**, tick **Enable**. Unde
 Take a screenshot of the **Settings Sync** and **Trusted repositories** sections and paste it below.
 
 ```{r}
-#| label: switch-11
+#| label: turning-it-on-2
 #| echo: false
 learnr2::question(
   "One more switch on the same page. Under Settings Sync, tick Enable. Under Trusted repositories, choose Selected repositories and add PPBDS/codespace-starter. Take a screenshot of the Settings Sync and Trusted repositories sections and paste it below.",
@@ -821,7 +787,7 @@ Dotfiles carry your **shell** settings. Settings Sync carries your **VS Code** s
 Open a new bash Terminal with the `+` button on the right side of the Panel. In it, run `echo $COOLEST_TEACHER`. CP/CR.
 
 ```{r}
-#| label: switch-6
+#| label: turning-it-on-3
 #| echo: false
 learnr2::question(
   "Open a new bash Terminal with the + button on the right side of the Panel. In it, run echo $COOLEST_TEACHER. CP/CR.",
@@ -846,7 +812,7 @@ Still empty, and it will stay empty here. Dotfiles are installed when a Codespac
 In your own words, when does GitHub install your dotfiles?
 
 ```{r}
-#| label: switch-13
+#| label: turning-it-on-4
 #| echo: false
 learnr2::question(
   "In your own words, when does GitHub install your dotfiles?",
@@ -864,7 +830,7 @@ GitHub installs them when it creates a Codespace. A Codespace that already exist
 
 ###
 
-The same goes for later changes. If you push a new alias to your `dotfiles` repo next month, only the Codespaces you create after that will have it.
+The same goes for later changes. If you push a new line to your `bashrc` next month, only the Codespaces you create after that will have it.
 
 ### Exercise 5
 
@@ -875,7 +841,7 @@ Open a **second browser tab** and go to <https://github.com/codespaces>. Click *
 In the new Codespace, open a bash Terminal and run `echo $COOLEST_TEACHER`. CP/CR, coming back to this tab to paste.
 
 ```{r}
-#| label: switch-2
+#| label: turning-it-on-5
 #| echo: false
 learnr2::question(
   "Open a second browser tab and go to https://github.com/codespaces. Click New codespace, choose repository PPBDS/codespace-starter and branch main, and create it. Leave this tab open. In the new Codespace, open a bash Terminal and run echo $COOLEST_TEACHER. CP/CR, coming back to this tab to paste.",
@@ -893,14 +859,14 @@ Preceptor
 
 ###
 
-GitHub built the container, cloned your private `dotfiles` repo onto it, found `install.sh`, saw that it was executable, and ran it. The script appended your two lines to `~/.bashrc`.
+GitHub built the container, cloned your private `dotfiles` repo onto it, found `install.sh`, saw that it was executable, and ran it. The script appended your `bashrc` line to `~/.bashrc`.
 
 ### Exercise 6
 
 Still in the **new** Codespace, in its bash Terminal, run `gh auth status`. CP/CR.
 
 ```{r}
-#| label: switch-3
+#| label: turning-it-on-6
 #| echo: false
 learnr2::question(
   "Still in the new Codespace, in its bash Terminal, run gh auth status. CP/CR.",
@@ -930,7 +896,7 @@ Signed in as yourself on a brand new machine, and the parentheses say how: `(GH_
 Still in the new Codespace, in its bash Terminal, run `git config --get user.name`. CP/CR.
 
 ```{r}
-#| label: switch-8
+#| label: turning-it-on-7
 #| echo: false
 learnr2::question(
   "Still in the new Codespace, in its bash Terminal, run git config --get user.name. CP/CR.",
@@ -952,13 +918,13 @@ Git knows your name because `install.sh` appended your `gitconfig` to `~/.gitcon
 
 ### Exercise 8
 
-Still in the new Codespace, in its bash Terminal, run `alias agyd`. CP/CR.
+Still in the new Codespace, in its bash Terminal, run `tail -1 ~/.bashrc`. CP/CR.
 
 ```{r}
-#| label: switch-9
+#| label: turning-it-on-8
 #| echo: false
 learnr2::question(
-  "Still in the new Codespace, in its bash Terminal, run alias agyd. CP/CR.",
+  "Still in the new Codespace, in its bash Terminal, run tail -1 ~/.bashrc. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -967,41 +933,15 @@ learnr2::question(
 ###
 
 ```{.output}
-codespace-starter $ alias agyd
-alias agyd='agy --dangerously-skip-permissions'
+codespace-starter $ tail -1 ~/.bashrc
+export COOLEST_TEACHER=Preceptor
 ```
 
 ###
 
-The alias exists in every terminal on this machine. An agent that never asks permission is fine in a disposable Codespace whose work is already on GitHub. Do not use it on a machine you care about.
+The last line of `.bashrc` is yours, and everything the starter put there is still above it. That is appending at work, and it is why your prompt still reads `codespace-starter $`. Anything you would otherwise redo on every machine belongs in a fragment. Most people's `bashrc` fragment also holds their **aliases**, short names for long commands.
 
 ### Exercise 9
-
-Still in the new Codespace, in its bash Terminal, run `tail -2 ~/.bashrc`. CP/CR.
-
-```{r}
-#| label: switch-10
-#| echo: false
-learnr2::question(
-  "Still in the new Codespace, in its bash Terminal, run tail -2 ~/.bashrc. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-codespace-starter $ tail -2 ~/.bashrc
-export COOLEST_TEACHER=Preceptor
-alias agyd='agy --dangerously-skip-permissions'
-```
-
-###
-
-The last two lines of `.bashrc` are yours, and everything the starter put there is still above them. That is appending at work, and it is why your prompt still reads `codespace-starter $`. More aliases, a `.gitignore_global`, R options: anything you would otherwise redo on every machine belongs in the same fragment.
-
-### Exercise 10
 
 Still in the new Codespace, open an R Terminal and run these two lines:
 
@@ -1013,7 +953,7 @@ file.exists("~/.Renviron")
 CP/CR.
 
 ```{r}
-#| label: switch-5
+#| label: turning-it-on-9
 #| echo: false
 learnr2::question(
   "Still in the new Codespace, open an R Terminal and run nzchar(Sys.getenv(\"CENSUS_API_KEY\")), then file.exists(\"~/.Renviron\"). CP/CR.",
@@ -1036,7 +976,7 @@ R 4.6.1>
 
 R has your Census key and there is no `.Renviron` to hold it. The key came through the environment, from the secret, the same way `GH_TOKEN` reached `gh`. Every `get_acs()` call on this machine will work.
 
-### Exercise 11
+### Exercise 10
 
 When the new Codespace started, VS Code asked "Do you trust the authors of the files in this folder?", as it has in every Codespace so far. You can turn the question off.
 
@@ -1049,7 +989,7 @@ Still in the new Codespace, open the Command Palette with `Cmd/Ctrl + Shift + P`
 Copy the contents of the file and paste them here.
 
 ```{r}
-#| label: switch-12
+#| label: turning-it-on-10
 #| echo: false
 learnr2::question(
   "Still in the new Codespace, open the Command Palette with Cmd/Ctrl + Shift + P, type >user settings json, and select Preferences: Open User Settings (JSON). Add the line \"security.workspace.trust.enabled\": false between the braces, then save the file. Copy the contents of the file and paste them here.",
@@ -1078,14 +1018,14 @@ This is a **user** setting, the kind Settings Sync carries. It cannot come from 
 
 The setting follows you to any VS Code where you turn on Settings Sync, your own computer included. A Codespace is disposable, so trusting everything in it costs little. On a computer you care about, think before you open a folder you did not write.
 
-### Exercise 12
+### Exercise 11
 
 Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub 2.
 
 Once it is gone, take a screenshot of the Codespaces list and paste it below.
 
 ```{r}
-#| label: switch-4
+#| label: turning-it-on-11
 #| echo: false
 learnr2::question(
   "At github.com/codespaces, open the ... menu of the Codespace you just created, choose Delete, and confirm. Once it is gone, take a screenshot of the Codespaces list and paste it below.",
@@ -1108,7 +1048,7 @@ Deleting it cost nothing. Everything that made it yours was on GitHub, a repo an
 
 ## Summary
 
-You started with `echo $COOLEST_TEACHER` printing nothing. You finished with it printing `Preceptor` on a machine that did not exist when you began, and that machine was signed in to GitHub as you, knew your name, had `agyd`, and had your Census key.
+You started with `echo $COOLEST_TEACHER` printing nothing. You finished with it printing `Preceptor` on a machine that did not exist when you began, and that machine was signed in to GitHub as you, knew your name, and had your Census key.
 
 ###
 

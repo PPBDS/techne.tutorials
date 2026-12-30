@@ -543,7 +543,7 @@ The dataset skews heavily toward recent music: over half the songs are from the 
 Look at the histogram in your rendered page. Describe what this graphic shows.
 
 ```{r}
-#| label: million-song-dataset-20
+#| label: million-song-dataset-12
 #| echo: false
 learnr2::question(
   "Look at the histogram in your rendered page. Describe what this graphic shows.",
@@ -568,7 +568,7 @@ Only 46 of these songs were released before 1960, and the oldest is from 1926. T
 Several other columns also use placeholders. Count how many rows have placeholder values in `artist.location`, `release.name`, `song.title`, `song.year`, `artist.familiarity`, and `artist.hotttnesss`. For the numeric scores, treat any value of 0 as a placeholder. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: million-song-dataset-12
+#| label: million-song-dataset-13
 #| echo: false
 learnr2::question(
   "Several other columns also use placeholders. Count how many rows have placeholder values in artist.location, release.name, song.title, song.year, artist.familiarity, and artist.hotttnesss. For the numeric scores, treat any value of 0 as a placeholder. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -580,7 +580,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: million-song-dataset-12-answer
+#| label: million-song-dataset-13-answer
 #| echo: true
 music |>
   summarise(
@@ -605,7 +605,7 @@ Artist locations are also stored as latitude and longitude. Make a world map sho
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: million-song-dataset-18
+#| label: million-song-dataset-14
 #| echo: false
 learnr2::question(
   "Artist locations are also stored as latitude and longitude. Make a world map showing every artist's location, exactly as the file records it, using the maps package for the world background. Take a screenshot of the map in your rendered page and paste it below.",
@@ -619,7 +619,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: million-song-dataset-18-answer
+#| label: million-song-dataset-14-answer
 #| echo: true
 world <- map_data("world")
 
@@ -655,7 +655,7 @@ Most of the points sit in a single blob in the Gulf of Guinea, off the west coas
 Count how many songs (rows) have usable coordinates versus placeholder coordinates, where placeholder means both latitude and longitude equal 0. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: million-song-dataset-13
+#| label: million-song-dataset-15
 #| echo: false
 learnr2::question(
   "Count how many songs (rows) have usable coordinates versus placeholder coordinates, where placeholder means both latitude and longitude equal 0. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -667,7 +667,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: million-song-dataset-13-answer
+#| label: million-song-dataset-15-answer
 #| echo: true
 music |>
   summarise(
@@ -686,7 +686,7 @@ music |>
 In your own words, explain what the last few exercises said about the number 0 in this file.
 
 ```{r}
-#| label: million-song-dataset-21
+#| label: million-song-dataset-16
 #| echo: false
 learnr2::question(
   "In your own words, explain what the last few exercises said about the number 0 in this file.",
@@ -713,7 +713,7 @@ Iterate the map. Filter out artists where both latitude and longitude equal 0, a
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: million-song-dataset-14
+#| label: million-song-dataset-17
 #| echo: false
 learnr2::question(
   "Iterate the map. Filter out artists where both latitude and longitude equal 0, and add a title and subtitle that note the coverage limitation. Take a screenshot of the map in your rendered page and paste it below.",
@@ -727,7 +727,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: million-song-dataset-14-answer
+#| label: million-song-dataset-17-answer
 #| echo: true
 world <- map_data("world")
 
@@ -764,7 +764,7 @@ The map reveals a strong geographic bias: most artists with usable coordinates a
 Look at your new map. Describe what this graphic shows.
 
 ```{r}
-#| label: million-song-dataset-22
+#| label: million-song-dataset-18
 #| echo: false
 learnr2::question(
   "Look at your new map. Describe what this graphic shows.",

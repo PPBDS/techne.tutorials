@@ -223,7 +223,7 @@ Read this wildcard pattern --- `*t.*` --- as matching any string that includes a
 In your own words, what does the `*` wildcard match?
 
 ```{r}
-#| label: wildcards-16
+#| label: wildcards-8
 #| echo: false
 learnr2::question(
   "In your own words, what does the * wildcard match?",
@@ -252,7 +252,7 @@ Then, run `ls` to confirm that it worked.
 CP/CR.
 
 ```{r}
-#| label: wildcards-8
+#| label: wildcards-9
 #| echo: false
 learnr2::question(
   "In the bash Terminal, save the output of our list of all the file names that contain a to a new file named afiles.txt. As in the Files tutorial, use the up arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: ls *a*. Then add > afiles.txt afterward and run the command. That is, you are running ls *a* > afiles.txt. Then, run ls to confirm that it worked. CP/CR.",
@@ -281,7 +281,7 @@ First, in the bash Terminal, make a new directory called `seuss` within the `wil
 Run `ls` to confirm. CP/CR.
 
 ```{r}
-#| label: wildcards-9
+#| label: wildcards-10
 #| echo: false
 learnr2::question(
   "First, in the bash Terminal, make a new directory called seuss within the wildcards directory, where you are currently located. Run ls to confirm. CP/CR.",
@@ -308,7 +308,7 @@ wildcards $
 In the bash Terminal, run `ls -l`. CP/CR.
 
 ```{r}
-#| label: wildcards-10
+#| label: wildcards-11
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls -l. CP/CR.",
@@ -337,7 +337,7 @@ As in Terminal 2, the `-l` option provides a **l**ong-format listing of the cont
 In the bash Terminal, run `ls *t.*`. CP/CR.
 
 ```{r}
-#| label: wildcards-11
+#| label: wildcards-12
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls *t.*. CP/CR.",
@@ -361,7 +361,7 @@ Before moving or otherwise acting on a group of files, we often want to ensure t
 In the bash Terminal, use the previous command (since we have confirmed that it generates the list of files we want to move), but replace `ls` with `mv` and then add `seuss`, which indicates where we want to move the files. In other words, run `mv *t.* seuss`. CP/CR.
 
 ```{r}
-#| label: wildcards-12
+#| label: wildcards-13
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use the previous command (since we have confirmed that it generates the list of files we want to move), but replace ls with mv and then add seuss, which indicates where we want to move the files. In other words, run mv *t.* seuss. CP/CR.",
@@ -384,7 +384,7 @@ The `mv` command, like `mkdir`, does not produce any output. You need to check b
 In the bash Terminal, run `ls -R`. CP/CR.
 
 ```{r}
-#| label: wildcards-13
+#| label: wildcards-14
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run ls -R. CP/CR.",
@@ -414,7 +414,7 @@ The `-R` option to the `ls` command stands for **r**ecursive. We see not simply 
 In the bash Terminal, use `cd ..` to move out of the `wildcards` directory, one level up. Run `pwd`. CP/CR.
 
 ```{r}
-#| label: wildcards-14
+#| label: wildcards-15
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use cd .. to move out of the wildcards directory, one level up. Run pwd. CP/CR.",
@@ -439,7 +439,7 @@ You cannot delete a directory while you are inside it. We are about to remove `w
 In the bash Terminal, run `rm wildcards`. That command will fail because, as in the Files tutorial, plain `rm` refuses to remove a directory. Then run `rm -r wildcards`. CP/CR.
 
 ```{r}
-#| label: wildcards-15
+#| label: wildcards-16
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run rm wildcards. That command will fail because, as in the Files tutorial, plain rm refuses to remove a directory. Then run rm -r wildcards. CP/CR.",
@@ -752,7 +752,7 @@ You will also see agents run `grep -E`, which turns on *extended* regular expres
 In your own words, what do `^` and `$` mean in a regular expression?
 
 ```{r}
-#| label: grep-11
+#| label: grep-10
 #| echo: false
 learnr2::question(
   "In your own words, what do ^ and $ mean in a regular expression?",
@@ -785,7 +785,7 @@ cd grepping
 CP/CR.
 
 ```{r}
-#| label: grep-10
+#| label: grep-11
 #| echo: false
 learnr2::question(
   "So far, grep has searched one file that you named. Its real power, and the way AI agents almost always use it, is searching every file at once. In the bash Terminal, run these commands, one at a time: cd .., then grep -rn Robert ., then cd grepping. CP/CR.",
@@ -897,7 +897,7 @@ Compare the pipe with `&&`, which chains commands *sequentially*. `mkdir data &&
 In your own words, what is the difference between `|` and `&&`?
 
 ```{r}
-#| label: pipes-7
+#| label: pipes-4
 #| echo: false
 learnr2::question(
   "In your own words, what is the difference between | and &&?",
@@ -922,7 +922,7 @@ The programs in a pipeline run at the same time, and each handles the text as it
 One more pipeline --- this one about safety. In the bash Terminal, run `rm --help | grep -w force`. CP/CR.
 
 ```{r}
-#| label: pipes-4
+#| label: pipes-5
 #| echo: false
 learnr2::question(
   "One more pipeline -- this one about safety. In the bash Terminal, run rm --help | grep -w force. CP/CR.",
@@ -948,7 +948,7 @@ Most commands print pages of documentation when you add `--help`. Here `rm --hel
 In the bash Terminal, use `cd ..` to change the working directory to the directory that is one level above your current location. This should be the default working directory from which we started. Run `pwd`. CP/CR.
 
 ```{r}
-#| label: pipes-5
+#| label: pipes-6
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use cd .. to change the working directory to the directory that is one level above your current location. This should be the default working directory from which we started. Run pwd. CP/CR.",
@@ -973,7 +973,7 @@ This tutorial uses `/workspaces/terminal-3` as the default working directory.
 In the bash Terminal, use `rm -r` to remove `grepping`. CP/CR.
 
 ```{r}
-#| label: pipes-6
+#| label: pipes-7
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use rm -r to remove grepping. CP/CR.",

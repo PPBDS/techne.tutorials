@@ -146,7 +146,7 @@ Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/gith
 Then, in the bash Terminal (the reload opens a fresh one, already in `/workspaces/github-2`), run `ls -a`. CP/CR.
 
 ```{r}
-#| label: a-repo-by-hand-4
+#| label: a-repo-by-hand-3
 #| echo: false
 learnr2::question(
   "Point VS Code at your new repo: File -> Open Folder..., type /workspaces/github-2 in the box, and press OK. The window reloads, and VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. Then, in the bash Terminal (the reload opens a fresh one, already in /workspaces/github-2), run ls -a. CP/CR.",
@@ -190,7 +190,7 @@ Also create a `.gitignore` containing `work_files`. In the bash Terminal, run `q
 Before committing, see what Git sees. Run `git status`. CP/CR.
 
 ```{r}
-#| label: a-repo-by-hand-6
+#| label: staging-and-committing-1
 #| echo: false
 learnr2::question(
   "Create work.qmd with the title \"GitHub Practice\", your name as author, format: html, and the sentence: This document is for practicing Git. Also create a .gitignore containing work_files. In the bash Terminal, run quarto render work.qmd. Before committing, see what Git sees. Run git status. CP/CR.",
@@ -486,7 +486,7 @@ git log --oneline
 CP/CR.
 
 ```{r}
-#| label: a-repo-by-hand-7
+#| label: pushing-1
 #| echo: false
 learnr2::question(
   "Look at the Source Control view. The big button now says Publish Branch. This time, do its work with a command. In the bash Terminal, run these commands, one at a time: git push -u origin main, then git log --oneline. CP/CR.",
@@ -576,7 +576,7 @@ Give the repo something worth publishing. In `work.qmd`, change the title to "A 
 Paste a screenshot of the rendered document.
 
 ```{r}
-#| label: a-repo-by-hand-5
+#| label: the-gh-pages-branch-1
 #| echo: false
 learnr2::question(
   "In work.qmd, change the title to \"A Beautiful Graphic\" and add execute: echo: false to the YAML header. Replace the text with a setup chunk that loads tidyverse, with #| message: false, and a second chunk holding an AI-generated plot that uses a built-in data set. In the bash Terminal, run quarto render work.qmd, and look at work.html with Live Server. Paste a screenshot of the rendered document.",
@@ -605,7 +605,7 @@ ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
 Our plot looks like this:
 
 ```{r}
-#| label: a-repo-by-hand-5-answer
+#| label: the-gh-pages-branch-1-answer
 #| echo: false
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
   geom_point(alpha = 0.7) +

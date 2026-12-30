@@ -557,7 +557,7 @@ Docker caches each instruction as its own layer. It reuses every cached layer un
 In your own words, how does Docker decide which layers to rebuild?
 
 ```{r}
-#| label: the-devcontainer-image-23
+#| label: the-devcontainer-image-7
 #| echo: false
 learnr2::question(
   "In your own words, how does Docker decide which layers to rebuild?",
@@ -582,7 +582,7 @@ The two `cache-` lines you copied from the workflow serve this same purpose. `ca
 Find the four `ARG` lines that pin the versions of four AI command-line tools (`CLAUDE_CODE_VERSION`, `CODEX_VERSION`, `GROK_VERSION`, `AIDER_VERSION`). Copy and paste them.
 
 ```{r}
-#| label: the-devcontainer-image-7
+#| label: the-devcontainer-image-8
 #| echo: false
 learnr2::question(
   "Find the four ARG lines that pin the versions of four AI command-line tools (CLAUDE_CODE_VERSION, CODEX_VERSION, GROK_VERSION, AIDER_VERSION). Copy and paste them.",
@@ -611,7 +611,7 @@ The pins are scattered through the file on purpose. The first rule in the header
 A fifth AI tool, the Antigravity CLI (`agy`), is pinned in its own block a little further down. Find its three `ARG` lines. Copy and paste them.
 
 ```{r}
-#| label: the-devcontainer-image-17
+#| label: the-devcontainer-image-9
 #| echo: false
 learnr2::question(
   "A fifth AI tool, the Antigravity CLI (agy), is pinned in its own block a little further down. Find its three ARG lines. Copy and paste them.",
@@ -637,7 +637,7 @@ ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf
 In your own words, what is the difference between a version number and a checksum?
 
 ```{r}
-#| label: the-devcontainer-image-24
+#| label: the-devcontainer-image-10
 #| echo: false
 learnr2::question(
   "In your own words, what is the difference between a version number and a checksum?",
@@ -662,7 +662,7 @@ The digest in the `FROM` line works the same way. It is computed from the image'
 The first `RUN` instruction installs system libraries with `apt-get`. Copy and paste its last line, the one beginning `&& rm -rf`.
 
 ```{r}
-#| label: the-devcontainer-image-8
+#| label: the-devcontainer-image-11
 #| echo: false
 learnr2::question(
   "The first RUN instruction installs system libraries with apt-get. Copy and paste its last line, the one beginning && rm -rf.",
@@ -686,7 +686,7 @@ R packages such as **sf** and **magick** are thin layers over system libraries w
 Find the line inside the `libnode-dev-virtual` package's control file that lists what it `Provides`. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-9
+#| label: the-devcontainer-image-12
 #| echo: false
 learnr2::question(
   "Find the line inside the libnode-dev-virtual package's control file that lists what it Provides. Copy and paste it.",
@@ -718,7 +718,7 @@ Without the fake package, every install that touches **V8** (such as **gt**) pri
 Find the `RUN` instruction that installs the R packages listed in `image/r-packages.txt`. Copy and paste its `chmod` line.
 
 ```{r}
-#| label: the-devcontainer-image-10
+#| label: the-devcontainer-image-13
 #| echo: false
 learnr2::question(
   "Find the RUN instruction that installs the R packages listed in image/r-packages.txt. Copy and paste its chmod line.",
@@ -742,7 +742,7 @@ The build runs as `root`, the all-powerful user, so every file it creates belong
 Find the `ENV` instruction near the top of the file, the one that sets `PKG_SYSREQS`. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-11
+#| label: the-devcontainer-image-14
 #| echo: false
 learnr2::question(
   "Find the ENV instruction near the top of the file, the one that sets PKG_SYSREQS. Copy and paste it.",
@@ -768,7 +768,7 @@ ENV OTEL_R_TRACES_EXPORTER=none \
 Find the `RUN` block that installs the PPBDS course packages from GitHub, the last install step in the file. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-12
+#| label: the-devcontainer-image-15
 #| echo: false
 learnr2::question(
   "Find the RUN block that installs the PPBDS course packages from GitHub, the last install step in the file. Copy and paste it.",
@@ -805,7 +805,7 @@ The argument `dependencies = TRUE` also installs each course package's **Suggest
 Find the `ARG` line that sets `P3M_SNAPSHOT`. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-13
+#| label: the-devcontainer-image-16
 #| echo: false
 learnr2::question(
   "Find the ARG line that sets P3M_SNAPSHOT. Copy and paste it.",
@@ -837,7 +837,7 @@ That happened to this image. One package alone took an hour to compile and came 
 In your own words, what does this image gain by taking its R packages from one dated snapshot?
 
 ```{r}
-#| label: the-devcontainer-image-25
+#| label: the-devcontainer-image-17
 #| echo: false
 learnr2::question(
   "In your own words, what does this image gain by taking its R packages from one dated snapshot?",
@@ -862,7 +862,7 @@ The snapshot applies only while the image is being built. Near its end, the Dock
 Find the `ENV` instruction that sets `RETICULATE_PYTHON`. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-14
+#| label: the-devcontainer-image-18
 #| echo: false
 learnr2::question(
   "Find the ENV instruction that sets RETICULATE_PYTHON. Copy and paste it.",
@@ -888,7 +888,7 @@ Quarto renders Python chunks through the Jupyter engine (`ipykernel`), which nee
 Find the `RUN` instruction that installs Observable Framework. Copy and paste it.
 
 ```{r}
-#| label: the-devcontainer-image-15
+#| label: the-devcontainer-image-19
 #| echo: false
 learnr2::question(
   "Find the RUN instruction that installs Observable Framework. Copy and paste it.",
@@ -917,7 +917,7 @@ Interactive Observable charts inside a Quarto document do not need this tool, be
 Find the last `RUN` instruction in the file, under the comment that begins `Image-size guard`. Copy and paste the line that lists the directories it checks, the one beginning `for d in`.
 
 ```{r}
-#| label: the-devcontainer-image-16
+#| label: the-devcontainer-image-20
 #| echo: false
 learnr2::question(
   "Find the last RUN instruction in the file, under the comment that begins Image-size guard. Copy and paste the line that lists the directories it checks, the one beginning for d in.",

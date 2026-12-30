@@ -156,7 +156,7 @@ Go to [openrouter.ai](https://openrouter.ai/) and sign in. Use the **Sign in wit
 Once you are signed in, copy and paste the URL of the page you land on.
 
 ```{r}
-#| label: key-1
+#| label: your-openrouter-key-1
 #| echo: false
 learnr2::question(
   "Go to https://openrouter.ai/ and sign in, using the Sign in with GitHub option. Once you are signed in, copy and paste the URL of the page you land on.",
@@ -184,7 +184,7 @@ Turn **on** the two settings that mention *free* endpoints. Leave the two about 
 Take a screenshot of the **Data Training** section showing the two settings turned on, and paste it below.
 
 ```{r}
-#| label: key-2
+#| label: your-openrouter-key-2
 #| echo: false
 learnr2::question(
   "Go to https://openrouter.ai/settings/privacy and find the Data Training section. Turn on the two settings that mention free endpoints. Leave the two about paid endpoints and the data discount alone. Take a screenshot of the Data Training section showing the two settings turned on, and paste it below.",
@@ -235,7 +235,7 @@ Copy the key when it is shown --- this is the only time you will see it --- and 
 **Do not paste the key into this tutorial.** Copy and paste only the *name* you gave the key.
 
 ```{r}
-#| label: key-3
+#| label: your-openrouter-key-3
 #| echo: false
 learnr2::question(
   "Go to https://openrouter.ai/workspaces/default/keys, the API Keys page of your default workspace, and create a key named codespace. Copy the key when it is shown, since this is the only time you will see it, and paste it somewhere you can get at it for the next exercise. Do not paste the key into this tutorial. Copy and paste only the name you gave the key.",
@@ -275,7 +275,7 @@ echo ${OPENROUTER_API_KEY:0:8}
 CP/CR --- the second command only.
 
 ```{r}
-#| label: key-4
+#| label: your-openrouter-key-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, set the key as an environment variable, replacing the placeholder with your actual key: run export OPENROUTER_API_KEY=sk-or-v1-your-actual-key-here. Then run echo ${OPENROUTER_API_KEY:0:8}, which prints only the first eight characters. CP/CR, the second command only.",
@@ -308,7 +308,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 CP/CR.
 
 ```{r}
-#| label: key-5
+#| label: your-openrouter-key-5
 #| echo: false
 learnr2::question(
   "In the bash Terminal, use the key to ask OpenRouter what it knows about your account: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep -E '\"label\"|\"usage\"|\"is_free_tier\"'. CP/CR.",
@@ -345,7 +345,7 @@ echo ${OPENROUTER_API_KEY:0:8}
 CP/CR.
 
 ```{r}
-#| label: key-6
+#| label: your-openrouter-key-6
 #| echo: false
 learnr2::question(
   "Open a new bash Terminal (the + in the top-right corner of the Panel). In that new bash Terminal, run echo ${OPENROUTER_API_KEY:0:8}. CP/CR.",
@@ -380,7 +380,7 @@ Under **Codespace user secrets**, click **New secret**, exactly as you did then.
 Take a screenshot of the **Codespace user secrets** list showing the new secret, and paste it below. The list shows names only, never the value, so the screenshot is safe to submit.
 
 ```{r}
-#| label: key-7
+#| label: your-openrouter-key-7
 #| echo: false
 learnr2::question(
   "Go to https://github.com/settings/codespaces. Under Codespace user secrets, click New secret. Name it OPENROUTER_API_KEY, paste your key as the value, and under Repository access select PPBDS/codespace-starter. Save it. Take a screenshot of the Codespace user secrets list showing the new secret, and paste it below.",
@@ -410,7 +410,7 @@ One catch: GitHub hands over secrets when a Codespace **starts**, and this one i
 In your own words, how is a Codespaces secret different from a key you set with `export`?
 
 ```{r}
-#| label: key-9
+#| label: your-openrouter-key-8
 #| echo: false
 learnr2::question(
   "In your own words, how is a Codespaces secret different from a key you set with export?",
@@ -437,7 +437,7 @@ Ask AI to create a `.gitignore` in your `openrouter` repo containing `.env` on i
 In the bash Terminal, run `cat .gitignore`. CP/CR.
 
 ```{r}
-#| label: key-8
+#| label: your-openrouter-key-9
 #| echo: false
 learnr2::question(
   "Ask AI to create a .gitignore in your openrouter repo containing .env on its own line. In the bash Terminal, run cat .gitignore. CP/CR.",
@@ -477,7 +477,7 @@ aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'
 CP/CR.
 
 ```{r}
-#| label: aider-1
+#| label: driving-a-model-1
 #| echo: false
 learnr2::question(
   "In the bash Terminal, in your openrouter repo, run aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'. CP/CR.",
@@ -517,7 +517,7 @@ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print
 CP/CR.
 
 ```{r}
-#| label: aider-2
+#| label: driving-a-model-2
 #| echo: false
 learnr2::question(
   "Ask OpenRouter instead. In the bash Terminal, run curl -s https://openrouter.ai/api/v1/models | python -c \"import sys, json; print('\\n'.join(sorted(m['id'] for m in json.load(sys.stdin)['data'] if m['id'].endswith(':free'))))\". CP/CR.",
@@ -559,7 +559,7 @@ In `google/gemma-4-31b-it:free`, `google` is the company that made it, `gemma-4-
 In your own words, what was wrong with the list of free models that `aider` printed?
 
 ```{r}
-#| label: aider-10
+#| label: driving-a-model-3
 #| echo: false
 learnr2::question(
   "In your own words, what was wrong with the list of free models that aider printed?",
@@ -594,7 +594,7 @@ Answer `Yes` if it offers to add `.aider*` to your `.gitignore`.
 Copy and paste the banner `aider` prints when it starts.
 
 ```{r}
-#| label: aider-3
+#| label: driving-a-model-4
 #| echo: false
 learnr2::question(
   "In your first bash Terminal, the one where you typed the export line, start aider with any model from the list you just printed: run aider --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free --no-auto-commits (substituting another model from your list if that one is gone). Answer Yes if it offers to add .aider* to your .gitignore. Copy and paste the banner aider prints when it starts.",
@@ -633,7 +633,7 @@ Create hello.R which prints the number of rows in the diamonds data set from ggp
 `aider` is occupying your first bash Terminal, so leave it running there. When it finishes, switch to your second bash Terminal by clicking its tab on the right side of the Panel. (If you closed it, open another with the `+` button.) In that bash Terminal, run `cat hello.R`. CP/CR.
 
 ```{r}
-#| label: aider-4
+#| label: driving-a-model-5
 #| echo: false
 learnr2::question(
   "At the aider prompt, type: Create hello.R which prints the number of rows in the diamonds data set from ggplot2. When it finishes, leave aider running and switch to your second bash Terminal by clicking its tab on the right side of the Panel (or open another with the + button). In that bash Terminal, run cat hello.R. CP/CR.",
@@ -661,7 +661,7 @@ A free model handles a two-line script easily and struggles badly with a big cha
 Go back to your first bash Terminal, where `aider` is running. At the `aider` prompt, run `/tokens`. CP/CR.
 
 ```{r}
-#| label: aider-5
+#| label: driving-a-model-6
 #| echo: false
 learnr2::question(
   "Go back to your first bash Terminal, where aider is running. At the aider prompt, run /tokens. CP/CR.",
@@ -701,7 +701,7 @@ The dollar column is all zeros because this model is free. On a paid model those
 Look at the table that `/tokens` printed. Describe what this table shows.
 
 ```{r}
-#| label: aider-11
+#| label: driving-a-model-7
 #| echo: false
 learnr2::question(
   "Look at the table that /tokens printed. Describe what this table shows.",
@@ -732,7 +732,7 @@ Switch models without leaving the session. Pick a *different* model from the liv
 CP/CR.
 
 ```{r}
-#| label: aider-6
+#| label: driving-a-model-8
 #| echo: false
 learnr2::question(
   "Switch models without leaving the session. Pick a different model from the live list you printed in Exercise 2, and put openrouter/ on the front of it. At the aider prompt, run /model openrouter/google/gemma-4-31b-it:free (or another model from your list). CP/CR.",
@@ -774,7 +774,7 @@ Ask the new model a question about the code, without letting it edit anything. S
 CP/CR.
 
 ```{r}
-#| label: aider-7
+#| label: driving-a-model-9
 #| echo: false
 learnr2::question(
   "Still at the aider prompt, run /ask What would break in hello.R if ggplot2 were not installed? CP/CR.",
@@ -815,7 +815,7 @@ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_A
 CP/CR.
 
 ```{r}
-#| label: aider-8
+#| label: driving-a-model-10
 #| echo: false
 learnr2::question(
   "Leave aider by typing /quit. That gives you back your first bash Terminal, the one that has the key. There, check what all that cost you: run curl -s https://openrouter.ai/api/v1/key -H \"Authorization: Bearer $OPENROUTER_API_KEY\" | python -m json.tool | grep '\"usage\"'. CP/CR.",
@@ -847,7 +847,7 @@ Commit and push your work --- `hello.R`, `.gitignore`, and the `AGENTS.md` that 
 In the bash Terminal, run `git log --oneline`. CP/CR.
 
 ```{r}
-#| label: aider-9
+#| label: driving-a-model-11
 #| echo: false
 learnr2::question(
   "Commit and push your work --- hello.R, .gitignore, and the AGENTS.md that connect-repo added. In the bash Terminal, run git log --oneline. CP/CR.",

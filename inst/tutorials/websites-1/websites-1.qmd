@@ -186,7 +186,7 @@ YAML files are how [Quarto projects](https://quarto.org/docs/projects/quarto-pro
 Look at the output of `show_file("_quarto.yml")`. Describe what each of the three parts of this file shows.
 
 ```{r}
-#| label: examining-files-7
+#| label: examining-files-2
 #| echo: false
 learnr2::question(
   "Look at the output of show_file(\"_quarto.yml\"). Describe what each of the three parts of this file shows.",
@@ -218,7 +218,7 @@ CP/CR.
 
 
 ```{r}
-#| label: examining-files-4
+#| label: examining-files-3
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run cat index.qmd. CP/CR.",
@@ -261,7 +261,7 @@ CP/CR.
 
 
 ```{r}
-#| label: examining-files-5
+#| label: examining-files-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run cat .gitignore. CP/CR.",
@@ -292,7 +292,7 @@ Commit and push all files with the message "initial version".
 Run `git log -n 1` in the bash Terminal. CP/CR.
 
 ```{r}
-#| label: examining-files-6
+#| label: examining-files-5
 #| echo: false
 learnr2::question(
   "Commit and push all files with the message \"initial version\". Run git log -n 1 in the bash Terminal. CP/CR.",
@@ -356,7 +356,7 @@ If you look at the `_site` directory in the Explorer pane, you will see many new
 Rendering added a new directory, `_site`, to your project. In the bash Terminal, run `ls _site`. CP/CR.
 
 ```{r}
-#| label: rendering-and-previewing-3
+#| label: rendering-and-previewing-2
 #| echo: false
 learnr2::question(
   "Rendering added a new directory, _site, to your project. In the bash Terminal, run ls _site. CP/CR.",
@@ -392,7 +392,7 @@ cat .gitignore
 CP/CR.
 
 ```{r}
-#| label: rendering-and-previewing-4
+#| label: rendering-and-previewing-3
 #| echo: false
 learnr2::question(
   "Look at the Source Control button. Note how many new files there are. Most of this is generated output that does not belong on GitHub. Add _site to the .gitignore. Press Enter after it, so that the file ends with a newline. Save the file. In the bash Terminal, run cat .gitignore. CP/CR.",
@@ -420,7 +420,7 @@ Ignoring `_site` is [recommended](https://quarto.org/docs/publishing/github-page
 In the bash Terminal, run `quarto preview`. CP/CR.
 
 ```{r}
-#| label: rendering-and-previewing-5
+#| label: rendering-and-previewing-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run quarto preview. CP/CR.",
@@ -453,7 +453,7 @@ The address in your browser is not `localhost`. It ends in `app.github.dev`, bec
 Look at your website in the browser. Click on the "About" link, and then on the "Home" link. Paste a screenshot of the entire home page.
 
 ```{r}
-#| label: rendering-and-previewing-7
+#| label: rendering-and-previewing-5
 #| echo: false
 learnr2::question(
   "Look at your website in the browser. Click on the \"About\" link, and then on the \"Home\" link. Paste a screenshot of the entire home page.",
@@ -484,7 +484,7 @@ Each time you click a link, `quarto preview` adds a line to its output in the ba
 Describe what the home page of your site shows, starting from the top.
 
 ```{r}
-#| label: rendering-and-previewing-11
+#| label: rendering-and-previewing-6
 #| echo: false
 learnr2::question(
   "Describe what the home page of your site shows, starting from the top.",
@@ -511,7 +511,7 @@ The advantage of `quarto preview` is that the website updates whenever you edit 
 Click on the "About" link in your browser. Paste a screenshot of the About page.
 
 ```{r}
-#| label: rendering-and-previewing-10
+#| label: rendering-and-previewing-7
 #| echo: false
 learnr2::question(
   "The advantage of quarto preview is that the website updates whenever you edit and save a QMD file. Leave it running. Open about.qmd in the Editor, replace \"About this site\" with your name, and save the file. Click on the \"About\" link in your browser. Paste a screenshot of the About page.",
@@ -550,7 +550,7 @@ Always commit and push before you publish. Commit all your changes with the mess
 In the bash Terminal, run `git log --oneline -2`. CP/CR.
 
 ```{r}
-#| label: publishing-14
+#| label: publishing-1
 #| echo: false
 learnr2::question(
   "Always commit and push before you publish. Commit all your changes with the message Edit About page, and push. In the bash Terminal, run git log --oneline -2. CP/CR.",
@@ -631,7 +631,7 @@ There are other publishing options besides GitHub Pages. You would replace `gh-p
 View your website in the browser. Copy/paste its URL.
 
 ```{r}
-#| label: publishing-5
+#| label: publishing-3
 #| echo: false
 learnr2::question(
   "View your website in the browser. Copy/paste its URL.",
@@ -653,7 +653,7 @@ The URL follows the usual GitHub Pages pattern: your GitHub username followed by
 Publishing left your source files untouched. The website went to the `gh-pages` branch. In the bash Terminal, run `git ls-tree --name-only gh-pages`. CP/CR.
 
 ```{r}
-#| label: publishing-7
+#| label: publishing-4
 #| echo: false
 learnr2::question(
   "Publishing left your source files untouched. The website went to the gh-pages branch. In the bash Terminal, run git ls-tree --name-only gh-pages. CP/CR.",
@@ -685,7 +685,7 @@ styles.css
 Look at the output of `git ls-tree`. Describe what this listing shows.
 
 ```{r}
-#| label: publishing-15
+#| label: publishing-5
 #| echo: false
 learnr2::question(
   "Look at the output of git ls-tree. Describe what this listing shows.",
@@ -710,7 +710,7 @@ The listing shows the files on the `gh-pages` branch: two HTML pages, `index.htm
 From your `websites-1` repo's page on GitHub, click **Settings** in the top menu, and then **Pages** in the left-hand menu. Paste a screenshot of the sentence near the top which says where your site is live.
 
 ```{r}
-#| label: publishing-8
+#| label: publishing-6
 #| echo: false
 learnr2::question(
   "From your websites-1 repo's page on GitHub, click Settings in the top menu, and then Pages in the left-hand menu. Paste a screenshot of the sentence near the top which says where your site is live.",
@@ -753,7 +753,7 @@ CP/CR.
 
 
 ```{r}
-#| label: publishing-10
+#| label: changing-the-site-1
 #| echo: false
 learnr2::question(
   "Open the _quarto.yml file in the Editor. Change title: \"A New Website\" to title: \"A New Website, second edition\". Save the file. In the R Terminal, run show_file(\"_quarto.yml\", start = 4, end = 5). CP/CR.",
@@ -778,7 +778,7 @@ The website title exists in three places: `_quarto.yml`, the rendered files in `
 In the bash Terminal, run `quarto preview`. Paste a screenshot of the home page once it comes up in your browser.
 
 ```{r}
-#| label: publishing-11
+#| label: changing-the-site-2
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run quarto preview. Paste a screenshot of the home page once it comes up in your browser.",
@@ -815,7 +815,7 @@ Stop `quarto preview` with `Ctrl + c`. Commit all your changes with the message 
 In the bash Terminal, run `git log -n 2`. The `-n 2` option causes Git to show only the last two commits. CP/CR.
 
 ```{r}
-#| label: publishing-13
+#| label: changing-the-site-3
 #| echo: false
 learnr2::question(
   "Stop quarto preview with Ctrl + c. Commit all your changes with the message Change site title, and push. In the bash Terminal, run git log -n 2. The -n 2 option causes Git to show only the last two commits. CP/CR.",
@@ -851,7 +851,7 @@ In the bash Terminal, run `quarto publish`, without `gh-pages`. Press `Enter` to
 CP/CR.
 
 ```{r}
-#| label: publishing-12
+#| label: changing-the-site-4
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run quarto publish, without gh-pages. Press Enter to confirm the address. When it finishes, reload your published site until the new title appears. This can take a minute or two. CP/CR.",

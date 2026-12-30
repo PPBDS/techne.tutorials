@@ -228,7 +228,7 @@ ls data
 CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-13
+#| label: billboard-hot-100-1
 #| echo: false
 learnr2::question(
   "Download billboard.csv into your data/ directory. In the R Terminal, run download.file(\"https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-1/data/billboard.csv\", \"data/billboard.csv\"). In a bash Terminal, run ls data. CP/CR.",
@@ -254,7 +254,7 @@ Add a new chunk that reads `data/billboard.csv` into an object named `billboard`
 Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-14
+#| label: billboard-hot-100-2
 #| echo: false
 learnr2::question(
   "Add a new chunk that reads data/billboard.csv into an object named billboard and then prints it. Suppress the column specification that readr prints while parsing. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -266,7 +266,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-14-answer
+#| label: billboard-hot-100-2-answer
 #| echo: true
 billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
 billboard
@@ -283,7 +283,7 @@ That chunk does two jobs: it defines `billboard` and it prints it. Reading a fil
 In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-15
+#| label: billboard-hot-100-3
 #| echo: false
 learnr2::question(
   "That chunk does two jobs: it defines billboard and it prints it. Reading a file is a step worth saving between renders, so it should stand alone. Delete the printing line, leaving only the line that reads the file into billboard. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -311,7 +311,7 @@ In the bash Terminal, run `ls` to confirm the directory is there.
 CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-16
+#| label: billboard-hot-100-4
 #| echo: false
 learnr2::question(
   "Add #| cache: true as the first line inside that chunk, then render. Rendering with caching turned on creates a work_cache/ directory next to your work.qmd, which stores the parsed data so later renders reload it instead of reading the file again. In the bash Terminal, run ls to confirm the directory is there. CP/CR.",
@@ -337,7 +337,7 @@ The Source Control change count just jumped, because `work_cache/` and everythin
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-17
+#| label: billboard-hot-100-5
 #| echo: false
 learnr2::question(
   "Add work_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
@@ -362,7 +362,7 @@ With both generated directories ignored, the only changes git now sees are `work
 Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from `billboard`: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-2
+#| label: billboard-hot-100-6
 #| echo: false
 learnr2::question(
   "Leave the data chunk alone. Start a new code chunk below it that prints just a few identifying columns from billboard: artist, track, date entered, and the first four week columns. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -374,7 +374,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-2-answer
+#| label: billboard-hot-100-6-answer
 #| echo: true
 billboard |>
   select(artist, track, date.entered, wk1:wk4) |>
@@ -390,7 +390,7 @@ The weekly columns are relative to when each song entered the chart. `wk4` means
 Summarize the `date.entered` column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-3
+#| label: billboard-hot-100-7
 #| echo: false
 learnr2::question(
   "Summarize the date.entered column so you can see the time period covered by the dataset. Update your working chunk, render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -402,7 +402,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-3-answer
+#| label: billboard-hot-100-7-answer
 #| echo: true
 summary(billboard$date.entered)
 ```
@@ -418,7 +418,7 @@ Make a histogram of the `wk1` rankings, including the number of values used in t
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: billboard-hot-100-4
+#| label: billboard-hot-100-8
 #| echo: false
 learnr2::question(
   "Make a histogram of the wk1 rankings, including the number of values used in the plot. Update your working chunk to make it, render, and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -432,7 +432,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-4-answer
+#| label: billboard-hot-100-8-answer
 #| echo: true
 ggplot(billboard, aes(x = wk1)) +
   geom_histogram(binwidth = 5, boundary = 0, fill = "steelblue", color = "white") +
@@ -454,7 +454,7 @@ Rankings run backwards from most numeric measures: rank 1 is more popular than r
 Look at the histogram in your rendered page. Describe what this graphic shows.
 
 ```{r}
-#| label: billboard-hot-100-19
+#| label: billboard-hot-100-9
 #| echo: false
 learnr2::question(
   "Look at the histogram in your rendered page. Describe what this graphic shows.",
@@ -479,7 +479,7 @@ The best debut belongs to "Maria, Maria" by Santana, which entered at #15. Not o
 Create a small table showing how many rankings are missing and present for `wk1`, `wk4`, `wk10`, `wk20`, `wk40`, and `wk76`. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-6
+#| label: billboard-hot-100-10
 #| echo: false
 learnr2::question(
   "Create a small table showing how many rankings are missing and present for wk1, wk4, wk10, wk20, wk40, and wk76. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -491,7 +491,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-6-answer
+#| label: billboard-hot-100-10-answer
 #| echo: true
 billboard |>
   summarise(
@@ -521,7 +521,7 @@ Reshape `billboard` so the week columns become two columns, `week` and `rank`, t
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: billboard-hot-100-8
+#| label: billboard-hot-100-11
 #| echo: false
 learnr2::question(
   "Reshape billboard so the week columns become two columns, week and rank, then plot each song's ranking over time. Update your working chunk, render, and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -535,7 +535,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-8-answer
+#| label: billboard-hot-100-11-answer
 #| echo: true
 billboard |>
   mutate(song = str_c(artist, " - ", track)) |>
@@ -567,7 +567,7 @@ Most lines stop at week 20. The chart holds 146 of these songs in week 20 and on
 Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-18
+#| label: billboard-hot-100-12
 #| echo: false
 learnr2::question(
   "Count the songs whose last week on the chart is exactly week 20, and how many of those were ranked below 50 in that week. Update your working chunk, render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -579,7 +579,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-18-answer
+#| label: billboard-hot-100-12-answer
 #| echo: true
 billboard |>
   pivot_longer(
@@ -608,7 +608,7 @@ Billboard has a *recurrent* rule: a song that has been on the Hot 100 for 20 wee
 In your own words, explain what Billboard's recurrent rule says.
 
 ```{r}
-#| label: billboard-hot-100-20
+#| label: billboard-hot-100-13
 #| echo: false
 learnr2::question(
   "In your own words, explain what Billboard's recurrent rule says.",
@@ -635,7 +635,7 @@ The full trajectory plot is useful, but it is too dense to explain individual st
 Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run `show_file("work.qmd")`. CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-10
+#| label: billboard-hot-100-14
 #| echo: false
 learnr2::question(
   "Create a song-level summary with each song's first rank, best rank, first week at its best rank, and total weeks on the chart. Then identify three notable top-10 songs: the fastest song to reach number one, the slowest song to reach number one, and the top-10 song with the longest chart run. Render. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
@@ -647,7 +647,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-10-answer
+#| label: billboard-hot-100-14-answer
 #| echo: true
 billboard_song_summary <- billboard |>
   mutate(song = str_c(artist, " - ", track)) |>
@@ -695,7 +695,7 @@ Plot only the songs that reached the top 10. Show all top-10 songs in gray, then
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: billboard-hot-100-11
+#| label: billboard-hot-100-15
 #| echo: false
 learnr2::question(
   "Plot only the songs that reached the top 10. Show all top-10 songs in gray, then highlight the three notable songs from the previous exercise in color, with a legend showing their names. Render and inspect the plot in the rendered HTML. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -709,7 +709,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: billboard-hot-100-11-answer
+#| label: billboard-hot-100-15-answer
 #| echo: true
 billboard_longer <- billboard |>
   mutate(song = str_c(artist, " - ", track)) |>
@@ -800,7 +800,7 @@ Drawing the whole population in gray and a few named songs in color is a standar
 Look at your final plot. Describe what this graphic shows.
 
 ```{r}
-#| label: billboard-hot-100-21
+#| label: billboard-hot-100-16
 #| echo: false
 learnr2::question(
   "Look at your final plot. Describe what this graphic shows.",
@@ -837,7 +837,7 @@ git log --oneline -3
 CP/CR.
 
 ```{r}
-#| label: billboard-hot-100-12
+#| label: billboard-hot-100-17
 #| echo: false
 learnr2::question(
   "Commit and push the Billboard work. Use the commit message: Add Billboard chart analysis. In the bash Terminal, run git log --oneline -3. CP/CR.",
