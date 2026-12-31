@@ -10,8 +10,8 @@ when its picture is in place.
 
 - [ ] **new** `images/link-file.png` ([line 513](inst/tutorials/terminal-2/terminal-2.qmd#L513)): the student has never been told that text in the Terminal can be clicked, and the underline appears only while the key is held down.
 - [ ] **new** `images/terminal-find.png` ([line 574](inst/tutorials/terminal-2/terminal-2.qmd#L574)): shows the student what the answer should look like: the search box and the highlighted matches.
-- [ ] **new** `images/open-in-terminal.png` ([line 631](inst/tutorials/terminal-2/terminal-2.qmd#L631)): the menu that a right-click opens in the Explorer is long, and the student has to find one item in it.
-- [ ] **new** `images/maximize-panel.png` ([line 694](inst/tutorials/terminal-2/terminal-2.qmd#L694)): the icon is small and unlabeled, and no earlier tutorial points at it.
+- [ ] **new** `images/open-in-terminal.png` ([line 629](inst/tutorials/terminal-2/terminal-2.qmd#L629)): the menu that a right-click opens in the Explorer is long, and the student has to find one item in it.
+- [ ] **new** `images/maximize-panel.png` ([line 692](inst/tutorials/terminal-2/terminal-2.qmd#L692)): the icon is small and unlabeled, and no earlier tutorial points at it.
 
 ## 18. Dotfiles
 

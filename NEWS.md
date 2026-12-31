@@ -19,7 +19,10 @@
 * Terminal 2 has a new section, "The Terminal window": clicking paths and
   addresses in output, searching the Terminal, dragging a file in from the
   Explorer, opening a terminal in a chosen directory, and the Panel at full
-  size. Four pictures for it are still to be taken.
+  size. Four pictures for it are still to be taken. Its steps were checked
+  in VS Code in the student image: the dropped path does arrive in quotation
+  marks, and the icon that enlarges the Panel is four corners named Maximize
+  Panel, not an arrowhead.
 
 * Files shows the Codespace's filesystem as a drawn picture in place of a text
   diagram. `data-raw/filesystem-diagram.R` draws it.

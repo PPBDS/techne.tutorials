@@ -612,8 +612,6 @@ learnr2::question(
 
 ###
 
-<!-- WORDING NOTE: this transcript was not taken from a real run. Check whether VS Code puts quotation marks around the dropped path, and correct the transcript and the paragraph below it to match. Then delete this comment. -->
-
 ```{.output}
 terminal-2 $ wc -l '/workspaces/terminal-2/data/penguins.csv'
 345 /workspaces/terminal-2/data/penguins.csv
@@ -671,7 +669,7 @@ You now have one more terminal than you need. Close the new one with its trash c
 
 ### Exercise 5
 
-The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had.
+The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them, just left of the `X`, is a small square drawn as four corners. Point at it and VS Code names it **Maximize Panel**. Click it, and the Panel grows to fill the space the Editor had.
 
 Paste a screenshot of the whole VS Code window with the Panel at full size.
 
@@ -679,7 +677,7 @@ Paste a screenshot of the whole VS Code window with the Panel at full size.
 #| label: the-terminal-window-5
 #| echo: false
 learnr2::question(
-  "The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word TERMINAL. One of them is an arrowhead that points up. Click it, and the Panel grows to fill the space the Editor had. Paste a screenshot of the whole VS Code window with the Panel at full size.",
+  "The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word TERMINAL. One of them, just left of the X, is a small square drawn as four corners. Point at it and VS Code names it Maximize Panel. Click it, and the Panel grows to fill the space the Editor had. Paste a screenshot of the whole VS Code window with the Panel at full size.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -689,7 +687,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the Terminal filling the window from just below the top bar to the Status Bar, with no Editor above it. The arrowhead now points down.
+Your screenshot should show the Terminal filling the window from just below the top bar to the Status Bar, with no Editor above it. The icon you clicked is now highlighted, and its name has changed to **Restore Panel**.
 
 <!-- SCREENSHOT TODO (new): images/maximize-panel.png
 Why: the icon is small and unlabeled, and no earlier tutorial points at it.
@@ -700,8 +698,8 @@ Capture: the top edge of the Panel only, from the word TERMINAL to the icons
 at its right end.
 Must show: the row of icons, with a red box around the one that makes the
 Panel larger.
-Check: the exercise calls the icon an arrowhead that points up and says it
-points down afterwards. Correct the prose, the text of the question and the
+Check: the exercise calls the icon a small square drawn as four corners, named
+Maximize Panel, and says it is highlighted and named Restore Panel afterwards. Correct the prose, the text of the question and the
 answer if the icon looks different.
 Then: save as images/maximize-panel.png (create the images folder if it is
 missing) and replace this comment with
@@ -712,7 +710,7 @@ screenshot of the whole VS Code window".
 
 ###
 
-Click the arrowhead again to bring the Editor back. Two keys are worth knowing as well. `` Ctrl + ` `` (the backtick, at the top left of most keyboards) hides the Panel and shows it again. `Cmd + Up` on a Mac, or `Ctrl + Up` elsewhere, jumps back to the previous command in the Terminal, which is a fast way to find where a long answer began.
+Click the icon again to bring the Editor back. Two keys are worth knowing as well. `` Ctrl + ` `` (the backtick, at the top left of most keyboards) hides the Panel and shows it again. `Cmd + Up` on a Mac, or `Ctrl + Up` elsewhere, jumps back to the previous command in the Terminal, which is a fast way to find where a long answer began.
 
 ## Running programs
 
