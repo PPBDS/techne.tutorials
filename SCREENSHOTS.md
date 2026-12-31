@@ -20,12 +20,12 @@ shows the student what the answer should look like: the search box and
 the highlighted matches.
 
 **new** `images/open-in-terminal.png` ([line
-631](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L631)):
+629](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L629)):
 the menu that a right-click opens in the Explorer is long, and the
 student has to find one item in it.
 
 **new** `images/maximize-panel.png` ([line
-694](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L694)):
+692](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L692)):
 the icon is small and unlabeled, and no earlier tutorial points at it.
 
 ## 18. Dotfiles
