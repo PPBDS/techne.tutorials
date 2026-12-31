@@ -125,7 +125,7 @@ learnr2::question(
 antigravity $ agy
 
 
-      ▄▀▀▄        Antigravity CLI 1.6.1
+      ▄▀▀▄        Antigravity CLI 1.6.7
      ▀▀▀▀▀▀       your-name@ncf.edu
     ▀▀▀▀▀▀▀▀      GCP Project: techne-fall-2026
    ▄▀▀    ▀▀▄     Gemini Carbon (Medium)
@@ -164,7 +164,7 @@ Antigravity CLI   general    commands    shortcuts   (←/→ or tab to cycle)
 Antigravity CLI understands your codebase, makes edits with your permission,
 and executes commands — right from your terminal.
 
-Version 1.6.1
+Version 1.6.7
 your-name@ncf.edu
 Workspace:      /workspaces/antigravity
 Project Config: ~/.gemini/config/projects/default-cli-project.json
@@ -475,13 +475,13 @@ learnr2::question(
 
 ```{.output}
 antigravity $ agy --version
-1.6.4
+1.6.7
 antigravity $
 ```
 
 ###
 
-This number may be higher than the one in the banner from Exercise 1, because Antigravity updates itself. It also remembers your sign-in on this machine, so the next `agy` goes straight to the `>` prompt. A new Codespace asks you to sign in again, with the same steps as Exercise 1.
+This is the same number as in the banner from Exercise 1: it is the version our image pins. Elsewhere, Antigravity updates itself to Google's newest version, but in our Codespace it does not, so the number changes only when the image does. It also remembers your sign-in on this machine, so the next `agy` goes straight to the `>` prompt. A new Codespace asks you to sign in again, with the same steps as Exercise 1.
 
 ### Exercise 8
 

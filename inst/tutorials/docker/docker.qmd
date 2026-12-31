@@ -178,11 +178,14 @@ RUN set -eu; \
 # build, so the file is pinned by version, build id and checksum. All three
 # values come from the installer's manifest; scripts/check-pins.sh reads it.
 # agy goes where the Antigravity VS Code extension looks for it, so a student
-# who installs that extension does not download a second copy.
+# who installs that extension does not download a second copy. agy replaces
+# itself with the newest version in the background unless told not to; the
+# variable keeps students on the pinned one.
 ARG ARF_VERSION=0.7.4
-ARG AGY_VERSION=1.6.1
-ARG AGY_BUILD=5833254750781440
-ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0
+ENV AGY_CLI_DISABLE_AUTO_UPDATE=true
+ARG AGY_VERSION=1.6.7
+ARG AGY_BUILD=6098544143237120
+ARG AGY_SHA512=2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b
 USER rstudio
 RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fsSL --retry 5 --retry-all-errors --retry-delay 10 \
@@ -283,11 +286,12 @@ LABEL devcontainer.metadata="[{\"id\":\"ghcr.io/devcontainers/features/common-ut
 # Course packages, from GitHub, with the packages they suggest
 # (dependencies = TRUE): a tutorial package's Suggests are what its tutorials
 # load. learnr2 is its development version, at one pinned commit. Docker
-# reuses this layer until its text changes, so change COURSE_PKG_REFRESH to
-# pick up new commits of the course packages. Then pre-render every tutorial,
-# so a student's first launch of one is instant.
+# reuses this layer until its text changes, so build.yml sets
+# COURSE_PKG_REFRESH to the tutorial packages' newest commits: every build
+# has their latest. Then pre-render every tutorial, so a student's first
+# launch of one is instant.
 ARG LEARNR2_COMMIT=aa1691bb8541faae636c0a541498895d16cafa66
-ARG COURSE_PKG_REFRESH=2026-12-27
+ARG COURSE_PKG_REFRESH=local
 RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
  && R -q -e 'pak::pkg_install(c(paste0("PPBDS/learnr2@", Sys.getenv("LEARNR2_COMMIT")), "PPBDS/techne.tutorials", "learnr2-tutorials/openintro.modern"), dependencies = TRUE)' \
  && HOME=/home/rstudio R -q -e 'learnr2::prerender_tutorials()' \
@@ -413,11 +417,19 @@ jobs:
         id: candidate
         run: echo "tag=${REGISTRY}/${IMAGE}:sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
+      - name: Newest commits of the course packages
+        id: course
+        run: |
+          set -euo pipefail
+          sha() { git ls-remote "https://github.com/$1" HEAD | cut -c1-12 | grep .; }
+          echo "refresh=$(sha PPBDS/techne.tutorials)-$(sha learnr2-tutorials/openintro.modern)" | tee -a "$GITHUB_OUTPUT"
+
       - name: Build and push the candidate
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
+          build-args: COURSE_PKG_REFRESH=${{ steps.course.outputs.refresh }}
           tags: ${{ steps.candidate.outputs.tag }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -460,6 +472,7 @@ learnr2::question(
 with:
   context: .
   push: true
+  build-args: COURSE_PKG_REFRESH=${{ steps.course.outputs.refresh }}
   tags: ${{ steps.candidate.outputs.tag }}
   labels: ${{ steps.meta.outputs.labels }}
   cache-from: type=gha
@@ -623,14 +636,18 @@ learnr2::question(
 ###
 
 ```{.output}
-ARG AGY_VERSION=1.6.1
-ARG AGY_BUILD=5833254750781440
-ARG AGY_SHA512=30b9f46b8d3574f6b264ea4599d98ef026e32b46e0bcb1605221d8e2796968adf7ab5e5fafefde73719bca5fc3cc481fdc2716061d0463c76961533e3ebcf2c0
+ARG AGY_VERSION=1.6.7
+ARG AGY_BUILD=6098544143237120
+ARG AGY_SHA512=2de21550d8eebf98b21e7c5bbb430dadece3dc66a1ae021cab3feeab2fe42b76fc5729f446f4d7158f645225034b78465dcbdbcda4b7cab20500744de58fba6b
 ```
 
 ###
 
 `agy` comes from no package registry, and its own installer always fetches whatever is latest. So the Dockerfile skips the installer and downloads one exact file, named by a version and a build id. The third `ARG` is a **checksum**: `sha512sum -c` in the `RUN` below compares the download against it and stops the build if even one byte differs. A version number says which file you asked for. A checksum proves which file you got.
+
+###
+
+A pinned download is not enough on its own, because `agy` also updates itself: in the background, it replaces its own file with Google's newest version. The `ENV AGY_CLI_DISABLE_AUTO_UPDATE=true` line just above the three `ARG`s turns that off. So in our Codespace, `agy --version` reports the version this Dockerfile pins, and it changes only when PPBDS changes the pin and releases a new image.
 
 ### Exercise 10
 
@@ -792,7 +809,7 @@ RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
 
 Installing each course package straight from its GitHub default branch (instead of CRAN) matches PPBDS practice. The ecosystem expects the development version. Their dependencies are another matter: they come from the dated snapshot, so a rebuild gets exactly the same versions.
 
-The `echo` line and the `COURSE_PKG_REFRESH` `ARG` just above the block are a cache-bust knob. Docker caches layers by instruction text, so a rebuild with an unchanged Dockerfile would reuse this layer and silently ship stale course packages. Changing the value changes the instruction text, which rebuilds this layer and the few steps after it.
+The `echo` line and the `COURSE_PKG_REFRESH` `ARG` just above the block are a cache-bust knob. Docker reuses a layer until its instruction, or a value the instruction uses, changes. So a rebuild with an unchanged Dockerfile would reuse this layer and silently ship stale course packages. Nobody turns this knob by hand. The `Newest commits of the course packages` step in the workflow looks up the latest commit of **techne.tutorials** and of **openintro.modern**, and `build-args:` passes them in as `COURSE_PKG_REFRESH`. When either package has a new commit, the value changes, which rebuilds this layer and the few steps after it, so every build has the newest tutorials. The `local` in the Dockerfile is only the value for a build that does not set it. **learnr2** does not move this way. It changes only when someone edits `LEARNR2_COMMIT`.
 
 The third line renders every tutorial ahead of time, which is why this tutorial opened quickly. The last line deletes what `pak` leaves behind: a temporary directory and a download cache.
 
