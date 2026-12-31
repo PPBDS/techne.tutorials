@@ -75,8 +75,6 @@ The file format is the base guide’s, with these house choices:
   `turning-it-on-3`. A helper chunk in the same exercise adds a suffix
   (`turning-it-on-3-answer`). When an exercise is added, removed or
   moved, or a section renamed, renumber the labels after it to match.
-  (This departs from the base guide’s “never rename a label”: saved
-  answers are not carried between semesters.)
 - How to take a screenshot is taught in Orientation and Workflow only,
   and how to record a spoken answer in Orientation only.
 - The one place that may name the packages that came before learnr2 is
