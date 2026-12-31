@@ -2,6 +2,12 @@
 
 ## techne.tutorials (development version)
 
+- The tutorials follow image 1.4.9: `agy` 1.6.7, which no longer updates
+  itself in our Codespace, so Antigravity’s banner and `agy --version`
+  show the version the image pins. Every build of the image now installs
+  the newest commits of techne.tutorials and openintro.modern. The
+  Devcontainer Dockerfile explains both.
+
 - Antigravity no longer teaches `agy --dangerously-skip-permissions`.
   Our Codespace now has a settings file that makes plain `agy` act
   without asking permission for each step. A new exercise has students
