@@ -23,7 +23,7 @@ learnr2::student_info()
 
 This tutorial is a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You will run commands in both terminals, and then ask Copilot to create files and run a script for you.
 
-You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 ###
 
@@ -756,3 +756,7 @@ learnr2::question(
 #| echo: false
 learnr2::download_answers_button(filename_prefix = "orientation")
 ```
+
+The file is saved on your own computer, usually in the `Downloads` folder. It is not sent to anyone, so send it to your instructor yourself.
+
+Closing the browser tab does not stop your Codespace. When you finish working, go to your [Codespaces page](https://github.com/codespaces), click the `...` button next to the Codespace, and select **Stop codespace**. After you have downloaded your answers from this tutorial, you can select **Delete** instead, which removes the Codespace and every file in it for good.

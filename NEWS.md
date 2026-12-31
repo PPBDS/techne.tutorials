@@ -2,9 +2,9 @@
 
 * Orientation follows David Kane's review. The Introduction and each section
   open with two sentences, and no section has more than one Continue button of
-  its own before its first exercise. The advice to use Chrome or Edge is gone,
-  because Getting Started covers it, and the link to Getting Started now goes
-  to the Techne book.
+  its own before its first exercise. The link to Getting Started now goes to
+  the Techne book. The end of the tutorial repeats two more of its lessons:
+  where the answer file goes, and how to stop or delete a Codespace.
 
 * The tutorials follow image 1.4.9: `agy` 1.6.7, which no longer updates
   itself in our Codespace, so Antigravity's banner and `agy --version` show
