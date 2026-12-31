@@ -246,7 +246,7 @@ learnr2::question(
 ```{.output}
 files $ cd
 ~ $ pwd
-/home/rstudio
+/home/codespace
 ~ $ cd /workspaces/files
 files $
 ```
