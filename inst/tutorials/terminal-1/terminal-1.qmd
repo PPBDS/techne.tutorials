@@ -828,11 +828,11 @@ Your answer should look something like:
 ```{.output}
 symbols $ cd
 ~ $ pwd
-/home/rstudio
+/home/codespace
 ~ $
 ```
 
-In Codespaces, the home directory is usually `/home/rstudio`. After `cd`, the prompt reports `~` as the current working directory. `~` --- a tilde, pronounced "TIL-duh" --- is the symbol for the current user's home directory. The shorthands `.`, `..`, and `~` are not specific to any one command. They stand for paths and work anywhere a path does.
+In Codespaces, the home directory is usually `/home/codespace`. After `cd`, the prompt reports `~` as the current working directory. `~` --- a tilde, pronounced "TIL-duh" --- is the symbol for the current user's home directory. The shorthands `.`, `..`, and `~` are not specific to any one command. They stand for paths and work anywhere a path does.
 
 ### Exercise 6
 

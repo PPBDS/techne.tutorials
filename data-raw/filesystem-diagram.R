@@ -5,7 +5,7 @@
 library(ggplot2)
 
 nodes <- data.frame(
-  name = c("/", "home", "workspaces", "rstudio", "codespace-starter",
+  name = c("/", "home", "workspaces", "codespace", "codespace-starter",
            "workflow", "files", "AGENTS.md", "data"),
   parent = c(NA, "/", "/", "home", "workspaces", "workspaces", "workspaces",
              "files", "files"),

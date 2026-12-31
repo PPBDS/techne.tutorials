@@ -193,7 +193,7 @@ learnr2::question(
 ```{.output}
 github-1 $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -355,7 +355,7 @@ learnr2::question(
 ```{.output}
 codespace-starter $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -388,7 +388,7 @@ learnr2::question(
 
 ```{.output}
 codespace-starter $ ls -l ~/.git-credentials
-ls: cannot access '/home/rstudio/.git-credentials': No such file or directory
+ls: cannot access '/home/codespace/.git-credentials': No such file or directory
 ```
 
 ###
@@ -413,7 +413,7 @@ learnr2::question(
 
 ```{.output}
 github-1 $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 09:12 /home/rstudio/.git-credentials
+-rw------- 1 codespace codespace 75 Oct 23 09:12 /home/codespace/.git-credentials
 ```
 
 ###
@@ -439,7 +439,7 @@ learnr2::question(
 
 ###
 
-The line shows one file, `.git-credentials`, in my home directory. It gives the permissions, the owner, `rstudio`, the size, 75 bytes, and the date it was last changed. The permissions, `-rw-------`, have letters only in the first group, which means that the owner can read and write the file and nobody else can do either.
+The line shows one file, `.git-credentials`, in my home directory. It gives the permissions, the owner, `codespace`, the size, 75 bytes, and the date it was last changed. The permissions, `-rw-------`, have letters only in the first group, which means that the owner can read and write the file and nobody else can do either.
 
 ###
 
@@ -506,7 +506,7 @@ learnr2::question(
 ```{.output}
 codespace-starter $ printf 'https://x-access-token:%s@github.com\n' "$(gh auth token)" > ~/.git-credentials
 codespace-starter $ ls -l ~/.git-credentials
--rw-r--r-- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+-rw-r--r-- 1 codespace codespace 75 Oct 23 14:29 /home/codespace/.git-credentials
 ```
 
 ###
@@ -539,7 +539,7 @@ learnr2::question(
 ```{.output}
 codespace-starter $ chmod 600 ~/.git-credentials
 codespace-starter $ ls -l ~/.git-credentials
--rw------- 1 rstudio rstudio 75 Oct 23 14:29 /home/rstudio/.git-credentials
+-rw------- 1 codespace codespace 75 Oct 23 14:29 /home/codespace/.git-credentials
 ```
 
 ###

@@ -57,13 +57,13 @@ learnr2::question(
 
 ```{.output}
 codespace-starter $ whoami
-rstudio
+codespace
 codespace-starter $
 ```
 
 ###
 
-`whoami` prints the username of the account you are signed in as. Your Codespace is a complete computer running in the cloud, and you interact with it as the `rstudio` user. It is OK if your formatting differs from ours.
+`whoami` prints the username of the account you are signed in as. Your Codespace is a complete computer running in the cloud, and you interact with it as the `codespace` user. It is OK if your formatting differs from ours.
 
 ### Exercise 2
 

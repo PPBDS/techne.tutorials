@@ -197,7 +197,7 @@ learnr2::question(
 
 ```{.output}
 total 27M
--rw-r--r-- 1 rstudio rstudio 27M Nov  1 14:02 seda_2025.duckdb
+-rw-r--r-- 1 codespace codespace 27M Nov  1 14:02 seda_2025.duckdb
 ```
 
 ###
