@@ -243,9 +243,11 @@ The "Panel" is the bottom region of the VS Code window, and it can hold several 
 
 ![](images/gs-4.png){width=60%}
 
-Each terminal has a "tab" on the right side of the Panel, which you click to select that terminal. The new tab is named "R Interactive." Leave the **R Tutorial** terminal alone, because it is running this tutorial.
+Each terminal has a "tab" on the right side of the Panel, which you click to select that terminal. The new tab is named "R Interactive."
 
 ![](images/r-interactive-tab.png){width=90%}
+
+When you hover over a terminal's tab, a trash-can icon appears. Clicking it ends that terminal, but none of your files are lost, and a new terminal is just a click on the plus button (`+`) away. The split icon next to the trash can puts two terminals side by side. You do not need it. Leave the **R Tutorial** terminal alone, because it is running this tutorial.
 
 ### Exercise 1
 
