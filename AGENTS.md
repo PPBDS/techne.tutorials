@@ -324,8 +324,8 @@ example $
 - The prompt tracks `cd`: after `cd example` the prompt is `example $`;
   after `cd ..` it reverts to the parent’s name.
 - In the **home directory** bash’s `\W` renders `~`, so the prompt is
-  `~ $`. The home directory is `/home/rstudio` (the image’s user is
-  `rstudio`) — not `/home/codespace`.
+  `~ $`. The home directory is `/home/codespace` (the image’s user is
+  `codespace`) — not `/home/codespace`.
 - **Exception — Codespaces not started from our image.** The Jupyter and
   Blank template Codespaces (toured in the Devcontainers tutorial) show
   GitHub’s stock long prompt. Those transcripts are correct as-is; leave

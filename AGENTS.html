@@ -139,7 +139,7 @@
 example $</code></pre>
 <ul><li>Every example transcript must use this style — never GitHub’s stock long prompt (<code>@user ➜ /workspaces/dir (main) $</code>), never a bare <code>$</code>.</li>
 <li>The prompt tracks <code>cd</code>: after <code>cd example</code> the prompt is <code>example $</code>; after <code>cd ..</code> it reverts to the parent’s name.</li>
-<li>In the <strong>home directory</strong> bash’s <code>\W</code> renders <code>~</code>, so the prompt is <code>~ $</code>. The home directory is <code>/home/rstudio</code> (the image’s user is <code>rstudio</code>) — not <code>/home/codespace</code>.</li>
+<li>In the <strong>home directory</strong> bash’s <code>\W</code> renders <code>~</code>, so the prompt is <code>~ $</code>. The home directory is <code>/home/codespace</code> (the image’s user is <code>codespace</code>) — not <code>/home/codespace</code>.</li>
 <li>
 <strong>Exception — Codespaces not started from our image.</strong> The Jupyter and Blank template Codespaces (toured in the Devcontainers tutorial) show GitHub’s stock long prompt. Those transcripts are correct as-is; leave them.</li>
 <li>
