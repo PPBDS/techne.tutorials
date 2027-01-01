@@ -9,11 +9,6 @@ when its picture is in place.
 
 ## 13. Terminal 2
 
-**new** `images/link-file.png` ([line
-513](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L513)):
-the student has never been told that text in the Terminal can be
-clicked, and the underline appears only while the key is held down.
-
 **new** `images/terminal-find.png` ([line
 574](https://ppbds.github.io/techne.tutorials/inst/tutorials/terminal-2/terminal-2.qmd#L574)):
 shows the student what the answer should look like: the search box and
