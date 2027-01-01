@@ -262,7 +262,7 @@ workflow $
 
 ### Exercise 4
 
-After you signed in, `connect-repo` printed a few more lines. If your window switched by itself, they vanished with the old terminal, so we show them here, one step at a time. First, `connect-repo` saved your sign-in, so that Git can send your work to GitHub as you.
+After you signed in, `connect-repo` printed a few more lines. They vanished with the old terminal when the window switched, so we show them here, one step at a time. First, `connect-repo` saved your sign-in, so that Git can send your work to GitHub as you.
 
 ![](images/connect-repo-credential.png){width=90% fig-alt="The rest of the connect-repo output, with a red outline around the line that begins git config --global credential.helper store, which saves your token so the Sync button pushes as you."}
 
@@ -371,10 +371,6 @@ workflow $ pwd
 /workspaces/workflow
 workflow $
 ```
-
-###
-
-If your result still ends in `codespace-starter` even though the Explorer shows `WORKFLOW`, that terminal was opened before the switch --- run `cd /workspaces/workflow` or open a new bash Terminal with `+`. If the Explorer itself still shows `CODESPACE-STARTER`, open the folder first: use `File -> Open Folder...` to open `/workspaces/workflow`, as described above, then click **Trust Folder & Continue**. The reload may stop this tutorial. Restart it the same way you started it: click **R Tutorials** in the Activity Bar, find this tutorial under **techne.tutorials**, and click the arrow to launch it. All of your saved answers will still be there.
 
 ### Exercise 7
 

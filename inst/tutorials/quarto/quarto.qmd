@@ -43,7 +43,7 @@ In the bash Terminal, run `pwd`. If the result is `/workspaces/quarto`, you are 
 connect-repo quarto
 ```
 
-If the VS Code window does not switch to the new folder by itself, use `File -> Open Folder...` and open `/workspaces/quarto`. Click **Trust Folder & Continue** when asked.
+Click **Trust Folder & Continue** if VS Code asks.
 
 ###
 
@@ -53,7 +53,7 @@ Open a new bash Terminal and run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run pwd. If the result is not /workspaces/quarto, run connect-repo quarto. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder... and open /workspaces/quarto. Then open a new bash Terminal and run pwd. CP/CR.",
+  "In the bash Terminal, run pwd. If the result is not /workspaces/quarto, run connect-repo quarto. Click Trust Folder & Continue if VS Code asks. Then open a new bash Terminal and run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -67,11 +67,7 @@ quarto $ pwd
 quarto $
 ```
 
-Stop and fix the open folder if your result does not end in `quarto`. All work in this tutorial belongs in `/workspaces/quarto`.
-
-###
-
-If the window switched, the tutorial tab in your browser keeps working. If it ever stops responding, reload the tab. Your answers are saved in your browser, so they will still be there.
+All work in this tutorial belongs in `/workspaces/quarto`.
 
 ## Quarto 1
 

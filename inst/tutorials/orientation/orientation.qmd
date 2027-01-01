@@ -415,7 +415,7 @@ Once you submit an answer, it is locked: you cannot change it. You also cannot c
 
 If you get stuck, write "I skipped this question" or words to that effect. Skipping a question or two is *never* a problem.
 
-Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. If the tutorial page ever grays out or stops responding, reload the browser tab. If that does not help, restart the tutorial from **R Tutorials** in the Activity Bar, first closing the broken tab and trashing the old **R Tutorial** terminal. Your answers will still be there.
+Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. After a restart of your Codespace, start the tutorial again from **R Tutorials** in the Activity Bar.
 
 ### Exercise 6
 
