@@ -1,7 +1,9 @@
 # techne.tutorials (development version)
 
 * Quarto no longer teaches a "setup chunk," which is an idea from R Markdown.
-  Students label the chunk that loads the **tidyverse** `load-packages`.
+
+* Quarto no longer discusses chunk labels, which are left to the AI. The
+  exercise that added one is gone, so Quarto 2 has 11 exercises, not 12.
 
 * Quarto no longer points back to earlier tutorials. It gives the reminder
   itself instead. It also no longer says where students should run it.

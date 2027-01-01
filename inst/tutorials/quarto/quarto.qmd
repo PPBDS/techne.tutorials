@@ -579,9 +579,14 @@ The curly braces `{}` at the top of the chunk hold an `r`, which tells Quarto to
 
 You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe," followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
 
-Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: calculation`.
+Add an option above the `2 * 2` calculation: `#| echo: false`. Your code chunk should look like this:
 
-![](images/echo-false.png){width=90%}
+````{verbatim}
+```{r}
+#| echo: false
+2 * 2
+```
+````
 
 `Cmd/Ctrl + Shift + K`. Paste a screenshot of the HTML below.
 
@@ -589,7 +594,7 @@ Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: c
 #| label: quarto-2-3
 #| echo: false
 learnr2::question(
-  "Add two options above the 2 * 2 calculation: #| echo: false and #| label: calculation. Cmd/Ctrl + Shift + K. Paste a screenshot of the HTML below.",
+  "Add an option above the 2 * 2 calculation: #| echo: false. Cmd/Ctrl + Shift + K. Paste a screenshot of the HTML below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -604,7 +609,7 @@ My Second Quarto Document
 [1] 4
 ```
 
-`echo: false` prevents the code, but not the results, from appearing in the finished file. Use this when writing reports aimed at people who don’t want to see the underlying R code, which is the vast majority of people you will ever write for. The `label` option, by contrast, has no effect on the output at all. Labels are for organizing your work. Keep them short but evocative, with dashes (`-`) rather than underscores or spaces.
+`echo: false` prevents the code, but not the results, from appearing in the finished file. Use this when writing reports aimed at people who don’t want to see the underlying R code, which is the vast majority of people you will ever write for.
 
 ### Exercise 4
 
@@ -726,50 +731,6 @@ Indent `echo: false` again. `Cmd/Ctrl + Shift + K` to confirm that everything wo
 
 ### Exercise 7
 
-Add another code chunk option: `label: load-packages`. Don't forget to preface it with the hash-pipe: `#|`.
-
-`Cmd/Ctrl + Shift + K`. The rendered page does not change. In the bash Terminal, run:
-
-```bash
-cat quarto-2.qmd
-```
-
-CP/CR.
-
-```{r}
-#| label: quarto-2-7
-#| echo: false
-learnr2::question(
-  "Add another code chunk option to the chunk with library(tidyverse): label: load-packages. Don't forget to preface it with the hash-pipe: #|. Cmd/Ctrl + Shift + K. In the bash Terminal, run cat quarto-2.qmd. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-````{verbatim}
-quarto $ cat quarto-2.qmd
----
-title: "My Second Quarto Document"
-author: "Your Name"
-format: html
-execute:
-  echo: false
----
-
-```{r}
-#| message: false
-#| label: load-packages
-library(tidyverse)
-```
-quarto $
-````
-
-You may label a chunk however you like, as long as every label in a document is different. Pick a label that says what the chunk does. When a chunk fails, the error message gives its label, so you (or the AI) know where to look. In older documents, you may see `setup` as the label of the chunk that loads the packages. Quarto does not need one.
-
-### Exercise 8
-
 There are two different "worlds" here. One is the Quarto document, the QMD file. The other is the R Terminal. **These worlds only connect when we connect them.** Code in a Quarto document --- or an R script --- is not part of an R Terminal session until you run it there. An R Terminal session holds only the commands executed in that terminal.
 
 ### 
@@ -785,7 +746,7 @@ Right now, the **tidyverse** package has not been loaded into the current R sess
 Run the code chunk. Then, run `pull(mtcars, 1)` in the R Terminal. CP/CR.
 
 ```{r}
-#| label: quarto-2-8
+#| label: quarto-2-7
 #| echo: false
 learnr2::question(
   "Place your cursor inside the code chunk that contains library(tidyverse) and run it with Cmd/Ctrl + Shift + Enter. Then, run pull(mtcars, 1) in the R Terminal. CP/CR.",
@@ -808,12 +769,12 @@ Your lines may break in different places, depending on the width of your termina
 
 If you run this command without running `library(tidyverse)` in the R Terminal, you will get an error about not finding the "pull" function. The fact that `library(tidyverse)` exists in the QMD, and that you have "used" it there by rendering the document, has no bearing on the world of the R Terminal.
 
-### Exercise 9
+### Exercise 8
 
 Let's create the following scatterplot in our Quarto document:
 
 ```{r}
-#| label: quarto-2-9-plot
+#| label: quarto-2-8-plot
 #| echo: false
 scat_p <- ggplot(data = iris,
                  mapping = aes(x = Sepal.Width,
@@ -841,7 +802,7 @@ Preview the file. You should see your plot --- but not the code that made it. Th
 Paste a screenshot of the rendered document.
 
 ```{r}
-#| label: quarto-2-9
+#| label: quarto-2-8
 #| echo: false
 learnr2::question(
   "Create a new code chunk. Use AI to recreate the scatterplot shown above (the iris data, with Sepal.Width on the x-axis, Sepal.Length on the y-axis, points colored by Species, and the title \"Measurements for Different Species of Iris\") using R. You can describe it in words, or even use the image of the chart itself. Then paste the code you get back into your new code chunk. Preview the file. You should see your plot but not the code that made it. Paste a screenshot of the rendered document.",
@@ -877,12 +838,12 @@ The pipe `|>` replaced the older `%>%`, but AI often still writes `%>%`. If your
 
 **Never include `install.packages()` in a Quarto document or R script that you share.** AI tools often suggest it. Code that installs packages changes someone else's computer, and the `library()` call already tells readers which packages they need.
 
-### Exercise 10
+### Exercise 9
 
 Explain what your scatterplot shows.
 
 ```{r}
-#| label: quarto-2-10
+#| label: quarto-2-9
 #| echo: false
 learnr2::question(
   "Explain what your scatterplot shows.",
@@ -902,7 +863,7 @@ The scatterplot shows sepal width and sepal length for three species of iris, wi
 
 The data cover 150 flowers, 50 of each species. Edgar Anderson measured them, and Ronald Fisher made them famous in a 1936 paper, which is why the caption names him.
 
-### Exercise 11
+### Exercise 10
 
 Rendering `quarto-2.qmd` created a new support directory. Add `quarto-2_files` to `.gitignore` on its own line, below `quarto-1_files`. Save the file.
 
@@ -911,7 +872,7 @@ Commit and push. Use the commit message `Add quarto-2`.
 Then, in the bash Terminal, run `git status`. CP/CR.
 
 ```{r}
-#| label: quarto-2-11
+#| label: quarto-2-10
 #| echo: false
 learnr2::question(
   "Add quarto-2_files to .gitignore on its own line, below quarto-1_files. Save the file. Commit and push. Use the commit message Add quarto-2. Then, in the bash Terminal, run git status. CP/CR.",
@@ -935,12 +896,12 @@ quarto $
 
 `git status` confirms nothing was left behind. A clean working tree, up to date with `origin/main`, means all of your work is on GitHub.
 
-### Exercise 12
+### Exercise 11
 
 Copy and paste the URL for your `quarto` repository on GitHub. This is the last question in the tutorial.
 
 ```{r}
-#| label: quarto-2-12
+#| label: quarto-2-11
 #| echo: false
 learnr2::question(
   "Copy and paste the URL for your quarto repository on GitHub. This is the last question in the tutorial.",
