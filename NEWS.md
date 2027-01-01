@@ -1,5 +1,10 @@
 # techne.tutorials (development version)
 
+* Workflow says exactly what `connect-repo` does, and then points out each step
+  in its output. Output that was shown as text and again as a screenshot is now
+  only a screenshot.
+* Workflow's tour of the VS Code window starts with the Chat window and how to
+  hide it, then the Application Menu, with new pictures that show every icon.
 * Workflow shows the parts of the VS Code window one at a time. Each part has
   its own step, with two or three sentences and a picture with that part
   outlined in red. The crowded screen in the second script section is explained

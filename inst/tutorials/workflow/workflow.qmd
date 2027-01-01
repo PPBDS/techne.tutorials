@@ -41,9 +41,27 @@ VS Code is split into a few parts, each with its own job. You can make a part bi
 
 ###
 
-The **Activity Bar** is the column of icons on the far left. Its two most important icons are **Explorer**, the two sheets of paper at the top, which shows your files, and **Source Control**, the branching lines, which is where you work with Git.
+The **Chat** window, for working with AI, usually opens on the right side, as in this picture of the whole VS Code window. You do not need it yet, so you will close it to make more room.
 
-![](images/window-activity-bar.png){width=90% fig-alt="The VS Code window with a red outline around the Activity Bar, the column of icons on the far left. The Explorer icon is selected."}
+![](images/window-chat.png){width=90% fig-alt="The whole VS Code window with a red outline around the Chat window, which fills the right side."}
+
+###
+
+To hide the Chat window, click the **Toggle Secondary Side Bar** button, the last of the four layout buttons in the top right corner. Click it now. Click the same button again whenever you want Chat back. Chat is closed in the rest of the pictures in this section.
+
+![](images/window-hide-chat.png){width=90% fig-alt="The VS Code window with the Chat window still open. A red outline marks the Toggle Secondary Side Bar button, the last of the four layout buttons in the top right corner."}
+
+###
+
+The **Activity Bar** is the column of icons on the far left. The icon at its top, three horizontal lines, is the **Application Menu**, which opens File, View, Terminal, and the other menus that many programs show across the top of the screen.
+
+![](images/window-menu.png){width=90% fig-alt="The VS Code window with red outlines around the three-line icon at the top of the Activity Bar and around the menu it opens, which begins File, Edit, Selection, View, Go, Run, Terminal, Help."}
+
+###
+
+Each icon below the Application Menu opens a different view. The two most important are **Explorer**, the two sheets of paper at the top, which shows your files, and **Source Control**, the branching lines, which is where you work with Git.
+
+![](images/window-activity-bar.png){width=90% fig-alt="The VS Code window, with Chat closed, and a red outline around the icons in the Activity Bar, below the three-line menu icon. The Explorer icon is selected."}
 
 ###
 
@@ -55,7 +73,7 @@ The **Side Bar** is the box next to those icons, and it shows whatever you picke
 
 The **Editor** is the big space in the middle, where you read and change files. It is empty until you open a file, which you do by clicking the file's name in the Explorer.
 
-![](images/window-editor.png){width=90% fig-alt="The VS Code window with a red outline around the Editor, the big space in the middle, which is empty except for the VS Code logo."}
+![](images/window-editor.png){width=90% fig-alt="The VS Code window with a red outline around the Editor, the big space in the middle, which is empty except for the VS Code logo and three keyboard shortcuts."}
 
 ###
 
@@ -65,9 +83,9 @@ The **Panel** is usually at the bottom. Its most important view is the **Termina
 
 ###
 
-The **Status Bar** is the thin bar across the very bottom. Its left end shows the name of your Codespace, which here is "fantastic xylophone."
+The **Status Bar** is the thin bar across the very bottom. Its left end shows the name of your Codespace, which here is "vigilant winner."
 
-![](images/window-status-bar.png){width=90% fig-alt="The VS Code window with a red outline around the Status Bar, the thin bar across the very bottom. Its left end reads Codespaces: fantastic xylophone."}
+![](images/window-status-bar.png){width=90% fig-alt="The VS Code window with a red outline around the Status Bar, the thin bar across the very bottom. Its left end reads Codespaces: vigilant winner."}
 
 ## The bash Terminal
 
@@ -75,7 +93,7 @@ Most of your work in this tutorial happens in a **bash** Terminal, and the Codes
 
 ###
 
-Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**. You can also open it with the keyboard shortcut shown in the menu, `` Ctrl + ` `` (the key just above `Tab`).
+Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, open the Application Menu in the top-left corner and click **View**, then **Terminal**. You can also open it with the keyboard shortcut shown in the menu, `` Ctrl + ` `` (the key just above `Tab`).
 
 ![](images/open-terminal-menu.png){width=90%}
 
@@ -85,7 +103,7 @@ In the picture below, the **TERMINAL** view is selected, the **bash** tab sits a
 
 Most questions ask you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse. Your answer may look a little different from ours, because usernames and version numbers vary.
 
-The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
+The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it, at least until you create a new repository with `connect-repo`. This will automatically create a new folder and place you inside of it. Because the prompt gives the name of the folder, it will change from `codespace-starter` to whatever the name of the new repo is.
 
 ## Git and GitHub
 
@@ -95,7 +113,7 @@ The **prompt** --- the text the shell prints while it waits for you to type --- 
 
 The `codespace-starter` folder you have been working in is one repo, but it belongs to the course, not to you. You cannot save your work to that repo on GitHub. Closing the browser does not erase the files you made there, but deleting the Codespace will. In this section you will create your own repo, named `workflow`, and connect to it.
 
-We give you a shortcut for this called `connect-repo`. It signs you in to GitHub, creates (or finds) a repo with the name you give it, and opens that repo's folder.
+We give you a shortcut for this called `connect-repo`. It guides your sign in process to GitHub, creates (or finds) a repo with the name you give it, creates a folder with the name of that repo, connects that folder to GitHub, and then places your bash Terminal into that folder.
 
 ### Exercise 1
 
@@ -109,28 +127,13 @@ This is the command the READY banner has been suggesting since the Codespace sta
 
 ###
 
-`connect-repo` prints each command it runs, after an arrow. The first drops the Codespace's built-in GitHub token. The second signs you in. You should see:
+`connect-repo` prints each command it runs, after an arrow. The first, `unset GITHUB_TOKEN`, drops the token built into the Codespace, which cannot create repos for you. The second, `gh auth login`, starts your sign-in to GitHub. You should see:
 
-```{.output}
-codespace-starter $ connect-repo workflow
-→ unset GITHUB_TOKEN   (the built-in token acts as the Codespace, not as you; also in every new terminal)
-→ gh auth login --hostname github.com --git-protocol https --web --clipboard=false --no-expiring
-   Authorize in the browser/code prompt, then come back here.
-? Authenticate Git with your GitHub credentials? (Y/n) 
-```
-
-![](images/connect-repo-prompt-1.png){width=90%}
+![](images/connect-repo-prompt-1.png){width=90% fig-alt="The bash Terminal after connect-repo workflow. It lists two commands, unset GITHUB_TOKEN and gh auth login, and then asks, Authenticate Git with your GitHub credentials? (Y/n)."}
 
 Press `Enter` to answer `Y`. A one-time code appears:
 
-```{.output}
-? Authenticate Git with your GitHub credentials? Yes
-
-! First copy your one-time code: F16C-23FE
-Press Enter to open https://github.com/login/device in your browser... 
-```
-
-![](images/connect-repo-prompt-2-code.png){width=90%}
+![](images/connect-repo-prompt-2-code.png){width=90% fig-alt="The same bash Terminal. The question is now answered Yes. Below it are the lines, First copy your one-time code: F16C-23FE, and, Press Enter to open https://github.com/login/device in your browser."}
 
 Stop there for a moment. Do not press `Enter` again yet. CP/CR everything from your `connect-repo workflow` command through the line with the one-time code.
 
@@ -225,7 +228,7 @@ The Explorer should now show the `workflow` folder. There are two ways to get th
 
 ![](images/workflow-after-trust.png){width=90% fig-alt="The VS Code window after it switches to the workflow folder. The Explorer shows AGENTS.md, and the prompt in the bash Terminal is workflow $."}
 
-**Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Open the folder yourself: click the menu button in the top-left corner, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
+**Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Open the folder yourself: open the Application Menu in the top-left corner, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
 
 ![](images/open-folder-dialog.png){width=90% fig-alt="The Open Folder box, with /workspaces/ typed in it and the folders codespace-starter and workflow listed below."}
 
@@ -237,7 +240,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: git-and-github-3
 #| echo: false
 learnr2::question(
-  "The Explorer should now show the workflow folder. If nothing switched and the Explorer still says CODESPACE-STARTER, open the folder yourself: click the menu button in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, run ls. CP/CR.",
+  "The Explorer should now show the workflow folder. If nothing switched and the Explorer still says CODESPACE-STARTER, open the folder yourself: open the Application Menu in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -255,23 +258,27 @@ workflow $
 
 ### Exercise 4
 
-After you signed in, `connect-repo` printed a few more lines. If your window switched by itself, they vanished with the old terminal, so here they are:
+After you signed in, `connect-repo` printed a few more lines. If your window switched by itself, they vanished with the old terminal, so we show them here, one step at a time. First, `connect-repo` saved your sign-in, so that Git can send your work to GitHub as you.
 
-```{.output}
-→ git config --global credential.helper store   (saves your token in ~/.git-credentials so the Sync button pushes as you; see --help)
-→ gh repo create workflow --public --clone
-✓ Created repository your-username/workflow on github.com
-  https://github.com/your-username/workflow
-→ cp codespace-starter/.devcontainer/student-AGENTS.md workflow/AGENTS.md   (added AGENTS.md: it tells AI tools how to work with you; --clean skips it)
+![](images/connect-repo-credential.png){width=90% fig-alt="The rest of the connect-repo output, with a red outline around the line that begins git config --global credential.helper store, which saves your token so the Sync button pushes as you."}
 
-   ✅  Connected: /workspaces/workflow  →  https://github.com/your-username/workflow
+###
 
-workflow $ 
-```
+Next, `gh repo create workflow --public --clone` did three things: it created a public repo named `workflow` on GitHub, created a folder for it at `/workspaces/workflow`, and connected that folder to the repo. If you already had a repo with that name, `connect-repo` would have copied it into the folder instead.
 
-![](images/connect-repo-connected-line.png){width=90%}
+![](images/connect-repo-create.png){width=90% fig-alt="The same output, with a red outline around gh repo create workflow --public --clone and the two lines below it, which say that the repository was created and give its address on github.com."}
 
-The prompt on the last line has changed from `codespace-starter $` to `workflow $`. `connect-repo` created the repo on GitHub, made a folder for it at `/workspaces/workflow`, copied a file named `AGENTS.md` into that folder, and then restarted the shell in this terminal inside that folder.
+###
+
+Then it copied a file named `AGENTS.md` into the folder. That file is for AI tools.
+
+![](images/connect-repo-agents.png){width=90% fig-alt="The same output, with a red outline around the line that begins cp, which copies student-AGENTS.md to workflow/AGENTS.md."}
+
+###
+
+Last, it told VS Code to open the new folder, and it placed your bash Terminal into that folder. The **Connected** line names the two ends of the connection, the folder and the repo. The prompt has changed from `codespace-starter $` to `workflow $`.
+
+![](images/connect-repo-folder.png){width=90% fig-alt="The same output, with red outlines around the line, Connected: /workspaces/workflow, with an arrow to the repo's address on github.com, and around the prompt, workflow $."}
 
 ###
 
@@ -490,7 +497,7 @@ The report shows a repo on a branch called `main`, with no commits yet and one u
 
 ###
 
-If the Chat window --- normally the Secondary Side Bar on the right of the VS Code main screen --- is not open, open it now by clicking the "Toggle Secondary Side Bar" icon in the top-right corner of the window.
+If the Chat window is not open, open it now by clicking the **Toggle Secondary Side Bar** button in the top right corner of the window.
 
 ![](images/toggle-chat.png){width=90%}
 
@@ -944,7 +951,7 @@ This tutorial covered the parts of the VS Code window and the routine for workin
 
 The routine is the same for every project:
 
-1. Create a repo and connect to it. `connect-repo` does both.
+1. Create a repo and a folder that is connected to it. `connect-repo` does both.
 2. Start whichever AI you want to use. GitHub Copilot is always available, but you may prefer another agent.
 3. Tell the AI what you want, and look at the result, whichever AI you use.
 4. Commit and push.
