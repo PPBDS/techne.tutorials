@@ -3,7 +3,11 @@
 * Quarto no longer teaches a "setup chunk," which is an idea from R Markdown.
 
 * Quarto no longer discusses chunk labels, which are left to the AI. The
-  exercise that added one is gone, so Quarto 2 has 11 exercises, not 12.
+  exercise that added one is gone.
+
+* The four wordiest exercises in Quarto are now two exercises each. Nothing was
+  cut. Students now also say what the YAML header is, and see the error that
+  `pull()` gives before the **tidyverse** is loaded in the R Terminal.
 
 * In Orientation, Quarto and Analysis 1, the Summary now says that students did
   what the Introduction said they would do. None of them mentions a later
