@@ -1,7 +1,7 @@
 ---
 title: Analysis 1
 author: David Kane
-description: 'Introduces AI-assisted data analysis with the Billboard Hot 100. Students download a CSV, read and cache it, inspect the weekly rankings, reshape the data to plot every song''s run on the chart, discover the cliff at week 20 and the chart rule behind it, and build a plot that highlights three notable top-10 hits.'
+description: "An AI-assisted analysis of the Billboard Hot 100: reshape a year of weekly rankings, plot every song's run on the chart, discover the cliff at week 20 and the chart rule behind it, and highlight three notable top-10 hits."
 format: live-html
 engine: knitr
 toc: true
@@ -29,15 +29,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
-
-You will use AI to analyze a year of Billboard Hot 100 chart rankings. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial is practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You will use AI to analyze a year of Billboard Hot 100 chart rankings, from downloading the data to publishing a plot of three notable hits.
 
 ###
 
-Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
+Use AI however you like. The steps are always the same:
+
+1. You tell the agent what you want.
+2. The agent edits the files and renders the result, usually as an HTML file.
+3. You look at the result and decide what to do next.
+
+Getting good at these steps takes lots of practice. Your job is to steer the analysis and to decide what the data can honestly show. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
@@ -49,7 +51,11 @@ Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your nam
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page.
+
+The right-click only works in the Explorer. The Source Control view also lists your files and looks a lot like the Explorer, but **Open with Live Server** is not in its menu. If you don't see it, click the Explorer icon at the top of the Activity Bar and try again.
+
+We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
 In the bash Terminal, run `ls`.
 
@@ -68,7 +74,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls
 AGENTS.md  work_files  work.html  work.qmd
+analysis-1 $
 ```
 
 If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-1` folder before going on.
@@ -104,7 +112,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
+R 4.6.2>
 ```
 
 ###
@@ -155,8 +165,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 #| message: false
 library(tidyverse)
+R 4.6.2>
 ```
 
 ###
@@ -192,12 +204,12 @@ learnr2::question(
 ###
 
 ```{.output}
-> getwd()
+R 4.6.2> getwd()
 [1] "/workspaces/analysis-1"
-> dir.create("data")
-> list.files()
+R 4.6.2> dir.create("data")
+R 4.6.2> list.files()
 [1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
->
+R 4.6.2>
 ```
 
 ###
@@ -206,7 +218,7 @@ The file you will put in `data/` is `billboard.csv`, a copy of the `billboard` d
 
 ## Billboard Hot 100
 
-[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. The file you are about to download covers one year of it: one row per song, with the song's rank in each week after it entered the chart.
+[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. The file you are about to download covers one year of it, with one row per song and that song's rank in each week after it entered the chart.
 
 ### Exercise 1
 
@@ -240,7 +252,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls data
 billboard.csv
+analysis-1 $
 ```
 
 ###
@@ -295,7 +309,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+R 4.6.2>
 ```
 
 ###
@@ -323,7 +339,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls
 AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-1 $
 ```
 
 ###
@@ -349,8 +367,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
 work_cache
+R 4.6.2>
 ```
 
 ###
@@ -849,8 +869,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ git log --oneline -3
 a1b2c3d (HEAD -> main, origin/main) Add Billboard chart analysis
 e4f5a6b Add work.qmd and .gitignore
+analysis-1 $
 ```
 
 ###
@@ -910,6 +932,7 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/analysis-1/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
@@ -923,9 +946,10 @@ To https://github.com/your-username/analysis-1.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
 [✓] Published to https://your-username.github.io/analysis-1/
+analysis-1 $
 ```
 
-The URL on the last line is your answer:
+The URL after "Published to" is your answer:
 
 ```{.output}
 https://your-username.github.io/analysis-1/

@@ -21,11 +21,13 @@ learnr2::student_info()
 
 ## Introduction
 
-Every project is a directory full of files: data, scripts, plots, documents. This tutorial teaches the handful of bash commands you need to move around those directories and keep the files in order. It assumes that you have completed the Orientation and Workflow tutorials.
+This tutorial teaches the handful of bash commands you need to move around the directories of a project and keep its files in order. You will find out where you are, make directories, copy, rename and delete files, and move files between your computer and your Codespace.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
 
 ###
+
+Every project is a directory full of files: data, scripts, plots, documents. "Folder" and "directory" mean the same thing. We use both words, and so does everyone else.
 
 You will:
 
@@ -36,7 +38,7 @@ You will:
 * Upload a file from your computer to your Codespace, and download one back.
 * Commit your work and push it to GitHub.
 
-"Folder" and "directory" mean the same thing. We use both words, and so does everyone else.
+This tutorial assumes that you have completed the Orientation and Workflow tutorials.
 
 ### Exercise 1
 
@@ -72,7 +74,7 @@ files $
 
 ## Where am I?
 
-Two questions come up all day long: Where am I? What is here? `pwd` answers the first. `ls` answers the second.
+Two questions come up all day long: where am I, and what is here? `pwd` answers the first, and `ls` answers the second.
 
 ### Exercise 1
 
@@ -153,7 +155,7 @@ The leading dot is only a naming convention. It keeps clutter out of sight, but 
 
 ## Directories
 
-A project with three files needs no organizing. A project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`.
+A project with three files needs no organizing, but a project with thirty does. The usual solution is to give each kind of file its own directory, with the data in a directory called `data`.
 
 ### Exercise 1
 
@@ -259,7 +261,7 @@ files $
 
 ## One Codespace, many repos
 
-Each time you run `connect-repo`, it makes a new folder under `/workspaces` and moves you into it. The older folders stay where they were. One Codespace can hold a dozen repos, and that is fine.
+Each time you run `connect-repo`, it makes a new folder under `/workspaces` and moves you into it, while the older folders stay where they were. One Codespace can hold a dozen repos, and that is fine.
 
 ### Exercise 1
 
@@ -385,7 +387,7 @@ You opened a file from another repo without leaving `files`. The Explorer could 
 
 ## Files
 
-You will now make one small file and then copy, rename, delete, and move.
+Four commands do most of the work with files: `cat` prints one, `cp` copies it, `mv` moves or renames it, and `rm` deletes it. You will now make one small file and use all four on it.
 
 ### Exercise 1
 
@@ -547,7 +549,7 @@ files $
 
 ## Files in and out
 
-Your Codespace is a different computer from the one in front of you. Files on your computer are not in your Codespace until you upload them. Files in your Codespace are not on your computer until you download them.
+Your Codespace is a different computer from the one in front of you. Files on your computer are not in your Codespace until you upload them, and files in your Codespace are not on your computer until you download them.
 
 ### Exercise 1
 
@@ -740,7 +742,9 @@ Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `ci
 
 ## Summary
 
-You can now find your way around a project from the bash Terminal:
+You can now find your way around a project from the bash Terminal, and create, copy, rename, move and delete files there. You can also visit every repo in your Codespace, and move files between it and your own computer.
+
+###
 
 | Command | What it does |
 |---|---|

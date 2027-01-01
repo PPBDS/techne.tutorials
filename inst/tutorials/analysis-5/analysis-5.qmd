@@ -1,11 +1,7 @@
 ---
 title: Analysis 5
 author: David Kane and Alec Rogers
-description: 'Students use DuckDB and dbplyr to analyze the Stanford Education Data
-  Archive (SEDA), featured in the New York Times: reading scores across 13,000 US
-  school districts, rescaled so that districts and states can be compared across
-  years. The final artifact is a state-level arrow chart of changes in reading
-  scores from 2015 to 2023.'
+description: "An AI-assisted analysis of reading scores across 13,000 US school districts, using DuckDB and dbplyr, which ends with an arrow chart of each state's change from 2015 to 2023."
 format: live-html
 engine: knitr
 toc: true
@@ -57,13 +53,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved are databases, logical vectors, and numbers.
+This tutorial is practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You will use AI to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*, and chart how reading scores changed in each state.
 
-You will use the **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** packages to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*: reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
+###
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+Use AI however you like: tell it what you want, let it edit the file and render, and then look at the result and decide what to do next. The packages are **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)**, and the R ideas involved are databases, logical vectors, and numbers.
 
-Use AI however you like.
+SEDA holds reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
 
 ### Exercise 1
 
@@ -93,7 +89,11 @@ In a bash Terminal, render:
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render.
+
+The right-click only works in the Explorer, not in the Source Control view, which also lists your files. If you don't see **Open with Live Server**, click the Explorer icon at the top of the Activity Bar and try again.
+
+Going forward, we will just say "Render." Run the command yourself or tell the AI to do it. Either way, look at the refreshed Live Server tab afterwards.
 
 In the R Terminal, run:
 
@@ -116,11 +116,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 #| message: false
 library(tidyverse)
 library(DBI)
 library(duckdb)
 library(dbplyr)
+R 4.6.2>
 ```
 
 ###
@@ -150,7 +152,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-5 $ ls
 AGENTS.md  data  work_files  work.html  work.qmd
+analysis-5 $
 ```
 
 ###
@@ -159,13 +163,11 @@ At the simplest level, a database is a collection of data frames — called tabl
 
 ## US education
 
-This section uses the [Stanford Education Data Archive (SEDA)](https://edopportunity.org/),
-which converts each state's standardized test results into a common
-scale so that achievement can be compared across districts and
-years.
+This section uses the [Stanford Education Data Archive (SEDA)](https://edopportunity.org/), which converts each state's standardized test results into a common scale so that achievement can be compared across districts and years. You will reconstruct a chart that the *New York Times* made from it.
 
-Here's [what the *New York Times* found](https://www.nytimes.com/2026/05/13/upshot/test-scores-school-districts-us.html)
-from this same data in May of 2026.
+###
+
+Here's [what the *New York Times* found](https://www.nytimes.com/2026/05/13/upshot/test-scores-school-districts-us.html) from this same data in May of 2026.
 
 ![](images/us-ed-state-reading-change-nyt.png){width=90%}
 
@@ -196,8 +198,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-5 $ ls -lh data
 total 27M
 -rw-r--r-- 1 codespace codespace 27M Nov  1 14:02 seda_2025.duckdb
+analysis-5 $
 ```
 
 ###
@@ -225,8 +229,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
 data/*.duckdb
+R 4.6.2>
 ```
 
 ###
@@ -482,7 +488,7 @@ learnr2::question(
 
 ###
 
-The connection chunk:
+The connection chunk, which `show_file()` does not print because it is not the last one:
 
 ```{.output}
 con_seda <- dbConnect(duckdb::duckdb(),
@@ -495,6 +501,7 @@ dbplyr_dist <- tbl(con_seda, "district_scores")
 The last chunk:
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 score_change <- dbplyr_dist |>
   filter(year %in% c(2015, 2023), !is.na(rla_score)) |>
   select(district_id, district_name, state, year, rla_score) |>
@@ -509,6 +516,7 @@ state_change <- tbl(con_seda, "state_scores") |>
   pivot_wider(names_from = year, values_from = rla_score, names_prefix = "rla_") |>
   filter(!is.na(rla_2015), !is.na(rla_2023)) |>
   mutate(rla_change = rla_2023 - rla_2015)
+R 4.6.2>
 ```
 
 ###
@@ -541,7 +549,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-5 $ ls
 AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-5 $
 ```
 
 ###
@@ -565,9 +575,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
 data/*.duckdb
 work_cache
+R 4.6.2>
 ```
 
 ###
@@ -748,8 +760,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-5 $ git log --oneline -3
 abc1234 (HEAD -> main, origin/main) Add SEDA district reading analysis
 def5678 Add .gitignore
+analysis-5 $
 ```
 
 ###
@@ -758,7 +772,7 @@ A decline this broad has exactly two exceptions. One has a famous literacy statu
 
 ## Summary
 
-You used **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** to query the Stanford Education Data Archive and produced a state-level arrow chart of reading score changes, a reconstruction of a chart featured in the *New York Times*.
+You used **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** to query the Stanford Education Data Archive. You produced a state-level arrow chart of reading score changes, a reconstruction of a chart featured in the *New York Times*.
 
 ### Exercise 1
 

@@ -1,7 +1,7 @@
 ---
 title: "Antigravity"
 author: David Kane
-description: "Sign in to the Antigravity CLI, Google's terminal-based AI agent, and use it for a few small jobs: reading your repo, writing a file, running a command, and committing to GitHub. Then direct it through a first analysis: a Quarto document with a plot, published to the web."
+description: "Sign in to the Antigravity CLI, Google's terminal-based AI agent, use it for a few small jobs, and then direct it through a first analysis, published to the web."
 format: live-html
 engine: knitr
 toc: true
@@ -21,9 +21,11 @@ learnr2::student_info()
 
 ## Introduction
 
-You have used GitHub Copilot. The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is another AI assistant, from Google, that runs in your terminal. It can read your files, run commands, and write new files. In our Codespace, it does all of this without stopping to ask your permission for each step. This tutorial gets you signed in, has you use it for a few small jobs, and then has you direct it as it builds and saves a document with a plot, which you publish.
+The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is an AI assistant from Google that runs in your terminal, where it can read your files, run commands, and write new files. You will sign in, use it for a few small jobs, and then direct it as it builds and saves a document with a plot, which you publish.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+You have used GitHub Copilot, which is another AI assistant. In our Codespace, Antigravity does all of its work without stopping to ask your permission for each step.
 
 ### Exercise 1
 
@@ -58,6 +60,8 @@ antigravity $
 An agent works in the folder where you start it. Starting in `antigravity` means that the files it writes, and the commits it makes, go into this repo.
 
 ## Signing in
+
+Antigravity needs to know who you are before it does any work, so the first step is to sign in with a Google account. You do this once in each new Codespace, and it takes several screens.
 
 ### Exercise 1
 
@@ -237,7 +241,7 @@ The models differ in speed and cost, and they are not all Google's: Claude comes
 
 ## Using Antigravity
 
-A few small jobs, to see how an agent works.
+An agent does more than chat: it reads files, writes them, and runs commands. You will give Antigravity a few small jobs, to see how an agent works.
 
 ### Exercise 1
 
@@ -547,7 +551,7 @@ The word "dangerously" is there because, without the prompts, Antigravity can de
 
 ## A first analysis
 
-In the Publishing tutorial, you built `work.qmd` by hand. Now you will ask Antigravity to do the typing, and check each result yourself.
+In the Publishing tutorial, you built `work.qmd` by hand. Now you will tell Antigravity what you want, let it edit and render the file, and look at each result yourself.
 
 ### Exercise 1
 
@@ -635,7 +639,7 @@ antigravity $
 
 ### Exercise 3
 
-A file that exists can still be wrong, so look at the page. In the Explorer, right-click `work.html` and choose **Open with Live Server**. Keep that tab open.
+A file that exists can still be wrong, so look at the page. In the Explorer, right-click `work.html` and choose **Open with Live Server**. (Use the Explorer, not the Source Control view, which also lists your files but does not offer **Open with Live Server**.) Keep that tab open.
 
 The plot has no title, and its labels are just the names from the code. Ask Antigravity to improve it:
 
@@ -828,11 +832,13 @@ GitHub Pages gives each repo its own address. Publishing this page did not touch
 
 ## Summary
 
-You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. You also checked its work in a second terminal, and read the settings file that lets it act without stopping to ask your permission for each step.
+You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. Then you directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub.
 
-Then you directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub. You published the page yourself. At each step you checked the result with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
+###
 
-The next tutorial, "Analysis 1," uses the same workflow on a larger question: ask an agent to change `work.qmd`, render, and look at the result.
+You also read the settings file that lets Antigravity act without stopping to ask your permission for each step, and you published the page yourself. At each step you looked at the result, with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
+
+The next tutorial, "Analysis 1," uses the same workflow on a larger question: tell an agent what you want, let it change `work.qmd` and render, and look at the result.
 
 ### Exercise 1
 

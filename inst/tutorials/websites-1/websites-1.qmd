@@ -1,7 +1,7 @@
 ---
 title: Websites 1
 author: David Kane
-description: 'An introduction to Quarto websites. Uses the quarto CLI to create, render, preview, and publish a multi-page site to GitHub Pages.'
+description: "An introduction to Quarto websites, using the quarto CLI to create, render, preview, and publish a multi-page site to GitHub Pages."
 format: live-html
 engine: knitr
 toc: true
@@ -22,19 +22,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial introduces the process of creating and organizing [Quarto websites](https://quarto.org/docs/websites/) using the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface) and commands like `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. You have published single documents many times. A website is a *project*: several pages which share a title, a navigation bar, and a settings file.
+This tutorial introduces [Quarto websites](https://quarto.org/docs/websites/), projects with several pages which share a title, a navigation bar, and a settings file. You will create, render, preview, and publish one with the [Quarto CLI](https://quarto.org/docs/get-started/) (command line interface).
 
 ###
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
-
-###
+The commands are `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. You have published single documents many times. A website is a *project*.
 
 You should be doing this tutorial in a repo named `websites-1`. If you are not, create one and then connect to it.
 
 ## Creating files
 
-Let's make a [Quarto website](https://quarto.org/docs/websites/).
+Let's make a [Quarto website](https://quarto.org/docs/websites/). One command creates all the files that a small site needs.
 
 ### Exercise 1
 
@@ -130,7 +128,7 @@ Apart from `AGENTS.md`, these are the basic files needed to build a Quarto websi
 
 ## Examining files
 
-Let's examine the new files one by one to see how a Quarto website is structured.
+A Quarto website is a folder with a settings file and one QMD file for each page. Let's examine the new files one by one to see how the site is structured.
 
 ### Exercise 1
 
@@ -157,6 +155,7 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("_quarto.yml")
 project:
   type: website
 
@@ -175,6 +174,7 @@ format:
       - brand
     css: styles.css
     toc: true
+R 4.6.2>
 ```
 
 ###
@@ -230,6 +230,7 @@ learnr2::question(
 ###
 
 ```{.output}
+websites-1 $ cat index.qmd
 ---
 title: "A New Website"
 ---
@@ -237,6 +238,7 @@ title: "A New Website"
 This is a Quarto website.
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+websites-1 $
 ```
 
 ###
@@ -273,8 +275,10 @@ learnr2::question(
 ###
 
 ```{.output}
+websites-1 $ cat .gitignore
 /.quarto/
 **/*.quarto_ipynb
+websites-1 $
 ```
 
 ###
@@ -404,9 +408,11 @@ learnr2::question(
 ###
 
 ```{.output}
+websites-1 $ cat .gitignore
 /.quarto/
 **/*.quarto_ipynb
 _site
+websites-1 $
 ```
 
 ###
@@ -539,7 +545,11 @@ Press `Ctrl + c` in the bash Terminal to stop `quarto preview`, as you would any
 
 ## Publishing
 
-You have published single documents with commands like `quarto publish gh-pages work.qmd`. For a website, leave off the file name, and Quarto publishes the whole project to [GitHub Pages](https://quarto.org/docs/publishing/github-pages.html). The Quarto documentation provides a [thorough discussion](https://quarto.org/docs/publishing/) of the alternatives.
+You have published single documents with commands like `quarto publish gh-pages work.qmd`. For a website, leave off the file name, and Quarto publishes the whole project to [GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
+
+###
+
+The Quarto documentation provides a [thorough discussion](https://quarto.org/docs/publishing/) of the alternatives.
 
 In later projects, you will often ask AI to create a website's files and put the site on the web. For now, run `quarto publish gh-pages` yourself, in the bash Terminal. It handles the subtle Git branching issues, and their interaction with GitHub Pages, that AI sometimes gets wrong.
 
@@ -672,6 +682,7 @@ index.html
 search.json
 site_libs
 styles.css
+websites-1 $
 ```
 
 ###
@@ -765,8 +776,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("_quarto.yml", start = 4, end = 5)
 website:
   title: "A New Website, second edition"
+R 4.6.2>
 ```
 
 ###
@@ -893,7 +906,11 @@ You need `gh-pages` only the first time you publish a site. After that, Quarto f
 
 ## Summary
 
-You built a [Quarto website](https://quarto.org/docs/websites/) and published it to the web. The steps:
+You built a [Quarto website](https://quarto.org/docs/websites/) and published it to the web. Then you changed it, and published it again.
+
+###
+
+The steps:
 
 1. Create the project with `quarto create project website . --no-open`, which makes `_quarto.yml`, `index.qmd`, `about.qmd`, `styles.css`, and `.gitignore`.
 2. Set the title, navigation bar, and format of the whole site in `_quarto.yml`.

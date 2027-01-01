@@ -1,7 +1,7 @@
 ---
 title: Terminal 1
 author: David Kane
-description: First of three bash Terminal tutorials. Covers the core commands (pwd, ls, mkdir, cp, mv, rm, cd), paths and the symbols . / .. / ~, and output redirection with > and >>.
+description: "The first of three bash Terminal tutorials: the core commands (pwd, ls, mkdir, cp, mv, rm, cd), paths and the symbols . / .. / ~, and output redirection with > and >>."
 format: live-html
 engine: knitr
 toc: true
@@ -21,21 +21,23 @@ learnr2::student_info()
 
 ## Introduction
 
-You have used the bash Terminal since the Orientation tutorial, and you met `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` in the Files tutorial. This tutorial goes over the same ground more thoroughly, because these commands only stick with practice. It then goes further, with more on paths, the symbols `.`, `..`, and `~`, and redirection: sending a command's output into a file. (People often call all of this working at the "command line," an older and more general term for the terminal.)
-
-This is the first of three Terminal tutorials. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial goes over the commands from the Files tutorial more thoroughly, because they only stick with practice. It then goes further, with more on paths, the symbols `.`, `..`, and `~`, and redirection: sending a command's output into a file.
 
 ###
+
+You have used the bash Terminal since the Orientation tutorial, and you met `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` in the Files tutorial. People often call all of this working at the "command line," an older and more general term for the terminal.
+
+This is the first of three Terminal tutorials. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
 
 You should be doing this tutorial in a repo named `terminal-1`. If you are not, create one and then connect to it. (Recall the rule: a tutorial's repo is named after its title, all in lower case, with spaces replaced by dashes --- "Terminal 1" becomes `terminal-1`.)
 
 ## Terminal
 
-A brief reminder from Orientation: a terminal is a window for typing text to a program and reading the program's replies. In a bash Terminal, that program is the bash **shell**, whose whole job is to interpret your commands. In an R Terminal, it is R. Each terminal has its own tab on the right side of the Panel.
+A terminal is a window for typing text to a program and reading the program's replies. In a bash Terminal, that program is the bash **shell**, whose whole job is to interpret your commands, and in an R Terminal, it is R.
 
-A few icons manage terminals. `+`, above the tabs, opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**). The split icon puts two terminals side by side, and the trash can closes a terminal. With one terminal open, those two icons sit beside the `+`. With two or more, they appear on a tab when you point at it.
+###
+
+Each terminal has its own tab on the right side of the Panel, and a few icons manage terminals. `+`, above the tabs, opens a new bash Terminal (the drop-down arrow beside it offers other kinds, such as **R Terminal**). The split icon puts two terminals side by side, and the trash can closes a terminal. With one terminal open, those two icons sit beside the `+`. With two or more, they appear on a tab when you point at it.
 
 In the picture below, two bash Terminals are open, and the mouse is over the second tab.
 
@@ -319,7 +321,7 @@ When `rmdir` refuses, it says so. Here it would have printed `rmdir: failed to r
 
 ## Paths
 
-You will practice using paths both inside and outside the current working directory.
+A path is the address of a file or directory. You will practice using paths both inside and outside the current working directory.
 
 ### Exercise 1
 
@@ -686,7 +688,11 @@ In olden times, professional programmers would spend a lot of time learning the 
 
 ## Important symbols
 
-You have used `..` and `.` already, and you saw `~` in the prompt when you visited your home directory in the Files tutorial. This section explores all three. The most common English terms for these symbols are "dot" for `.`, "dot dot" for `..`, and "tilde" for `~`. The `.` symbol indicates the current directory. The `..` symbol is for the directory one level above the current directory. The `~` symbol is for your "home" directory.
+Three symbols stand for directories: `.` is the current directory, `..` is the directory one level above it, and `~` is your "home" directory. The most common English terms for them are "dot," "dot dot," and "tilde."
+
+###
+
+You have used `..` and `.` already, and you saw `~` in the prompt when you visited your home directory in the Files tutorial. This section explores all three.
 
 ### Exercise 1
 
@@ -914,7 +920,11 @@ terminal-1 $
 
 ## Redirection
 
-You have been creating files with `echo "" > my.txt` since the start of this tutorial. The `>` symbol **redirects** a program's output into a file. You should be back in your repo's top-level directory.
+The `>` symbol **redirects** a program's output into a file. You have been creating files this way, with `echo "" > my.txt`, since the start of this tutorial.
+
+###
+
+You should be back in your repo's top-level directory.
 
 ### Exercise 1
 
@@ -1000,7 +1010,11 @@ terminal-1 $
 
 ## Summary
 
-This tutorial gave you more practice with the commands from the Files tutorial --- `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` --- and then went further. You used relative and absolute paths to act on files outside the working directory. You used `.` for the current directory, `..` for the one above it, and `~` for your home directory. You joined commands with `&&`. And you sent the output of a command into a file, with `>` to overwrite and `>>` to append.
+This tutorial gave you more practice with the commands from the Files tutorial --- `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` --- and then went further. You used relative and absolute paths, the symbols `.`, `..`, and `~`, and redirection.
+
+###
+
+You used paths to act on files outside the working directory. You used `.` for the current directory, `..` for the one above it, and `~` for your home directory. You joined commands with `&&`. And you sent the output of a command into a file, with `>` to overwrite and `>>` to append.
 
 The next Terminal tutorial, "Terminal 2," covers command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs.
 

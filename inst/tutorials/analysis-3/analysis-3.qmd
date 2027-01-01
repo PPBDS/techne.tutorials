@@ -1,7 +1,7 @@
 ---
 title: Analysis 3
 author: David Kane
-description: 'Students read FiveThirtyEight daily US birth counts (1994–2014) from an Excel file with readxl, cache the cleaned tibble, build a calendar heatmap with geom_tile(), discover how the weekday confounds a year-by-year comparison of Christmas births, and fit a linear model whose residuals reproduce the FiveThirtyEight holiday chart.'
+description: "An AI-assisted analysis of daily US births from 1994 to 2014: read an Excel file, build a calendar heatmap, and fit a linear model whose residuals reproduce FiveThirtyEight's holiday chart."
 format: live-html
 engine: knitr
 toc: true
@@ -37,13 +37,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (reading spreadsheets, layering plots, exploratory data analysis, and communication) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
+This tutorial is practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You will use AI to read twenty years of daily US births from an Excel file, draw them as a calendar heatmap, and isolate the effect of holidays.
 
-You will learn about working with tabular data from Excel files using **[readxl](https://readxl.tidyverse.org/)** and **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include calendar heatmaps with `geom_tile()`, ordered factors for correct axis sorting, grouped summaries as the foundation for visualizations, and a linear model whose residuals isolate a holiday effect.
+###
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+Use AI however you like: tell it what you want, let it edit the file and render, and then look at the result and decide what to do next. The packages are **[readxl](https://readxl.tidyverse.org/)**, for Excel files, and **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include calendar heatmaps with `geom_tile()`, ordered factors for correct axis sorting, grouped summaries as the foundation for visualizations, and a linear model whose residuals isolate a holiday effect.
 
-Use AI however you like.
+The R ideas involved (reading spreadsheets, layering plots, exploratory data analysis, and communication) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
@@ -55,7 +55,11 @@ Create a new file and save it as `work.qmd`. Add a YAML header at the top with a
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render.
+
+The right-click only works in the Explorer, not in the Source Control view, which also lists your files. If you don't see **Open with Live Server**, click the Explorer icon at the top of the Activity Bar and try again.
+
+Going forward, we will just say "Render." Run the command yourself or tell the AI to do it. Either way, look at the refreshed Live Server tab afterwards.
 
 Create a `.gitignore` with `work_files` followed by a blank line. Commit and push.
 
@@ -73,7 +77,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-3. If you are not, create one and then connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing US Births\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  "You should be doing this tutorial in a repo named analysis-3. If you are not, create one and then connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing US Births\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just say \"Render.\" Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -82,7 +86,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
+R 4.6.2>
 ```
 
 ###
@@ -123,9 +129,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 #| message: false
 library(tidyverse)
 library(readxl)
+R 4.6.2>
 ```
 
 ###
@@ -151,7 +159,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-3 $ ls
 AGENTS.md  data  work_files  work.html  work.qmd
+analysis-3 $
 ```
 
 ###
@@ -160,11 +170,13 @@ Keeping raw data in its own `data/` directory is a convention worth keeping: the
 
 ## Births
 
-In 2016, FiveThirtyEight published ["Some People Are Too Superstitious to Have a Baby on Friday the 13th"](https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/), which showed US births relative to average — adjusted for time trends, seasonality, and day of week — across the full calendar year.
+In 2016, FiveThirtyEight published ["Some People Are Too Superstitious to Have a Baby on Friday the 13th"](https://fivethirtyeight.com/features/some-people-are-too-superstitious-to-have-a-baby-on-friday-the-13th/), which showed US births relative to average --- adjusted for time trends, seasonality, and day of week --- across the full calendar year. You will investigate this dataset and produce a version of their chart.
+
+###
 
 ![](images/us-births-heatmap.png){width=90%}
 
-New Year's Day and Christmas show the deepest dips. Even the 13th of each month is slightly lower than surrounding days. You will investigate this dataset and produce a version of this chart.
+New Year's Day and Christmas show the deepest dips. Even the 13th of each month is slightly lower than surrounding days.
 
 ### Exercise 1
 
@@ -193,7 +205,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-3 $ ls data
 us_births_1994_2014.xlsx
+analysis-3 $
 ```
 
 ###
@@ -298,6 +312,7 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 births_tibble <- read_excel("data/us_births_1994_2014.xlsx") |>
   mutate(
     day_of_week = factor(
@@ -306,6 +321,7 @@ births_tibble <- read_excel("data/us_births_1994_2014.xlsx") |>
       ordered = TRUE
     )
   )
+R 4.6.2>
 ```
 
 ###
@@ -333,7 +349,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-3 $ ls
 AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-3 $
 ```
 
 ###
@@ -359,8 +377,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
 work_cache
+R 4.6.2>
 ```
 
 ###
@@ -809,8 +829,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-3 $ git log --oneline -3
 a1b2c3d (HEAD -> main, origin/main) Add births analysis
 e4f5a6b Add work.qmd and .gitignore
+analysis-3 $
 ```
 
 ###

@@ -1,7 +1,7 @@
 ---
 title: Code
 author: David Kane
-description: Introduction to R code. Load packages, write R scripts, run them in several ways, create objects, and save a plot to a file.
+description: "An introduction to R code: load packages, write R scripts, run them in several ways, create objects, and save a plot to a file."
 format: live-html
 engine: knitr
 toc: true
@@ -27,9 +27,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial teaches you how to work with [**R**](https://www.r-project.org/about.html) code: loading packages, writing scripts, running them, and creating objects. It assumes that you have completed the Orientation, Workflow, and Files tutorials.
+This tutorial teaches you how to work with [**R**](https://www.r-project.org/about.html) code. You will load packages, write scripts, run them in several ways, create objects, and save a plot to a file.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+This tutorial assumes that you have completed the Orientation, Workflow, and Files tutorials.
 
 ### Exercise 1
 
@@ -98,8 +100,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file()
+R 4.6.2> show_file()
 Error in show_file() : could not find function "show_file"
+R 4.6.2>
 ```
 
 ###
@@ -129,13 +132,13 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> library(learnr2)
-R 4.6.1> search()
+R 4.6.2> library(learnr2)
+R 4.6.2> search()
  [1] ".GlobalEnv"        "package:learnr2"   "package:stats"    
  [4] "package:graphics"  "package:grDevices" "package:utils"    
  [7] "package:datasets"  "cold_call_env"     "package:methods"  
 [10] "Autoloads"         "package:base"     
-R 4.6.1> 
+R 4.6.2> 
 ```
 
 The string "package:learnr2" should be in the output. The rest of your list may differ from ours, here and in later questions.
@@ -167,11 +170,11 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
+R 4.6.2> show_file(file.path(R.home(), "COPYING"), end = 7)
 Error in show_file(file.path(R.home(), "COPYING"), end = 7) :
   could not find function "show_file"
-R 4.6.1> library(learnr2)
-R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
+R 4.6.2> library(learnr2)
+R 4.6.2> show_file(file.path(R.home(), "COPYING"), end = 7)
                     GNU GENERAL PUBLIC LICENSE
                        Version 2, June 1991
 
@@ -179,7 +182,7 @@ R 4.6.1> show_file(file.path(R.home(), "COPYING"), end = 7)
                        51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  Everyone is permitted to copy and distribute verbatim copies
  of this license document, but changing it is not allowed.
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -205,7 +208,7 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> library(tidyverse)
+R 4.6.2> library(tidyverse)
 ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
@@ -216,7 +219,7 @@ R 4.6.1> library(tidyverse)
 ✖ dplyr::filter() masks stats::filter()
 ✖ dplyr::lag()    masks stats::lag()
 ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
-R 4.6.1> 
+R 4.6.2> 
 ```
 
 Most packages, like **learnr2**, print nothing when they load. The **tidyverse** prints a message because it is a family of packages: one `library()` command loads them all.
@@ -248,7 +251,11 @@ A masked function is still there. To use the other version, put the name of its 
 
 ## Script 1
 
-It is difficult to type more than a few lines of code into the R Terminal at once. One solution is to use **R scripts**, plain-text files that contain a permanent copy of our code. Creating or opening a script does not run it.
+It is difficult to type more than a few lines of code into the R Terminal at once. One solution is to use **R scripts**, plain-text files that contain a permanent copy of our code.
+
+###
+
+Creating or opening a script does not run it. You will run this one in several ways.
 
 ### Exercise 1
 
@@ -327,14 +334,14 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+R 4.6.2> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
 
 > 5 + 5
 [1] 10
 
 > 6 * 3
 [1] 18
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -358,13 +365,13 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> 6 * 3
+R 4.6.2> 6 * 3
 [1] 18
-R 4.6.1> 5 + 5
+R 4.6.2> 5 + 5
 +  6 * 3
 [1] 10
 [1] 18
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -390,17 +397,17 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
+R 4.6.2> source("/workspaces/code/script-1.R", encoding = "UTF-8", echo = TRUE)
 
 > x <- 5 + 5
 
 > 6 * 3
 [1] 18
-R 4.6.1> ls()
+R 4.6.2> ls()
 [1] "x"
-R 4.6.1> x
+R 4.6.2> x
 [1] 10
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -533,6 +540,10 @@ Commit whenever a piece of work reaches a state worth keeping --- a script that 
 
 ## Script 2
 
+Scripts are also the place to build a plot, because a plot takes many lines of code and many tries. In this section, you will create one and save it to a file.
+
+###
+
 Let's create a plot like this one:
 
 ```{r}
@@ -569,9 +580,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> ls()
+R 4.6.2> ls()
 character(0)
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -786,7 +797,9 @@ Click `diamonds.png` in the Explorer to open it in the Editor. If the title text
 
 ## Summary
 
-This tutorial taught you how to load packages, write R scripts, create objects, and save a plot to a file. You also ran R code in several ways, which do not all use the same R session:
+This tutorial taught you how to load packages, write R scripts, create objects, and save a plot to a file. You also ran R code in several ways, which do not all use the same R session.
+
+###
 
 | Method | What runs | R session used |
 |---|---|---|

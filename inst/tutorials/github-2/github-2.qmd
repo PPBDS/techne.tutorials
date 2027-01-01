@@ -1,7 +1,7 @@
 ---
 title: "GitHub 2"
 author: David Kane
-description: "Git itself, by hand. Create a repo with gh, stage and commit from the command line and the Source Control view, make the first push, look at the gh-pages branch, clone the repo onto a second Codespace, and pull the changes back."
+description: "Git itself, by hand: create a repo with gh, stage and commit, make the first push, look at the gh-pages branch, clone the repo onto a second Codespace, and pull the changes back."
 format: live-html
 engine: knitr
 toc: true
@@ -27,11 +27,13 @@ learnr2::student_info()
 
 ## Introduction
 
-In GitHub 1, you reproduced each of `connect-repo`'s GitHub steps by hand. This tutorial is about what happens in a repo after that. You have pressed **Commit**, **Publish Branch**, and **Sync Changes** dozens of times. Now you will run the Git commands behind those buttons and see what each one changes. Then you will open a second Codespace, work on the same repo from there, and bring the changes back.
+In this tutorial, you will run the Git commands behind the **Commit**, **Publish Branch**, and **Sync Changes** buttons, and see what each one changes. Then you will open a second Codespace, work on the same repo from there, and bring the changes back.
+
+###
+
+In GitHub 1, you reproduced each of `connect-repo`'s GitHub steps by hand. This tutorial is about what happens in a repo after that.
 
 **Do not run `connect-repo` today**, even though the READY banner in a new Codespace tells you to. You will create this tutorial's repo, `github-2`, by hand in the next section.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 The most useful reference for Git/GitHub is [*Happy Git and GitHub for the useR*](https://happygitwithr.com/).
 
@@ -79,6 +81,7 @@ github.com
   - Git operations protocol: https
   - Token: gho_************************************
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+workspaces $
 ```
 
 If nobody had signed in on this machine yet, the first `gh auth status` showed the Codespace's built-in token instead, and the second one looks like the above:
@@ -169,7 +172,7 @@ Nothing but `.git`: a repo made by `gh repo create` is empty. A repo made by `co
 
 ## Staging and committing
 
-A commit is a snapshot of your files. Before Git takes the snapshot, you choose what goes into it. That choice is called **staging**, and the **Commit** button has been doing it for you.
+A commit is a snapshot of your files. Before Git takes the snapshot, you choose what goes into it, a step called **staging**, which the **Commit** button has been doing for you.
 
 ### Exercise 1
 
@@ -567,11 +570,11 @@ Click the title of any commit on that page, and GitHub shows which lines it adde
 
 ## The gh-pages branch
 
-You have put pages on the web with `quarto publish gh-pages` since the Publishing tutorial. The command does its work through Git. In this section you will publish again and look at what changes in your repo when you do.
+You have put pages on the web with `quarto publish gh-pages` since the Publishing tutorial, and the command does its work through Git. In this section you will publish again and look at what changes in your repo when you do.
 
 ### Exercise 1
 
-Give the repo something worth publishing. In `work.qmd`, change the title to "A Beautiful Graphic" and add `execute: echo: false` to the YAML header. Replace the text with a setup chunk that loads **tidyverse**, with `#| message: false`, and a second chunk holding an AI-generated plot that uses a built-in data set. In the bash Terminal, run `quarto render work.qmd`, and look at `work.html` with Live Server.
+Give the repo something worth publishing. In `work.qmd`, change the title to "A Beautiful Graphic" and add `execute: echo: false` to the YAML header. Replace the text with a setup chunk that loads **tidyverse**, with `#| message: false`, and a second chunk holding an AI-generated plot that uses a built-in data set. In the bash Terminal, run `quarto render work.qmd`, and look at `work.html` with Live Server. (Right-click it in the Explorer. The Source Control view does not offer **Open with Live Server**.)
 
 Paste a screenshot of the rendered document.
 
@@ -1098,6 +1101,8 @@ The messages are the only part of this list that you wrote. "Add graphic" will s
 ## Summary
 
 You ran the whole life of a repo without `connect-repo`: you created it, committed to it, pushed it, published from it, cloned it onto a second machine, and pulled the changes back. Then you deleted that machine without losing anything.
+
+###
 
 These are the commands you now own:
 

@@ -21,7 +21,9 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial provides a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/primer/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial is a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You will run commands in both terminals, and then ask Copilot to create files and run a script for you.
+
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
 ###
 
@@ -233,27 +235,19 @@ codespace-starter $
 
 ## R Terminal
 
-The "Panel" is the bottom of the VS Code window. There are several "views" associated with the Panel, including "Output," "Ports," and "Terminal." Within the Terminal view, you can have multiple "terminals" running. Each terminal has an associated "tab" on the right side of the Panel which you can use to select that terminal. A terminal is just a window for talking to a program. A bash Terminal runs the bash shell. An R Terminal runs R.
+The **R Terminal** lets you talk to R, the programming language you will use for data science. It works the way the bash Terminal does: you type a command, press `Enter`, and R executes the command and gives you something back.
 
 ###
 
-The bash Terminal lets you talk to the computer. The R Terminal lets you talk to R, the programming language you will use for data science. The two work the same way: you type a command, press `Enter`, and the terminal executes the command and gives you something back. The only real difference is the language --- bash commands like `ls` and `pwd` on the one hand, R commands like `getwd()` on the other.
-
-###
-
-Create a new R Terminal by pressing the down arrow next to the plus button on the right side of the Panel Toolbar and selecting "R Terminal."
+The "Panel" is the bottom region of the VS Code window, and it can hold several terminals at once. Create an R Terminal by pressing the down arrow next to the plus button on the right side of the Panel and selecting "R Terminal."
 
 ![](images/gs-4.png){width=60%}
 
-###
-
-You may need to click on the new "R Interactive" tab at the bottom of the list of terminals in order to bring it to the top of the Panel.
+Each terminal has a "tab" on the right side of the Panel, which you click to select that terminal. The new tab is named "R Interactive."
 
 ![](images/r-interactive-tab.png){width=90%}
 
-###
-
-When you hover over a terminal's tab, a trash-can icon appears. Clicking it ends that terminal, but none of your files are lost, and a new terminal is just a click on the plus button (`+`) away. The split icon next to the trash can puts two terminals side by side; you do not need it. Leave the **R Tutorial** terminal alone, because it is running this tutorial.
+When you hover over a terminal's tab, a trash-can icon appears. Clicking it ends that terminal, but none of your files are lost, and a new terminal is just a click on the plus button (`+`) away. The split icon next to the trash can puts two terminals side by side. You do not need it. Leave the **R Tutorial** terminal alone, because it is running this tutorial.
 
 ### Exercise 1
 
@@ -274,9 +268,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> 4 + 5
+R 4.6.2> 4 + 5
 [1] 9
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -304,9 +298,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> getwd()
+R 4.6.2> getwd()
 [1] "/workspaces/codespace-starter"
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -332,9 +326,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> R.version.string
-[1] "R version 4.6.1 (2026-06-24)"
-R 4.6.1> 
+R 4.6.2> R.version.string
+[1] "R version 4.6.2 (2026-10-29)"
+R 4.6.2> 
 ```
 
 ###
@@ -369,10 +363,16 @@ learnr2::question(
 
 ###
 
-```{r}
-#| label: r-terminal-4-answer
-#| echo: false
-learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
+```{.output}
+R 4.6.2> learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+R 4.6.2>
 ```
 
 `R.home()` returns the directory where R is installed, and `file.path()` joins pieces of a path together. Their help pages open when you run `?R.home` and `?file.path` in the R Terminal.
@@ -464,15 +464,15 @@ learnr2::question(
 
 ###
 
-The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.1>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
+The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.2>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
 
 ###
 
-The two terminals look alike, so check the prompt before you type. `R 4.6.1>` means that R is waiting for you, and `$` means that bash is.
+The two terminals look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
 
 ## GitHub Copilot
 
-Your Codespace includes **GitHub Copilot**, an AI coding assistant that can answer questions, explain code, create and edit files, and run commands for you. 
+Your Codespace includes **GitHub Copilot**, an AI coding assistant that can answer questions, explain code, create and edit files, and run commands for you. You tell it what you want in plain English, in the Chat view.
 
 ###
 
@@ -569,11 +569,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> learnr2::show_file("presidents.txt")
 George Washington
 John Adams
 Thomas Jefferson
 James Madison
 James Monroe
+R 4.6.2>
 ```
 
 ###
@@ -638,7 +640,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> learnr2::show_file("script.R")
 2 + 2
+R 4.6.2>
 ```
 
 ###
@@ -670,11 +674,11 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
+R 4.6.2> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
 
 > 2 + 2
 [1] 4
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -762,3 +766,7 @@ learnr2::question(
 #| echo: false
 learnr2::download_answers_button(filename_prefix = "orientation")
 ```
+
+The file is saved on your own computer, usually in the `Downloads` folder. It is not sent to anyone, so send it to your instructor yourself.
+
+Closing the browser tab does not stop your Codespace. When you finish working, go to your [Codespaces page](https://github.com/codespaces), click the `...` button next to the Codespace, and select **Stop codespace**. After you have downloaded your answers from this tutorial, you can select **Delete** instead, which removes the Codespace and every file in it for good.

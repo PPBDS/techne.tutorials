@@ -21,16 +21,9 @@ learnr2::student_info()
 
 ## Introduction
 
-This is the first tutorial you should complete after **Orientation**. It builds directly on that tutorial and repeats its most important ideas. Repetition is how these habits stick. Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial repeats the most important ideas from Orientation, because repetition is how these habits stick, and then builds on them. You will create your own GitHub repository, make R scripts and plots with AI, and push your work to GitHub.
 
-You will:
-
-* Learn the parts of the VS Code window.
-* Create your own GitHub repository and connect to it.
-* Create and run R scripts with AI.
-* Make two plots using the `diamonds` data.
-* Commit your files with Git and push them to GitHub.
-* Describe, out loud, what you see on your screen.
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
 
 ###
 
@@ -38,13 +31,13 @@ Every tutorial begins in the same place: a Codespace on the `main` branch of [`P
 
 ![](images/wf-1.png){width=90%}
 
-###
-
 The tutorial itself runs in an R process displayed in a terminal whose tab is named something like **R Tutorial**. Leave that terminal alone. Closing it stops the tutorial.
 
-###
+## The VS Code window
 
-VS Code is split into a few parts:
+VS Code is split into a few parts, each with its own job. You can make a part bigger or smaller by dragging its edge, and if you close something, you can open it again by clicking its icon.
+
+###
 
 * The **Activity Bar** is the row of small icons on the far left.
 * The **Side Bar** is the box next to those icons. Click the Explorer icon to see your files. (In `codespace-starter` the Explorer shows one folder, `.devcontainer`, which holds the setup for this Codespace, plus any files you made yourself, like `presidents.txt` from Orientation.) Click the Source Control icon to work with Git.
@@ -54,37 +47,31 @@ VS Code is split into a few parts:
 
 Here is the whole VS Code window. The Explorer Side Bar is on the left. The Editor is in the middle. The Panel, with the Terminal view selected, is across the bottom.
 
-###
-
 ![](images/vscode-overview.png){width=90%}
 
-You can make a part bigger or smaller by dragging its edge. If you close something, you can open it again by clicking its icon.
+## The bash Terminal
+
+Most of your work in this tutorial happens in a **bash** Terminal, and the Codespace already opened one for you: the terminal showing the READY banner, which you met in Orientation. Once this tutorial is running, the Panel shows two terminal tabs: **bash**, where you will work, and **R Tutorial**, which is busy running this tutorial.
 
 ###
 
-Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**.
+Make sure you can see the Terminal. It lives in the Panel across the bottom of the window. If it is not there, click the menu button in the top-left corner, then **View**, then **Terminal**. You can also open it with the keyboard shortcut shown in the menu, `` Ctrl + ` `` (the key just above `Tab`).
 
 ![](images/open-terminal-menu.png){width=90%}
 
-You can also open it with the keyboard shortcut shown in the menu, `` Ctrl + ` `` (the key just above `Tab`).
-
-###
-
-You want a **bash** Terminal. The Codespace already opened one for you: the terminal showing the READY banner, which you met in Orientation. Use it. In the picture below, the **TERMINAL** view is selected, the **bash** tab sits at the right side of the Panel, and the `+` and down-arrow buttons for opening more terminals are just beside it. If you ever need another bash Terminal, click the `+`.
+In the picture below, the **TERMINAL** view is selected, the **bash** tab sits at the right side of the Panel, and the `+` and down-arrow buttons for opening more terminals are just beside it. If you ever need another bash Terminal, click the `+`.
 
 ![](images/terminal-on-open.png){width=90%}
 
-Once this tutorial is running, the Panel shows two terminal tabs: **bash**, where you will work, and **R Tutorial**, which is busy running this tutorial. Leave the **R Tutorial** tab alone.
+Most questions ask you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse --- as you did in Orientation. Your answer may look a little different from ours, because usernames and version numbers vary.
 
-###
-
-Most questions ask you to **CP/CR** --- **C**opy/**P**aste the **C**ommand and **R**esponse --- as you did in Orientation.
-
-Your answer may look a little different from ours. Usernames and version numbers vary. The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
+The **prompt** --- the text the shell prints while it waits for you to type --- is the name of the current folder, a space, and a `$`, like `codespace-starter $`. `codespace-starter` sets that prompt, so every bash Terminal you open in this Codespace has it.
 
 ## Git and GitHub
 
-**Git** is a tool that keeps a history of your files. A **repository**, or **repo**, is a folder that Git is watching. **GitHub** is a website that keeps a copy of your repo online, so your work is safe and shareable.
+**Git** is a tool that keeps a history of your files, and a **repository**, or **repo**, is a folder that Git is watching. **GitHub** is a website that keeps a copy of your repo online, so your work is safe and shareable.
+
+###
 
 The `codespace-starter` folder you have been working in is one repo, but it belongs to the course, not to you. You cannot save your work to that repo on GitHub. Closing the browser does not erase the files you made there, but deleting the Codespace will. In this section you will create your own repo, named `workflow`, and connect to it.
 
@@ -451,13 +438,13 @@ The report shows a repo on a branch called `main`, with no commits yet and one u
 
 You met **GitHub Copilot** --- the AI assistant built right into VS Code --- in the Orientation tutorial, where it wrote small files for you. We use Copilot here because it is always available and works out of the box.
 
-If the Chat window --- normally the Secondary Side Bar on the right of the VS Code main screen --- is not open, open it now by clicking the "Toggle Secondary Side Bar" icon in the top-right corner of the window. 
+###
+
+If the Chat window --- normally the Secondary Side Bar on the right of the VS Code main screen --- is not open, open it now by clicking the "Toggle Secondary Side Bar" icon in the top-right corner of the window.
 
 ![](images/toggle-chat.png){width=90%}
 
-
 Before starting any AI agent, check that its terminal or workspace is `/workspaces/workflow`. An agent reads and writes files relative to the folder it starts in. An agent accidentally started in `codespace-starter` can create files that never show up in your `workflow` Explorer and never reach your repository.
-
 
 ### Exercise 1
 
@@ -467,7 +454,7 @@ Give Copilot this prompt, adjusting the wording if needed:
 Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages.
 ```
 
-Review and approve the creation of `script-1.R` and the `Rscript` command one at a time. Then, in the bash Terminal, run:
+Copilot asks your permission to create `script-1.R` and then to run the `Rscript` command. Approve each one. Then, in the bash Terminal, run:
 
 ```bash
 cat script-1.R
@@ -481,7 +468,7 @@ CP/CR.
 #| label: script-1-github-copilot-1
 #| echo: false
 learnr2::question(
-  "Give Copilot this prompt: Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages. Review and approve the creation of script-1.R and the Rscript command, then in the bash Terminal run cat script-1.R. CP/CR.",
+  "Give Copilot this prompt: Create an R script named script-1.R. It should add the integers from 1 through 10 and print the result. Run the script with Rscript and tell me the result. Do not install any packages. Approve the creation of script-1.R and the Rscript command, then in the bash Terminal run cat script-1.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -492,9 +479,11 @@ learnr2::question(
 Your answer will vary, but the sum should be `55` and `script-1.R` should appear in Explorer. One reasonable answer is:
 
 ```{.output}
+workflow $ cat script-1.R
 numbers <- 1:10
 total <- sum(numbers)
 print(total)
+workflow $
 ```
 
 An R script is a text file containing R commands. `Rscript script-1.R` asks R to run every command in the file. The code stays in the script after it runs, so you can look at it, change it, and run it again.
@@ -572,6 +561,7 @@ learnr2::question(
 Here is one possible answer:
 
 ```{.output}
+workflow $ cat script-1.R
 library(tidyverse)
 
 numbers <- 1:10
@@ -591,6 +581,7 @@ diamonds_plot <- diamonds |>
   theme_minimal(base_size = 14)
 
 ggsave("diamonds-1.png", diamonds_plot, width = 8, height = 5)
+workflow $
 ```
 
 This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot to an object, and saves a PNG.
@@ -630,7 +621,7 @@ Click the Source Control icon (the branching icon) in the Activity Bar on the le
 
 Now commit and push:
 
-1. Review the files under **Changes**. Do not commit secrets, tokens, or files you do not understand.
+1. Look at the list under **Changes**. It should show only the three files above. Never commit secrets or tokens.
 2. Type `Add script-1 and diamonds plot` as the commit message.
 3. Press **Commit**. The Codespace is set up to include all the displayed changes.
 4. Press **Publish Branch** to push the commit to GitHub.
@@ -651,7 +642,7 @@ In the bash Terminal, run `git log`. CP/CR.
 #| label: script-1-github-copilot-5
 #| echo: false
 learnr2::question(
-  "Click the Source Control icon in the Activity Bar. Review the files under Changes, type Add script-1 and diamonds plot as the commit message, press Commit, and then press Publish Branch to push the commit to GitHub. When the push finishes, open your workflow repository on GitHub and refresh the page. Then, in the bash Terminal, run git log. CP/CR.",
+  "Click the Source Control icon in the Activity Bar. Look at the list under Changes, type Add script-1 and diamonds plot as the commit message, press Commit, and then press Publish Branch to push the commit to GitHub. When the push finishes, open your workflow repository on GitHub and refresh the page. Then, in the bash Terminal, run git log. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -698,13 +689,13 @@ The page shows the `workflow` repo, which has three files: `AGENTS.md`, `diamond
 
 ###
 
-Copilot is only one option. The Codespace may also provide command-line agents from Google, OpenAI, Anthropic, and other providers. These tools have different interfaces, models, limits, and account requirements, but the core workflow is the same:
+Copilot is only one option. The Codespace may also provide command-line agents from Google, OpenAI, Anthropic, and other providers. These tools have different interfaces, models, limits, and account requirements, but working with an agent is always the same:
 
-1. Describe the outcome you want.
-2. Let the AI inspect the relevant files.
-3. Review proposed changes and commands.
-4. Run or render the result.
-5. Inspect the result and ask for revisions.
+1. You tell the agent what you want.
+2. The agent edits the files and runs or renders the result.
+3. You look at the result and decide what to do next.
+
+Notice what is missing. We do not read the code the agent wrote, at least most of the time. We look at what the code made, like the plot in `diamonds-1.png`.
 
 ## Script 2: AI agnostic
 
@@ -735,6 +726,7 @@ learnr2::question(
 One possible answer is:
 
 ```{.output}
+workflow $ cat script-2.R
 numbers <- c(5, 12, 8, 23, 15, 7, 19, 11, 31, 9)
 
 sum_result <- sum(numbers)
@@ -743,6 +735,7 @@ mean_result <- mean(numbers)
 print(paste("Vector:", paste(numbers, collapse = ", ")))
 print(paste("Sum:", sum_result))
 print(paste("Mean:", mean_result))
+workflow $
 ```
 
 The particular numbers do not matter. What matters is a saved script that runs successfully with `Rscript`.
@@ -765,7 +758,7 @@ Your screen can become confusing:
 
 * To save `script-2.R`, select "Keep." VS Code offers three different "Keep" buttons, all of which do the same thing.
 
-* The red shaded portion of `script-2.R` in the Editor indicates code that the AI wants to remove. The green shaded portion indicates code that the AI wants to add. 
+* The red shaded portion of `script-2.R` in the Editor indicates code that the AI wants to remove. The green shaded portion indicates code that the AI wants to add. You do not need to read either one. You will judge the work by the plot.
 
 * Click any one of the "Keep" buttons to save the file. Both black-dot-squares should disappear. The one in the Explorer should be replaced with a `U` to indicate that the file is **untracked** by Git.
 
@@ -790,6 +783,7 @@ learnr2::question(
 Here is one possible script:
 
 ```{.output}
+workflow $ cat script-2.R
 library(tidyverse)
 
 diamonds_plot <- diamonds |>
@@ -808,6 +802,7 @@ diamonds_plot <- diamonds |>
   theme(legend.position = "bottom")
 
 ggsave("diamonds-2.png", diamonds_plot, width = 8, height = 5)
+workflow $
 ```
 
 `slice_sample(n = 5000)` plots a random 5,000 of the 53,940 diamonds, which keeps the scatterplot from turning into a solid blob.
@@ -856,16 +851,18 @@ workflow $
 
 ## Summary
 
-You learned the parts of the VS Code window, created your own repository with `connect-repo`, directed AI agents to write R scripts, inspected their work, made two plots, and committed and pushed everything to GitHub. You also described, out loud, what was on your screen.
+You learned the parts of the VS Code window, created your own repository with `connect-repo`, directed AI agents to write R scripts, made two plots, and committed and pushed everything to GitHub. You also described, out loud, what was on your screen.
+
+###
 
 From now on, begin course work with the same routine:
 
 1. Open a Codespace on `main` from `PPBDS/codespace-starter`.
 2. Start the tutorial from **R Tutorials** in the Activity Bar.
 3. When the tutorial tells you to, run `connect-repo` to create and connect to a new repo, named after the tutorial you are doing.
-4. Start whichever AI you want to use. GitHub Copilot is always available, but you may prefer another agent. Review everything it proposes before you approve it.
+4. Start whichever AI you want to use. GitHub Copilot is always available, but you may prefer another agent.
 
-Future tutorials will often say only "create and connect to a repo," "ask AI," "run," or "commit and push." Those phrases mean what you did here. Whichever AI you use, always review its results.
+Future tutorials will often say only "create and connect to a repo," "ask AI," "run," or "commit and push." Those phrases mean what you did here. Whichever AI you use, always look at the result.
 
 ### Exercise 1
 
