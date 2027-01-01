@@ -51,7 +51,9 @@ Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your nam
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just say "Render." That means: have the agent render the file, or run the command yourself, and then look at the refreshed Live Server tab.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page.
+
+We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
 In the bash Terminal, run `ls`.
 
