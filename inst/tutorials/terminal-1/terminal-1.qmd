@@ -684,7 +684,7 @@ terminal-1 $
 
 ###
 
-In olden times, professional programmers would spend a lot of time learning the various options for commands like `rm`. Today, an AI assistant knows them all.
+`rm -r` deletes everything in the directory, and there is no way to undo it. So run `ls paths` first if you are not sure what is in there.
 
 ## Important symbols
 

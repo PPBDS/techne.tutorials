@@ -205,11 +205,11 @@ The Explorer should now show the `workflow` folder. There are two ways to get th
 
 **Most of the time, the window switches to the new folder by itself.** VS Code rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows the `workflow` folder, with one file in it, `AGENTS.md`. The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
 
-![](images/workflow-after-trust.png){width=90%}
+![](images/workflow-after-trust.png){width=90% fig-alt="The VS Code window after it switches to the workflow folder. The Explorer shows AGENTS.md, and the prompt in the bash Terminal is workflow $."}
 
 **Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Open the folder yourself: click the menu button in the top-left corner, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
 
-![](images/open-folder-dialog.png){width=90%}
+![](images/open-folder-dialog.png){width=90% fig-alt="The Open Folder box, with /workspaces/ typed in it and the folders codespace-starter and workflow listed below."}
 
 ###
 

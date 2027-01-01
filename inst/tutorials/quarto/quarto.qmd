@@ -215,7 +215,7 @@ The `echo: false` option disables the printing of code (only output is displayed
 
 This is how the top of that file looks in VS Code:
 
-![](images/q-4-wrap.png){width=90%}
+![](images/q-4-wrap.png){width=90% fig-alt="The top of the file in the Editor. Line 9 is too long for one row, so it fills two, with the number 9 beside the first row only."}
 
 Look at the line numbers. Line 9 fills two rows on the screen, but it is still one line. VS Code **wraps** long lines so that you can read them without scrolling. This tutorial does the same with code. Wrapping does not change the file, and a long line that you copy and paste is still one line.
 
