@@ -2,7 +2,9 @@
 title: "The Devcontainer Dockerfile"
 author: David Kane
 description: "A reading tour of the real Dockerfile that builds ghcr.io/ppbds/devcontainer, the image codespace-starter's devcontainer.json points at, from digest pinning to the smoke tests that guard the build."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,11 +27,11 @@ This tutorial reads through the real, current Dockerfile behind `ghcr.io/ppbds/d
 
 ###
 
-In the Our Codespace Starter tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS.
+The `"image"` line inside `codespace-starter`'s `devcontainer.json` names `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS.
 
 This is a **reading tour, not a building exercise**. You will not build this image yourself. It cannot be built inside the course Codespace. Each exercise asks you to find and quote a specific line or block from the Dockerfile, then explains what that piece does and why it exists.
 
-You should be doing this tutorial in a repo named `the-devcontainer-dockerfile`. If you are not, create one and then connect to it.
+Create a repo named `the-devcontainer-dockerfile` for the files you will make in this tutorial, and connect to it.
 
 ## The Devcontainer Image
 
@@ -818,13 +820,15 @@ RUN echo "course-package refresh: ${COURSE_PKG_REFRESH}" \
 
 Installing each course package straight from its GitHub default branch (instead of CRAN) matches PPBDS practice. The ecosystem expects the development version. Their dependencies are another matter: they come from the dated snapshot, so a rebuild gets exactly the same versions.
 
-The `echo` line and the `COURSE_PKG_REFRESH` `ARG` just above the block are a cache-bust knob. Docker reuses a layer until its instruction, or a value the instruction uses, changes. So a rebuild with an unchanged Dockerfile would reuse this layer and silently ship stale course packages. Nobody turns this knob by hand. The `Newest commits of the course packages` step in the workflow looks up the latest commit of **techne.tutorials** and of **openintro.modern**, and `build-args:` passes them in as `COURSE_PKG_REFRESH`. When either package has a new commit, the value changes, which rebuilds this layer and the few steps after it, so every build has the newest tutorials. The `local` in the Dockerfile is only the value for a build that does not set it. **learnr2** does not move this way. It changes only when someone edits `LEARNR2_COMMIT`.
-
 The third line renders every tutorial ahead of time, which is why this tutorial opened quickly. The last line deletes what `pak` leaves behind: a temporary directory and a download cache.
 
 ###
 
 The argument `dependencies = TRUE` also installs each course package's **Suggests**, which lists the packages that students need while a tutorial runs. The tests at the end of the build load every package on those lists, so a missing one stops the build.
+
+###
+
+The `echo` line and the `COURSE_PKG_REFRESH` `ARG` just above the block are a cache-bust knob. Docker reuses a layer until its instruction, or a value the instruction uses, changes. So a rebuild with an unchanged Dockerfile would reuse this layer and silently ship stale course packages. Nobody turns this knob by hand. The `Newest commits of the course packages` step in the workflow looks up the latest commit of **techne.tutorials** and of **openintro.modern**, and `build-args:` passes them in as `COURSE_PKG_REFRESH`. When either package has a new commit, the value changes, which rebuilds this layer and the few steps after it, so every build has the newest tutorials. The `local` in the Dockerfile is only the value for a build that does not set it. **learnr2** does not move this way. It changes only when someone edits `LEARNR2_COMMIT`.
 
 ### Exercise 16
 
@@ -972,9 +976,11 @@ Version 1.3.7 of this image was 8.2 GB to download, and most of that was install
 
 ## Summary
 
-You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer`, the image that `codespace-starter`'s `devcontainer.json` points at. Four ideas explain most of it: the same build every time, a fast build and a small image, the right permissions, and failing early.
+This tutorial read through the real, current Dockerfile behind `ghcr.io/ppbds/devcontainer`, section by section, to understand what it does and why it is written the way it is. You also wrote one tiny Dockerfile of your own and read the workflow that turns Dockerfiles like it into published images.
 
 ###
+
+Four ideas explain most of it: the same build every time, a fast build and a small image, the right permissions, and failing early.
 
 **The same build every time.** The base image is pinned by digest because a tag can move. Every R package comes from one dated snapshot. Each command-line tool has its version in an `ARG`, and the `agy` download is checked against a checksum.
 
@@ -984,9 +990,7 @@ You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer
 
 **Failing early.** The smoke tests and the image-size guard stop a bad build before a student ever opens a Codespace.
 
-You also wrote a small Dockerfile of your own and read the GitHub Actions workflow that builds and publishes the real one. A machine runs `docker build` and `docker push` on every push to `main` and every release. It publishes the image under a candidate name first, and gives it the real tags only after its checks pass.
-
-In the next tutorial, "Your Starter," you build the whole chain yourself: your own Dockerfile, your own workflow, and a `devcontainer.json` that uses the image they produce.
+**The workflow.** A machine runs `docker build` and `docker push` on every push to `main` and every release. It publishes the image under a candidate name first, and gives it the real tags only after its checks pass.
 
 ## Download answers
 

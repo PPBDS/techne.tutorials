@@ -2,7 +2,9 @@
 title: Analysis 1
 author: David Kane
 description: "An AI-assisted analysis of the Billboard Hot 100: reshape a year of weekly rankings, plot every song's run on the chart, discover the cliff at week 20 and the chart rule behind it, and highlight three notable top-10 hits."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:

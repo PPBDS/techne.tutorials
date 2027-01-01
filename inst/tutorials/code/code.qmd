@@ -2,7 +2,9 @@
 title: Code
 author: David Kane
 description: "An introduction to R code: load packages, write R scripts, run them in several ways, create objects, and save a plot to a file."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -29,27 +31,23 @@ learnr2::student_info()
 
 This tutorial teaches you how to work with [**R**](https://www.r-project.org/about.html) code. You will load packages, write scripts, run them in several ways, create objects, and save a plot to a file.
 
-###
-
-This tutorial assumes that you have completed the Orientation, Workflow, and Files tutorials.
-
 ### Exercise 1
 
-You should be doing this tutorial in a repo called `code`. In the bash Terminal, run `pwd`. If the answer is not `/workspaces/code`, run:
+Create a repo named `code` for the files you will make in this tutorial, and connect to it. In the bash Terminal, run:
 
 ```bash
 connect-repo code
 ```
 
-If a sign-in message appears, follow it as you did in the Workflow tutorial. The VS Code window usually switches to the new folder by itself. Click **Trust Folder & Continue** if VS Code asks. If the window does not switch, use `File -> Open Folder...`, type `/workspaces/code`, and press **OK**. This tutorial keeps running in your browser tab either way.
+If a sign-in message appears, follow it. The VS Code window usually switches to the new folder by itself. Click **Trust Folder & Continue** if VS Code asks. If the window does not switch, use `File -> Open Folder...`, type `/workspaces/code`, and press **OK**. This tutorial keeps running in your browser tab either way.
 
-In a bash Terminal, run `pwd` again. CP/CR.
+In a bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo called code. In the bash Terminal, run pwd. If the answer is not /workspaces/code, run connect-repo code. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder..., type /workspaces/code, and press OK. In a bash Terminal, run pwd again. CP/CR.",
+  "Create a repo named code for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo code. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder..., type /workspaces/code, and press OK. In a bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -259,7 +257,7 @@ Creating or opening a script does not run it. You will run this one in several w
 
 ### Exercise 1
 
-Create a new R script, as you learned in the Files tutorial: `File -> New File ...` from the Application Menu (see red arrow).
+Create a new R script: `File -> New File ...` from the Application Menu (see red arrow).
 
 ![](images/create.png){width=90%}
 
@@ -288,7 +286,7 @@ CP/CR.
 #| label: script-1-1
 #| echo: false
 learnr2::question(
-  "Create a new R script, as you learned in the Files tutorial: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one; check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
+  "Create a new R script: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one; check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -498,7 +496,7 @@ Anything you want to keep from such a run must be written to a file. A plot save
 
 ### Exercise 8
 
-`script-1.R` exists only in this Codespace. Recall from the Workflow tutorial: a **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `AGENTS.md` and `script-1.R` listed under **Changes**. (`AGENTS.md` is the file `connect-repo` added when it created this repo, as in the Workflow tutorial. Commit it along with your script.) Type a commit message, such as "Add script-1," and click to commit. 
+`script-1.R` exists only in this Codespace. A **commit** is a snapshot of your work, and a **push** copies that snapshot to GitHub. Let's do both. Click on the Source Control icon in the Activity Bar. You should see `AGENTS.md` and `script-1.R` listed under **Changes**. (`AGENTS.md` is the file `connect-repo` added when it created this repo. Commit it along with your script.) Type a commit message, such as "Add script-1," and click to commit. 
 
 ![](images/git-1.png){width=90%}
 
@@ -682,7 +680,7 @@ x <- x + 1    # Account for borders
 
 ### Exercise 4
 
-In the Workflow tutorial, you asked AI for any nice plot. This time, match this exact one, and run the code yourself, line by line.
+Now make a plot. Match this exact one, and run the code yourself, line by line.
 
 ```{r}
 #| label: script-2-4-plot
@@ -712,7 +710,7 @@ CP/CR.
 #| label: script-2-4
 #| echo: false
 learnr2::question(
-  "In the Workflow tutorial, you asked AI for any nice plot. This time, match the exact one shown (a histogram of carat, the weight, among the 50,000 diamonds in the diamonds dataset), and run the code yourself, line by line. Skip a line after your comment. Ask AI to recreate this chart in script-2.R, describing it in words or showing AI the image itself. Advice you should feel free to give to the AI: the title should mention the key variables, the subjects of the plot; the subtitle should provide the key takeaway, the one sentence that you want viewers to remember; the caption should mention the data source. Run the script interactively, line by line, using Cmd/Ctrl + Enter. If there are problems, show AI the errors and let it fix them. It will probably take a few iterations to get something close. In the bash Terminal, run cat script-2.R. CP/CR.",
+  "Now make a plot. Match the exact one shown (a histogram of carat, the weight, among the 50,000 diamonds in the diamonds dataset), and run the code yourself, line by line. Skip a line after your comment. Ask AI to recreate this chart in script-2.R, describing it in words or showing AI the image itself. Advice you should feel free to give to the AI: the title should mention the key variables, the subjects of the plot; the subtitle should provide the key takeaway, the one sentence that you want viewers to remember; the caption should mention the data source. Run the script interactively, line by line, using Cmd/Ctrl + Enter. If there are problems, show AI the errors and let it fix them. It will probably take a few iterations to get something close. In the bash Terminal, run cat script-2.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -797,9 +795,11 @@ Click `diamonds.png` in the Explorer to open it in the Editor. If the title text
 
 ## Summary
 
-This tutorial taught you how to load packages, write R scripts, create objects, and save a plot to a file. You also ran R code in several ways, which do not all use the same R session.
+This tutorial taught you how to work with R code. You loaded packages, wrote scripts, ran them in several ways, created objects, and saved a plot to a file.
 
 ###
+
+The ways of running R code do not all use the same R session.
 
 | Method | What runs | R session used |
 |---|---|---|
@@ -843,7 +843,7 @@ Behind the Source Control buttons are Git commands. When an AI commits and pushe
 
 ### Exercise 2
 
-In your browser, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `code`, as in the Workflow tutorial. Confirm that `script-1.R`, `script-2.R`, and `diamonds.png` are all listed. Copy/paste the URL of your repository.
+In your browser, go to <https://github.com>, click your profile picture at the top right, choose **Repositories**, and click `code`. Confirm that `script-1.R`, `script-2.R`, and `diamonds.png` are all listed. Copy/paste the URL of your repository.
 
 ```{r}
 #| label: summary-2
@@ -864,10 +864,6 @@ https://github.com/your-username/code
 ###
 
 This URL outlives the Codespace. The Commits link near the top of the file listing shows every commit you made in this tutorial.
-
-###
-
-An R script holds only code. The next tutorial, "Quarto," teaches you to combine code, its results, and your own words in one document.
 
 ## Download answers
 

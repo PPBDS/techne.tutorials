@@ -2,7 +2,9 @@
 title: "Models And Money"
 author: David Kane
 description: "What is underneath a coding agent: one HTTP request, which you make yourself from bash and from R to find out how much of the price gap between a cheap model and a frontier one is quality."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -49,15 +51,15 @@ learnr2::student_info()
 
 ## Introduction
 
-In the OpenRouter tutorial, `aider` talked to the model for you, and now you will take `aider` away and talk to the model yourself --- first from the bash Terminal, then from R. By the last exercise you will know what a model costs, why some cost a hundred times less than others, and how much of that gap is quality rather than ownership.
+A coding agent like `aider` talks to a model for you, and in this tutorial you take the agent away and talk to the model yourself --- first from the bash Terminal, then from R. By the last exercise you will know what a model costs, why some cost a hundred times less than others, and how much of that gap is quality rather than ownership.
 
 ###
 
-**You need a real credit card.** Partway through you will buy $10 of credits on OpenRouter. The OpenRouter tutorial promised you would never need a card for it, and that promise held. This tutorial is the exception. A free account cannot run a paid model at all: the request is refused. So on a free account there is no way to find out whether the expensive model is actually better, and by how much.
+**You need a real credit card.** Partway through you will buy $10 of credits on OpenRouter. A free account cannot run a paid model at all: the request is refused. So on a free account there is no way to find out whether the expensive model is actually better, and by how much.
 
 The $10 is a **one-off purchase of credits**, not a subscription. Nothing renews and nothing needs cancelling. You buy $10 once, spend it slowly, and when it eventually runs out you decide again from scratch.
 
-The work in this tutorial costs a few cents. Almost all of the $10 is still there when you finish, and it buys you two things that outlast today: your free-model limit goes from 50 requests a day to 1,000, and you can turn back off the data-training switches you had to turn on last time.
+The work in this tutorial costs a few cents. Almost all of the $10 is still there when you finish, and it buys you two things that outlast today: your free-model limit goes from 50 requests a day to 1,000, and you can turn back off the data-training switches that free models require.
 
 If you would rather not spend it, decide that now rather than halfway through. Talk to your instructor about running this tutorial from a shared account or watching it as a demonstration. Do not start it and stop at the paywall --- half of this tutorial is the half after the purchase.
 
@@ -65,7 +67,7 @@ Two ideas run through the tutorial. **It stops being magic:** underneath every A
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `models-and-money`. If you are not, create one and then connect to it.
+Create a repo named `models-and-money` for the files you will make in this tutorial, and connect to it.
 
 Copy and paste the URL for your `models-and-money` repository.
 
@@ -73,7 +75,7 @@ Copy and paste the URL for your `models-and-money` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named models-and-money. If you are not, create one and then connect to it. Copy and paste the URL for your models-and-money repository.",
+  "Create a repo named models-and-money for the files you will make in this tutorial, and connect to it. Copy and paste the URL for your models-and-money repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -119,7 +121,7 @@ models-and-money $
 
 ###
 
-If that came back empty, the secret has not reached this Codespace. Either it was saved after this Codespace started, or it was never given access to `PPBDS/codespace-starter`. The right fix is the Codespaces secret from the OpenRouter tutorial. Check it at <https://github.com/settings/codespaces>, then stop this Codespace at <https://github.com/codespaces> and start it again, or open a new one.
+If that came back empty, the secret has not reached this Codespace. Either it was saved after this Codespace started, or it was never given access to `PPBDS/codespace-starter`. The right fix is a Codespaces secret. Check it at <https://github.com/settings/codespaces>, then stop this Codespace at <https://github.com/codespaces> and start it again, or open a new one.
 
 The secret is what makes the key available everywhere: in every bash Terminal and in the R Terminal, which you will need later. An `export`, like the one you typed last time, covers only the one bash Terminal you type it in. The R Terminal is a separate program, started by VS Code, and it never sees that `export`.
 
@@ -512,7 +514,7 @@ OpenRouter keeps about 5.5% of what you put in, so your $10 buys roughly $9.45 o
 
 ###
 
-Your daily free-model limit went from 50 requests to 1,000. Everything you did in the OpenRouter tutorial on free models just got twenty times more room.
+Your daily free-model limit went from 50 requests to 1,000. Everything you do on free models just got twenty times more room.
 
 And you can go back to <https://openrouter.ai/settings/privacy> and turn **off** the two data-training switches you turned on last time. Paid models do not want your prompts as payment, so you no longer have to offer them. For many professionals that alone is what the $10 is for.
 
@@ -886,7 +888,7 @@ nzchar(Sys.getenv("OPENROUTER_API_KEY"))
 
 It should print `TRUE`, which means the key is there, without showing it. If it prints `FALSE`, you probably typed an `export` in a bash Terminal instead of using the Codespaces secret. There are two ways out:
 
-- The lasting fix is to save the key as a Codespaces secret, as in the OpenRouter tutorial, then stop this Codespace and start it again.
+- The lasting fix is to save the key as a Codespaces secret, then stop this Codespace and start it again.
 - The quick fix is to go to the bash Terminal where you typed the `export` and start R there by typing `R`. That R can see the key. Run `library(ellmer)` again and use it as your R Terminal for the rest of this section.
 
 ###
@@ -1005,7 +1007,7 @@ You have credits now, so run the same thing again with `model = "qwen/qwen3-code
 
 ## What It Cost
 
-You spent money today for the first time in this course. This section is the bill.
+You spent real money today. This section is the bill.
 
 ### Exercise 1
 
@@ -1110,11 +1112,11 @@ It searches every file Git tracks in this repo for the start of an OpenRouter ke
 
 ## Summary
 
-You took the assistant away and found one ordinary web request underneath: a model name, a list of messages, and a key. Everything built on top of an AI model is built on that.
+A coding agent like `aider` talks to a model for you, and in this tutorial you took the agent away and talked to the model yourself --- first from the bash Terminal, then from R. You learned what a model costs, why some cost a hundred times less than others, and how much of that gap is quality rather than ownership.
 
 ###
 
-You saw prices as data rather than marketing, and found a forty-two-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes. That is why the sensible habit is a cheap model for most work and an expensive one for the problem you are truly stuck on.
+Underneath was one ordinary web request: a model name, a list of messages, and a key. You saw prices as data rather than marketing, and found a forty-two-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes. That is why the sensible habit is a cheap model for most work and an expensive one for the problem you are truly stuck on.
 
 Then you tested it rather than believing it. The same prompt went to a frontier model and to a model costing a fraction of a cent, and the answers were indistinguishable --- one at half a cent, one at less than a hundredth of that.
 
@@ -1122,7 +1124,7 @@ What the expensive model was better at turned out to be something else entirely.
 
 You called a model from R with **ellmer** and used it for the job nothing else can do: turning ordinary writing into a column of data. You also saw it get one of four labels wrong, which is why checking the output is part of the job.
 
-And you spent, in total, well under a cent. The credit card was a real requirement and this was the only place in the course that asks for it. What it bought was not the tutorial --- it was the ability to check our claims instead of taking them. The remaining balance is yours, it is capped at $2 per key, and it will outlast this course.
+And you spent, in total, well under a cent. The credit card was a real requirement. What it bought was not the tutorial --- it was the ability to check our claims instead of taking them. The remaining balance is yours, it is capped at $2 per key, and it will outlast this course.
 
 You now know what a model costs, what it costs to be careless with one, and how to find out whether the expensive one is worth it for the work you actually do. The model names in this tutorial will all be gone in a year.
 

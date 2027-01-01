@@ -1,8 +1,10 @@
 ---
 title: "Terminal 3"
 author: David Kane
-description: "The third bash Terminal tutorial: wildcards, regular expressions, grep, and pipes --- the pattern language you will constantly read in the commands AI agents run on your behalf."
-format: live-html
+description: "Patterns and pipes in the bash Terminal: wildcards, regular expressions, grep, and pipes --- the pattern language you will constantly read in the commands AI agents run on your behalf."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -21,13 +23,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1 and Terminal 2 and covers three final topics: wildcards, grep, and pipes. These are the grammar of the compound commands that AI agents constantly run on your behalf.
+This tutorial covers **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which match file names, and **regular expressions**, which match text. You will use all of them in small examples, so that you can read the compound commands that AI agents constantly run on your behalf.
 
 ###
 
-You know the core bash commands, paths, options, and how programs run. **Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together.
+**Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together.
 
-You should be doing this tutorial in a repo named `terminal-3`. If you are not, create one and then connect to it.
+Create a repo named `terminal-3` for the files you will make in this tutorial, and connect to it.
 
 ## Wildcards
 
@@ -116,7 +118,7 @@ ate.txt cat.txt hat.txt
 wildcards $
 ```
 
-As in Terminal 1, `echo ""` prints an empty line, and `>` sends that line into a file instead of to the screen, creating the file if it does not exist. So each file holds one newline character, not nothing at all.
+`echo ""` prints an empty line, and `>` sends that line into a file instead of to the screen, creating the file if it does not exist. So each file holds one newline character, not nothing at all.
 
 ### Exercise 4
 
@@ -245,7 +247,7 @@ The `?` wildcard is stricter, because it matches exactly one character. `?at.txt
 
 ### Exercise 9
 
-In the bash Terminal, save the output of our list of all the file names that contain `a` to a new file named `afiles.txt`. As in the Files tutorial, use the **up** arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: `ls *a*`. Then add `> afiles.txt` afterward and run the command. That is, you are running `ls *a* > afiles.txt`.
+In the bash Terminal, save the output of our list of all the file names that contain `a` to a new file named `afiles.txt`. Use the **up** arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: `ls *a*`. Then add `> afiles.txt` afterward and run the command. That is, you are running `ls *a* > afiles.txt`.
 
 Then, run `ls` to confirm that it worked.
 
@@ -255,7 +257,7 @@ CP/CR.
 #| label: wildcards-9
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, save the output of our list of all the file names that contain a to a new file named afiles.txt. As in the Files tutorial, use the up arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: ls *a*. Then add > afiles.txt afterward and run the command. That is, you are running ls *a* > afiles.txt. Then, run ls to confirm that it worked. CP/CR.",
+  "In the bash Terminal, save the output of our list of all the file names that contain a to a new file named afiles.txt. Use the up arrow key to bring back a previous command. Keep pressing it until you get to the one you used above: ls *a*. Then add > afiles.txt afterward and run the command. That is, you are running ls *a* > afiles.txt. Then, run ls to confirm that it worked. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -270,7 +272,7 @@ afiles.txt      ate.txt         cat.txt         hat.txt
 wildcards $
 ```
 
-Bringing back an old command and adding to it is quicker, and less error-prone, than typing it again. As in Terminal 1, `>` redirects the output of the left-hand command into the named file.
+Bringing back an old command and adding to it is quicker, and less error-prone, than typing it again. `>` redirects the output of the left-hand command into the named file.
 
 ### Exercise 10
 
@@ -330,7 +332,7 @@ drwxrwxrwx+ 2 codespace codespace 4096 Oct 12 12:00 seuss
 wildcards $
 ```
 
-As in Terminal 2, the `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory. (The `+` at the end of its permissions means that the Codespace has set extra access rules on it. You can ignore it.)
+The `-l` option provides a **l**ong-format listing of the contents of the directory, including information about the type of content (file versus directory) and the date and time each was last modified. The leading `d` in the line for `seuss` indicates that it is a directory. (The `+` at the end of its permissions means that the Codespace has set extra access rules on it. You can ignore it.)
 
 ### Exercise 12
 
@@ -436,13 +438,13 @@ You cannot delete a directory while you are inside it. We are about to remove `w
 
 ### Exercise 16
 
-In the bash Terminal, run `rm wildcards`. That command will fail because, as in the Files tutorial, plain `rm` refuses to remove a directory. Then run `rm -r wildcards`. CP/CR.
+In the bash Terminal, run `rm wildcards`. That command will fail because plain `rm` refuses to remove a directory. Then run `rm -r wildcards`. CP/CR.
 
 ```{r}
 #| label: wildcards-16
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run rm wildcards. That command will fail because, as in the Files tutorial, plain rm refuses to remove a directory. Then run rm -r wildcards. CP/CR.",
+  "In the bash Terminal, run rm wildcards. That command will fail because plain rm refuses to remove a directory. Then run rm -r wildcards. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -496,7 +498,7 @@ In the bash Terminal, `cd` into the `grepping` directory. Run this command:
 echo hat.txt > files.txt && echo cat.txt >> files.txt && echo ate.txt >> files.txt && echo "" >> files.txt
 ```
 
-As in Terminal 1, `>` redirects the output into a file, deleting anything already in the file, and `>>` appends to an existing file. So we are creating `files.txt` line by line. `&&` runs the commands in order, like `;`, but stops if one of them fails. That matters here, because the `>` must come before the `>>`s.
+`>` redirects the output into a file, deleting anything already in the file, and `>>` appends to an existing file. So we are creating `files.txt` line by line. `&&` runs the commands in order, like `;`, but stops if one of them fails. That matters here, because the `>` must come before the `>>`s.
 
 Run `cat files.txt`. CP/CR.
 
@@ -631,7 +633,7 @@ terminal-3 $
 
 ###
 
-As in Terminal 2, the `-o` (lowercase "o") option lets you specify the **o**utput name. By renaming, we can place the downloaded file in any file path. In this case, we rename the downloaded file to `grepping.txt` and place it in the `grepping` directory.
+The `-o` (lowercase "o") option lets you specify the **o**utput name. By renaming, we can place the downloaded file in any file path. In this case, we rename the downloaded file to `grepping.txt` and place it in the `grepping` directory.
 
 ### Exercise 6
 
@@ -806,7 +808,7 @@ grepping $
 
 ###
 
-The `-r` option makes `grep` **r**ecursive: starting from `.`, it descends into every directory and searches every file, printing each match as `file:line:text` (the `-n` adds the line number). Together with Terminal 2's `find`, this completes the pair every agent leans on in an unfamiliar project: `find` locates files by *name*, `grep -r` locates them by *content*. When an AI seems to magically know which file defines something, `grep -rn` is usually the trick.
+The `-r` option makes `grep` **r**ecursive: starting from `.`, it descends into every directory and searches every file, printing each match as `file:line:text` (the `-n` adds the line number). Together with `find`, this completes the pair every agent leans on in an unfamiliar project: `find` locates files by *name*, `grep -r` locates them by *content*. When an AI seems to magically know which file defines something, `grep -rn` is usually the trick.
 
 ## Pipes
 
@@ -892,7 +894,7 @@ grepping $
 
 ###
 
-Print the file, keep lines starting with `a` (just `ate.txt`), count them. In the OpenRouter tutorial, you will run `aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'`, a program that lists hundreds of AI models, piped through `grep` to keep only the free ones.
+Print the file, keep lines starting with `a` (just `ate.txt`), count them. The same idea works with any program. `aider --no-gitignore --no-analytics --list-models openrouter/ | grep ':free'` lists hundreds of AI models, piped through `grep` to keep only the free ones.
 
 Compare the pipe with `&&`, which chains commands *sequentially*. `mkdir data && cd data` means "make the directory **and then**, if that worked, move into it." Pipes pass text between programs. `&&` just runs one program after another.
 
@@ -945,7 +947,7 @@ grepping $
 
 ###
 
-Most commands print pages of documentation when you add `--help`. Here `rm --help` printed `rm`'s, and `grep` pulled out the one line you cared about: the `-f` you used in Terminal 1. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
+Most commands print pages of documentation when you add `--help`. Here `rm --help` printed `rm`'s, and `grep` pulled out the one line you cared about: the `-f`. So `rm -rf` means delete **r**ecursively, **f**orcing past every safeguard, never prompting. When an AI agent asks to run a command, read it before approving. Check three things. What is `rm` (or `mv`, or `>`) targeting? Does any path point outside your repo? Does the command download and run code, as in `curl ... | sh`? Approving an agent's command means exactly what typing it yourself means.
 
 ### Exercise 6
 
@@ -997,11 +999,11 @@ Clean up temporary files and directories when you are done with them.
 
 ## Summary
 
-This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which the shell expands into file names, and your first **regular expressions**, which `grep` matches against text. You will rarely type these yourself in the age of AI, but you will constantly *read* them in the commands your AI agents run.
+This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which match file names, and **regular expressions**, which match text. You used all of them in small examples, so that you can read the compound commands that AI agents constantly run on your behalf.
 
 ###
 
-Both pattern languages are built from metacharacters like `*`, `^`, and `$`.
+The shell expands a wildcard pattern into file names, while `grep` matches a regular expression against text. Both pattern languages are built from metacharacters like `*`, `^`, and `$`.
 
 Learn more about the command line and related topics by reading [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
 

@@ -2,7 +2,9 @@
 title: Analysis 4
 author: David Kane
 description: "An AI-assisted analysis of The Pudding's dataset of top-ranked high school basketball recruits, which asks whether a teenager's recruit rank predicts an NBA career."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -45,13 +47,13 @@ This tutorial is practice with our basic tools --- Quarto documents, the Termina
 
 ###
 
-Use AI however you like: tell it what you want, let it edit the file and render, and then look at the result and decide what to do next. You will read the spreadsheet with **[readxl](https://readxl.tidyverse.org/)**, turn its text columns into factors with a meaningful level order, and plot with **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include ordered factors for correct axis sorting, proportional bar charts, and scatter plots with annotated outliers.
+When you work with AI, the steps are always the same: you tell it what you want, it edits the file and renders, and you look at the result and decide what to do next. You will read the spreadsheet with **[readxl](https://readxl.tidyverse.org/)**, turn its text columns into factors with a meaningful level order, and plot with **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include ordered factors for correct axis sorting, proportional bar charts, and scatter plots with annotated outliers.
 
 The R ideas involved (reading spreadsheets, factors, and exploratory data analysis) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `analysis-4`. If you are not, create one and then connect to it.
+Create a repo named `analysis-4` for the files you will make in this tutorial, and connect to it.
 
 Create a new file and save it as `work.qmd`. Add a YAML header at the top with a title (`"Analyzing NBA Recruits"`) and your name as author. In a bash Terminal, run:
 
@@ -81,7 +83,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-4. If you are not, create one and then connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing NBA Recruits\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just say \"Render.\" Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  "Create a repo named analysis-4 for the files you will make in this tutorial, and connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing NBA Recruits\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just say \"Render.\" Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -725,7 +727,11 @@ The analysis shows a two-part finding: recruit rank predicts NBA entry (the bar 
 
 ## Summary
 
-You read a spreadsheet of top-ranked high school basketball recruits with **readxl**, turned its text columns into factors with a meaningful level order, and used **ggplot2** to ask whether being a top-ranked teenager predicts an NBA career. Key techniques included ordered factors for correct axis sorting, proportional bar charts, and scatter plots with annotated outliers.
+This tutorial was practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You used AI to read a spreadsheet of top-ranked high school basketball recruits, and to ask whether being a top-ranked teenager predicts an NBA career.
+
+###
+
+Key techniques included turning text columns into factors with a meaningful level order, proportional bar charts, and scatter plots with annotated outliers.
 
 ### Exercise 1
 
@@ -776,6 +782,7 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-4 $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/analysis-4/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
@@ -790,9 +797,10 @@ Output created: work.html
 To https://github.com/your-username/analysis-4.git
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
 [✓] Published to https://your-username.github.io/analysis-4/
+analysis-4 $
 ```
 
-Your answer is the URL on the last line: `https://your-username.github.io/analysis-4/`.
+Your answer is the URL after "Published to": `https://your-username.github.io/analysis-4/`.
 
 ###
 

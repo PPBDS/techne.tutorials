@@ -2,7 +2,9 @@
 title: "Antigravity"
 author: David Kane
 description: "Sign in to the Antigravity CLI, Google's terminal-based AI agent, use it for a few small jobs, and then direct it through a first analysis, published to the web."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,23 +27,23 @@ The [Antigravity CLI](https://antigravity.google/product/antigravity-cli) is an 
 
 ###
 
-You have used GitHub Copilot, which is another AI assistant. In our Codespace, Antigravity does all of its work without stopping to ask your permission for each step.
+In our Codespace, Antigravity does all of its work without stopping to ask your permission for each step.
 
 ### Exercise 1
 
-This tutorial uses a repo named `antigravity`. In the bash Terminal, run `pwd`. If the result is not `/workspaces/antigravity`, run:
+Create a repo named `antigravity` for the files you will make in this tutorial, and connect to it. In the bash Terminal, run:
 
 ```bash
 connect-repo antigravity
 ```
 
-If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. Then, in a bash Terminal, run `pwd` again. CP/CR.
+If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. Then, in a bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run pwd. If the result is not /workspaces/antigravity, run connect-repo antigravity. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. Then, in a bash Terminal, run pwd again. CP/CR.",
+  "Create a repo named antigravity for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo antigravity. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. Then, in a bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -87,11 +89,29 @@ Go back to your terminal and paste the code where the cursor is, then hit `Enter
 
 ![](images/agy-5.png){width=90%}
 
-Antigravity then asks you to select a plan. Notice that Antigravity displays your signed-in email address at the top (e.g., `Signed in as your-name@ncf.edu`). If you see a personal `@gmail.com` address instead, press `Ctrl + C` twice to cancel and run `agy` again so you sign in with your NCF account.
+Antigravity then asks you to select a plan. Press the down arrow to select "Other plan options," but do not hit `Enter` yet. Take a screenshot of the terminal and paste it below.
 
-Do not accept the default plan. Press the down arrow to select "Other plan options" and hit `Enter`.
+```{r}
+#| label: signing-in-1
+#| echo: false
+learnr2::question(
+  "Start the Antigravity CLI by running agy in the bash Terminal. On the login-method screen, accept the default Continue with Google. Open the authentication link, sign in with your NCF Google account, copy the verification code, and paste it back into the terminal. When Antigravity asks you to select a plan, press the down arrow to select Other plan options, but do not hit Enter yet. Take a screenshot of the terminal and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
 
-![](images/agy-6.png){width=90%}
+###
+
+![](images/agy-6.png){width=90% fig-alt="The plan screen in the terminal, with the signed-in email address at the top and the list of plans below it."}
+
+Antigravity displays your signed-in email address at the top, as in `Signed in as your-name@ncf.edu`. If you see a personal `@gmail.com` address instead, press `Ctrl + C` twice to cancel and run `agy` again so you sign in with your NCF account.
+
+### Exercise 2
+
+Do not accept the default plan. With "Other plan options" selected, hit `Enter`.
 
 Under "Other plan options," press the down arrow to select "Gemini platform API." Press `Tab` to move to "Provide Google Cloud Project." The project name changes every year, and your instructor will give you this year's. For 2026 it is `techne-fall-2026`. Type it in. Press `Tab` to move to "Choose Region" and leave it at "Global." Hit `Enter` to continue.
 
@@ -114,10 +134,10 @@ The last step is Antigravity's own trust prompt, "Do you trust the contents of t
 When you are done, CP/CR the first several lines of terminal output, enough to show the `>` prompt that appears after you successfully log in.
 
 ```{r}
-#| label: signing-in-1
+#| label: signing-in-2
 #| echo: false
 learnr2::question(
-  "Start the Antigravity CLI by running agy in the bash Terminal. On the login-method screen, accept the default Continue with Google. Open the authentication link, confirm with your NCF Google account, copy the verification code, and paste it back into the terminal. On the plan screen, select Other plan options, choose Gemini platform API, and enter the project ID techne-fall-2026. Accept the defaults at the remaining screens (color scheme, terms of service, and the trust prompt). When you are done, CP/CR the first several lines of terminal output, enough to show the > prompt that appears after you successfully log in.",
+  "On the plan screen, with Other plan options selected, hit Enter. Choose Gemini platform API, and enter the project ID techne-fall-2026. Accept the defaults at the remaining screens (color scheme, terms of service, and the trust prompt). When you are done, CP/CR the first several lines of terminal output, enough to show the > prompt that appears after you successfully log in.",
   type = "reflection",
   show_text = FALSE
 )
@@ -145,12 +165,12 @@ antigravity $ agy
 
 The banner shows the account you signed in with, the model Antigravity will use, and the folder it is working in. The `>` prompt means Antigravity is waiting for you.
 
-### Exercise 2
+### Exercise 3
 
 In the Antigravity CLI, type `/help` and press `Enter`. CP/CR.
 
 ```{r}
-#| label: signing-in-2
+#| label: signing-in-3
 #| echo: false
 learnr2::question(
   "In the Antigravity CLI, type /help and press Enter. CP/CR.",
@@ -186,12 +206,12 @@ Your output may differ from this. AI tools change all the time. Press `esc` to l
 
 Slash commands control the program itself. `/help` tells the *program* to print its options, while a plain sentence talks to *Antigravity*. For facts about the session, like which model is running, use a slash command rather than asking Antigravity, which will only guess.
 
-### Exercise 3
+### Exercise 4
 
 In the Antigravity CLI, type `/model` and press `Enter`. CP/CR.
 
 ```{r}
-#| label: signing-in-3
+#| label: signing-in-4
 #| echo: false
 learnr2::question(
   "In the Antigravity CLI, type /model and press Enter. CP/CR.",
@@ -551,7 +571,7 @@ The word "dangerously" is there because, without the prompts, Antigravity can de
 
 ## A first analysis
 
-In the Publishing tutorial, you built `work.qmd` by hand. Now you will tell Antigravity what you want, let it edit and render the file, and look at each result yourself.
+An analysis lives in one Quarto document, `work.qmd`, which an agent can write for you. You will tell Antigravity what you want, let it edit and render the file, and look at each result yourself.
 
 ### Exercise 1
 
@@ -564,7 +584,7 @@ agy
 At the `>` prompt, type the following, with your own name in place of `Your Name`:
 
 ```default
-Create a file called work.qmd with the title "Diamonds" and the author "Your Name". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else.
+Create a file called work.qmd with the title "Diamonds" and the author "Your Name". Set execute: echo: false in the YAML header. Add a code chunk, with message: false, that loads the tidyverse. Do not add anything else.
 ```
 
 When it finishes, run `cat work.qmd` in your second bash Terminal. CP/CR.
@@ -573,7 +593,7 @@ When it finishes, run `cat work.qmd` in your second bash Terminal. CP/CR.
 #| label: a-first-analysis-1
 #| echo: false
 learnr2::question(
-  "Start Antigravity again in the same terminal with agy. At the > prompt, type, with your own name in place of Your Name: Create a file called work.qmd with the title \"Diamonds\" and the author \"Your Name\". Set execute: echo: false in the YAML header. Add a code chunk labeled setup, with message: false, that loads the tidyverse. Do not add anything else. When it finishes, run cat work.qmd in your second bash Terminal. CP/CR.",
+  "Start Antigravity again in the same terminal with agy. At the > prompt, type, with your own name in place of Your Name: Create a file called work.qmd with the title \"Diamonds\" and the author \"Your Name\". Set execute: echo: false in the YAML header. Add a code chunk, with message: false, that loads the tidyverse. Do not add anything else. When it finishes, run cat work.qmd in your second bash Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -592,7 +612,6 @@ execute:
 ---
 
 ```{r}
-#| label: setup
 #| message: false
 library(tidyverse)
 ```
@@ -828,17 +847,15 @@ The page shows the title "Diamonds," my name, and one bar chart of the number of
 
 ###
 
-GitHub Pages gives each repo its own address. Publishing this page did not touch the one you published in the Publishing tutorial.
+GitHub Pages gives each repo its own address. Publishing this page does not touch any other page you have published.
 
 ## Summary
 
-You signed in to the [Antigravity CLI](https://antigravity.google/product/antigravity-cli) with your NCF Google account and used it for four small jobs: reading the repo, writing a file, running a command, and committing to GitHub. Then you directed it through a first analysis: a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub.
+The Antigravity CLI is an AI assistant from Google that runs in your terminal, where it can read your files, run commands, and write new files. You signed in, used it for a few small jobs, and then directed it as it built and saved a document with a plot, which you published.
 
 ###
 
-You also read the settings file that lets Antigravity act without stopping to ask your permission for each step, and you published the page yourself. At each step you looked at the result, with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
-
-The next tutorial, "Analysis 1," uses the same workflow on a larger question: tell an agent what you want, let it change `work.qmd` and render, and look at the result.
+The small jobs were reading the repo, writing a file, running a command, and committing to GitHub. The analysis was a new `work.qmd`, a plot, an improvement to the plot, a `.gitignore`, and a push to GitHub. You also read the settings file that lets Antigravity act without stopping to ask your permission for each step. At each step you looked at the result, with `cat`, `ls`, `git log`, or your own eyes on the page, rather than taking the agent's word.
 
 ### Exercise 1
 

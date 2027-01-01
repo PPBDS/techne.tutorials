@@ -1,8 +1,10 @@
 ---
 title: "Your Starter"
 author: David Kane
-description: "The graduation exercise for the devcontainer tutorials: build your own working version of codespace-starter, with your own Dockerfile, published image, and devcontainer.json, and launch a Codespace from it."
-format: live-html
+description: "Build your own working version of codespace-starter, with your own Dockerfile, published image, and devcontainer.json, and launch a Codespace from it."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,15 +27,13 @@ In this tutorial, you build the whole chain behind a Codespace yourself, in mini
 
 ###
 
-In the Devcontainers and Our Codespace Starter tutorials you worked with `devcontainer.json` files. In The Devcontainer Dockerfile tutorial you read a real Dockerfile and the workflow that turns it into a published image.
-
 "Miniature" means one base image, one extra R package, one extension, and three settings. But every piece is real, and the shape is identical to the PPBDS version: a Dockerfile describes the image, a GitHub Actions workflow builds and publishes it, and a `devcontainer.json` pins it by exact version.
 
-You never run `docker` yourself. A machine does, exactly as in The Devcontainer Dockerfile tutorial. And you keep this repo. Most tutorial repos are finished when the tutorial is. This one, like your `dotfiles` repo, is a tool you will go on using.
+You never run `docker` yourself. A machine does. And you keep this repo. Most tutorial repos are finished when the tutorial is. This one is a tool you will go on using.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `your-starter`. If you are not, create one and connect to it with `connect-repo --clean your-starter`. The `--clean` option skips the `AGENTS.md` that `connect-repo` adds to every new repo. A starter is a tool you keep and hand to future projects, so it should hold only what you put there. (If you made the repo without `--clean`, delete its `AGENTS.md`.)
+Create a repo named `your-starter` for the files you will make in this tutorial, and connect to it with `connect-repo --clean your-starter`. The `--clean` option skips the `AGENTS.md` that `connect-repo` adds to every new repo. A starter is a tool you keep and hand to future projects, so it should hold only what you put there. (If you made the repo without `--clean`, delete its `AGENTS.md`.)
 
 Copy and paste the URL for your `your-starter` repository.
 
@@ -41,7 +41,7 @@ Copy and paste the URL for your `your-starter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named your-starter. If you are not, create one and connect to it with connect-repo --clean your-starter. Copy and paste the URL for your your-starter repository.",
+  "Create a repo named your-starter for the files you will make in this tutorial, and connect to it with connect-repo --clean your-starter. Copy and paste the URL for your your-starter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -103,7 +103,7 @@ your-starter $
 
 ###
 
-The `FROM` line starts from the same Rocker family as the PPBDS image, pinned to a specific minor series (`:4.5`) rather than floating `:4`. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade you read about in The Devcontainer Dockerfile tutorial.
+The `FROM` line starts from the same Rocker family as the PPBDS image, pinned to a specific minor series (`:4.5`) rather than floating `:4`. Pinning by tag rather than by digest is fine for a first version. The digest is the upgrade, because a tag can move and a digest cannot.
 
 The two `RUN` lines are the PPBDS discipline in miniature: install something, then **test** that it installed, so a broken build fails loudly instead of shipping a broken image.
 
@@ -181,7 +181,7 @@ your-starter $
 
 ###
 
-This is a shortened copy of the workflow you read in The Devcontainer Dockerfile tutorial: the same actions at the same versions, minus the caching. It checks out your repo, logs in to GHCR with the temporary `GITHUB_TOKEN` (which is what `permissions: packages: write` allows), computes the image tags, then builds and pushes. There are two triggers. Every push to `main` refreshes `latest`. A tag like `v1.0.0` publishes `1.0.0`, which is the version your `devcontainer.json` will pin.
+This is a shortened copy of the workflow that builds the image behind `codespace-starter`: the same actions at the same versions, minus the caching. It checks out your repo, logs in to GHCR with the temporary `GITHUB_TOKEN` (which is what `permissions: packages: write` allows), computes the image tags, then builds and pushes. There are two triggers. Every push to `main` refreshes `latest`. A tag like `v1.0.0` publishes `1.0.0`, which is the version your `devcontainer.json` will pin.
 
 Look at the Explorer: there is no `.github` folder in it, even though `cat` just printed a file from inside one. The folder is there. This Codespace's `devcontainer.json` has a setting, `"files.exclude": { "**/.github": true }`, which tells the Explorer not to list any folder with that name, in the same way that VS Code never lists `.git`. The setting belongs to the Codespace, not to a repo, so it also applies to `your-starter`. Hidden from the Explorer does not mean hidden from anything else: `ls -a`, `cat`, `code .github/workflows/build.yml` and Git all work as usual. The Codespace you create later from your own `devcontainer.json` will show `.github`, because you will not have set this.
 
@@ -561,7 +561,7 @@ The test Codespace you launched in Exercise 9 is still running. **Go to <https:/
 
 ## Summary
 
-You built the entire chain you studied in the Devcontainers, Our Codespace Starter, and The Devcontainer Dockerfile tutorials. A Codespace launched from all of it has your package inside.
+In this tutorial, you built the whole chain behind a Codespace yourself, in miniature: a Dockerfile, a workflow that turned it into a published image, and a `devcontainer.json` that uses the image. The result is a repo called `your-starter` that you launched a Codespace from --- your own `codespace-starter`, without the teaching material you no longer need.
 
 ###
 

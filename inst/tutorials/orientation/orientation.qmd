@@ -2,7 +2,9 @@
 title: Orientation
 author: David Kane
 description: A tour of the working environment - the bash Terminal, the R Terminal, and GitHub Copilot.
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -441,7 +443,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the package name, **learnr2**, and the paragraph that begins "learnr2 creates interactive R tutorials that run entirely in the reader's web browser."
+![](images/r-terminal-6-answer.png){width=90% fig-alt="The top of the learnr2 homepage: the package name, and a first paragraph which says that learnr2 creates interactive R tutorials that run entirely in the reader's web browser."}
 
 ### Exercise 7
 

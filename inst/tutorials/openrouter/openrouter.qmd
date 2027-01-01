@@ -2,7 +2,9 @@
 title: "OpenRouter"
 author: David Kane
 description: "Get an OpenRouter account and API key without giving anyone a credit card, store the key so it survives a rebuild, and use it to drive `aider` --- switching between free and cheap models mid-session."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -59,11 +61,11 @@ Every AI tool you have used so far --- Copilot, Antigravity, Claude Code --- loc
 
 **Habit.** If you only ever use one model, you start to think that model *is* AI. Once you have switched models a few times, you see it for what it is: a part you choose.
 
-You will not need a credit card for anything in this tutorial. Everything here runs on a free account and free models. The next tutorial, "Models And Money," is a different story. That one asks you to buy $10 of credits, and that does need a real card.
+You will not need a credit card for anything in this tutorial. Everything here runs on a free account and free models.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `openrouter`. If you are not, create one and then connect to it.
+Create a repo named `openrouter` for the files you will make in this tutorial, and connect to it.
 
 Copy and paste the URL for your `openrouter` repository.
 
@@ -71,7 +73,7 @@ Copy and paste the URL for your `openrouter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named openrouter. If you are not, create one and then connect to it. Copy and paste the URL for your openrouter repository.",
+  "Create a repo named openrouter for the files you will make in this tutorial, and connect to it. Copy and paste the URL for your openrouter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -111,7 +113,7 @@ openrouter $
 
 ###
 
-**[aider](https://aider.chat/)** is an AI coding assistant that runs in the terminal. It is already installed in your Codespace --- you saw the line that installs it back in "The Devcontainer Dockerfile" tutorial.
+**[aider](https://aider.chat/)** is an AI coding assistant that runs in the terminal. It is already installed in your Codespace.
 
 The other AI tools each belong to one company: `claude` wants an Anthropic account, `codex` wants an OpenAI account, `agy` wants a Google account. `aider` just wants a key, and it does not care whose.
 
@@ -367,15 +369,13 @@ Empty. Your `export` only changed the terminal you typed it in. The new one star
 
 This is the same lesson as QMD World and R World: two things running side by side do not share what you set up in the other one.
 
-In the Dotfiles tutorial you had a variable that vanished the same way, and you made it stick by putting the `export` line in `~/.bashrc`, where every new bash Terminal reads it.
-
-That approach would work here too, but you also know the better one: in the Dotfiles tutorial your GitHub token and your Census key went into Codespaces secrets, not files. An API key is the same kind of thing.
+You could make the variable stick by putting the `export` line in `~/.bashrc`, where every new bash Terminal reads it. There is a better place. An API key should never sit in a file, so GitHub stores keys as **Codespaces secrets**.
 
 ### Exercise 7
 
-Make the key survive. Go to <https://github.com/settings/codespaces> --- the same page where you stored `GH_TOKEN` and `CENSUS_API_KEY` in the Dotfiles tutorial.
+Make the key survive. Go to <https://github.com/settings/codespaces>.
 
-Under **Codespace user secrets**, click **New secret**, exactly as you did then. Name it `OPENROUTER_API_KEY`, paste your key as the value, and under **Repository access** select `PPBDS/codespace-starter`. Save it.
+Under **Codespace user secrets**, click **New secret**. Name it `OPENROUTER_API_KEY`, paste your key as the value, and under **Repository access** select `PPBDS/codespace-starter`. Save it.
 
 Take a screenshot of the **Codespace user secrets** list showing the new secret, and paste it below. The list shows names only, never the value, so the screenshot is safe to submit.
 
@@ -397,9 +397,9 @@ Your screenshot should show a secret named `OPENROUTER_API_KEY` available to "1 
 
 ###
 
-GitHub now stores your key, encrypted, and hands it to every new Codespace you start, beside `GH_TOKEN` and `CENSUS_API_KEY`. Delete this Codespace, open a new one next week, and `OPENROUTER_API_KEY` is already there. You never type it again, and it is never saved in a file.
+GitHub now stores your key, encrypted, and hands it to every new Codespace you start. Delete this Codespace, open a new one next week, and `OPENROUTER_API_KEY` is already there. You never type it again, and it is never saved in a file.
 
-This is the line you drew in the Dotfiles tutorial, applied a third time. **Dotfiles** deliver files you wrote. **Secrets** deliver values GitHub holds encrypted, straight into the environment, with nothing written to disk. Notice that GitHub will not show you the value again either --- not even to you.
+**Dotfiles** deliver files you wrote. **Secrets** deliver values GitHub holds encrypted, straight into the environment, with nothing written to disk. Notice that GitHub will not show you the value again either --- not even to you.
 
 You picked `codespace-starter` because that is the repo your Codespace was built from. The machine you are sitting in belongs to it, not to `openrouter`.
 
@@ -428,7 +428,7 @@ A key I set with `export` exists only in the terminal where I typed it. GitHub s
 
 ###
 
-The name matters as much as the value. `aider` and the R package **[ellmer](https://ellmer.tidyverse.org/)**, which you will use in the next tutorial, both look for exactly `OPENROUTER_API_KEY`.
+The name matters as much as the value. `aider` and the R package **[ellmer](https://ellmer.tidyverse.org/)**, which calls AI models from R, both look for exactly `OPENROUTER_API_KEY`.
 
 ### Exercise 9
 
@@ -458,7 +458,7 @@ openrouter $
 
 `.env` is the usual name for a file that holds keys, so it is the first thing to hide from Git. You have used `.gitignore` before to keep clutter out of a repo. Here it is doing security work.
 
-This file is a safety net. Your key is not in the repo at all, because you put it where the Dotfiles tutorial put your GitHub token. The rule from that tutorial still holds: **settings in a repo, secrets in a secret store.** A key is something you may need to revoke in a hurry, and Git history keeps everything forever.
+This file is a safety net. Your key is not in the repo at all, because you put it in a Codespaces secret. The rule is: **settings in a repo, secrets in a secret store.** A key is something you may need to revoke in a hurry, and Git history keeps everything forever.
 
 Bots scan new public commits within minutes looking for keys, and a key that reaches a public repo should be treated as stolen. GitHub tries to catch this and often blocks the push, but do not count on it.
 
@@ -661,7 +661,7 @@ openrouter $
 
 A model that cost you nothing just wrote a working file and saved it. A few years ago that was a paid product.
 
-A free model handles a two-line script easily and struggles badly with a big change across six files. Knowing which job to give which model is the skill, and the next tutorial gives you numbers for deciding.
+A free model handles a two-line script easily and struggles badly with a big change across six files. Knowing which job to give which model is the skill.
 
 ### Exercise 6
 
@@ -850,8 +850,6 @@ There are limits. A free account gets **20 requests per minute and 50 per day**,
 
 When you run out, requests fail with `HTTP 429 Too Many Requests`. You then have three choices: wait, buy $10 of credits once to raise the daily limit to 1,000, or pay per use for a model that is not free.
 
-"Models And Money" takes the second of those. It asks you to buy the $10, with a real credit card, because the questions it answers --- what a good model costs, and how much better than a free one it actually is --- cannot be answered on an account that has never spent anything.
-
 ### Exercise 11
 
 Commit and push your work --- `hello.R`, `.gitignore`, and the `AGENTS.md` that `connect-repo` added.
@@ -882,17 +880,15 @@ One commit, and you wrote it. `connect-repo` makes no commits of its own. Yours 
 
 ## Summary
 
-You have an OpenRouter account and an API key, and neither one cost anything or needed a credit card. The key is saved as a Codespaces secret, so it survives this machine being deleted and never sits in a repo.
+OpenRouter is a **router**: one account and one key, with hundreds of AI models behind it. You got a key without giving anyone a credit card, stored it safely, and used it to switch between models in the middle of a conversation.
 
 ###
 
-That storage decision is the one to carry forward. The Dotfiles tutorial and this one used the same settings page for two different jobs: a repo for the settings you want to keep forever, encrypted secrets for the things you may need to revoke in a hurry --- your GitHub token there, your OpenRouter key here.
+The key is saved as a Codespaces secret, so it survives this machine being deleted and never sits in a repo. That storage decision is the one to carry forward. Encrypted secrets are for the things you may need to revoke in a hurry.
 
 Along the way you learned that an `export` only affects the terminal you typed it in, that `Authorization: Bearer` is how APIs check who you are, and that a leaked key gets deleted rather than hidden.
 
 You also ran `aider` on a free model, watched it write a file, saw how tokens are counted, and switched to another company's model mid-conversation without losing your work. A model is a part with a name, a price, and a limit, and you get to choose it.
-
-In the next tutorial, "Models And Money," you will find out what those prices actually are, why some models cost a hundred times less than others, and how to use a model from R instead of from a coding assistant. Bring a credit card to that one. It is the only tutorial in this course that needs one, and the $10 it asks for is the whole budget.
 
 ## Download answers
 

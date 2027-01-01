@@ -2,7 +2,9 @@
 title: "Devcontainers"
 author: David Kane
 description: "An introduction to devcontainers: tour a pre-built Jupyter Notebook devcontainer.json, then build a minimal R devcontainer.json from scratch and create a Codespace with it."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -29,7 +31,7 @@ You will examine a `devcontainer.json` file to understand how it specifies the s
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `devcontainers`. If you are not, create one and then connect to it.
+Create a repo named `devcontainers` for the files you will make in this tutorial, and connect to it.
 
 Copy and paste the URL for your `devcontainers` repository.
 
@@ -37,7 +39,7 @@ Copy and paste the URL for your `devcontainers` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named devcontainers. If you are not, create one and then connect to it. Copy and paste the URL for your devcontainers repository.",
+  "Create a repo named devcontainers for the files you will make in this tutorial, and connect to it. Copy and paste the URL for your devcontainers repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -133,7 +135,7 @@ codespace-starter $
 
 ###
 
-Both repos live side by side under `/workspaces`: your own `devcontainers` and the `codespace-starter` you launched from. Remember from the Files tutorial that `..` is the directory one level up, so `cd ../codespace-starter` moves up to `/workspaces`, then down into `codespace-starter`. The `devcontainer.json` that configured this machine lives here, not in your work repo. The prompt changed from `devcontainers $` to `codespace-starter $` because, as always, it shows the name of the directory you are in.
+Both repos live side by side under `/workspaces`: your own `devcontainers` and the `codespace-starter` you launched from. `..` is the directory one level up, so `cd ../codespace-starter` moves up to `/workspaces`, then down into `codespace-starter`. The `devcontainer.json` that configured this machine lives here, not in your work repo. The prompt changed from `devcontainers $` to `codespace-starter $` because, as always, it shows the name of the directory you are in.
 
 ### Exercise 5
 
@@ -203,10 +205,7 @@ learnr2::question(
 
 ###
 
-```{.output}
-congenial chainsaw       PPBDS/codespace-starter                  main    Active
-silver space adventure   Created from github/codespaces-jupyter           Active
-```
+![](images/jupyter-2-answer.png){width=90% fig-alt="Two rows of the Codespaces table, both marked Active. Musical train was created from PPBDS/codespace-starter, and ubiquitous happiness from github/codespaces-jupyter."}
 
 ###
 
@@ -670,9 +669,9 @@ learnr2::question(
 
 ###
 
-```{.output}
-silver space adventure   your-username/codespaces-jupyter   main   Last used 2 minutes ago
-```
+![](images/jupyter-17-answer.png){width=90% fig-alt="One row of the Codespaces table. Ubiquitous happiness was created from github/codespaces-jupyter and was last used 10 minutes ago."}
+
+A stopped Codespace says when it was last used instead of **Active**. We took this picture before publishing the Codespace to a repo. Your row names your own repo, `your-username/codespaces-jupyter`, instead of "Created from."
 
 ###
 
@@ -1031,6 +1030,12 @@ learnr2::question(
 
 ###
 
+![](images/new-devcontainer-11-answer.png){width=90% fig-alt="One row of the Codespaces table. Bookish orbit was created from github/codespaces-blank and was last used 5 minutes ago."}
+
+Again, yours may name your own repo, `your-username/r-devcontainer`.
+
+###
+
 Stopped codespaces don't use compute hours but still occupy storage --- they can be restarted at any time. Deleting a codespace frees the storage entirely but cannot be undone.
 
 ### Exercise 12
@@ -1060,7 +1065,11 @@ GitHub does both for you if you forget. By default, it stops a Codespace after 3
 
 ## Summary
 
-This tutorial introduced devcontainers as a way to define and share consistent codespace setups. You toured the Jupyter Notebook template's `devcontainer.json` --- its starting image, VS Code extensions, and startup command --- then built your own minimal R `devcontainer.json` from scratch, used AI to draft a first version, replaced it with a clean version, and rebuilt a codespace to confirm it worked. 
+This tutorial explored devcontainers --- configuration files that define how a GitHub Codespace is set up. You examined one that someone else wrote, and then built your own from scratch and started a Codespace with it.
+
+###
+
+You toured the Jupyter Notebook template's `devcontainer.json` --- its starting image, VS Code extensions, and startup command --- then built your own minimal R `devcontainer.json` from scratch, used AI to draft a first version, and replaced it with a clean version.
 
 ### Exercise 1
 
