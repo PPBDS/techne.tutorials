@@ -2,7 +2,8 @@
 
 * Workflow shows the parts of the VS Code window one at a time. Each part has
   its own step, with two or three sentences and a picture with that part
-  outlined in red.
+  outlined in red. The crowded screen in the second script section is explained
+  the same way.
 
 * Everything from David Kane's review of Quarto now applies to all 27
   tutorials:

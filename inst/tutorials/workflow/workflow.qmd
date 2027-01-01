@@ -827,21 +827,29 @@ Finish the second script with another plot. Ask your AI:
 Update script-2.R so that it deletes the number example and then makes a beautiful plot using the diamonds data set from ggplot2. Use library(tidyverse) and no other library calls or data sets. Make a different kind of plot from the one in script-1.R, save it as diamonds-2.png, run the script, and fix any errors. Do not install packages.
 ```
 
-Your screen can become confusing:
+###
 
-![](images/confuse.png){width=90%}
+Your screen can become confusing, so look at one part at a time. The square with a black dot in it, next to `script-2.R` in the Explorer and again in the file's tab in the Editor, means that an AI has created or edited the file but the change is not yet saved.
 
-* The black-dot-square next to `script-2.R` in the Explorer view indicates a file that has been created/edited by an AI but not yet saved. 
+![](images/confuse-marks.png){width=90% fig-alt="The VS Code window with red outlines around script-2.R in the Explorer and around its tab in the Editor. Each shows a square with a black dot in it."}
 
-* The black-dot-square also appears next to `script-2.R` in the name of the tab in the Editor.
+###
 
-* To save `script-2.R`, select "Keep." VS Code offers three different "Keep" buttons, all of which do the same thing.
+In the Editor, red shading marks code that the AI wants to remove, and green shading marks code that it wants to add. You do not need to read either one, because you will judge the work by the plot.
 
-* The red shaded portion of `script-2.R` in the Editor indicates code that the AI wants to remove. The green shaded portion indicates code that the AI wants to add. You do not need to read either one. You will judge the work by the plot.
+![](images/confuse-colors.png){width=90% fig-alt="The VS Code window with a red outline around the code in the Editor. A few lines at the top are shaded red and the rest are shaded green."}
 
-* Click any one of the "Keep" buttons to save the file. Both black-dot-squares should disappear. The one in the Explorer should be replaced with a `U` to indicate that the file is **untracked** by Git.
+###
 
-* The AI is asking your permission to run the script using `Rscript script-2.R` in the bash Terminal. You can approve or reject that command. If you approve, the AI will run the script and show you the result. If you reject it, you can run the script yourself in the bash Terminal. Experienced users tell the AI to stop asking permission for every small step.
+To save `script-2.R`, click any one of the three **Keep** buttons, which all do the same thing. Both squares should disappear, and the one in the Explorer should be replaced with a `U`, which means that the file is **untracked** by Git.
+
+![](images/confuse-keep.png){width=90% fig-alt="The VS Code window with red outlines around three Keep buttons: at the top of the Editor, at the bottom of the Editor, and above the chat box."}
+
+###
+
+The AI is asking your permission to run `Rscript script-2.R` in the bash Terminal. If you approve, the AI runs the script and shows you the result. If you reject it, you can run the script yourself in the bash Terminal. Experienced users tell the AI to stop asking permission for every small step.
+
+![](images/confuse-permission.png){width=90% fig-alt="The VS Code window with a red outline around the request in the Chat to run Rscript script-2.R, with the buttons Allow Once, Skip and Explain."}
 
 ###
 
