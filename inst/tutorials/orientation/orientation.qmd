@@ -180,7 +180,7 @@ codespace-starter $
 
 ###
 
-The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other two dot-folders hold settings for the Codespace and for GitHub. Any name that starts with a dot is left out of plain `ls`; that is a Unix convention for bookkeeping files, not anything special about these folders. A "flag" like `-a` is an option that changes how a command behaves.
+The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other two dot-folders hold settings for the Codespace and for GitHub. Any name that starts with a dot is left out of plain `ls`. That is a Unix convention for bookkeeping files, not anything special about these folders. A "flag" like `-a` is an option that changes how a command behaves.
 
 ### Exercise 6
 
@@ -447,7 +447,7 @@ learnr2::question(
 
 ### Exercise 7
 
-Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**; then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
+Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**. Then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
 
 ###
 
@@ -564,7 +564,7 @@ CP/CR.
 #| label: github-copilot-2
 #| echo: false
 learnr2::question(
-  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which indicates that the file is untracked by Git. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button; click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
+  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which indicates that the file is untracked by Git. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button. Click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
