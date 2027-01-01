@@ -363,7 +363,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show, at the bottom of the document, both the code `6 + 3` and its result, `[1] 9`.
+![](images/quarto-1-5-answer.png){width=90% fig-alt="The rendered page, with the title My First Quarto Document, the code 6 + 3 in a gray box, and the result, 9, below it."}
+
+The page shows both the code, `6 + 3`, and its result, `[1] 9`.
 
 ###
 
@@ -560,14 +562,7 @@ learnr2::question(
 
 ### 
 
-Here is what we got:
-
-```{.output}
-My Second Quarto Document
-2 * 2
-
-[1] 4
-```
+![](images/quarto-2-2-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, the code 2 * 2 in a gray box, and the result, 4, below it."}
 
 The rendered page shows both the code and its result. Anyone can re-render the document and confirm that result, which is what "reproducible" means.
 
@@ -604,10 +599,7 @@ learnr2::question(
 
 ###
 
-```{.output}
-My Second Quarto Document
-[1] 4
-```
+![](images/quarto-2-3-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and the result, 4. The code does not appear."}
 
 `echo: false` prevents the code, but not the results, from appearing in the finished file. Use this when writing reports aimed at people who don’t want to see the underlying R code, which is the vast majority of people you will ever write for.
 
@@ -671,10 +663,7 @@ learnr2::question(
 
 ###
 
-```{.output}
-My Second Quarto Document
-library(tidyverse)
-```
+![](images/quarto-2-5-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and the code library(tidyverse) in a gray box. No message follows it."}
 
 `message: false` hides the attach message. We almost always do this, because readers care about the analysis, not about which packages loaded.
 
@@ -815,7 +804,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the scatterplot, with no code above it. Our code:
+![](images/quarto-2-8-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and a scatterplot of sepal length against sepal width for 150 irises, with one color for each of three species. No code appears."}
+
+Our code:
 
 ```{.output}
 ggplot(data = iris,

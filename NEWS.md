@@ -12,6 +12,9 @@
   longer say that the tutorial is done "in a repo," because it is done in the
   browser.
 
+* Quarto answers every question that asks for a screenshot with a picture of
+  the rendered page, not with its text.
+
 * Quarto wraps long lines of code, as VS Code does, and explains that a wrapped
   line is still one line.
 
