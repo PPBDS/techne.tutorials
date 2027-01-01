@@ -74,7 +74,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls
 AGENTS.md  work_files  work.html  work.qmd
+analysis-1 $
 ```
 
 If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-1` folder before going on.
@@ -110,7 +112,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.1> show_file(".gitignore")
 work_files
+R 4.6.1>
 ```
 
 ###
@@ -161,8 +165,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.1> show_file("work.qmd")
 #| message: false
 library(tidyverse)
+R 4.6.1>
 ```
 
 ###
@@ -198,12 +204,12 @@ learnr2::question(
 ###
 
 ```{.output}
-> getwd()
+R 4.6.1> getwd()
 [1] "/workspaces/analysis-1"
-> dir.create("data")
-> list.files()
+R 4.6.1> dir.create("data")
+R 4.6.1> list.files()
 [1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
->
+R 4.6.1>
 ```
 
 ###
@@ -246,7 +252,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls data
 billboard.csv
+analysis-1 $
 ```
 
 ###
@@ -301,7 +309,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.1> show_file("work.qmd")
 billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
+R 4.6.1>
 ```
 
 ###
@@ -329,7 +339,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ ls
 AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-1 $
 ```
 
 ###
@@ -355,8 +367,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.1> show_file(".gitignore")
 work_files
 work_cache
+R 4.6.1>
 ```
 
 ###
@@ -855,8 +869,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ git log --oneline -3
 a1b2c3d (HEAD -> main, origin/main) Add Billboard chart analysis
 e4f5a6b Add work.qmd and .gitignore
+analysis-1 $
 ```
 
 ###
@@ -916,6 +932,7 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-1 $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/analysis-1/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
@@ -929,9 +946,10 @@ To https://github.com/your-username/analysis-1.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
 [✓] Published to https://your-username.github.io/analysis-1/
+analysis-1 $
 ```
 
-The URL on the last line is your answer:
+The URL after "Published to" is your answer:
 
 ```{.output}
 https://your-username.github.io/analysis-1/

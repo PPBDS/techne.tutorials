@@ -1,5 +1,9 @@
 # techne.tutorials (development version)
 
+* In Orientation and Analysis 1, every answer that comes from a terminal now
+  looks like the terminal: the prompt with the command, the result, and the
+  next prompt.
+
 * Analysis 1 describes working with an AI agent correctly: you tell the agent
   what you want, it edits the files and renders the result, and you look at the
   result and decide what to do next. Students are no longer told to review the
