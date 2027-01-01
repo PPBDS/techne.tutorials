@@ -5,6 +5,10 @@
 * Quarto no longer discusses chunk labels, which are left to the AI. The
   exercise that added one is gone, so Quarto 2 has 11 exercises, not 12.
 
+* In Orientation, Quarto and Analysis 1, the Summary now says that students did
+  what the Introduction said they would do. None of them mentions a later
+  tutorial.
+
 * Quarto no longer points back to earlier tutorials. It gives the reminder
   itself instead. It also no longer says where students should run it.
 

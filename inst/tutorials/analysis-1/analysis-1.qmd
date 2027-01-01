@@ -881,7 +881,11 @@ Ranks are ordinal, not interval — the gap between #1 and #2 isn't the same as 
 
 ## Summary
 
-This tutorial used AI to analyze a year of Billboard Hot 100 rankings. You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
+This tutorial was practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You used AI to analyze a year of Billboard Hot 100 chart rankings, from downloading the data to making a plot of three notable hits.
+
+###
+
+You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10. All that is left is to publish it.
 
 ### Exercise 1
 
