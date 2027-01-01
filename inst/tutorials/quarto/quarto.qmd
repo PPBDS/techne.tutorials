@@ -31,9 +31,9 @@ This tutorial covers how to create Quarto documents using Visual Studio Code in 
 
 ###
 
-This tutorial assumes that you have completed the previous tutorials, through "Code." You should be running it from a Codespace created from the [Codespace starter](https://github.com/PPBDS/codespace-starter).
+You should be running this tutorial from a Codespace created from the [Codespace starter](https://github.com/PPBDS/codespace-starter).
 
-You should be doing this tutorial in a repo named `quarto`. Recall from the Workflow tutorial: a repo is a folder that Git watches, with a copy kept on GitHub.
+You should be doing this tutorial in a repo named `quarto`. A **repo** is a folder that Git watches, with a copy kept on GitHub.
 
 ### Exercise 1
 
@@ -460,7 +460,7 @@ That shortcut runs the "Preview" command, which renders the QMD once and then ke
 
 ### Exercise 8
 
-Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Workflow tutorial: look at the list under **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
+Your first Quarto document is done, so commit it. Open the Source Control view and look at the list under **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
 
 In the bash Terminal, run `git log -1`. CP/CR.
 
@@ -500,7 +500,7 @@ Restart your R session. (In other words, close your current R Terminal and open 
 
 ### Exercise 1
 
-Follow the same procedure as last time to create a new Quarto document. `File -> New File... -> Quarto Document`. Use "My Second Quarto Document" as the title and add your name as the author. Save the document as `quarto-2.qmd`. `Cmd/Ctrl + Shift + K`.
+Create a new Quarto document: `File -> New File... -> Quarto Document`. Use "My Second Quarto Document" as the title and add your name as the author. Save the document as `quarto-2.qmd`. `Cmd/Ctrl + Shift + K`.
 
 In the bash Terminal, run `ls`. CP/CR.
 

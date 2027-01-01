@@ -3,6 +3,9 @@
 * Quarto no longer teaches a "setup chunk," which is an idea from R Markdown.
   Students label the chunk that loads the **tidyverse** `load-packages`.
 
+* Quarto no longer points back to earlier tutorials. It gives the reminder
+  itself instead.
+
 * David Kane's review of Orientation and Analysis 1 now applies to all 27
   tutorials:
     - Every description is one sentence. The Introduction and each section with
