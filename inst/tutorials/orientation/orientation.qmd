@@ -2,7 +2,9 @@
 title: Orientation
 author: David Kane
 description: A tour of the working environment - the bash Terminal, the R Terminal, and GitHub Copilot.
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -21,7 +23,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You will run commands in both terminals, and then ask Copilot to create files and run a script for you.
+This tutorial is a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and [GitHub Copilot](https://github.com/copilot), an AI coding assistant. You will run commands in both terminals, answer questions with text, a screenshot, or your voice, and ask Copilot to create files and run a script for you.
 
 You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 
@@ -31,13 +33,15 @@ After starting the tutorial, your Codespace looks something like this:
 
 ![](images/gs-1.png){width=90%}
 
+You do not have to use our Codespace. You can also do these tutorials in a Codespace of your own, or on your own computer. Ours is just easier, because the tools are already installed: R, Quarto, and VS Code extensions such as Live Server and R Tutorials. Anywhere else, you need to install those tools, or similar ones, yourself.
+
 ## Bash Terminal
 
 The **bash Terminal** is a text-based interface in which you type commands to tell your Codespace what to do. You send a command, the terminal executes it, and it (usually) gives you something back.
 
 ###
 
-The Panel at the bottom of VS Code already shows a bash Terminal. The banner printed in that terminal announces that your Codespace is READY and suggests running `connect-repo`. Do **not** run it in this tutorial. The next tutorial, "Workflow," is where you create your own repo. To open another bash Terminal at any time, press the plus button (`+`) on the right side of the Panel.
+The Panel at the bottom of VS Code already shows a bash Terminal. The banner printed in that terminal announces that your Codespace is READY and suggests running `connect-repo`. Do **not** run it in this tutorial. That command creates a repo, and you do not need one here. To open another bash Terminal at any time, press the plus button (`+`) on the right side of the Panel.
 
 ![](images/gs-2.png){width=90%}
 
@@ -439,7 +443,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the package name, **learnr2**, and the paragraph that begins "learnr2 creates interactive R tutorials that run entirely in the reader's web browser."
+![](images/r-terminal-6-answer.png){width=90% fig-alt="The top of the learnr2 homepage: the package name, and a first paragraph which says that learnr2 creates interactive R tutorials that run entirely in the reader's web browser."}
 
 ### Exercise 7
 
@@ -740,7 +744,7 @@ What an AI tells you is a report, not proof. When a result matters, run the code
 
 ## Summary
 
-You now know how to run commands in the bash Terminal and the R Terminal, how to answer questions with text, a screenshot, or your voice, and how to ask GitHub Copilot to create files and run a script. In the next tutorial, "Workflow," you create your own repo and save your work to GitHub.
+This tutorial was a tour of your Visual Studio Code (VS Code) workspace: the bash Terminal, the R Terminal, and GitHub Copilot, an AI coding assistant. You ran commands in both terminals, answered questions with text, a screenshot, or your voice, and asked Copilot to create files and run a script for you.
 
 <p>
   <img src="images/neo-cs.gif" alt="Neo learns codespaces" width="320">

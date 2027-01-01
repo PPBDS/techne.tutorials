@@ -2,7 +2,9 @@
 title: "Dotfiles"
 author: David Kane
 description: "Graduate from connect-repo: a private dotfiles repo and Codespaces secrets deliver your settings, your GitHub token, and your Census API key to every new Codespace."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,7 +27,7 @@ This tutorial makes every new Codespace yours from the moment it opens, with no 
 
 ###
 
-Every Codespace you have opened so far has been identical to every other one. A machine built from `codespace-starter` knows nothing about you as an individual. That is why GitHub 2 ended with commands you run "once per machine," and why `connect-repo` exists. This tutorial retires those commands.
+Every Codespace you have opened so far has been identical to every other one. A machine built from `codespace-starter` knows nothing about you as an individual. That is why there are commands you run once per machine, such as `gh auth login`, and why `connect-repo` exists. This tutorial retires those commands.
 
 The dot at the start of a dotfile's name hides it from an ordinary `ls` command. `.bashrc` configures the bash shell, which runs it every time you open a bash Terminal. `.gitconfig` configures Git. And so on.
 
@@ -36,11 +38,11 @@ The plan, in four parts:
 3. Store two secrets, your GitHub token and your Census API key, where GitHub keeps secrets.
 4. Turn dotfiles and Settings Sync on, build a new Codespace, and check that everything arrived.
 
-The repo for this tutorial is **permanent**. Every other repo in this course is scratch work. This one you keep.
+The repo for this tutorial is **permanent**. Keep it.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `dotfiles`. If you are not, create one and connect to it with `connect-repo --clean dotfiles`. The `--clean` option skips the `AGENTS.md` file that `connect-repo` usually adds to a new repo. This repo goes onto every Codespace you create, so it should hold only files you chose.
+Create a repo named `dotfiles` for the files you will make in this tutorial, and connect to it with `connect-repo --clean dotfiles`. The `--clean` option skips the `AGENTS.md` file that `connect-repo` usually adds to a new repo. This repo goes onto every Codespace you create, so it should hold only files you chose.
 
 In the bash Terminal, run:
 
@@ -54,7 +56,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named dotfiles. If you are not, create one and connect to it with connect-repo --clean dotfiles. In the bash Terminal, run echo $COOLEST_TEACHER. CP/CR.",
+  "Create a repo named dotfiles for the files you will make in this tutorial, and connect to it with connect-repo --clean dotfiles. In the bash Terminal, run echo $COOLEST_TEACHER. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -134,7 +136,7 @@ dotfiles $
 
 ###
 
-`connect-repo` wrote this short file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. The GitHub 1 tutorial had you write the `unset GITHUB_TOKEN` line by hand.
+`connect-repo` wrote this short file. Every new terminal runs it, so the built-in token is gone before you type anything and `gh` falls back to your own login. 
 
 ### Exercise 3
 
@@ -625,7 +627,7 @@ The list now shows a token named `Codespaces` with its expiration date, and noth
 
 ###
 
-`repo`, `read:org`, and `workflow` are the scopes `gh auth login` asked for in GitHub 1 and GitHub 2. This token can read and write your repositories and nothing else. A leaked token works until someone revokes it. The expiry date revokes it whether you remember to or not.
+`repo`, `read:org`, and `workflow` are the scopes `gh auth login` asks for. This token can read and write your repositories and nothing else. A leaked token works until someone revokes it. The expiry date revokes it whether you remember to or not.
 
 ### Exercise 3
 
@@ -1039,7 +1041,7 @@ The setting follows you to any VS Code where you turn on Settings Sync, your own
 
 ### Exercise 11
 
-Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm. This is the same step as in GitHub 2.
+Go to <https://github.com/codespaces>, find the Codespace you just created, open its `...` menu, choose **Delete**, and confirm.
 
 Once it is gone, take a screenshot of the Codespaces list and paste it below.
 
@@ -1067,15 +1069,17 @@ Deleting it cost nothing. Everything that made it yours was on GitHub, a repo an
 
 ## Summary
 
-You started with `echo $COOLEST_TEACHER` printing nothing. You finished with it printing `Preceptor` on a machine that did not exist when you began, and that machine was signed in to GitHub as you, knew your name, and had your Census key.
+This tutorial made every new Codespace yours from the moment it opens, with no setup commands to run. Your **dotfiles**, configuration files whose names start with a dot, now reach each new machine from GitHub, along with your secrets.
 
 ###
+
+You started with `echo $COOLEST_TEACHER` printing nothing. You finished with it printing `Preceptor` on a machine that did not exist when you began, and that machine was signed in to GitHub as you, knew your name, and had your Census key.
 
 You made your `dotfiles` repo private and filled it with `install.sh` and two fragments, `bashrc` and `gitconfig`, which the script **appends** to the real files. You put the two things that must not live in a repo, your GitHub token and your Census API key, in the Codespaces secrets `GH_TOKEN` and `CENSUS_API_KEY`. And you turned on the switch that delivers the repo to every Codespace you create.
 
 You also turned on Settings Sync and used it to switch off VS Code's "Do you trust the authors?" question, so a new Codespace opens straight into your work.
 
-From here on, a tutorial that says *create a repo called `whatever` and connect to it* needs no login step:
+From here on, creating a repo and connecting to it needs no login step:
 
 ```bash
 cd /workspaces
@@ -1086,8 +1090,6 @@ cd whatever
 Then **File -> Open Folder...** on `/workspaces/whatever`. `connect-repo` still works. It checks whether you are signed in, finds that you are, and goes straight to creating the repo, adding `AGENTS.md` unless you use `--clean`.
 
 One rule to carry forward: **settings that apply at creation do not reach a machine that already exists.** That is dotfiles. Secrets arrive each time a Codespace starts.
-
-The next tutorial, "GitHub 3," returns to Git: seeing what changed, undoing it, branches, and pull requests.
 
 ## Download answers
 

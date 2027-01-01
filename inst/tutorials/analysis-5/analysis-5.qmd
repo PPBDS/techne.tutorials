@@ -2,7 +2,9 @@
 title: Analysis 5
 author: David Kane and Alec Rogers
 description: "An AI-assisted analysis of reading scores across 13,000 US school districts, using DuckDB and dbplyr, which ends with an arrow chart of each state's change from 2015 to 2023."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -57,13 +59,13 @@ This tutorial is practice with our basic tools --- Quarto documents, the Termina
 
 ###
 
-Use AI however you like: tell it what you want, let it edit the file and render, and then look at the result and decide what to do next. The packages are **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)**, and the R ideas involved are databases, logical vectors, and numbers.
+When you work with AI, the steps are always the same: you tell it what you want, it edits the file and renders, and you look at the result and decide what to do next. The packages are **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)**, and the R ideas involved are databases, logical vectors, and numbers.
 
 SEDA holds reading scores across 13,000 US school districts, rescaled so that districts and states can be compared with each other and across years.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `analysis-5`. If you are not, create one and then connect to it.
+Create a repo named `analysis-5` for the files you will make in this tutorial, and connect to it.
 
 Create `work.qmd` with the title `"Analyzing School District Reading Scores"` and your name as the author. Add a code chunk that loads the libraries you will need:
 
@@ -83,18 +85,6 @@ execute:
 
 Create a `.gitignore` with `work_files` followed by a blank line. Commit and push.
 
-In a bash Terminal, render:
-
-```bash
-quarto render work.qmd
-```
-
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render.
-
-The right-click only works in the Explorer, not in the Source Control view, which also lists your files. If you don't see **Open with Live Server**, click the Explorer icon at the top of the Activity Bar and try again.
-
-Going forward, we will just say "Render." Run the command yourself or tell the AI to do it. Either way, look at the refreshed Live Server tab afterwards.
-
 In the R Terminal, run:
 
 ```r
@@ -107,7 +97,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-5. If you are not, create one and then connect to it. Create work.qmd with the title \"Analyzing School District Reading Scores\" and your name as the author. Add a code chunk that loads library(tidyverse), library(DBI), library(duckdb), library(dbplyr). Give the chunk #| message: false, and add execute: echo: false to the YAML header. Create a .gitignore with work_files followed by a blank line. Commit and push. In a bash Terminal, run quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
+  "Create a repo named analysis-5 for the files you will make in this tutorial, and connect to it. Create work.qmd with the title \"Analyzing School District Reading Scores\" and your name as the author. Add a code chunk that loads library(tidyverse), library(DBI), library(duckdb), library(dbplyr). Give the chunk #| message: false, and add execute: echo: false to the YAML header. Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -129,18 +119,52 @@ R 4.6.2>
 
 A database table lives on disk and can be arbitrarily large, while a data frame lives in memory. A database table almost always has indexes for fast row lookups, and a data frame does not.
 
+### Exercise 2
+
+In a bash Terminal, render:
+
+```bash
+quarto render work.qmd
+```
+
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render.
+
+The right-click only works in the Explorer, not in the Source Control view, which also lists your files. If you don't see **Open with Live Server**, click the Explorer icon at the top of the Activity Bar and try again.
+
+Going forward, we will just say "Render." Run the command yourself or tell the AI to do it. Either way, look at the refreshed Live Server tab afterwards.
+
+In the bash Terminal, run `ls`. CP/CR.
+
+```{r}
+#| label: introduction-2
+#| echo: false
+learnr2::question(
+  "In a bash Terminal, run quarto render work.qmd. Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. Going forward, we will just say \"Render.\" In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis-5 $ ls
+AGENTS.md  work_files  work.html  work.qmd
+analysis-5 $
+```
+
 ###
 
 **DBI** is the common interface R uses to talk to any database, and **duckdb** is one driver for it. DuckDB is *in-process*, running inside your R session with no server to administer. Other drivers: **[RSQLite](https://rsqlite.r-dbi.org/)** for the other common in-process engine, **[RPostgres](https://rpostgres.r-dbi.org/)** and **[RMariaDB](https://rmariadb.r-dbi.org/)** for the client-server databases most organizations run, and **[odbc](https://odbc.r-dbi.org/)** as a generic fallback.
 
-### Exercise 2
+### Exercise 3
 
 Create a `data` directory at the top level of the `analysis-5` repo. In the bash Terminal, run `ls`.
 
 CP/CR.
 
 ```{r}
-#| label: introduction-2
+#| label: introduction-3
 #| echo: false
 learnr2::question(
   "Create a data directory at the top level of the analysis-5 repo. In the bash Terminal, run ls. CP/CR.",
@@ -772,7 +796,11 @@ A decline this broad has exactly two exceptions. One has a famous literacy statu
 
 ## Summary
 
-You used **[DBI](https://dbi.r-dbi.org/)**, **[duckdb](https://duckdb.org/docs/api/r)**, and **[dbplyr](https://dbplyr.tidyverse.org/)** to query the Stanford Education Data Archive. You produced a state-level arrow chart of reading score changes, a reconstruction of a chart featured in the *New York Times*.
+This tutorial was practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You used AI to query the Stanford Education Data Archive (SEDA), recently featured in the *New York Times*, and chart how reading scores changed in each state.
+
+###
+
+You ran the queries with **DBI**, **duckdb**, and **dbplyr**, which let the database do the work, and you ended with an arrow chart of every state, a reconstruction of one in the *New York Times*.
 
 ### Exercise 1
 
@@ -823,6 +851,7 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-5 $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/analysis-5/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
@@ -836,6 +865,7 @@ To https://github.com/your-username/analysis-5.git
 ...
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
 [✓] Published to https://your-username.github.io/analysis-5/
+analysis-5 $
 ```
 
 ###

@@ -1,8 +1,10 @@
 ---
 title: Quarto
 author: David Kane
-description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, the setup chunk, and the difference between a Quarto document and the R Terminal."
-format: live-html
+description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, and the difference between a Quarto document and the R Terminal."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -27,13 +29,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers how to create Quarto documents using Visual Studio Code in [GitHub Codespaces](https://github.com/features/codespaces). You will write Markdown, run R code in code chunks, and control what readers see.
+This tutorial covers how to create Quarto documents using Visual Studio Code. You will write Markdown, run R code in code chunks, control what readers see with chunk options and the YAML header, and learn that a Quarto document and the R Terminal are separate worlds.
 
 ###
 
-This tutorial assumes that you have completed the previous tutorials, through "Code." You should be running it from a Codespace created from the [Codespace starter](https://github.com/PPBDS/codespace-starter).
-
-You should be doing this tutorial in a repo named `quarto`. Recall from the Workflow tutorial: a repo is a folder that Git watches, with a copy kept on GitHub.
+Create a repo named `quarto` for the files you will make in this tutorial, and connect to it. A **repo** is a folder that Git watches, with a copy kept on GitHub.
 
 ### Exercise 1
 
@@ -135,7 +135,7 @@ If you already saved the file, your listing also shows `quarto-1.qmd`. An answer
 
 ###
 
-Quarto is a command line tool, not an R package, so its commands run in a bash Terminal. The [Quarto documentation](https://quarto.org/) is the reference, and an AI is often the quickest way to get an answer.
+Quarto is a command line tool, not an R package, so its commands run in a bash Terminal.
 
 ### Exercise 2
 
@@ -178,10 +178,9 @@ quarto $
 
 A Quarto file uses `qmd` as its extension, where those initials stand for **Q**uarto **M**arkdown **D**ocument. We will often say *QMD*, in the same way that we use *PNG* for some image files. There is no necessary connection between the **title** of a Quarto document --- “My First Quarto Document” --- and the **name** of the file, `quarto-1.qmd`.
 
-###
+### Exercise 3
 
 Here is an example of a Quarto file:
-
 
 ````{verbatim}
 ---
@@ -212,6 +211,14 @@ You can add options to executable code like this:
 The `echo: false` option disables the printing of code (only output is displayed).
 ````
 
+###
+
+This is how the top of that file looks in VS Code:
+
+![](images/q-4-wrap.png){width=90% fig-alt="The top of the file in the Editor. Line 9 is too long for one row, so it fills two, with the number 9 beside the first row only."}
+
+Look at the line numbers. Line 9 fills two rows on the screen, but it is still one line. VS Code **wraps** long lines so that you can read them without scrolling. This tutorial does the same with code. Wrapping does not change the file, and a long line that you copy and paste is still one line.
+
 ### 
 
 A lot of the text is regular plain text, not code. However, there are code chunks (denoted by triple backticks on both ends, `` ```[code here]``` ``) that allow us to execute code when the document is "rendered." To "render" a Quarto document is to transform it into an HTML, PDF, DOCX, or other output file format while also running any embedded code. Here's an example of an R code chunk:
@@ -226,15 +233,54 @@ Quarto documents use Markdown, an easy-to-write plain text format that can conta
 
 ### 
 
-The [YAML header](https://bookdown.org/yihui/rmarkdown-cookbook/rmarkdown-anatomy.html) is everything between the dashed lines at the top of the file, including the dashed lines themselves. It holds "metadata" about the document, things like the title and the author. `format: html` means that the document will be rendered as an HTML file.
+The [YAML header](https://bookdown.org/yihui/rmarkdown-cookbook/rmarkdown-anatomy.html) is everything between the dashed lines at the top of the file, including the dashed lines themselves. It holds "metadata" about the document, things like the title and the author.
 
-### Exercise 3
+In your own words, what is the YAML header?
 
-To "render" our Quarto document, use the shortcut `Cmd/Ctrl + Shift + K`. This command splits the Editor and opens a new tab titled "Quarto Preview" on the right. The tab displays the rendered document, which should look something like this:
+```{r}
+#| label: quarto-1-3
+#| echo: false
+learnr2::question(
+  "In your own words, what is the YAML header?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
 
-![](images/q-5.png){width=90%}
+###
+
+The YAML header is everything between the two dashed lines at the top of a Quarto document. It holds information about the document, such as its title, its author, and its format.
+
+###
+
+`format: html` means that the document will be rendered as an HTML file.
+
+### Exercise 4
+
+To "render" our Quarto document, use the shortcut `Cmd/Ctrl + Shift + K`. This command splits the Editor and opens a new tab titled "Quarto Preview" on the right. The tab displays the rendered document.
 
 It's often better to preview the document in a separate browser window. VS Code pops up a notice that your application is running on port NNNN, with an **Open in Browser** button. Ignore it for now.
+
+Take a screenshot of the rendered document and paste it below.
+
+```{r}
+#| label: quarto-1-4
+#| echo: false
+learnr2::question(
+  "Render the Quarto document with the shortcut Cmd/Ctrl + Shift + K. Take a screenshot of the rendered document and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+![](images/q-5.png){width=90% fig-alt="The rendered page, which holds only the title, My First Quarto Document."}
 
 ###
 
@@ -246,9 +292,9 @@ Next to it is the URL at which the rendered page is actually available (at least
 
 At the far right, the box-with-an-arrow icon is the "Open in Browser" button, which opens the rendered document, using that same URL, in a browser window.
 
-###
+### Exercise 5
 
-The list of terminals on the righthand side of the Panel shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document. (If the window did not switch after `connect-repo`, the list also holds the terminals you opened earlier.)
+Look at the list of terminals on the righthand side of the Panel. It shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document. (If the window did not switch after `connect-repo`, the list also holds the terminals you opened earlier.)
 
 ###
 
@@ -260,7 +306,7 @@ Use `Cmd/Ctrl + Shift + K` to preview your Quarto documents. Professionals save 
 
 ###
 
-You can also open the HTML file in a browser window with `Cmd/Ctrl + click` on the "Browse at" link in that terminal. The "Listening on" address is the same page, so either link works.
+Open the HTML file in a browser window with `Cmd/Ctrl + click` on the "Browse at" link in that terminal. The "Listening on" address is the same page, so either link works.
 
 ![](images/q-5-d.png){width=90%}
 
@@ -269,10 +315,10 @@ You can also open the HTML file in a browser window with `Cmd/Ctrl + click` on t
 In the bash Terminal, run `ls`. CP/CR.
 
 ```{r}
-#| label: quarto-1-3
+#| label: quarto-1-5
 #| echo: false
 learnr2::question(
-  "Render the Quarto document with the shortcut Cmd/Ctrl + Shift + K. In the bash Terminal, run ls. CP/CR.",
+  "Open the HTML file in a browser window with Cmd/Ctrl + click on the Browse at link in the Quarto Preview terminal. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -292,7 +338,7 @@ In the Explorer, you should see a new file, `quarto-1.html`. This is the file cr
 
 You should also see a new directory: `quarto-1_files`. Anytime you render a Quarto document, you create a directory like this, with the same name as the file, without the extension, plus `_files`. Quarto stores the support files for the rendered output there.
 
-### Exercise 4
+### Exercise 6
 
 Rendering filled `quarto-1_files` with many small support files, which do not belong in Git's history. Create a new file named `.gitignore` --- note the leading dot --- containing this single line:
 
@@ -305,7 +351,7 @@ Press Enter at the end of the line, so that the file ends with a newline. Save i
 In the bash Terminal, run `cat .gitignore`. CP/CR.
 
 ```{r}
-#| label: quarto-1-4
+#| label: quarto-1-6
 #| echo: false
 learnr2::question(
   "Create a new file named .gitignore (note the leading dot) containing this single line: quarto-1_files. Press Enter at the end of the line, so that the file ends with a newline. Save it. In the bash Terminal, run cat .gitignore. CP/CR.",
@@ -322,11 +368,9 @@ quarto-1_files
 quarto $
 ```
 
-`.gitignore` tells Git which files to leave alone. The next tutorial covers it properly.
+`.gitignore` tells Git which files to leave alone.
 
-### Exercise 5
-
-The HTML document created from a QMD file shows, by default, both the code and the results that code generates. That is what makes a Quarto document reproducible.
+### Exercise 7
 
 Add a couple of blank lines to the bottom of `quarto-1.qmd`. Then, add an R code chunk by selecting the `More Actions ...` button --- the three dots in the top-right of the editor. 
 
@@ -338,14 +382,46 @@ Then, choose `Insert Code Cell`, selecting `r` from the list of options. Within 
 
 You can also insert a code cell with the shortcut key: `Cmd/Ctrl + Shift + I`. 
 
-Save the file. Render it again. Paste a screenshot of the rendered document.
-
+Save the file. In the bash Terminal, run `cat quarto-1.qmd`. CP/CR.
 
 ```{r}
-#| label: quarto-1-5
+#| label: quarto-1-7
 #| echo: false
 learnr2::question(
-  "Add a couple of blank lines to the bottom of quarto-1.qmd. Then, add an R code chunk by selecting the More Actions ... button, the three dots in the top-right of the editor. Then, choose Insert Code Cell, selecting r from the list of options. Within the code cell, add 6 + 3. (You can also insert a code cell with the shortcut key Cmd/Ctrl + Shift + I.) Save the file. Render it again. Paste a screenshot of the rendered document.",
+  "Add a couple of blank lines to the bottom of quarto-1.qmd. Then, add an R code chunk by selecting the More Actions ... button, the three dots in the top-right of the editor. Then, choose Insert Code Cell, selecting r from the list of options. Within the code cell, add 6 + 3. (You can also insert a code cell with the shortcut key Cmd/Ctrl + Shift + I.) Save the file. In the bash Terminal, run cat quarto-1.qmd. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+````{verbatim}
+quarto $ cat quarto-1.qmd
+---
+title: "My First Quarto Document"
+format: html
+---
+
+```{r}
+6 + 3
+```
+quarto $
+````
+
+###
+
+You did not strictly need to save the file. The Codespace auto-saves after a short delay, which is why the black dot next to the file name disappears by itself, and `quarto preview` saves the file as well. Still, make a habit of saving your work before running it. Software that does not autosave will run your old code, and you will wonder why a fix did not work.
+
+### Exercise 8
+
+Render `quarto-1.qmd` again. Paste a screenshot of the rendered document.
+
+```{r}
+#| label: quarto-1-8
+#| echo: false
+learnr2::question(
+  "Render quarto-1.qmd again. Paste a screenshot of the rendered document.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -355,11 +431,13 @@ learnr2::question(
 
 ###
 
-Your screenshot should show, at the bottom of the document, both the code `6 + 3` and its result, `[1] 9`.
+![](images/quarto-1-8-answer.png){width=90% fig-alt="The rendered page, with the title My First Quarto Document, the code 6 + 3 in a gray box, and the result, 9, below it."}
+
+The page shows both the code, `6 + 3`, and its result, `[1] 9`.
 
 ###
 
-You did not strictly need to save the file before rendering it. The Codespace auto-saves after a short delay, which is why the black dot next to the file name disappears by itself, and `quarto preview` saves the file as well. Still, make a habit of saving your work before running it. Software that does not autosave will run your old code, and you will wonder why a fix did not work.
+The HTML document created from a QMD file shows, by default, both the code and the results that code generates. That is what makes a Quarto document reproducible.
 
 ###
 
@@ -372,12 +450,12 @@ Browse at http://localhost:3807/
 
 `Cmd/Ctrl + click` that link and you will be able to see the HTML. (Do not paste the address into a browser by hand: `localhost` here means your Codespace, a computer far away, and VS Code does the translation for you when you click.) In my case, the URL is `http://localhost:3807/`. Yours will be different.
 
-### Exercise 6
+### Exercise 9
 
 Describe what your rendered document shows.
 
 ```{r}
-#| label: quarto-1-6
+#| label: quarto-1-9
 #| echo: false
 learnr2::question(
   "Describe what your rendered document shows.",
@@ -397,7 +475,7 @@ The page shows the title, "My First Quarto Document," and below it one code chun
 
 Nobody typed the 9. Quarto ran the code and put the result on the page, so if you change the code and render again, the result changes with it.
 
-### Exercise 7
+### Exercise 10
 
 In Quarto documents, you can use [Markdown syntax](https://quarto.org/docs/authoring/markdown-basics.html). You can use this to create **bold** or *italic* text (and even text that's both ***bold and italic***), and headers.
 
@@ -424,7 +502,7 @@ cat quarto-1.qmd
 CP/CR.
 
 ```{r}
-#| label: quarto-1-7
+#| label: quarto-1-10
 #| echo: false
 learnr2::question(
   "Delete the code cell from quarto-1.qmd. Two lines below the YAML header, add ## My Header. Skip a line and add this text: You can do a lot of cool things in Quarto like **bold** and *italic* text. Save the file. Render it again and check the result in the Quarto Preview pane or your browser. In the bash Terminal, run cat quarto-1.qmd. CP/CR.",
@@ -458,14 +536,14 @@ From now on, instead of writing "Render the document," we will write `Cmd/Ctrl +
 
 That shortcut runs the "Preview" command, which renders the QMD once and then keeps watching it, re-rendering whenever it changes.
 
-### Exercise 8
+### Exercise 11
 
-Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Workflow tutorial: look at the list under **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
+Your first Quarto document is done, so commit it. Open the Source Control view and look at the list under **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
 
 In the bash Terminal, run `git log -1`. CP/CR.
 
 ```{r}
-#| label: quarto-1-8
+#| label: quarto-1-11
 #| echo: false
 learnr2::question(
   "Commit your work through the Source Control view: look at the list under Changes, type Add quarto-1 as the message, press Commit, then Publish Branch. In the bash Terminal, run git log -1. CP/CR.",
@@ -500,7 +578,7 @@ Restart your R session. (In other words, close your current R Terminal and open 
 
 ### Exercise 1
 
-Follow the same procedure as last time to create a new Quarto document. `File -> New File... -> Quarto Document`. Use "My Second Quarto Document" as the title and add your name as the author. Save the document as `quarto-2.qmd`. `Cmd/Ctrl + Shift + K`.
+Create a new Quarto document: `File -> New File... -> Quarto Document`. Use "My Second Quarto Document" as the title and add your name as the author. Save the document as `quarto-2.qmd`. `Cmd/Ctrl + Shift + K`.
 
 In the bash Terminal, run `ls`. CP/CR.
 
@@ -552,14 +630,7 @@ learnr2::question(
 
 ### 
 
-Here is what we got:
-
-```{.output}
-My Second Quarto Document
-2 * 2
-
-[1] 4
-```
+![](images/quarto-2-2-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, the code 2 * 2 in a gray box, and the result, 4, below it."}
 
 The rendered page shows both the code and its result. Anyone can re-render the document and confirm that result, which is what "reproducible" means.
 
@@ -571,9 +642,14 @@ The curly braces `{}` at the top of the chunk hold an `r`, which tells Quarto to
 
 You can add options to code chunks. In Quarto, code chunk options are always preceded by `#|`, pronounced "hash-pipe," followed by an option/value pair, separated by a colon. A chunk can have several options. Each goes on its own line, and the order does not matter.
 
-Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: calculation`.
+Add an option above the `2 * 2` calculation: `#| echo: false`. Your code chunk should look like this:
 
-![](images/echo-false.png){width=90%}
+````{verbatim}
+```{r}
+#| echo: false
+2 * 2
+```
+````
 
 `Cmd/Ctrl + Shift + K`. Paste a screenshot of the HTML below.
 
@@ -581,7 +657,7 @@ Add two options above the `2 * 2` calculation: `#| echo: false` and `#| label: c
 #| label: quarto-2-3
 #| echo: false
 learnr2::question(
-  "Add two options above the 2 * 2 calculation: #| echo: false and #| label: calculation. Cmd/Ctrl + Shift + K. Paste a screenshot of the HTML below.",
+  "Add an option above the 2 * 2 calculation: #| echo: false. Cmd/Ctrl + Shift + K. Paste a screenshot of the HTML below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -591,12 +667,9 @@ learnr2::question(
 
 ###
 
-```{.output}
-My Second Quarto Document
-[1] 4
-```
+![](images/quarto-2-3-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and the result, 4. The code does not appear."}
 
-`echo: false` prevents the code, but not the results, from appearing in the finished file. Use this when writing reports aimed at people who don’t want to see the underlying R code, which is the vast majority of people you will ever write for. The `label` option, by contrast, has no effect on the output at all. Labels are for organizing your work. Keep them short but evocative, with dashes (`-`) rather than underscores or spaces.
+`echo: false` prevents the code, but not the results, from appearing in the finished file. Use this when writing reports aimed at people who don’t want to see the underlying R code, which is the vast majority of people you will ever write for.
 
 ### Exercise 4
 
@@ -658,10 +731,7 @@ learnr2::question(
 
 ###
 
-```{.output}
-My Second Quarto Document
-library(tidyverse)
-```
+![](images/quarto-2-5-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and the code library(tidyverse) in a gray box. No message follows it."}
 
 `message: false` hides the attach message. We almost always do this, because readers care about the analysis, not about which packages loaded.
 
@@ -718,21 +788,17 @@ Indent `echo: false` again. `Cmd/Ctrl + Shift + K` to confirm that everything wo
 
 ### Exercise 7
 
-Add another code chunk option: `label: setup`. Don't forget to preface it with the hash-pipe: `#|`.
+There are two different "worlds" here. One is the Quarto document, the QMD file. The other is the R Terminal. **These worlds only connect when we connect them.** Code in a Quarto document --- or an R script --- is not part of an R Terminal session until you run it there. An R Terminal session holds only the commands executed in that terminal.
 
-`Cmd/Ctrl + Shift + K`. The rendered page does not change. In the bash Terminal, run:
+Open an R Terminal. Click the small down arrow in the top right of the Panel, next to the `+` button. From the drop-down menu, select **R Terminal**.
 
-```bash
-cat quarto-2.qmd
-```
-
-CP/CR.
+In the R Terminal, run `pull(mtcars, 1)`. You should get an error. CP/CR.
 
 ```{r}
 #| label: quarto-2-7
 #| echo: false
 learnr2::question(
-  "Add another code chunk option to the chunk with library(tidyverse): label: setup. Don't forget to preface it with the hash-pipe: #|. Cmd/Ctrl + Shift + K. In the bash Terminal, run cat quarto-2.qmd. CP/CR.",
+  "Open an R Terminal. In the R Terminal, run pull(mtcars, 1). You should get an error. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -740,31 +806,15 @@ learnr2::question(
 
 ###
 
-````{verbatim}
-quarto $ cat quarto-2.qmd
----
-title: "My Second Quarto Document"
-author: "Your Name"
-format: html
-execute:
-  echo: false
----
-
-```{r}
-#| message: false
-#| label: setup
-library(tidyverse)
+```{.output}
+R 4.6.2> pull(mtcars, 1)
+Error in pull(mtcars, 1) : could not find function "pull"
+R 4.6.2>
 ```
-quarto $
-````
 
-You may label chunks however you like, but `setup` is the conventional name for the chunk that loads libraries and does other housekeeping, and readers of your code will look for it there. Every chunk label in a document must be unique.
+`pull()` comes from **dplyr**, one of the **tidyverse** packages, and you have not loaded the **tidyverse** in this R Terminal. The fact that `library(tidyverse)` exists in the QMD, and that you have "used" it there by rendering the document, has no bearing on the world of the R Terminal.
 
 ### Exercise 8
-
-There are two different "worlds" here. One is the Quarto document, the QMD file. The other is the R Terminal. **These worlds only connect when we connect them.** Code in a Quarto document --- or an R script --- is not part of an R Terminal session until you run it there. An R Terminal session holds only the commands executed in that terminal.
-
-### 
 
 Right now, the **tidyverse** package has not been loaded into the current R session. To load it, you must run the code chunk. To do so, first place your cursor inside the code chunk. Then, you have multiple options, including:
 
@@ -774,13 +824,13 @@ Right now, the **tidyverse** package has not been loaded into the current R sess
 
 * Press the small triangle --- labeled "Run Cell" --- directly above the code chunk. This runs all the code in the chunk/cell. (Again, the terms cell and chunk are used interchangeably.)
 
-Run the code chunk. Then, run `pull(mtcars, 1)` in the R Terminal. CP/CR.
+Run the code chunk. Then, run `pull(mtcars, 1)` in the R Terminal again. CP/CR.
 
 ```{r}
 #| label: quarto-2-8
 #| echo: false
 learnr2::question(
-  "Place your cursor inside the code chunk that contains library(tidyverse) and run it with Cmd/Ctrl + Shift + Enter. Then, run pull(mtcars, 1) in the R Terminal. CP/CR.",
+  "Place your cursor inside the code chunk that contains library(tidyverse) and run it with Cmd/Ctrl + Shift + Enter. Then, run pull(mtcars, 1) in the R Terminal again. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -798,7 +848,7 @@ R 4.6.2>
 
 Your lines may break in different places, depending on the width of your terminal. `pull()` is a **dplyr** function. It extracts one column --- here the first, `mpg` --- from a data frame as a plain vector.
 
-If you run this command without running `library(tidyverse)` in the R Terminal, you will get an error about not finding the "pull" function. The fact that `library(tidyverse)` exists in the QMD, and that you have "used" it there by rendering the document, has no bearing on the world of the R Terminal.
+The same command now works, because running the chunk sent `library(tidyverse)` to the R Terminal.
 
 ### Exercise 9
 
@@ -846,7 +896,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the scatterplot, with no code above it. Our code:
+![](images/quarto-2-9-answer.png){width=90% fig-alt="The rendered page, with the title My Second Quarto Document, the author, and a scatterplot of sepal length against sepal width for 150 irises, with one color for each of three species. No code appears."}
+
+Our code:
 
 ```{.output}
 ggplot(data = iris,
@@ -951,15 +1003,11 @@ Click `quarto-2.qmd` on that page and GitHub shows you the document you just wro
 
 ## Summary
 
-This tutorial covered how to create [Quarto documents](https://quarto.org/) using [GitHub Codespaces](https://github.com/features/codespaces). You wrote Markdown, ran R code in code chunks, controlled what readers see with chunk options and the YAML header, and saw that a Quarto document and the R Terminal are separate worlds.
+This tutorial covered how to create Quarto documents using Visual Studio Code. You wrote Markdown, ran R code in code chunks, controlled what readers see with chunk options and the YAML header, and learned that a Quarto document and the R Terminal are separate worlds.
 
 ###
 
-Your document now has a YAML header, a `setup` chunk that loads libraries, and a work chunk that makes a graphic. That is the skeleton of every analysis document you will make from now on.
-
-###
-
-But nobody else can see the finished page yet. The next tutorial, "Publishing," fixes that by putting a document on the web.
+Your document now has a YAML header, a chunk that loads packages, and a chunk that makes a graphic. That is the skeleton of every analysis document you will make from now on.
 
 ## Download answers
 

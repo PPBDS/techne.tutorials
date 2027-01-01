@@ -1,8 +1,10 @@
 ---
 title: "Terminal 2"
 author: David Kane
-description: "The second bash Terminal tutorial: command options, environment variables, looking inside files, fetching and finding files, and running R and Python programs."
-format: live-html
+description: "More tools for the bash Terminal: command options, environment variables, looking inside files, fetching and finding files, and running R and Python programs."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -21,19 +23,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1 and covers the rest of what a working data scientist does at the command line. You will use command options and environment variables, look inside files, fetch files from the web and find them again, and run R and Python programs.
+This tutorial covers the tools that a working data scientist uses at the command line, beyond making and moving files. You will use command options and environment variables, look inside files, fetch files from the web and find them again, use what the Terminal view itself can do, and run R and Python programs.
 
 ###
 
-In Terminal 1 you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. You will also see here what the Terminal view itself can do.
-
 In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and it helps to know what they are doing behind the scenes.
 
-You should be doing this tutorial in a repo named `terminal-2`. If you are not, create one and then connect to it.
+Create a repo named `terminal-2` for the files you will make in this tutorial, and connect to it.
 
 ## Options
 
-Options modify the behavior of command-line programs, as you saw with `ls -a` and `rm -r` in the Files tutorial and Terminal 1. This section covers how to find a command's options, and how environment variables store settings that commands use.
+Options modify the behavior of command-line programs, like the `-a` in `ls -a` and the `-r` in `rm -r`. This section covers how to find a command's options, and how environment variables store settings that commands use.
 
 ### Exercise 1
 
@@ -335,9 +335,9 @@ learnr2::question(
 
 ###
 
-As in the Files tutorial, `cat` prints an entire file. The new part is the `-n` option, which adds line numbers. (`cat` stands for con**cat**enate --- given two files, it prints them together.) For a short file, `cat` beats opening an editor. For a long one, `head` and `tail` are kinder to your screen.
+`cat` prints an entire file. The new part is the `-n` option, which adds line numbers. (`cat` stands for con**cat**enate --- given two files, it prints them together.) For a short file, `cat` beats opening an editor. For a long one, `head` and `tail` are kinder to your screen.
 
-You will also see agents use `sed` (edit text in a stream) and `awk` (slice columns from text). You do not need to write those. If one matters, ask AI or `--help` what it does.
+You will also see agents use `sed` (edit text in a stream) and `awk` (slice columns from text). You do not need to write those. If one matters, `--help` says what it does.
 
 ### Exercise 5
 
@@ -405,13 +405,13 @@ options $
 
 `38a39` means "after line 38 of the first file, line 39 of the second file was **a**dded," and the `>` marks a line that exists only in the second file. Lines only in the *first* file would get `<`. Two identical files produce no output at all.
 
-`git diff`, which you will meet in the GitHub 3 tutorial, applies the same idea to a whole repo. You will rarely need either one. Most of the time, you look at the result, not at the lines that changed.
+`git diff` applies the same idea to a whole repo. You will rarely need either one. Most of the time, you look at the result, not at the lines that changed.
 
 Clean up: in the bash Terminal, run `rm AUTHORS-edited`.
 
 ## Getting and finding files
 
-The Files tutorial showed how to move files between your computer and the Codespace by hand. `curl` fetches a file straight from the web into the Codespace, with no stop on your own computer.
+`curl` fetches a file straight from the web into the Codespace, with no stop on your own computer. `find` tells you where a file is, when you know its name but not its directory.
 
 ### Exercise 1
 
@@ -512,22 +512,7 @@ So far you have typed into the Terminal and read what came back. The Terminal vi
 
 In the bash Terminal, run `find . -name penguins.csv` again. Point at the path in the answer, `./data/penguins.csv`, hold down `Cmd` on a Mac or `Ctrl` on Windows or a Chromebook, and click. The file opens in the Editor.
 
-<!-- SCREENSHOT TODO (new): images/link-file.png
-Why: the student has never been told that text in the Terminal can be clicked,
-and the underline appears only while the key is held down.
-When: Exercise 1 of "The Terminal window", after running the find command and
-before clicking.
-State: VS Code open on /workspaces/terminal-2, with data/penguins.csv present;
-find . -name penguins.csv just run in the bash Terminal; Cmd or Ctrl held down
-with the pointer over ./data/penguins.csv, so that the path is underlined.
-Capture: the Panel only, with the Terminal view selected.
-Must show: the command, the answer ./data/penguins.csv underlined, and the
-small hint VS Code shows beside the pointer.
-Must not show: any account name other than davidkane9, or any email address.
-Then: save as images/link-file.png (create the images folder if it is missing)
-and replace this comment with
-![](images/link-file.png){width=90%}
--->
+![](images/link-file.png){width=90% fig-alt="The Terminal view, with the pointer over the path ./data/penguins.csv. The path is underlined, and a hint above it says Open file in editor (cmd + click)."}
 
 Paste a screenshot of the VS Code window with `penguins.csv` open in the Editor.
 
@@ -545,7 +530,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show a `penguins.csv` tab in the Editor, with the column names on line 1, above the Terminal in which you ran `find`.
+![](images/the-terminal-window-1-answer.png){width=90% fig-alt="The VS Code window. The Editor shows penguins.csv, with the column names on line 1, above the Terminal in which find was run."}
+
+Line 1 of the file holds the column names.
 
 ###
 
@@ -596,7 +583,7 @@ missing) and replace this comment with
 
 The arrows in the search box step from one match to the next, and the box tells you how many matches there are. Press `Esc` to close it. Search is the quick way to find the one line that says `Error` in several screens of output from a render or an install.
 
-The Terminal keeps only its most recent lines, 1,000 unless someone changes the setting. Older output is gone, and search cannot find it. When you need to keep a long answer, redirect it to a file with `>`, as you did in Terminal 1.
+The Terminal keeps only its most recent lines, 1,000 unless someone changes the setting. Older output is gone, and search cannot find it. When you need to keep a long answer, redirect it to a file with `>`.
 
 ### Exercise 3
 
@@ -724,7 +711,7 @@ AI agents constantly create small scripts on the fly and run them.
 
 ### Exercise 1
 
-Make a one-line R script and run it, as you did back in the Code tutorial. In the bash Terminal, from the root of your repo (`cd /workspaces/terminal-2` if you are elsewhere), run these commands, one at a time:
+Make a one-line R script and run it. In the bash Terminal, from the root of your repo (`cd /workspaces/terminal-2` if you are elsewhere), run these commands, one at a time:
 
 ```bash
 echo 'print(2 + 2)' > add.R
@@ -754,7 +741,7 @@ terminal-2 $
 
 ###
 
-`Rscript` starts a fresh R process, runs the file, prints the result, and exits. Nothing is left running, and nothing you define in the script exists afterward, as you saw in the Code tutorial.
+`Rscript` starts a fresh R process, runs the file, prints the result, and exits. Nothing is left running, and nothing you define in the script exists afterward.
 
 ### Exercise 2
 
@@ -1000,13 +987,13 @@ Your version number may differ.
 
 ### Exercise 10
 
-One more program you already rely on: `quarto`, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like `Rscript` and `python`. In the bash Terminal, run `quarto check`. CP/CR the first ten or so lines.
+One more program you already rely on: `quarto`, the tool that renders your documents, is an ordinary command-line program like `Rscript` and `python`. In the bash Terminal, run `quarto check`. CP/CR the first ten or so lines.
 
 ```{r}
 #| label: running-programs-10
 #| echo: false
 learnr2::question(
-  "One more program you already rely on: quarto, the tool that rendered your documents in the Quarto tutorial, is an ordinary command-line program like Rscript and python. In the bash Terminal, run quarto check. CP/CR the first ten or so lines.",
+  "One more program you already rely on: quarto, the tool that renders your documents, is an ordinary command-line program like Rscript and python. In the bash Terminal, run quarto check. CP/CR the first ten or so lines.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1032,7 +1019,7 @@ The version numbers of the dependencies may differ.
 
 ###
 
-`quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. You already drove it directly in the Publishing tutorial, with `quarto render` and `quarto publish`. The Websites tutorials add `quarto create` and `quarto preview`.
+`quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. So do `quarto render` and `quarto publish`.
 
 ### Exercise 11
 
@@ -1079,9 +1066,11 @@ Clean up: in the bash Terminal, run `rm hello.sh`, and then `rm -r options` to r
 
 ## Summary
 
-This tutorial covered command options, environment variables, looking inside files, fetching and finding files, the Terminal view's own tools, and running programs. You will type some of these commands yourself, but mostly you will *read* them, in the transcripts of AI agents working on your behalf.
+This tutorial covered the tools that a working data scientist uses at the command line, beyond making and moving files. You used command options and environment variables, looked inside files, fetched files from the web and found them again, used what the Terminal view itself can do, and ran R and Python programs.
 
 ###
+
+You will type some of these commands yourself, but mostly you will *read* them, in the transcripts of AI agents working on your behalf.
 
 * **Environment variables:** reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal.
 * **Looking inside files:** `head`, `tail`, `cat`, the `less` pager, and `diff`.

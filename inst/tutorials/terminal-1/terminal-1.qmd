@@ -1,8 +1,10 @@
 ---
 title: Terminal 1
 author: David Kane
-description: "The first of three bash Terminal tutorials: the core commands (pwd, ls, mkdir, cp, mv, rm, cd), paths and the symbols . / .. / ~, and output redirection with > and >>."
-format: live-html
+description: "The core commands of the bash Terminal (pwd, ls, mkdir, cp, mv, rm, cd), paths and the symbols . / .. / ~, and output redirection with > and >>."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -21,15 +23,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial goes over the commands from the Files tutorial more thoroughly, because they only stick with practice. It then goes further, with more on paths, the symbols `.`, `..`, and `~`, and redirection: sending a command's output into a file.
+This tutorial gives you practice with the core commands of the bash Terminal: `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm`. You will also use paths, the symbols `.`, `..`, and `~`, and redirection, which sends a command's output into a file.
 
 ###
 
-You have used the bash Terminal since the Orientation tutorial, and you met `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` in the Files tutorial. People often call all of this working at the "command line," an older and more general term for the terminal.
+People often call all of this working at the "command line," an older and more general term for the terminal.
 
-This is the first of three Terminal tutorials. Terminal 2 covers files and running programs. Terminal 3 covers wildcards, grep, and pipes.
-
-You should be doing this tutorial in a repo named `terminal-1`. If you are not, create one and then connect to it. (Recall the rule: a tutorial's repo is named after its title, all in lower case, with spaces replaced by dashes --- "Terminal 1" becomes `terminal-1`.)
+Create a repo named `terminal-1` for the files you will make in this tutorial, and connect to it. (A tutorial's repo is named after its title, all in lower case, with spaces replaced by dashes --- "Terminal 1" becomes `terminal-1`.)
 
 ## Terminal
 
@@ -69,7 +69,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-As in the Files tutorial, the prompt gives the short name of the directory you are in, and `pwd` prints the full path to it. The dollar sign marks the end of the prompt. You type commands after it. (If you are working on your own computer rather than in a Codespace, your prompt will look different. Default prompts vary from computer to computer.) Every bash Terminal in a Codespace started from `codespace-starter` shows this short prompt, because `codespace-starter` set it up that way.
+The prompt gives the short name of the directory you are in, and `pwd` prints the full path to it. The dollar sign marks the end of the prompt. You type commands after it. (If you are working on your own computer rather than in a Codespace, your prompt will look different. Default prompts vary from computer to computer.) Every bash Terminal in a Codespace started from `codespace-starter` shows this short prompt, because `codespace-starter` set it up that way.
 
 ### Exercise 2
 
@@ -96,7 +96,7 @@ terminal-1 $
 
 ###
 
-As in the Files tutorial, `mkdir` prints nothing when it works. It can also make several directories at once: `mkdir one two` would make both `one` and `two`. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you.
+`mkdir` prints nothing when it works. It can also make several directories at once: `mkdir one two` would make both `one` and `two`. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you.
 
 ### Exercise 3
 
@@ -124,7 +124,7 @@ example $ pwd
 example $
 ```
 
-As in the Files tutorial, the prompt changes because you moved. The `example` directory is one level below the directory in which you started.
+The prompt changes because you moved. The `example` directory is one level below the directory in which you started.
 
 ### Exercise 4
 
@@ -178,11 +178,11 @@ my_2.txt  my.txt
 example $
 ```
 
-As in the Files tutorial, `cp` takes two arguments, the file to copy and the name of the copy, and leaves the original untouched. To copy a directory and everything inside it, use `cp -r`.
+`cp` takes two arguments, the file to copy and the name of the copy, and leaves the original untouched. To copy a directory and everything inside it, use `cp -r`.
 
 ### Exercise 6
 
-As in the Files tutorial, we rename files with `mv`, which is short for **m**o**v**e. The first argument is the file we want to rename, and the second argument is the new name.
+We rename files with `mv`, which is short for **m**o**v**e. The first argument is the file we want to rename, and the second argument is the new name.
 
 In the bash Terminal, rename `my.txt` to `fake.txt` by running `mv my.txt fake.txt`. Run `ls` to confirm. CP/CR.
 
@@ -236,7 +236,7 @@ my_2.txt
 example $
 ```
 
-Recall the warning from the Files tutorial: `rm` is permanent, unlike moving a file to the Trash on your computer. If you want a safety check, `rm -i` asks before it removes each file.
+`rm` is permanent, unlike moving a file to the Trash on your computer. If you want a safety check, `rm -i` asks before it removes each file.
 
 ### Exercise 8
 
@@ -265,7 +265,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-As in the Files tutorial, `..` means the directory one level up, here the directory in which `example` is located. The only directory with nothing above it is `/`, the top of the file system. Running `cd ..` there leaves you where you are.
+`..` means the directory one level up, here the directory in which `example` is located. The only directory with nothing above it is `/`, the top of the file system. Running `cd ..` there leaves you where you are.
 
 ### Exercise 9
 
@@ -290,7 +290,7 @@ AGENTS.md
 terminal-1 $
 ```
 
-`ls` now shows only `AGENTS.md`, because `example` is gone. As in the Files tutorial, the `-r` option, for **r**ecursive, tells `rm` to delete a directory along with every directory and file within it. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
+`ls` now shows only `AGENTS.md`, because `example` is gone. The `-r` option, for **r**ecursive, tells `rm` to delete a directory along with every directory and file within it. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
 
 Don't leave junk files lying around.
 
@@ -347,7 +347,7 @@ terminal-1 $ pwd
 terminal-1 $
 ```
 
-The path starts with a slash, so it is an absolute path, as in the Files tutorial. The Explorer shows the contents of this same directory.
+The path starts with a slash, so it is an absolute path. The Explorer shows the contents of this same directory.
 
 ### Exercise 2
 
@@ -446,13 +446,13 @@ paths $
 
 ###
 
-We could not, as before, simply give `fruits` as an argument to `mkdir` because then the directory would be created directly inside `paths`, the current working directory, rather than within `lessons`. To refer to a location other than the working directory, we need to use a **path**, which describes the location directory by directory. As in the Files tutorial, `lessons/fruits` is a **relative path**, because it uses the working directory as its starting point.
+We could not, as before, simply give `fruits` as an argument to `mkdir` because then the directory would be created directly inside `paths`, the current working directory, rather than within `lessons`. To refer to a location other than the working directory, we need to use a **path**, which describes the location directory by directory. `lessons/fruits` is a **relative path**, because it uses the working directory as its starting point.
 
 ### Exercise 6
 
 Let's change our working directory to `fruits`. In the bash Terminal, run `cd lessons/fruits`.
 
-As you are typing this command, type only the `f` in `fruits` and then press the tab key (twice may be necessary on some computers). This is the tab completion you used in the Files tutorial. It works on each part of a path.
+As you are typing this command, type only the `f` in `fruits` and then press the tab key (twice may be necessary on some computers). This is **tab completion**. It works on each part of a path.
 
 CP/CR.
 
@@ -545,7 +545,7 @@ does-not-belong  pear.txt  pineapple.txt
 fruits $
 ```
 
-As you saw in the Antigravity tutorial, `&&` joins two commands on one line: the shell runs the first, and then runs the second only if the first succeeded. (A single `&` means something quite different --- it sends the command before it to the background --- so be careful to type both ampersands.)
+`&&` joins two commands on one line: the shell runs the first, and then runs the second only if the first succeeded. (A single `&` means something quite different --- it sends the command before it to the background --- so be careful to type both ampersands.)
 
 ### Exercise 10
 
@@ -684,7 +684,7 @@ terminal-1 $
 
 ###
 
-In olden times, professional programmers would spend a lot of time learning the various options for commands like `rm`. Now, we just ask an AI assistant.
+`rm -r` deletes everything in the directory, and there is no way to undo it. So run `ls paths` first if you are not sure what is in there.
 
 ## Important symbols
 
@@ -692,7 +692,7 @@ Three symbols stand for directories: `.` is the current directory, `..` is the d
 
 ###
 
-You have used `..` and `.` already, and you saw `~` in the prompt when you visited your home directory in the Files tutorial. This section explores all three.
+You have used `..` already. This section explores all three.
 
 ### Exercise 1
 
@@ -725,7 +725,7 @@ Command-line commands are often called "shell" commands, because the bash shell 
 
 ### Exercise 2
 
-But is the `symbols` directory really empty? In the bash Terminal, run `ls -a` to check. As in the Files tutorial, the `-a` option tells `ls` to list **a**ll the members of the directory, including the hidden ones.
+But is the `symbols` directory really empty? In the bash Terminal, run `ls -a` to check. The `-a` option tells `ls` to list **a**ll the members of the directory, including the hidden ones.
 
 CP/CR.
 
@@ -733,7 +733,7 @@ CP/CR.
 #| label: important-symbols-2
 #| echo: false
 learnr2::question(
-  "But is the symbols directory really empty? In the bash Terminal, run ls -a to check. As in the Files tutorial, the -a option tells ls to list all the members of the directory, including the hidden ones. CP/CR.",
+  "But is the symbols directory really empty? In the bash Terminal, run ls -a to check. The -a option tells ls to list all the members of the directory, including the hidden ones. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -779,17 +779,17 @@ symbols $
 
 ###
 
-One level up is your repo, where `AGENTS.md` and `symbols` are the only visible items. (The repo also contains a hidden directory, `.git`, but plain `ls` does not show it.) Two levels up is `/workspaces`, where your repo sits beside `codespace-starter`, the folder that supplied this Codespace, plus the repos from earlier tutorials if you have reused this Codespace. `..` means one level up, `../..` two, and so on.
+One level up is your repo, where `AGENTS.md` and `symbols` are the only visible items. (The repo also contains a hidden directory, `.git`, but plain `ls` does not show it.) Two levels up is `/workspaces`, where your repo sits beside `codespace-starter`, the folder that supplied this Codespace, plus any other repos you have made in this Codespace. `..` means one level up, `../..` two, and so on.
 
 ### Exercise 4
 
-In the bash Terminal, run `pwd` again. Recall from the Files tutorial that the result is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
+In the bash Terminal, run `pwd` again. The result is an **absolute path**. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.
 
 ```{r}
 #| label: important-symbols-4
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run pwd again. Recall from the Files tutorial that the result is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
+  "In the bash Terminal, run pwd again. The result is an absolute path. It tells you exactly where you --- meaning your terminal session --- are located on your computer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -815,13 +815,13 @@ The absolute path for the current working directory breaks down into these compo
 
 ### Exercise 5
 
-In the bash Terminal, run `cd` without any argument. As in the Files tutorial, this takes you to your home directory. Run `pwd` to confirm where you are. CP/CR.
+In the bash Terminal, run `cd` without any argument. This takes you to your home directory. Run `pwd` to confirm where you are. CP/CR.
 
 ```{r}
 #| label: important-symbols-5
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run cd without any argument. As in the Files tutorial, this takes you to your home directory. Run pwd to confirm where you are. CP/CR.",
+  "In the bash Terminal, run cd without any argument. This takes you to your home directory. Run pwd to confirm where you are. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -954,13 +954,13 @@ terminal-1 $
 
 ### Exercise 2
 
-Now redirect that output into a file instead. In the bash Terminal, run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt` to print the file's contents, as you did in the Files tutorial. CP/CR.
+Now redirect that output into a file instead. In the bash Terminal, run `echo "Your First and Last Name Here" > me.txt` (with your actual name). Then run `cat me.txt` to print the file's contents. CP/CR.
 
 ```{r}
 #| label: redirection-2
 #| echo: false
 learnr2::question(
-  "Now redirect that output into a file instead. In the bash Terminal, run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt to print the file's contents, as you did in the Files tutorial. CP/CR.",
+  "Now redirect that output into a file instead. In the bash Terminal, run echo \"Your First and Last Name Here\" > me.txt (with your actual name). Then run cat me.txt to print the file's contents. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1010,13 +1010,11 @@ terminal-1 $
 
 ## Summary
 
-This tutorial gave you more practice with the commands from the Files tutorial --- `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm` --- and then went further. You used relative and absolute paths, the symbols `.`, `..`, and `~`, and redirection.
+This tutorial gave you practice with the core commands of the bash Terminal: `pwd`, `ls`, `mkdir`, `cd`, `cat`, `cp`, `mv`, and `rm`. You also used paths, the symbols `.`, `..`, and `~`, and redirection, which sends a command's output into a file.
 
 ###
 
 You used paths to act on files outside the working directory. You used `.` for the current directory, `..` for the one above it, and `~` for your home directory. You joined commands with `&&`. And you sent the output of a command into a file, with `>` to overwrite and `>>` to append.
-
-The next Terminal tutorial, "Terminal 2," covers command options, environment variables, looking inside files, moving files into and out of a Codespace, and running programs.
 
 Learn more about the command line and related topics by reading [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
 

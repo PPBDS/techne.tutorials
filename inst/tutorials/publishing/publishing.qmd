@@ -2,7 +2,9 @@
 title: "Publishing"
 author: David Kane
 description: "The routine behind every data analysis in this course: create work.qmd, render it from the bash Terminal, view it with Live Server, keep generated files out of Git, commit and push, and publish the result with GitHub Pages."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -27,15 +29,11 @@ learnr2::student_info()
 
 ## Introduction
 
-In this tutorial, you will make a document with a graphic in it and publish it on the web, where anyone can see it. The steps are the same ones you will follow in every data analysis from now on, so we take them slowly here.
-
-###
-
-The documents you made in the Quarto tutorial were ones that only you could see.
+In this tutorial, you will make a document with a graphic in it, put it on GitHub, and publish it on the web, where anyone can see it. Then you will change it and publish it again, which is the routine for every data analysis.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `publishing`. In the bash Terminal, run `pwd`. If the result is not `/workspaces/publishing`, run:
+Create a repo named `publishing` for the files you will make in this tutorial, and connect to it. In the bash Terminal, run:
 
 ```bash
 connect-repo publishing
@@ -49,7 +47,7 @@ Then, in a new bash Terminal, run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named publishing. In the bash Terminal, run pwd. If the result is not /workspaces/publishing, run connect-repo publishing. If VS Code does not switch to the new folder by itself, use File -> Open Folder... to open /workspaces/publishing. Then, in a new bash Terminal, run pwd. CP/CR.",
+  "Create a repo named publishing for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo publishing. If VS Code does not switch to the new folder by itself, use File -> Open Folder... to open /workspaces/publishing. Then, in a new bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -115,7 +113,7 @@ The title is what readers see at the top of the page. The file name, `work.qmd`,
 
 ### Exercise 2
 
-Add a code chunk to `work.qmd`, below the YAML header, with `Cmd/Ctrl + Shift + I`. Put `library(tidyverse)` in it. Give it two options: `#| label: setup` and `#| message: false`. Save the file.
+Add a code chunk to `work.qmd`, below the YAML header, with `Cmd/Ctrl + Shift + I`. Put `library(tidyverse)` in it. Give it the option `#| message: false`, which keeps the package's start-up messages off the page. Save the file.
 
 In the bash Terminal, run `cat work.qmd`. CP/CR.
 
@@ -123,7 +121,7 @@ In the bash Terminal, run `cat work.qmd`. CP/CR.
 #| label: work-qmd-2
 #| echo: false
 learnr2::question(
-  "Add a code chunk to work.qmd, below the YAML header, with Cmd/Ctrl + Shift + I. Put library(tidyverse) in it. Give it two options: #| label: setup and #| message: false. Save the file. In the bash Terminal, run cat work.qmd. CP/CR.",
+  "Add a code chunk to work.qmd, below the YAML header, with Cmd/Ctrl + Shift + I. Put library(tidyverse) in it. Give it the option #| message: false, which keeps the package's start-up messages off the page. Save the file. In the bash Terminal, run cat work.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -142,7 +140,6 @@ execute:
 ---
 
 ```{r}
-#| label: setup
 #| message: false
 library(tidyverse)
 ```
@@ -169,7 +166,7 @@ ggplot(data = mpg,
 
 ###
 
-Add a second code chunk at the bottom of `work.qmd`, with the option `#| label: mpg-plot`. Then ask AI for the code:
+Add a second code chunk at the bottom of `work.qmd`. Then ask AI for the code:
 
 ```default
 Using ggplot2 and the mpg dataset, write R code for a scatterplot of highway mileage (hwy) against engine displacement (displ), with the points colored by class. Include a title and axis labels.
@@ -190,7 +187,7 @@ CP/CR.
 #| label: work-qmd-3
 #| echo: false
 learnr2::question(
-  "Add a second code chunk at the bottom of work.qmd, with the option #| label: mpg-plot. Then ask AI for the code: Using ggplot2 and the mpg dataset, write R code for a scatterplot of highway mileage (hwy) against engine displacement (displ), with the points colored by class. Include a title and axis labels. Put the code in your new chunk. Save the file. In the R Terminal, run library(learnr2) and then show_file(\"work.qmd\"). CP/CR.",
+  "Add a second code chunk at the bottom of work.qmd. Then ask AI for the code: Using ggplot2 and the mpg dataset, write R code for a scatterplot of highway mileage (hwy) against engine displacement (displ), with the points colored by class. Include a title and axis labels. Put the code in your new chunk. Save the file. In the R Terminal, run library(learnr2) and then show_file(\"work.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -203,7 +200,6 @@ For a file with code chunks, `show_file()` prints only the last chunk. Your plot
 ```{.output}
 R 4.6.2> library(learnr2)
 R 4.6.2> show_file("work.qmd")
-#| label: mpg-plot
 ggplot(data = mpg,
        mapping = aes(x = displ, y = hwy, color = class)) +
   geom_point() +
@@ -214,11 +210,11 @@ ggplot(data = mpg,
 R 4.6.2>
 ```
 
-If your AI added its own `library()` line, delete it. The `setup` chunk has already loaded the **tidyverse**.
+If your AI added its own `library()` line, delete it. Your first chunk has already loaded the **tidyverse**.
 
 ###
 
-Your document now has a YAML header, a `setup` chunk that loads libraries, and a chunk that makes a graphic. That is the skeleton of every analysis document you will make from now on.
+Your document now has a YAML header, a chunk that loads libraries, and a chunk that makes a graphic. That is the skeleton of every analysis document.
 
 ## Render
 
@@ -256,9 +252,9 @@ publishing $ quarto render work.qmd
 
 processing file: work.qmd
 1/5
-2/5 [setup]
+2/5 [unnamed-chunk-1]
 3/5
-4/5 [mpg-plot]
+4/5 [unnamed-chunk-2]
 5/5
 output file: work.knit.md
 
@@ -284,7 +280,7 @@ Output created: work.html
 publishing $
 ```
 
-The render names each chunk as it runs it: `setup`, then `mpg-plot`. Then a program called pandoc turns the result into HTML, and `Output created` tells you it worked.
+The render lists each chunk as it runs it. Your chunks have no names, so it calls them `unnamed-chunk-1` and `unnamed-chunk-2`. Then a program called pandoc turns the result into HTML, and `Output created` tells you it worked.
 
 ###
 
@@ -403,7 +399,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the title, your name, and the plot, with the caption at the bottom right. We added one line inside `labs()`:
+![](images/render-5-answer.png){width=90% fig-alt="The rendered page, with the title Fuel Economy, the author Your Name, and the scatterplot. The caption at the bottom right says Source: EPA data for model years 1999 and 2008."}
+
+The caption is at the bottom right. We added one line inside `labs()`:
 
 ```{.output}
 caption = "Source: EPA data for model years 1999 and 2008"
@@ -413,7 +411,7 @@ If the tab still shows the old plot, reload it. In the bash Terminal, the up arr
 
 ###
 
-This is the loop: edit, render, glance at the tab. **From now on, tutorials just say "Render."** That always means: save `work.qmd`, run `quarto render work.qmd` in the bash Terminal, and look at the refreshed Live Server tab.
+This is the loop: edit, render, glance at the tab. **From now on, we just say "Render."** That always means: save `work.qmd`, run `quarto render work.qmd` in the bash Terminal, and look at the refreshed Live Server tab.
 
 ## Git
 
@@ -461,7 +459,7 @@ If R says it could not find the function `show_file`, run `library(learnr2)` in 
 
 Some chunks are slow, perhaps because they read a big file. Quarto can save a chunk's results and use them again in the next render. This is called **caching**.
 
-Add `#| cache: true` as a new line below `#| label: mpg-plot` in your plotting chunk. Render.
+Add `#| cache: true` as a new first line in your plotting chunk. Render.
 
 In the bash Terminal, run `ls`. CP/CR.
 
@@ -469,7 +467,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: git-2
 #| echo: false
 learnr2::question(
-  "Add #| cache: true as a new line below #| label: mpg-plot in your plotting chunk. Render: save work.qmd, run quarto render work.qmd in the bash Terminal, and look at the refreshed Live Server tab. In the bash Terminal, run ls. CP/CR.",
+  "Add #| cache: true as a new first line in your plotting chunk. Render: save work.qmd, run quarto render work.qmd in the bash Terminal, and look at the refreshed Live Server tab. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -591,7 +589,7 @@ publishing $
 
 ###
 
-**Publish Branch** appears only the first time you push from a new repo. After that, the button is **Sync Changes**. Later tutorials just say "Commit and push."
+**Publish Branch** appears only the first time you push from a new repo. After that, the button is **Sync Changes**. "Commit and push" means to press whichever one you see.
 
 ## The web
 
@@ -637,9 +635,9 @@ Rendering for publish:
 
 processing file: work.qmd
 1/5
-2/5 [setup]
+2/5 [unnamed-chunk-1]
 3/5
-4/5 [mpg-plot]
+4/5 [unnamed-chunk-2]
 5/5
 output file: work.knit.md
 ...
@@ -650,7 +648,7 @@ fatal: pathspec '.' did not match any files
  create mode 100644 .nojekyll
  create mode 100644 index.html
  create mode 100644 work.html
- create mode 100644 work_files/figure-html/mpg-plot-1.png
+ create mode 100644 work_files/figure-html/unnamed-chunk-2-1.png
 ...
 To https://github.com/your-username/publishing.git
    bc7b56d..fe24b21  HEAD -> gh-pages
@@ -808,7 +806,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show an address that begins with `your-username.github.io/publishing`, the title, your name, and the plot with its new subtitle.
+![](images/the-web-6-answer.png){width=90% fig-alt="The published page, with the title Fuel Economy, the author Your Name, and the plot with its new subtitle, Two-seaters are the exception."}
+
+Your screenshot should also show the address, which begins with `your-username.github.io/publishing`.
 
 ###
 
@@ -842,26 +842,22 @@ learnr2::question(
 https://github.com/your-username/publishing/blob/main/work.qmd
 ```
 
-In this URL, `main` is the branch and `work.qmd` is the file. Later tutorials ask for both addresses: `github.io` for the page and `github.com` for the code behind it.
+In this URL, `main` is the branch and `work.qmd` is the file. You now have two addresses: `github.io` for the page and `github.com` for the code behind it.
 
 ## Summary
 
-You made a document, put it on GitHub, and published it to the web. Then you changed it and published it again.
+In this tutorial, you made a document with a graphic in it, put it on GitHub, and published it on the web, where anyone can see it. Then you changed it and published it again, which is the routine for every data analysis.
 
 ###
 
 The routine is always the same:
 
-1. Create `work.qmd`, with a YAML header and a `setup` chunk.
+1. Create `work.qmd`, with a YAML header and a chunk that loads packages.
 2. Render with `quarto render work.qmd` in the bash Terminal, or tell the AI to render, and keep `work.html` open with Live Server.
 3. List `work_files` in `.gitignore`, and `work_cache` too if any chunk uses `#| cache: true`.
 4. Edit, render, and look, as many times as you need.
 5. Commit and push, and check with `git log --oneline -3`.
 6. Publish with `quarto publish gh-pages work.qmd`.
-
-Later tutorials assume that you know these steps. Come back to this list whenever you need it.
-
-The next tutorial, "Antigravity," introduces an AI agent that works in your terminal.
 
 ## Download answers
 

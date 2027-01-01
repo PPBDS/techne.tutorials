@@ -2,7 +2,9 @@
 title: "GitHub 3"
 author: David Kane
 description: "Fix mistakes and work with others in Git: git diff, git restore, git revert, renaming a repo, branches, a merge conflict, and a pull request."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,7 +27,7 @@ This tutorial covers what to do when your Git history is no longer a straight li
 
 ###
 
-It assumes that you have completed "GitHub 1," "GitHub 2," and the Dotfiles tutorial. You will:
+You will:
 
 * See exactly what changed, with `git diff`.
 * Undo a change, with `git restore` and `git revert`.
@@ -38,7 +40,7 @@ You will do almost all of this to one small text file, so that every change is e
 
 ### Exercise 1
 
-Create this tutorial's repo by hand, as you did in "GitHub 2." In the bash Terminal, run these commands, one at a time:
+Create this tutorial's repo by hand. In the bash Terminal, run these commands, one at a time:
 
 ```bash
 cd /workspaces
@@ -54,7 +56,7 @@ In the bash Terminal, run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Create this tutorial's repo by hand, as you did in \"GitHub 2.\" In the bash Terminal, run these commands, one at a time: cd /workspaces, then gh repo create github-3 --public --clone, then cd github-3. Then use File -> Open Folder... to open /workspaces/github-3. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. In the bash Terminal, run pwd. CP/CR.",
+  "Create this tutorial's repo by hand. In the bash Terminal, run these commands, one at a time: cd /workspaces, then gh repo create github-3 --public --clone, then cd github-3. Then use File -> Open Folder... to open /workspaces/github-3. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. In the bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -190,7 +192,7 @@ github-3 $
 
 Git thinks in whole lines. You added two words, and Git shows the old line removed and a new line added.
 
-When the output is long, `git diff` and `git log` open it in a pager, as you saw in "Terminal 2." If the bash Terminal seems stuck, press `q` to quit.
+When the output is long, `git diff` and `git log` open it in a **pager**, a program that shows one screen at a time. If the bash Terminal seems stuck, press `q` to quit.
 
 ### Exercise 2
 
@@ -551,7 +553,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show `scratch-final` at the top of the page, with `README.md` in the file list. The address in your browser has the new name too.
+![](images/renaming-a-repo-4-answer.png){width=90% fig-alt="The scratch-final repository on GitHub. The new name is at the top of the page, and the file list holds README.md."}
+
+The address in your browser has the new name too.
 
 ###
 
@@ -606,7 +610,7 @@ Pushing to the old address would still have worked, because GitHub forwards it t
 
 ### Exercise 6
 
-Clean up. Delete `scratch-final` on the website, as you deleted a repo in "GitHub 1": on the repo's page, click **Settings**, scroll down to the **Danger Zone**, click **Delete this repository**, and follow the prompts. Read the name carefully before you confirm.
+Clean up. Delete `scratch-final` on the website, by hand: on the repo's page, click **Settings**, scroll down to the **Danger Zone**, click **Delete this repository**, and follow the prompts. Read the name carefully before you confirm.
 
 Then delete the folder and go back to work. In the bash Terminal, run these commands, one at a time:
 
@@ -624,7 +628,7 @@ CP/CR.
 #| label: renaming-a-repo-6
 #| echo: false
 learnr2::question(
-  "Clean up. Delete scratch-final on the website, as you deleted a repo in \"GitHub 1\": on the repo's page, click Settings, scroll down to the Danger Zone, click Delete this repository, and follow the prompts. Read the name carefully before you confirm. Then, in the bash Terminal, run these commands, one at a time: cd /workspaces, then gh repo view scratch-final, then rm -rf scratch-final, then cd github-3, then pwd. CP/CR.",
+  "Clean up. Delete scratch-final on the website, by hand: on the repo's page, click Settings, scroll down to the Danger Zone, click Delete this repository, and follow the prompts. Read the name carefully before you confirm. Then, in the bash Terminal, run these commands, one at a time: cd /workspaces, then gh repo view scratch-final, then rm -rf scratch-final, then cd github-3, then pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -781,7 +785,7 @@ c4cab95 Add Cairo
 github-3 $
 ```
 
-You saw "Fast-forward" when you ran `git pull` in "GitHub 2." `main` had no new commits of its own, so Git just moved it forward to the newest commit on `add-cities`. Before you merge, check that you are on the branch that should receive the changes.
+"Fast-forward" means that `main` had no new commits of its own, so Git just moved it forward to the newest commit on `add-cities`. Before you merge, check that you are on the branch that should receive the changes.
 
 ###
 
@@ -1219,9 +1223,11 @@ You can also open a pull request in a repo that is not yours. You cannot push to
 
 ## Summary
 
-You can now undo a mistake, rename a repo, work on a branch, and propose a change. You also resolved a merge conflict, by editing the file until it said what you wanted.
+This tutorial covered what to do when your Git history is no longer a straight line of changes, commits and pushes. You undid mistakes, renamed a repo, tried something on a branch without disturbing your good work, and handled two people changing the same file.
 
 ###
+
+You also proposed a change, with a pull request.
 
 | Command | What it does |
 |---|---|
@@ -1241,8 +1247,6 @@ You can now undo a mistake, rename a repo, work on a branch, and propose a chang
 | `gh pr merge --merge --delete-branch` | Merge a pull request and delete its branch |
 
 When a merge stops with a conflict, edit the file until it says what you want, and then run `git add` and `git commit`.
-
-This is the last of the three GitHub tutorials. The next tutorial, "Websites 1," builds a website with several pages.
 
 ### Exercise 1
 

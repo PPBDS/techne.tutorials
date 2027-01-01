@@ -2,7 +2,9 @@
 title: "Our Codespace Starter"
 author: David Kane
 description: "A tour of the devcontainer.json behind codespace-starter itself --- the custom PPBDS image, the VS Code extensions array, the settings that control auto-save, plots, and Git commits, and why there is no postCreateCommand."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -25,11 +27,11 @@ In this tutorial, you will look at the devcontainer behind the Codespace you are
 
 ###
 
-In the Devcontainers tutorial you examined a generic Python devcontainer and wrote a minimal R devcontainer from scratch.
+Those settings control the R Terminal, plots, Git commits, and how the editor saves your files. Much of what seems automatic in your Codespace comes from this one file.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `our-codespace-starter`. If you are not, create one and then connect to it.
+Create a repo named `our-codespace-starter` for the files you will make in this tutorial, and connect to it.
 
 Copy and paste the URL for your `our-codespace-starter` repository.
 
@@ -37,7 +39,7 @@ Copy and paste the URL for your `our-codespace-starter` repository.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named our-codespace-starter. If you are not, create one and then connect to it. Copy and paste the URL for your our-codespace-starter repository.",
+  "Create a repo named our-codespace-starter for the files you will make in this tutorial, and connect to it. Copy and paste the URL for your our-codespace-starter repository.",
   type = "reflection_editable",
   show_text = FALSE
 )
@@ -79,13 +81,13 @@ Every Codespace runs on its own remote machine that GitHub provisions for you. T
 
 ### Exercise 3
 
-Go to the `codespace-starter` directory, as you did in the Devcontainers tutorial. In the bash Terminal, run `cd ../codespace-starter`, then `ls .devcontainer`. CP/CR.
+Go to the `codespace-starter` directory. In the bash Terminal, run `cd ../codespace-starter`, then `ls .devcontainer`. CP/CR.
 
 ```{r}
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "Go to the codespace-starter directory, as you did in the Devcontainers tutorial. In the bash Terminal, run cd ../codespace-starter, then ls .devcontainer. CP/CR.",
+  "Go to the codespace-starter directory. In the bash Terminal, run cd ../codespace-starter, then ls .devcontainer. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -108,7 +110,7 @@ Your new repo and `codespace-starter` sit side by side under `/workspaces` in th
 
 ## Codespace Starter Devcontainer
 
-This section walks through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: the custom image, the VS Code extensions, the settings, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand`. Unlike the minimal configurations from the Devcontainers tutorial, this one customizes almost everything so that every student gets an identical setup.
+This section walks through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: the custom image, the VS Code extensions, the settings, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand`. Unlike a minimal configuration, this one customizes almost everything so that every student gets an identical setup.
 
 ###
 
@@ -157,7 +159,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.9",
+"image": "ghcr.io/ppbds/devcontainer:1.4.13",
 ```
 
 ###
@@ -734,13 +736,13 @@ A good AI agent in this Codespace targets `/opt/venv/bin/pip`, the environment `
 
 ## Summary
 
-This tutorial toured the `devcontainer.json` behind `codespace-starter` itself: its pinned custom PPBDS image, its VS Code extensions array, its settings, and the `onCreateCommand` behind the ready banner. You also saw why there is no `postCreateCommand` --- course packages ship baked into the image.
+In this tutorial, you looked at the devcontainer behind the Codespace you are working in right now. `codespace-starter` uses a custom image built specifically for this course, plus a detailed `settings` block that configures all of it.
 
 ###
 
-The settings control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior.
+You also saw the VS Code extensions array, the `onCreateCommand` behind the ready banner, and why there is no `postCreateCommand` --- course packages ship baked into the image.
 
-The next tutorial, "The Devcontainer Dockerfile," goes one level deeper and reads through the Dockerfile that actually builds the `ghcr.io/ppbds/devcontainer` image this `devcontainer.json` points at.
+The settings control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior.
 
 ### Exercise 1
 
@@ -820,7 +822,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show one row: the name of your Codespace, the repository it was built from, `PPBDS/codespace-starter`, the branch `main`, and "Last used" with a time where a running Codespace would say "Active."
+![](images/summary-3-answer.png){width=90% fig-alt="One row of the Codespaces table. Musical train was created from PPBDS/codespace-starter and was last used 8 minutes ago."}
+
+The row names your Codespace and the repository it was built from, `PPBDS/codespace-starter`. It says "Last used" with a time where a running Codespace would say "Active."
 
 ###
 

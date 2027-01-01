@@ -2,7 +2,9 @@
 title: "Files"
 author: David Kane
 description: "A first look at moving around and managing files in the bash Terminal: ls, mkdir, cd, cat, cp, mv, and rm, with paths, the many repos in one Codespace, and uploading and downloading files."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -38,17 +40,15 @@ You will:
 * Upload a file from your computer to your Codespace, and download one back.
 * Commit your work and push it to GitHub.
 
-This tutorial assumes that you have completed the Orientation and Workflow tutorials.
-
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `files`. In the bash Terminal, run `pwd`. If the answer is `/workspaces/files`, you are already there. If it is anything else, run:
+Create a repo named `files` for the files you will make in this tutorial, and connect to it. In the bash Terminal, run:
 
 ```bash
 connect-repo files
 ```
 
-This works just as it did in the Workflow tutorial. If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. If the Explorer still says `CODESPACE-STARTER` afterward, use `File -> Open Folder...` to open `/workspaces/files`.
+If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. If the Explorer still says `CODESPACE-STARTER` afterward, use `File -> Open Folder...` to open `/workspaces/files`.
 
 In the bash Terminal, run `pwd`. CP/CR.
 
@@ -56,7 +56,7 @@ In the bash Terminal, run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named files. In the bash Terminal, run pwd. If the answer is anything other than /workspaces/files, run connect-repo files. If you are asked to sign in, press Enter, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. If the Explorer still says CODESPACE-STARTER afterward, use File -> Open Folder... to open /workspaces/files. In the bash Terminal, run pwd. CP/CR.",
+  "Create a repo named files for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo files. If you are asked to sign in, press Enter, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. If the Explorer still says CODESPACE-STARTER afterward, use File -> Open Folder... to open /workspaces/files. In the bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -98,7 +98,7 @@ AGENTS.md
 files $
 ```
 
-`connect-repo` put `AGENTS.md` in your new repo, as it did in the Workflow tutorial.
+`connect-repo` puts `AGENTS.md` in every repo it creates. The file tells AI tools how to work with you.
 
 ###
 
@@ -285,7 +285,7 @@ codespace-starter  files
 files $
 ```
 
-Yours may list more. If you did the Workflow tutorial in this same Codespace, `workflow` is there too. A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder.
+Yours may list more. A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder.
 
 ###
 
@@ -325,7 +325,7 @@ codespace-starter $ ls -a
 codespace-starter $
 ```
 
-If this is the Codespace you used for the Orientation tutorial, you will also see the files you made there, such as `script.R`. The rest are the starter's own files. All of their names begin with a dot, so plain `ls` would not show them. The `.devcontainer` folder holds the instructions GitHub used to build your Codespace.
+These are the starter's own files. All of their names begin with a dot, so plain `ls` would not show them. (You will also see any files you made in this folder yourself.) The `.devcontainer` folder holds the instructions GitHub used to build your Codespace.
 
 ### Exercise 3
 
@@ -626,7 +626,7 @@ Lagos
 
 ## Save your work
 
-The repo is tidy: one file from `connect-repo` and one directory with two data files. Send it to GitHub, as you did in the Workflow tutorial.
+The repo is tidy: one file from `connect-repo` and one directory with two data files. Send it to GitHub.
 
 ### Exercise 1
 
@@ -742,7 +742,7 @@ Open that page and you will see `AGENTS.md` and `data`. Click `data` to find `ci
 
 ## Summary
 
-You can now find your way around a project from the bash Terminal, and create, copy, rename, move and delete files there. You can also visit every repo in your Codespace, and move files between it and your own computer.
+This tutorial taught the handful of bash commands you need to move around the directories of a project and keep its files in order. You found out where you were, made directories, copied, renamed and deleted files, and moved files between your computer and your Codespace.
 
 ###
 
@@ -761,8 +761,6 @@ You can now find your way around a project from the bash Terminal, and create, c
 Press `Tab` to finish a name and the up-arrow to bring back a command.
 
 Three more things to remember. One Codespace holds many repos, side by side under `/workspaces`. The bash Terminal can visit all of them, while the Explorer shows only the folder that is open. And your Codespace is a different computer from yours, so use **Upload...** and **Download...** in the Explorer to move files between the two.
-
-This is all you need for now. Three later tutorials, "Terminal 1," "Terminal 2," and "Terminal 3," return to all of this in depth. The next tutorial, "Code," is about writing and running R scripts.
 
 ## Download answers
 

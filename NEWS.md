@@ -1,5 +1,64 @@
 # techne.tutorials (development version)
 
+* Everything from David Kane's review of Quarto now applies to all 27
+  tutorials:
+    - No tutorial mentions another one, earlier or later, unless students need
+      something they made there, such as the OpenRouter key. The reminder is
+      given on the spot instead. No tutorial says what it assumes.
+    - The Summary says that students did what the Introduction said they would
+      do, in nearly the same words.
+    - Students are asked, in one sentence, to create a repo for the files they
+      will make.
+    - Long lines of code wrap. Output does not.
+    - Nothing mentions chunk labels or a "setup chunk."
+    - Each page is linked once. Students are no longer told to use AI, or how
+      good it is.
+    - A question that asks for a screenshot is answered with a picture: 23 new
+      ones, with alt text. Still text: the notebook cell in Devcontainers, and
+      the OpenRouter pages in OpenRouter and Models And Money.
+    - The wordiest exercises are two exercises each, in Workflow, Antigravity
+      and Analysis 5. Nothing was cut.
+
+* Our Codespace Starter and GitHub 2 name image 1.4.13.
+
+* The plot in Websites 2 has a legend with three rows, so that the last song is
+  no longer cut off.
+
+* Terminal 2 shows the hint that appears when you point at a path in the
+  Terminal.
+
+* Quarto no longer teaches a "setup chunk," which is an idea from R Markdown.
+
+* Quarto no longer discusses chunk labels, which are left to the AI. The
+  exercise that added one is gone.
+
+* The four wordiest exercises in Quarto are now two exercises each. Nothing was
+  cut. Students now also say what the YAML header is, and see the error that
+  `pull()` gives before the **tidyverse** is loaded in the R Terminal.
+
+* In Orientation, Quarto and Analysis 1, the Summary now says that students did
+  what the Introduction said they would do. None of them mentions a later
+  tutorial.
+
+* Quarto no longer points back to earlier tutorials. It gives the reminder
+  itself instead. It also no longer says where students should run it.
+
+* Quarto and Analysis 1 ask students to create a repo for their files. They no
+  longer say that the tutorial is done "in a repo," because it is done in the
+  browser.
+
+* Quarto answers every question that asks for a screenshot with a picture of
+  the rendered page, not with its text.
+
+* Quarto wraps long lines of code, as VS Code does, and explains that a wrapped
+  line is still one line.
+
+* Quarto links to quarto.org once, not four times, and no longer recommends AI
+  for getting answers. Analysis 1 no longer says "Use AI however you like."
+
+* Orientation says that students may use their own Codespace or computer, and
+  which tools they then need.
+
 * David Kane's review of Orientation and Analysis 1 now applies to all 27
   tutorials:
     - Every description is one sentence. The Introduction and each section with

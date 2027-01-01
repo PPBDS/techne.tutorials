@@ -2,7 +2,9 @@
 title: Analysis 3
 author: David Kane
 description: "An AI-assisted analysis of daily US births from 1994 to 2014: read an Excel file, build a calendar heatmap, and fit a linear model whose residuals reproduce FiveThirtyEight's holiday chart."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -41,13 +43,13 @@ This tutorial is practice with our basic tools --- Quarto documents, the Termina
 
 ###
 
-Use AI however you like: tell it what you want, let it edit the file and render, and then look at the result and decide what to do next. The packages are **[readxl](https://readxl.tidyverse.org/)**, for Excel files, and **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include calendar heatmaps with `geom_tile()`, ordered factors for correct axis sorting, grouped summaries as the foundation for visualizations, and a linear model whose residuals isolate a holiday effect.
+When you work with AI, the steps are always the same: you tell it what you want, it edits the file and renders, and you look at the result and decide what to do next. The packages are **[readxl](https://readxl.tidyverse.org/)**, for Excel files, and **[ggplot2](https://ggplot2.tidyverse.org/)**. Key techniques include calendar heatmaps with `geom_tile()`, ordered factors for correct axis sorting, grouped summaries as the foundation for visualizations, and a linear model whose residuals isolate a holiday effect.
 
 The R ideas involved (reading spreadsheets, layering plots, exploratory data analysis, and communication) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `analysis-3`. If you are not, create one and then connect to it.
+Create a repo named `analysis-3` for the files you will make in this tutorial, and connect to it.
 
 Create a new file and save it as `work.qmd`. Add a YAML header at the top with a title (`"Analyzing US Births"`) and your name as author. In a bash Terminal, run:
 
@@ -77,7 +79,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-3. If you are not, create one and then connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing US Births\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just say \"Render.\" Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  "Create a repo named analysis-3 for the files you will make in this tutorial, and connect to it. Create a new file and save it as work.qmd. Add a YAML header at the top with a title (\"Analyzing US Births\") and your name as author. In a bash Terminal, run: quarto render work.qmd Open work.html with Live Server (right-click it in the Explorer, then Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just say \"Render.\" Create a .gitignore with work_files followed by a blank line. Commit and push. In the R Terminal, run: show_file(\".gitignore\") If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -841,7 +843,11 @@ The births analysis is a textbook EDA iteration: a simple plot reveals a pattern
 
 ## Summary
 
-You learned about working with tabular data from Excel files using **readxl** and **ggplot2**. Key techniques included calendar heatmaps with `geom_tile()`, ordered factors, grouped summaries, and a linear model whose residuals isolate a holiday effect.
+This tutorial was practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You used AI to read twenty years of daily US births from an Excel file, draw them as a calendar heatmap, and isolate the effect of holidays.
+
+###
+
+Key techniques included calendar heatmaps with `geom_tile()`, ordered factors, grouped summaries, and a linear model whose residuals isolate a holiday effect.
 
 ### Exercise 1
 
@@ -892,6 +898,7 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-3 $ quarto publish gh-pages work.qmd
 ? Publish site to https://your-username.github.io/analysis-3/ using gh-pages? (Y/n) › Yes
 Switched to a new branch 'gh-pages'
 ...
@@ -906,9 +913,10 @@ Output created: work.html
 To https://github.com/your-username/analysis-3.git
 [✓] Deploying gh-pages branch to website (this may take a few minutes)
 [✓] Published to https://your-username.github.io/analysis-3/
+analysis-3 $
 ```
 
-Your answer is the URL on the last line: `https://your-username.github.io/analysis-3/`.
+Your answer is the URL after "Published to": `https://your-username.github.io/analysis-3/`.
 
 ###
 

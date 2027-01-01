@@ -2,7 +2,9 @@
 title: Websites 1
 author: David Kane
 description: "An introduction to Quarto websites, using the quarto CLI to create, render, preview, and publish a multi-page site to GitHub Pages."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -26,13 +28,13 @@ This tutorial introduces [Quarto websites](https://quarto.org/docs/websites/), p
 
 ###
 
-The commands are `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`. You have published single documents many times. A website is a *project*.
+The commands are `quarto create`, `quarto render`, `quarto preview`, and `quarto publish`.
 
-You should be doing this tutorial in a repo named `websites-1`. If you are not, create one and then connect to it.
+Create a repo named `websites-1` for the files you will make in this tutorial, and connect to it.
 
 ## Creating files
 
-Let's make a [Quarto website](https://quarto.org/docs/websites/). One command creates all the files that a small site needs.
+Let's make a Quarto website. One command creates all the files that a small site needs.
 
 ### Exercise 1
 
@@ -140,13 +142,13 @@ show_file("_quarto.yml")
 
 CP/CR.
 
-Did you get an error along the lines of 'could not find function "show_file"'? You need to run `library(learnr2)` in the R Terminal first to load `show_file()`. You could also use `learnr2::show_file("_quarto.yml")`, as in previous tutorials, but at this stage we want you to practice loading packages explicitly.
+Did you get an error along the lines of 'could not find function "show_file"'? You need to run `library(learnr2)` in the R Terminal first to load `show_file()`. You could also use `learnr2::show_file("_quarto.yml")`, but at this stage we want you to practice loading packages explicitly.
 
 ```{r}
 #| label: examining-files-1
 #| echo: false
 learnr2::question(
-  "In the R Terminal, run show_file(\"_quarto.yml\"). CP/CR. Did you get an error along the lines of 'could not find function \"show_file\"'? You need to run library(learnr2) in the R Terminal first to load show_file(). You could also use learnr2::show_file(\"_quarto.yml\"), as in previous tutorials, but at this stage we want you to practice loading packages explicitly.",
+  "In the R Terminal, run show_file(\"_quarto.yml\"). CP/CR. Did you get an error along the lines of 'could not find function \"show_file\"'? You need to run library(learnr2) in the R Terminal first to load show_file(). You could also use learnr2::show_file(\"_quarto.yml\"), but at this stage we want you to practice loading packages explicitly.",
   type = "reflection",
   show_text = FALSE
 )
@@ -472,16 +474,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show:
-
-```{.output}
-A New Website    Home    About
-
-A New Website
-This is a Quarto website.
-
-To learn more about Quarto websites visit https://quarto.org/docs/websites.
-```
+![](images/rendering-and-previewing-5-answer.png){width=90% fig-alt="The home page. The navigation bar has the site title, A New Website, and links to Home and About. Below it are the page title and two sentences."}
 
 Each time you click a link, `quarto preview` adds a line to its output in the bash Terminal, like `GET: /about.html`. That is your browser asking for a page.
 
@@ -530,14 +523,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like this, except with your name instead of mine!
+Your page should have your own name:
 
-```{.output}
-A New Website    Home    About
-
-About
-David Kane
-```
+![](images/rendering-and-previewing-7-answer.png){width=90% fig-alt="The About page, with the title About and, below it, Your Name."}
 
 Quarto noticed that you saved `about.qmd`. It rendered a new `about.html`, and your browser fetched it.
 
@@ -545,13 +533,13 @@ Press `Ctrl + c` in the bash Terminal to stop `quarto preview`, as you would any
 
 ## Publishing
 
-You have published single documents with commands like `quarto publish gh-pages work.qmd`. For a website, leave off the file name, and Quarto publishes the whole project to [GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
+A command like `quarto publish gh-pages work.qmd` publishes a single document. For a website, leave off the file name, and Quarto publishes the whole project to [GitHub Pages](https://quarto.org/docs/publishing/github-pages.html).
 
 ###
 
 The Quarto documentation provides a [thorough discussion](https://quarto.org/docs/publishing/) of the alternatives.
 
-In later projects, you will often ask AI to create a website's files and put the site on the web. For now, run `quarto publish gh-pages` yourself, in the bash Terminal. It handles the subtle Git branching issues, and their interaction with GitHub Pages, that AI sometimes gets wrong.
+You will often ask AI to create a website's files and put the site on the web. For now, run `quarto publish gh-pages` yourself, in the bash Terminal. It handles the subtle Git branching issues, and their interaction with GitHub Pages, that AI sometimes gets wrong.
 
 ### Exercise 1
 
@@ -630,7 +618,7 @@ To https://github.com/your-username/websites-1.git
 websites-1 $
 ```
 
-Look at the lines after "Rendering for publish." When you published `work.qmd`, there was one document. Now Quarto renders every page of the site, every time you publish. This can be a problem if some pages include code that takes minutes or hours to run. The "Websites 2" tutorial shows one solution.
+Look at the lines after "Rendering for publish." Quarto renders every page of the site, every time you publish. This can be a problem if some pages include code that takes minutes or hours to run. One solution is to run that code in a separate script, which saves its results for the pages to show.
 
 ###
 
@@ -734,9 +722,7 @@ learnr2::question(
 
 ###
 
-```{.output}
-Your site is live at https://your-username.github.io/websites-1/
-```
+![](images/publishing-6-answer.png){width=90% fig-alt="The Pages settings. A box near the top says that the site is live at https://davidkane9.github.io/websites-1/ and has the buttons Visit site and Unpublish site."}
 
 Before you published, the same page looked like this:
 
@@ -804,16 +790,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the new title in the bar at the top:
+The new title is in the bar at the top:
 
-```{.output}
-A New Website, second edition    Home    About
-
-A New Website
-This is a Quarto website.
-
-To learn more about Quarto websites visit https://quarto.org/docs/websites.
-```
+![](images/changing-the-site-2-answer.png){width=90% fig-alt="The home page. The navigation bar now has the title A New Website, second edition, and the title of the page is still A New Website."}
 
 The page title has not changed, because it comes from `index.qmd`. One line in `_quarto.yml` changed the bar on every page of the site.
 
@@ -906,7 +885,7 @@ You need `gh-pages` only the first time you publish a site. After that, Quarto f
 
 ## Summary
 
-You built a [Quarto website](https://quarto.org/docs/websites/) and published it to the web. Then you changed it, and published it again.
+This tutorial introduced Quarto websites, projects with several pages which share a title, a navigation bar, and a settings file. You created, rendered, previewed, and published one with the Quarto CLI.
 
 ###
 
@@ -920,8 +899,6 @@ The steps:
 6. Publish with `quarto publish gh-pages` the first time, and with `quarto publish` after that. The rendered pages go on the `gh-pages` branch.
 
 Sam Csik provides an [excellent overview](https://ucsb-meds.github.io/creating-quarto-websites/) of the entire process of creating Quarto websites.
-
-The next tutorial, "Websites 2," adds a graphic, new pages, and a drop-down menu to a website, and moves the analysis code into scripts.
 
 ## Download answers
 

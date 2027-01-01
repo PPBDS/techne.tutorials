@@ -148,14 +148,11 @@ How much the intro spells out scales with where the tutorial sits:
   so on. This is teaching content, not boilerplate, and naming `codespace-starter` /
   `connect-repo` here is correct because the environment is the subject.
 - **Later tutorials (and downstream packages):** just use the standard repo line:
-  *"You should be doing this tutorial in a repo named `whatever`. If you are not,
-  create one and then connect to it."* The mechanics were taught earlier, so
-  this wording carries the whole setup — it correctly covers the student who
-  already connected before launching the tutorial. (The old third sentence,
-  "You may need to restart this tutorial after you do so," was a learnr
-  artifact and is gone: a learnr2 page needs no restart.) Downstream normal tutorials keep this
-  environment-agnostic per the base guide — the student executes "create one and
-  then connect to it" the same way regardless of where they are.
+  *"Create a repo named `whatever` for the files you will make in this tutorial, and
+  connect to it."* The mechanics were taught earlier, so
+  this wording carries the whole setup. Downstream normal tutorials keep this
+  environment-agnostic per the base guide — the student creates and connects
+  to the repo the same way regardless of where they are.
 
 ### Running locally
 
@@ -168,9 +165,8 @@ do not exist locally: a tool like `connect-repo` only exists when you begin from
 `git` commands) and clones it to their machine.
 
 We do **not** teach these local-vs-Codespace differences — the tutorials are written
-for the Codespace path — but we do **mention** them on occasion, so a local student
-isn't left stranded. **TODO: revisit which tutorials should carry these mentions, and
-where.** Right now they appear ad hoc; they deserve deliberate placement.
+for the Codespace path. Orientation says once that students may work elsewhere and
+which tools they then need. Later tutorials do not raise the topic.
 
 ## Generic knowledge drops to integrate
 
@@ -203,7 +199,7 @@ sophistication (salvaged from the retired Primer §12.6 Theme 1):
    other.
 2. Rendering runs in a *fresh* session — packages loaded in the R Terminal are
    invisible to the render, which is why every library the document needs must be in
-   the QMD's setup chunk.
+   a code chunk in the QMD.
 3. Several R sessions can run simultaneously (R Terminal, render, AI agent), each with
    its own workspace.
 4. The isolation is usually a feature: renders start from a known-clean state, so

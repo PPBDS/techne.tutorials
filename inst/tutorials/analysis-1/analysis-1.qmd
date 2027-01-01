@@ -2,7 +2,9 @@
 title: Analysis 1
 author: David Kane
 description: "An AI-assisted analysis of the Billboard Hot 100: reshape a year of weekly rankings, plot every song's run on the chart, discover the cliff at week 20 and the chart rule behind it, and highlight three notable top-10 hits."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -33,7 +35,7 @@ This tutorial is practice with our basic tools --- Quarto documents, the Termina
 
 ###
 
-Use AI however you like. The steps are always the same:
+When you work with AI, the steps are always the same:
 
 1. You tell the agent what you want.
 2. The agent edits the files and renders the result, usually as an HTML file.
@@ -43,7 +45,7 @@ Getting good at these steps takes lots of practice. Your job is to steer the ana
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `analysis-1`. If you are not, create one and then connect to it. All lowercase: `analysis-1`, not `Analysis-1` — every path and URL below assumes it.
+Create a repo named `analysis-1` for the files you will make in this tutorial, and connect to it. All lowercase: `analysis-1`, not `Analysis-1` — every path and URL below assumes it.
 
 Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your name as the author. In a bash Terminal, render it:
 
@@ -65,7 +67,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-1. If you are not, create one and then connect to it. All lowercase: analysis-1, not Analysis-1. Every path and URL below assumes it. Create a new file, work.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
+  "Create a repo named analysis-1 for the files you will make in this tutorial, and connect to it. All lowercase: analysis-1, not Analysis-1. Every path and URL below assumes it. Create a new file, work.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -881,7 +883,11 @@ Ranks are ordinal, not interval — the gap between #1 and #2 isn't the same as 
 
 ## Summary
 
-This tutorial used AI to analyze a year of Billboard Hot 100 rankings. You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10.
+This tutorial was practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You used AI to analyze a year of Billboard Hot 100 chart rankings, from downloading the data to making a plot of three notable hits.
+
+###
+
+You downloaded and parsed a CSV file, cached the parse so it runs once per change, reshaped the week columns into one row per song-week, found the cliff at week 20 and the chart rule behind it, and built a plot that highlights three notable hits against the rest of the top 10. All that is left is to publish it.
 
 ### Exercise 1
 

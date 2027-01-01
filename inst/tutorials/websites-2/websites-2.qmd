@@ -1,8 +1,10 @@
 ---
 title: Websites 2
 author: David Kane
-description: "A second tutorial about Quarto websites, which adds multi-page navigation and drop-down menus and then refactors the analysis code into scripts that save results as RDS and PNG files."
-format: live-html
+description: "Build a Quarto website with a visualization, new pages, and a drop-down menu, and with the analysis code in scripts that save their results as RDS and PNG files."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -23,17 +25,15 @@ learnr2::student_info()
 
 ## Introduction
 
-In this tutorial, you build a second [Quarto website](https://quarto.org/docs/websites/), with a visualization, new pages, and a drop-down menu. Most importantly, you organize the site like a real project, with analysis code split into scripts that save their results as RDS and PNG files.
+In this tutorial, you build a [Quarto website](https://quarto.org/docs/websites/), with a visualization, new pages, and a drop-down menu. Most importantly, you organize the site like a real project, with analysis code split into scripts that save their results as RDS and PNG files.
 
 ###
 
-The steps you know from the "Websites 1" tutorial take one instruction each.
-
-You should be doing this tutorial in a repo named `websites-2`. If you are not, create one and then connect to it.
+Create a repo named `websites-2` for the files you will make in this tutorial, and connect to it.
 
 ## A new site
 
-Let's create a website with a beautiful plot of the data from the `billboard` tibble from the **tidyr** package. The first steps, creating the site and setting its title, are the ones you know from "Websites 1."
+Let's create a website with a beautiful plot of the data from the `billboard` tibble from the **tidyr** package. One command creates the files of the site, and then we give it a title.
 
 ### Exercise 1
 
@@ -61,7 +61,7 @@ Each website gets its own GitHub repo. This keeps projects independent: separate
 
 ### Exercise 2
 
-Start the site as you did in the "Websites 1" tutorial. In the bash Terminal, run `quarto create project website . --no-open`. If you are asked for a "Title," use `Websites 2`. Add `_site` to the `.gitignore` file and save it. Commit all the files with the message `initial version`, and push.
+Create the site. In the bash Terminal, run `quarto create project website . --no-open`. If you are asked for a "Title," use `Websites 2`. Add `_site` to the `.gitignore` file and save it. Commit all the files with the message `initial version`, and push.
 
 In the bash Terminal, run `git show --name-status HEAD`. CP/CR.
 
@@ -69,7 +69,7 @@ In the bash Terminal, run `git show --name-status HEAD`. CP/CR.
 #| label: a-new-site-2
 #| echo: false
 learnr2::question(
-  "Start the site as you did in the \"Websites 1\" tutorial. In the bash Terminal, run quarto create project website . --no-open. If you are asked for a \"Title,\" use Websites 2. Add _site to the .gitignore file and save it. Commit all the files with the message initial version, and push. In the bash Terminal, run git show --name-status HEAD. CP/CR.",
+  "Create the site. In the bash Terminal, run quarto create project website . --no-open. If you are asked for a \"Title,\" use Websites 2. Add _site to the .gitignore file and save it. Commit all the files with the message initial version, and push. In the bash Terminal, run git show --name-status HEAD. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -252,12 +252,16 @@ ggplot(top_songs, aes(x = week_num, y = rank, color = song_artist)) +
     panel.grid.major = element_line(color = "grey90"),
     plot.background = element_rect(fill = "#F5F5F5", color = NA)
   ) +
-  guides(color = guide_legend(nrow = 2))
+  guides(color = guide_legend(nrow = 3))
 ```
 
 ###
 
-You don't have to *write* the code, but you should be able to *read* it, perhaps after asking the AI for help.
+Our page:
+
+![](images/the-home-page-2-answer.png){width=90% fig-alt="The home page, with the title Billboard Graphic and a line plot of the chart positions of five songs during 2000, one color for each song."}
+
+You don't have to *write* the code, but you should be able to *read* it.
 
 ### Exercise 3
 
@@ -342,7 +346,9 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the title "About" and your sentence, with a bold name, a school in italics, and a link you can click. The asterisks and the brackets should be gone.
+![](images/more-pages-1-answer.png){width=90% fig-alt="The About page. One sentence has the name David Kane in bold, Williams College in italics, and a link to Kane's Free Data Science Bootcamp."}
+
+The asterisks and the brackets should be gone.
 
 ###
 
@@ -545,7 +551,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the navigation bar with an open menu below "Sources," holding two choices, "Source 1" and "Source 2."
+![](images/navigation-2-answer.png){width=90% fig-alt="The home page with the Sources menu open in the navigation bar. It holds two choices, Source 1 and Source 2."}
 
 ###
 
@@ -990,7 +996,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show your plot, now with "Source: The Whitburn Project" in small text below it, on the right.
+![](images/scripts-and-saved-results-9-answer.png){width=90% fig-alt="The home page with the billboard plot. Small text at the bottom right of the plot says Source: The Whitburn Project."}
 
 ###
 
@@ -1050,22 +1056,7 @@ learnr2::question(
 
 ###
 
-Your list should look something like:
-
-```{.output}
-.gitignore      initial version               5 hours ago
-AGENTS.md       initial version               5 hours ago
-_quarto.yml     Add source pages              2 hours ago
-about.qmd       Add source pages              2 hours ago
-billboard.png   Use saved plot on home page   1 minute ago
-clean_data.rds  Use saved plot on home page   1 minute ago
-index.qmd       Use saved plot on home page   1 minute ago
-make_plot.R     Use saved plot on home page   1 minute ago
-process_data.R  Use saved plot on home page   1 minute ago
-source-1.qmd    Add source pages              2 hours ago
-source-2.qmd    Add source pages              2 hours ago
-styles.css      initial version               5 hours ago
-```
+![](images/scripts-and-saved-results-11-answer.png){width=90% fig-alt="The file list of the websites-2 repository, with .gitignore, AGENTS.md, _quarto.yml, about.qmd, billboard.png, clean_data.rds, index.qmd, make_plot.R, process_data.R, two source pages, and styles.css."}
 
 There is no `_site` in the list. The rendered pages are on GitHub too, but on the `gh-pages` branch.
 
@@ -1075,17 +1066,17 @@ Your work is safe on GitHub, but do not delete your Codespace yet. You still hav
 
 ## Summary
 
-You built a second [Quarto website](https://quarto.org/docs/websites/) and organized it like a real project. Each time, you committed and pushed your source files to `main` and then published: with `quarto publish gh-pages` the first time, and with `quarto publish` after that.
+In this tutorial, you built a Quarto website, with a visualization, new pages, and a drop-down menu. Most importantly, you organized the site like a real project, with analysis code split into scripts that save their results as RDS and PNG files.
 
 ###
+
+Each time, you committed and pushed your source files to `main` and then published: with `quarto publish gh-pages` the first time, and with `quarto publish` after that.
 
 - You put a graphic on the home page and wrote an About page.
 - You added two pages, and a drop-down `menu:` in `_quarto.yml` which leads to them.
 - You moved the data cleaning into `process_data.R`, which saves its result with `write_rds()`.
 - You moved the plotting into `make_plot.R`, which reads that result with `read_rds()` and saves the plot with `ggsave()`.
 - You left `index.qmd` with one job, showing the saved image, so the site renders quickly.
-
-The next tutorial, "Devcontainers," looks underneath all of this, at the file which tells GitHub how to build your Codespace.
 
 ## Download answers
 
