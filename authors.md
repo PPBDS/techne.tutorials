@@ -10,14 +10,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/PPBDS/techne.tutorials/blob/main/DESCRIPTION)
 
-Kane D (2026). *techne.tutorials: Tutorials for Techne at New College of
+Kane D (2027). *techne.tutorials: Tutorials for Techne at New College of
 Florida*. R package version 0.0.2.9000,
 <https://ppbds.github.io/techne.tutorials/>.
 
     @Manual{,
       title = {techne.tutorials: Tutorials for Techne at New College of Florida},
       author = {David Kane},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.0.2.9000},
       url = {https://ppbds.github.io/techne.tutorials/},
     }
