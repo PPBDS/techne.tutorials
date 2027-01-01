@@ -1,5 +1,7 @@
 # techne.tutorials (development version)
 
+* Workflow, Orientation, Quarto, and Analysis 1 no longer explain Git ideas,
+  such as branches, remotes, and untracked files, which GitHub 1 through 3 cover.
 * Voice questions in Workflow, Orientation, and Quarto ask only about a picture
   or something students read in the last question or two. Knowledge drops in
   Workflow and Quarto that taught nothing have been replaced.

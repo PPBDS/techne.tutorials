@@ -532,7 +532,7 @@ Copilot might just create the file in your working directory without checking wi
 
 ![](images/pres.png){width=90%}
 
-Note the `U` next to the file name. This indicates that the file is **untracked** by Git. Git is a version control system that tracks changes to files in your project. Untracked files are new files that Git has not yet been told to track.
+Note the `U` next to the file name. It marks a new file.
 
 ###
 
@@ -564,7 +564,7 @@ CP/CR.
 #| label: github-copilot-2
 #| echo: false
 learnr2::question(
-  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which indicates that the file is untracked by Git. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button. Click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
+  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which marks a new file. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button. Click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -613,7 +613,7 @@ The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. 
 
 ###
 
-The letter next to a file name is its Git status. The `U` next to `presidents.txt` means that the file is **u**ntracked: Git has never saved it. Later you will also see `M`, for a file that Git already tracks and that has been **m**odified.
+The `U` next to `presidents.txt` marks a new file. Another letter you will see there is `M`, for a file that has been **m**odified.
 
 ### Exercise 4
 

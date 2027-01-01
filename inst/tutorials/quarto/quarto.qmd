@@ -141,7 +141,7 @@ Name the file `quarto-1.qmd`.
 
 ![](images/q-4.png){width=90%}
 
-Now that the file is saved, the black dot has disappeared. The `U` next to the name means that, according to Git, the file is **untracked**. It sits in the repo folder, but Git will not record it until you commit it.
+Now that the file is saved, the black dot has disappeared. The `U` next to the name marks a new file, which you have not committed yet.
 
 ###
 

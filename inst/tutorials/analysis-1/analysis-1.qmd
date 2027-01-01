@@ -352,7 +352,7 @@ A 317-row CSV parses in a fraction of a second, so the saving here is small. Bil
 
 ### Exercise 5
 
-The Source Control change count just jumped, because `work_cache/` and everything inside it now look like untracked work to git. Cached files should never go to GitHub — they're machine-specific and regenerated on every render.
+The Source Control change count just jumped, because `work_cache/` and everything inside it now look like new work to Git. Cached files should never go to GitHub — they're machine-specific and regenerated on every render.
 
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 
