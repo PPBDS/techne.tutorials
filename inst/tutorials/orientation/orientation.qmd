@@ -451,13 +451,13 @@ Some questions ask you to speak instead of type. Click **Record**, say your answ
 
 ###
 
-Return to your Codespace and look at the R Terminal. Name two or three of the commands you ran there, and say what R gave back for one of them.
+In your own words, explain what a Codespace is.
 
 ```{r}
 #| label: r-terminal-7
 #| echo: false
 learnr2::question(
-  "Return to your Codespace and look at the R Terminal. Name two or three of the commands you ran there, and say what R gave back for one of them.",
+  "In your own words, explain what a Codespace is.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -468,11 +468,11 @@ learnr2::question(
 
 ###
 
-I ran `4 + 5`, `getwd()`, and `R.version.string`. For `4 + 5`, R gave back 9.
+A Codespace is a computer that runs in the cloud. I can close my laptop, and my saved work will still be there when I come back.
 
 ###
 
-The two terminals look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
+The two terminals in your Codespace look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
 
 ## GitHub Copilot
 

@@ -364,7 +364,7 @@ quarto-1_files
 quarto $
 ```
 
-Git leaves alone every file and folder named in `.gitignore`, so they stay out of your repo on GitHub. Put anything there that can be made again: whoever has `quarto-1.qmd` can render it and get their own `quarto-1_files`.
+Git leaves alone every file and folder named in `.gitignore`, so they stay out of your repo on GitHub. `quarto-1_files` holds support files that every render makes again, so nobody needs your copy.
 
 ### Exercise 7
 
