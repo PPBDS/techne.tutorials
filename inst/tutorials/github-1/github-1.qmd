@@ -212,13 +212,13 @@ github-1 $
 
 ### Exercise 3
 
-Look again at the output of `gh auth status` in your `github-1` Codespace. Describe what it shows.
+In your own words, explain what `connect-repo` did that lets `gh` create repos for you.
 
 ```{r}
 #| label: signing-in-3
 #| echo: false
 learnr2::question(
-  "Look again at the output of gh auth status in your github-1 Codespace. Describe what it shows.",
+  "In your own words, explain what connect-repo did that lets gh create repos for you.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -229,7 +229,7 @@ learnr2::question(
 
 ###
 
-The output shows that I am logged in to github.com under my own username, with the login stored in a file called `hosts.yml`. Below that are the details of the login: it is active, it uses https, its token is hidden behind asterisks, and the token has four scopes. So `gh` in this Codespace acts as me, and it has permission to work with my repos.
+It signed me in to GitHub as myself. That login has permission to create repos and push to them, and it is saved in this Codespace.
 
 ###
 
@@ -429,13 +429,13 @@ github-1 $
 
 ### Exercise 3
 
-Look again at the line that `ls -l ~/.git-credentials` printed in your `github-1` Codespace. Describe what it shows.
+In your own words, explain what the file `.git-credentials` is for.
 
 ```{r}
 #| label: saving-the-token-3
 #| echo: false
 learnr2::question(
-  "Look again at the line that ls -l ~/.git-credentials printed in your github-1 Codespace. Describe what it shows.",
+  "In your own words, explain what the file .git-credentials is for.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -446,7 +446,7 @@ learnr2::question(
 
 ###
 
-The line shows one file, `.git-credentials`, in my home directory. It gives the permissions, the owner, `codespace`, the size, 75 bytes, and the date it was last changed. The permissions, `-rw-------`, have letters only in the first group, which means that the owner can read and write the file and nobody else can do either.
+It holds my token. Git reads the file each time I push, so that the push goes to GitHub as me.
 
 ###
 
@@ -630,7 +630,7 @@ scratch-repo $
 
 ###
 
-`origin` is Git's nickname for the copy of your repo on GitHub. Pushes go to `origin` and pulls come from it. When a push goes wrong, `git remote -v` is the first thing to check, because it shows where Git thinks your work is going. The URL ends in `.git`. Drop that and you have the repo's web page.
+A **remote** is a copy of your repo that lives somewhere else, in this case on GitHub. `origin` is Git's nickname for it. Pushes go to `origin` and pulls come from it. When a push goes wrong, `git remote -v` is the first thing to check, because it shows where Git thinks your work is going. The URL ends in `.git`. Drop that and you have the repo's web page.
 
 `git log` refuses outright because `main` has no commits yet. The "fatal" does not mean anything is broken.
 
@@ -658,7 +658,7 @@ scratch-repo $
 
 ###
 
-`.` is this directory and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file. Never edit anything inside it. A repo made by `gh repo create` holds nothing else.
+`.` is this directory and `..` is its parent. `.git` is the hidden directory where Git keeps every version of every file, and it is what makes a directory a repo. Never edit anything inside it. A repo made by `gh repo create` holds nothing else.
 
 ### Exercise 4
 
@@ -717,17 +717,21 @@ github-1 $
 
 ###
 
-One more entry than in `scratch-repo`: `AGENTS.md`. When `connect-repo` creates a repo, it copies this file in, and that copy is its fifth and last job: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything, and this one tells them how to work with a beginner. It is your file to edit or delete, and `connect-repo --clean` skips it. Apart from that file, the raw Codespace now matches yours.
+One more entry than in `scratch-repo`: `AGENTS.md`. When `connect-repo` creates a repo, it copies this file in, and that copy is its fifth and last job: drop the built-in token, sign in, store the credential, create the repo, add `AGENTS.md`. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything, and the file tells whichever AI you use how to work with a student. It is your file to edit or delete, and `connect-repo --clean` skips it. Apart from that file, the raw Codespace now matches yours.
+
+###
+
+Both folders have a `.git` directory, and that is what makes each of them a repo. It holds the history of your files and the connection to GitHub.
 
 ### Exercise 6
 
-Look again at the output of `ls -a` in your `github-1` Codespace. Describe what it shows.
+In your own words, explain what the `.git` directory is for.
 
 ```{r}
 #| label: a-repo-by-hand-6
 #| echo: false
 learnr2::question(
-  "Look again at the output of ls -a in your github-1 Codespace. Describe what it shows.",
+  "In your own words, explain what the .git directory is for.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -738,11 +742,11 @@ learnr2::question(
 
 ###
 
-The listing shows four entries: `.` and `..`, which stand for this directory and its parent, a hidden directory named `.git`, and one ordinary file, `AGENTS.md`. Every name except `AGENTS.md` starts with a dot. So this is a Git repo with a single visible file in it.
+It makes a folder into a repo. Git keeps the history of my files there, along with the address of the copy on GitHub.
 
 ###
 
-`.git` is what makes this directory a repo. If you deleted it, `AGENTS.md` would still be here, but its history and the connection to GitHub would be gone.
+If you deleted `.git`, `AGENTS.md` would still be here, but the folder would be an ordinary folder again.
 
 ## Cleaning up
 
@@ -772,9 +776,7 @@ This API operation needs the "delete_repo" scope. To request it, run:  gh auth r
 scratch-repo $
 ```
 
-![](images/gh-repo-delete.png){width=90%}
-
-`gh` first makes you type the repo's full name. Only after you confirm does GitHub refuse. Your exact message may differ.
+`gh` first makes you type the repo's full name. Only after you confirm does GitHub refuse.
 
 ###
 
@@ -877,7 +879,7 @@ learnr2::question(
 
 ###
 
-![](images/cleaning-up-4-answer.png){width=90% fig-alt="The Codespaces table. It has one row: cuddly yodel, created from PPBDS/codespace-starter and marked Active."}
+![](images/cleaning-up-4-answer.png){width=90% fig-alt="The Codespaces table. The row for urban parakeet, created from PPBDS/codespace-starter, is marked Active."}
 
 The Codespace you are working in now is still in the list. The raw one is gone.
 

@@ -161,7 +161,7 @@ models-and-money $
 
 ###
 
-Your number will be a bit different from ours. Models arrive and leave all the time.
+Models arrive and leave all the time, so the number changes from week to week.
 
 That request did *not* need a key. The catalogue is public to anyone.
 
@@ -657,7 +657,7 @@ learnr2::question(
 
 ###
 
-Yours will differ from ours --- prices move and models come and go. We also left out three kinds of row that yours may include: `:batch` entries, which are discounts for work that can wait up to a day; entries starting with `~`, which are second names for models already listed; and a few specialized models that charge nothing for output.
+Prices move, and models come and go, so this list is never the same for long. We left out three kinds of row that yours may include. Entries with `:batch` are discounts for work that can wait up to a day. Entries that start with `~` are second names for models already listed. A few specialized models charge nothing for output.
 
 ```{.output}
 models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "
@@ -1040,7 +1040,7 @@ models-and-money $
 
 ###
 
-Six tenths of a cent. Yours will differ a little, but not by much.
+Six tenths of a cent.
 
 That is the entire cost of running a frontier model, a cheap model, and a pile of free ones, plus everything you did from R. Of the $9.45 the purchase actually bought you, you have used well under one percent. At this rate the balance outlives the course by a wide margin.
 

@@ -64,7 +64,7 @@ Always start a new data science project with a new GitHub repo.
 
 In the bash Terminal, run `quarto create project website . --no-open`. Don't forget the `.` --- it tells Quarto to place the new files in the current directory.
 
-VS Code can also create a Quarto website from its menus, though you do not need that here: the menu route asks for a folder name and puts the site in a new folder, where the command above puts it in the current one. That route starts with the hamburger icon (three horizontal bars) in the Activity Bar:
+VS Code can also create a Quarto website from its menus, though you do not need that here: the menu route asks for a folder name and puts the site in a new folder, where the command above puts it in the current one. That route starts with the Application Menu, the three horizontal bars at the top of the Activity Bar:
 
 ![](images/quarto-project-menu.png){width=90%}
 
@@ -126,7 +126,7 @@ AGENTS.md  _quarto.yml  about.qmd  index.qmd  styles.css
 websites-1 $
 ```
 
-Apart from `AGENTS.md`, these are the basic files needed to build a Quarto website. `AGENTS.md` came from `connect-repo`, not Quarto: AI tools such as Copilot and Antigravity read it before they do anything, and this one tells them how to work with a beginner. Remember that plain `ls` does not show "hidden" files --- those beginning with a `.`.
+Apart from `AGENTS.md`, these are the basic files needed to build a Quarto website. `AGENTS.md` came from `connect-repo`, not Quarto: AI tools such as Copilot and Antigravity read it before they do anything, and the file tells whichever AI you use how to work with a student. Remember that plain `ls` does not show "hidden" files --- those beginning with a `.`.
 
 ## Examining files
 
@@ -183,15 +183,19 @@ R 4.6.2>
 
 YAML files are how [Quarto projects](https://quarto.org/docs/projects/quarto-projects.html) describe themselves. The `.yml` extension marks `_quarto.yml` as a YAML file. Indents and other whitespace matter in YAML files: they show which settings belong to which.
 
+###
+
+This file has three parts. `project` says that this is a website, `website` gives its title and the navigation bar, and `format` sets how the pages look. These settings apply to every page of the site.
+
 ### Exercise 2
 
-Look at the output of `show_file("_quarto.yml")`. Describe what each of the three parts of this file shows.
+In your own words, explain what the file `_quarto.yml` does for a website.
 
 ```{r}
 #| label: examining-files-2
 #| echo: false
 learnr2::question(
-  "Look at the output of show_file(\"_quarto.yml\"). Describe what each of the three parts of this file shows.",
+  "In your own words, explain what the file _quarto.yml does for a website.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -202,7 +206,7 @@ learnr2::question(
 
 ###
 
-The first part, `project`, shows that this is a website. The second, `website`, gives the title of the site and a navigation bar with two items, Home and the About page. The third, `format`, sets how the pages look: HTML, a theme called cosmo, a style file, and a table of contents. Together these settings apply to every page of the site.
+It holds the settings for the whole site, such as its title, its navigation bar, and how the pages look. Every page uses them.
 
 ###
 
@@ -478,15 +482,19 @@ learnr2::question(
 
 Each time you click a link, `quarto preview` adds a line to its output in the bash Terminal, like `GET: /about.html`. That is your browser asking for a page.
 
+###
+
+The bar across the top belongs to the whole site, so it is the same on both pages. Everything below the bar belongs to one page.
+
 ### Exercise 6
 
-Describe what the home page of your site shows, starting from the top.
+In your own words, explain which part of the home page belongs to the whole site, and which part to this page alone.
 
 ```{r}
 #| label: rendering-and-previewing-6
 #| echo: false
 learnr2::question(
-  "Describe what the home page of your site shows, starting from the top.",
+  "In your own words, explain which part of the home page belongs to the whole site, and which part to this page alone.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -497,7 +505,7 @@ learnr2::question(
 
 ###
 
-A bar across the top shows the title of the site, "A New Website," with links to Home and About. Below it is the title of the page, which is also "A New Website," and then two short sentences, one with a link to the Quarto documentation. The bar belongs to the whole site, and everything below it belongs to this one page.
+The bar across the top belongs to the whole site, and it is the same on every page. Everything below the bar belongs to the home page.
 
 ###
 
@@ -681,13 +689,13 @@ websites-1 $
 
 ### Exercise 5
 
-Look at the output of `git ls-tree`. Describe what this listing shows.
+In your own words, explain the difference between the `main` branch and the `gh-pages` branch of this repo.
 
 ```{r}
 #| label: publishing-5
 #| echo: false
 learnr2::question(
-  "Look at the output of git ls-tree. Describe what this listing shows.",
+  "In your own words, explain the difference between the main branch and the gh-pages branch of this repo.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -698,11 +706,11 @@ learnr2::question(
 
 ###
 
-The listing shows the files on the `gh-pages` branch: two HTML pages, `index.html` and `about.html`, along with a style file, a search file, and a folder of supporting files. There are no QMD files and no `_quarto.yml`. This branch holds only the finished website, and the files I edit are somewhere else, on `main`.
+`main` holds the files that I edit, such as `index.qmd`. `gh-pages` holds the finished website that Quarto made from them.
 
 ###
 
-`search.json` holds the text of your pages, so that visitors can search the site. Quarto writes it for you, and you never edit it.
+The list for `gh-pages` has no QMD files and no `_quarto.yml`. `search.json` holds the text of your pages, so that visitors can search the site. Quarto writes it for you, and you never edit it.
 
 ### Exercise 6
 
@@ -722,7 +730,7 @@ learnr2::question(
 
 ###
 
-![](images/publishing-6-answer.png){width=90% fig-alt="The Pages settings. A box near the top says that the site is live at https://davidkane9.github.io/websites-1/ and has the buttons Visit site and Unpublish site."}
+![](images/publishing-6-answer.png){width=90% fig-alt="The Pages settings. A box near the top says that the site is live at https://davekane-student.github.io/websites-1/ and has the buttons Visit site and Unpublish site."}
 
 Before you published, the same page looked like this:
 

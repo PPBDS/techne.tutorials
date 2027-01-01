@@ -406,7 +406,7 @@ analysis-4 $
 
 ### Exercise 7
 
-The Source Control change count just jumped, because `work_cache/` and everything inside it now look like untracked work to git.
+The Source Control change count just jumped, because `work_cache/` and everything inside it now look like new work to Git.
 
 Add `work_cache` to your `.gitignore` on its own line. In the R Terminal, run `show_file(".gitignore")`. CP/CR.
 

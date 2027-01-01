@@ -180,7 +180,7 @@ codespace-starter $
 
 ###
 
-The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other two dot-folders hold settings for the Codespace and for GitHub. Any name that starts with a dot is left out of plain `ls`; that is a Unix convention for bookkeeping files, not anything special about these folders. A "flag" like `-a` is an option that changes how a command behaves.
+The `-a` flag (for "all") tells `ls` to reveal the hidden entries. `.` is the current directory and `..` is the directory just above it. `.git` stores the project's version history. The other two dot-folders hold settings for the Codespace and for GitHub. Any name that starts with a dot is left out of plain `ls`. That is a Unix convention for bookkeeping files, not anything special about these folders. A "flag" like `-a` is an option that changes how a command behaves.
 
 ### Exercise 6
 
@@ -415,7 +415,7 @@ Once you submit an answer, it is locked: you cannot change it. You also cannot c
 
 If you get stuck, write "I skipped this question" or words to that effect. Skipping a question or two is *never* a problem.
 
-Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. If the tutorial page ever grays out or stops responding, reload the browser tab. If that does not help, restart the tutorial from **R Tutorials** in the Activity Bar, first closing the broken tab and trashing the old **R Tutorial** terminal. Your answers will still be there.
+Your answers are saved in your browser, so they survive a reload of this page and even a restart of your Codespace, as long as you come back in the same browser. The **Start Over** button in the sidebar wipes them, so leave it alone unless you mean it. After a restart of your Codespace, start the tutorial again from **R Tutorials** in the Activity Bar.
 
 ### Exercise 6
 
@@ -447,17 +447,17 @@ learnr2::question(
 
 ### Exercise 7
 
-Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**; then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
+Some questions ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**. Then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
 
 ###
 
-Return to your Codespace and look at the R Terminal. Describe what it shows.
+In your own words, explain what a Codespace is.
 
 ```{r}
 #| label: r-terminal-7
 #| echo: false
 learnr2::question(
-  "Return to your Codespace and look at the R Terminal. Describe what it shows.",
+  "In your own words, explain what a Codespace is.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -468,11 +468,11 @@ learnr2::question(
 
 ###
 
-The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.2>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
+A Codespace is a computer that runs in the cloud. I can close my laptop, and my saved work will still be there when I come back.
 
 ###
 
-The two terminals look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
+The two terminals in your Codespace look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
 
 ## GitHub Copilot
 
@@ -480,7 +480,7 @@ Your Codespace includes **GitHub Copilot**, an AI coding assistant that can answ
 
 ###
 
-Copilot Chat usually opens automatically when your Codespace starts. If it is not open, click the menu button in the top-left corner, marked with a red arrow below. Select **View**, and then click **Chat**, marked with another red arrow. You can also open Chat by pressing `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows.
+Copilot Chat usually opens automatically when your Codespace starts. If it is not open, click the Application Menu, the three horizontal bars in the top-left corner, marked with a red arrow below. Select **View**, and then click **Chat**, marked with another red arrow. You can also open Chat by pressing `Ctrl + Cmd + I` on a Mac or `Ctrl + Alt + I` on Windows.
 
 ![](images/cs-open-copilot-chat.png){width=90%}
 
@@ -532,7 +532,7 @@ Copilot might just create the file in your working directory without checking wi
 
 ![](images/pres.png){width=90%}
 
-Note the `U` next to the file name. This indicates that the file is **untracked** by Git. Git is a version control system that tracks changes to files in your project. Untracked files are new files that Git has not yet been told to track.
+Note the `U` next to the file name. It marks a new file.
 
 ###
 
@@ -564,7 +564,7 @@ CP/CR.
 #| label: github-copilot-2
 #| echo: false
 learnr2::question(
-  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which indicates that the file is untracked by Git. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button; click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
+  "In Agent mode, which is the default, Copilot can create and edit files for you. Send this message: Make a file called presidents.txt which includes the names of the first 5 US Presidents. Copilot might just create the file in your working directory without checking with you. Click on the Explorer icon to check. Note the U next to the file name, which marks a new file. You might see something different, such as a dark circle inside a box next to presidents.txt. Or, Copilot might open the new file in the Editor and display a Keep button. Click Keep to accept the file. The Keep button may also appear in a smaller change summary near the Copilot chat box. From the R Terminal (not the bash Terminal), run: learnr2::show_file(\"presidents.txt\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -609,11 +609,11 @@ learnr2::question(
 
 ###
 
-The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, while the file is new and has a `U` next to its name. The `U` means that Git is not yet tracking the file.
+The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, and the file is the one I asked Copilot to make.
 
 ###
 
-The letter next to a file name is its Git status. Later you will also see `M`, for a file that Git already tracks and that has been **m**odified.
+The `U` next to `presidents.txt` marks a new file. Another letter you will see there is `M`, for a file that has been **m**odified.
 
 ### Exercise 4
 
@@ -719,13 +719,13 @@ You have now run the same script in two ways: by clicking the Run Source button 
 
 ### Exercise 7
 
-Look at the end of your conversation in the Copilot Chat view. Describe what it shows.
+You ran `script.R` in two ways. In your own words, explain what they were.
 
 ```{r}
 #| label: github-copilot-7
 #| echo: false
 learnr2::question(
-  "Look at the end of your conversation in the Copilot Chat view. Describe what it shows.",
+  "You ran script.R in two ways. In your own words, explain what they were.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -736,7 +736,7 @@ learnr2::question(
 
 ###
 
-The Chat view shows my message, "Run script.R," followed by Copilot's reply, which reports the result, `4`. My message is in plain English, and the reply comes directly below it. The result matches the one in the R Terminal, which means that Copilot ran the same script and got the same answer.
+First I clicked the Run Source button, and then I asked Copilot to run the script. Both gave the same answer, `4`.
 
 ###
 

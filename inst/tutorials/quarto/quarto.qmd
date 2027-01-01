@@ -43,7 +43,7 @@ In the bash Terminal, run `pwd`. If the result is `/workspaces/quarto`, you are 
 connect-repo quarto
 ```
 
-If the VS Code window does not switch to the new folder by itself, use `File -> Open Folder...` and open `/workspaces/quarto`. Click **Trust Folder & Continue** when asked.
+Click **Trust Folder & Continue** if VS Code asks.
 
 ###
 
@@ -53,7 +53,7 @@ Open a new bash Terminal and run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "In the bash Terminal, run pwd. If the result is not /workspaces/quarto, run connect-repo quarto. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder... and open /workspaces/quarto. Then open a new bash Terminal and run pwd. CP/CR.",
+  "In the bash Terminal, run pwd. If the result is not /workspaces/quarto, run connect-repo quarto. Click Trust Folder & Continue if VS Code asks. Then open a new bash Terminal and run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -67,11 +67,7 @@ quarto $ pwd
 quarto $
 ```
 
-Stop and fix the open folder if your result does not end in `quarto`. All work in this tutorial belongs in `/workspaces/quarto`.
-
-###
-
-If the window switched, the tutorial tab in your browser keeps working. If it ever stops responding, reload the tab. Your answers are saved in your browser, so they will still be there.
+`pwd` prints the folder in which the bash Terminal is working. Commands such as `ls` look for files there unless you name another folder.
 
 ## Quarto 1
 
@@ -145,7 +141,7 @@ Name the file `quarto-1.qmd`.
 
 ![](images/q-4.png){width=90%}
 
-Now that the file is saved, the black dot has disappeared. The `U` next to the name means that, according to Git, the file is **untracked**. It sits in the repo folder, but Git will not record it until you commit it.
+Now that the file is saved, the black dot has disappeared. The `U` next to the name marks a new file, which you have not committed yet.
 
 ###
 
@@ -294,7 +290,7 @@ At the far right, the box-with-an-arrow icon is the "Open in Browser" button, wh
 
 ### Exercise 5
 
-Look at the list of terminals on the righthand side of the Panel. It shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document. (If the window did not switch after `connect-repo`, the list also holds the terminals you opened earlier.)
+Look at the list of terminals on the righthand side of the Panel. It shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document.
 
 ###
 
@@ -368,7 +364,7 @@ quarto-1_files
 quarto $
 ```
 
-`.gitignore` tells Git which files to leave alone.
+Git leaves alone every file and folder named in `.gitignore`, so they stay out of your repo on GitHub. `quarto-1_files` holds support files that every render makes again, so nobody needs your copy.
 
 ### Exercise 7
 
@@ -452,13 +448,13 @@ Browse at http://localhost:3807/
 
 ### Exercise 9
 
-Describe what your rendered document shows.
+In your own words, explain what the HTML document made from a QMD file shows by default.
 
 ```{r}
 #| label: quarto-1-9
 #| echo: false
 learnr2::question(
-  "Describe what your rendered document shows.",
+  "In your own words, explain what the HTML document made from a QMD file shows by default.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -469,7 +465,7 @@ learnr2::question(
 
 ###
 
-The page shows the title, "My First Quarto Document," and below it one code chunk, `6 + 3`, followed by its result, 9. The code comes first and the result sits directly beneath it, so a reader can see exactly how the number was produced.
+It shows both the code and the results of that code. In our document, the code `6 + 3` comes first, and its result, 9, is right below it.
 
 ###
 
@@ -594,7 +590,7 @@ learnr2::question(
 
 ### 
 
-The listing should include `quarto-2.qmd`, `quarto-2.html`, and the `quarto-2_files` directory, alongside the `quarto-1` files from earlier.
+The listing should include `quarto-2.qmd`, `quarto-2.html`, and the `quarto-2_files` directory, alongside the `quarto-1` files from earlier. Each document gets its own HTML file and its own `_files` directory, so two documents in the same folder do not overwrite each other.
 
 ### Exercise 2
 
@@ -737,7 +733,7 @@ learnr2::question(
 
 ###
 
-We will include the **tidyverse** package in almost every Quarto document that we create. In fact, the top of most Quarto documents includes a code chunk that loads all the packages that we use in the analysis.
+Most Quarto documents begin with a code chunk that loads all the packages used in the analysis. **tidyverse** is almost always one of them.
 
 ### Exercise 6
 
@@ -923,13 +919,13 @@ The pipe `|>` replaced the older `%>%`, but AI often still writes `%>%`. If your
 
 ### Exercise 10
 
-Explain what your scatterplot shows.
+Describe what your scatterplot shows.
 
 ```{r}
 #| label: quarto-2-10
 #| echo: false
 learnr2::question(
-  "Explain what your scatterplot shows.",
+  "Describe what your scatterplot shows.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,

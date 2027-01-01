@@ -370,7 +370,7 @@ learnr2::question(
 
 ###
 
-Here is what the AI gave us. Yours will differ.
+Here is what the AI gave us.
 
 ```{.output}
 {
@@ -526,17 +526,17 @@ year,population
 
 ###
 
-CSV (comma-separated values) is a plain-text format where each row is a record and each column is separated by a comma --- `atlantis.csv` contains simulated year-by-year population data for a fictional city.
+CSV (comma-separated values) is a plain-text format where each row is a record and each column is separated by a comma. The first line names the columns. `atlantis.csv` contains simulated year-by-year population data for a fictional city.
 
 ### Exercise 13
 
-Look at the top lines of `atlantis.csv`. Describe what they show.
+In your own words, explain what a CSV file is.
 
 ```{r}
 #| label: jupyter-notebook-devcontainer-13
 #| echo: false
 learnr2::question(
-  "Look at the top lines of atlantis.csv. Describe what they show.",
+  "In your own words, explain what a CSV file is.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -547,7 +547,7 @@ learnr2::question(
 
 ###
 
-The file has two columns, a year and a population, with one row for each year. The rows we pasted run from 2000 to 2003. The population grows from 12,400 to 13,800 in 2002, and then slips to 13,600.
+It is a plain text file that holds a table. Each line is one row, the columns are separated by commas, and the first line gives their names.
 
 ###
 
@@ -841,7 +841,7 @@ CP/CR.
 #| label: new-devcontainer-5
 #| echo: false
 learnr2::question(
-  "Click the blue connection indicator in the bottom-left corner of VS Code (it shows text like \"Codespaces: ...\"). From the menu that appears, select \"Rebuild Container\", then \"Full Rebuild\". Wait for the rebuild to complete; the window will reload when the new container is ready. Once the Codespace has reloaded, in the bash Terminal run R --version. CP/CR.",
+  "Click the blue connection indicator in the bottom-left corner of VS Code (it shows text like \"Codespaces: ...\"). From the menu that appears, select \"Rebuild Container\", then \"Full Rebuild\". Wait for the rebuild to complete. The window will reload when the new container is ready. Once the Codespace has reloaded, in the bash Terminal run R --version. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -858,7 +858,7 @@ R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
 @your-username ➜ /workspaces/codespaces-blank $
 ```
 
-Note that your R version may differ as R releases new versions regularly.
+The Rocker image is rebuilt when a new version of R comes out, so a rebuild can also bring you a newer R.
 
 ###
 

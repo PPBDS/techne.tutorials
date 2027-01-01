@@ -70,7 +70,7 @@ github-3 $ pwd
 github-3 $
 ```
 
-`gh` did not ask you to sign in, because the `GH_TOKEN` secret from the Dotfiles tutorial already did. Running `connect-repo github-3` also works. It makes the same repo and adds an `AGENTS.md` file.
+`gh` did not ask you to sign in, because every Codespace you create now has your `GH_TOKEN` secret, which holds a token that acts as you. Running `connect-repo github-3` also works. It makes the same repo and adds an `AGENTS.md` file.
 
 ### Exercise 2
 
@@ -132,7 +132,7 @@ branch 'main' set up to track 'origin/main'.
 github-3 $
 ```
 
-The three dots stand for a few lines about counting and writing objects. Your commit codes, here and in the rest of the tutorial, will differ from ours.
+The three dots stand for a few lines about counting and writing objects. Git gives each commit its own code, so the codes in our answers are not the ones you will see.
 
 ## What changed?
 
@@ -196,13 +196,13 @@ When the output is long, `git diff` and `git log` open it in a **pager**, a prog
 
 ### Exercise 2
 
-Describe what the output of `git diff` shows.
+In your own words, explain how `git diff` shows a line that you changed.
 
 ```{r}
 #| label: what-changed-2
 #| echo: false
 learnr2::question(
-  "Describe what the output of git diff shows.",
+  "In your own words, explain how git diff shows a line that you changed.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -213,7 +213,7 @@ learnr2::question(
 
 ###
 
-The output shows one change to one file, `notes.md`. The line "Lima is foggy." was removed and the line "Lima is cool and foggy." was added in the same place, while the lines around it stayed the same. That means I edited one line, the one about Lima, and touched nothing else.
+It shows two lines. The old version has a minus sign in front, because it was removed, and the new version has a plus sign, because it was added.
 
 ###
 
@@ -905,13 +905,13 @@ If you ever want to back out at this point, `git merge --abort` returns everythi
 
 ### Exercise 3
 
-Describe what `notes.md` shows now.
+In your own words, explain what Git does to a file when there is a merge conflict.
 
 ```{r}
 #| label: a-conflict-3
 #| echo: false
 learnr2::question(
-  "Describe what notes.md shows now.",
+  "In your own words, explain what Git does to a file when there is a merge conflict.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -922,7 +922,7 @@ learnr2::question(
 
 ###
 
-The file shows my travel notes with two versions of the line about Lagos, set off by marker lines. The version from `main`, "Lagos is humid.", comes first, and the version from `hotter`, "Lagos is hot.", comes second, while the lines about Lima, Tokyo, and Oslo appear only once. That means the two branches disagree about one line and agree about everything else.
+Git writes both versions of the line into the file, one after the other, with marker lines around them. I have to decide which one to keep.
 
 ###
 
@@ -1215,7 +1215,7 @@ github-3 $
 
 You may also see a name such as `origin/HEAD` or `origin/add-nairobi` in the parentheses. Ignore it.
 
-`gh` had already switched you to `main` and pulled, so there was nothing left to do. When someone else merges a pull request, or when you press the button on the web page, nothing in your Codespace changes until you run these commands. Make them a habit.
+`gh` had already switched you to `main` and pulled, so there was nothing left to do. When someone else merges a pull request, or when you press the button on the web page, nothing in your Codespace changes until you run these commands.
 
 ###
 
@@ -1238,8 +1238,8 @@ You also proposed a change, with a pull request.
 | `gh repo rename new-name --yes` | Rename the repo you are in, on GitHub and in `origin` |
 | `git remote set-url origin <url>` | Give `origin` a new address, after a rename on the website |
 | `mv old-name new-name` | Rename the folder, from `/workspaces` |
-| `git branch`, `git branch -d hotter` | List the branches; delete one |
-| `git switch main`, `git switch -c hotter` | Move to a branch; create one and move to it |
+| `git branch`, `git branch -d hotter` | List the branches, or delete one |
+| `git switch main`, `git switch -c hotter` | Move to a branch, or create one and move to it |
 | `git merge hotter` | Bring another branch into the one you are on |
 | `git log --oneline --all --graph` | Draw the history of every branch |
 | `git push -u origin add-nairobi` | Push a new branch for the first time |

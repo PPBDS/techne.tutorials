@@ -48,7 +48,7 @@ Create a repo named `files` for the files you will make in this tutorial, and co
 connect-repo files
 ```
 
-If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**. If the Explorer still says `CODESPACE-STARTER` afterward, use `File -> Open Folder...` to open `/workspaces/files`.
+If you are asked to sign in, press `Enter`, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click **Trust Folder & Continue**.
 
 In the bash Terminal, run `pwd`. CP/CR.
 
@@ -56,7 +56,7 @@ In the bash Terminal, run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Create a repo named files for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo files. If you are asked to sign in, press Enter, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. If the Explorer still says CODESPACE-STARTER afterward, use File -> Open Folder... to open /workspaces/files. In the bash Terminal, run pwd. CP/CR.",
+  "Create a repo named files for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo files. If you are asked to sign in, press Enter, copy the one-time code, and paste it into the GitHub page. If VS Code asks whether you trust the authors of the files in this folder, click Trust Folder & Continue. In the bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -98,7 +98,7 @@ AGENTS.md
 files $
 ```
 
-`connect-repo` puts `AGENTS.md` in every repo it creates. The file tells AI tools how to work with you.
+`connect-repo` puts `AGENTS.md` in every repo it creates. The file tells whichever AI you use how to work with a student.
 
 ###
 
@@ -130,13 +130,13 @@ files $
 
 ### Exercise 3
 
-Describe what the output of `ls -a` shows.
+In your own words, explain what the `-a` option does.
 
 ```{r}
 #| label: where-am-i-3
 #| echo: false
 learnr2::question(
-  "Describe what the output of ls -a shows.",
+  "In your own words, explain what the -a option does.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -147,7 +147,7 @@ learnr2::question(
 
 ###
 
-The listing shows the four items in my `files` directory: dot, dot-dot, `.git`, and `AGENTS.md`. Three of the four names begin with a dot, and only `AGENTS.md` does not. That means `AGENTS.md` is the only ordinary file here, and the rest are items which plain `ls` hides.
+The `-a` option tells `ls` to list everything in the directory, including the hidden items. Plain `ls` leaves those out.
 
 ###
 
@@ -261,7 +261,7 @@ files $
 
 ## One Codespace, many repos
 
-Each time you run `connect-repo`, it makes a new folder under `/workspaces` and moves you into it, while the older folders stay where they were. One Codespace can hold a dozen repos, and that is fine.
+Each time you run `connect-repo` with a new name, it makes a new folder under `/workspaces`, opens that folder in VS Code, and puts your bash Terminal there. The older folders stay where they were, so one Codespace can hold many repos.
 
 ### Exercise 1
 
@@ -285,7 +285,7 @@ codespace-starter  files
 files $
 ```
 
-Yours may list more. A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder.
+A new Codespace begins with only `codespace-starter`, and each `connect-repo` adds one folder. If you have made other repos in this Codespace, they are in your list too.
 
 ###
 
@@ -327,15 +327,19 @@ codespace-starter $
 
 These are the starter's own files. All of their names begin with a dot, so plain `ls` would not show them. (You will also see any files you made in this folder yourself.) The `.devcontainer` folder holds the instructions GitHub used to build your Codespace.
 
+###
+
+The bash Terminal can go anywhere. The Explorer shows only the one folder that is open in VS Code. `cd` moves the bash Terminal and leaves the Explorer alone.
+
 ### Exercise 3
 
-Your prompt now says `codespace-starter $`. Look at the Explorer. Describe what it shows.
+Your prompt now says `codespace-starter $`. Look at the Explorer. In your own words, explain why it still shows `files`.
 
 ```{r}
 #| label: one-codespace-many-repos-3
 #| echo: false
 learnr2::question(
-  "Your prompt now says codespace-starter. Look at the Explorer. Describe what it shows.",
+  "Your prompt now says codespace-starter. Look at the Explorer. In your own words, explain why it still shows files.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -346,11 +350,11 @@ learnr2::question(
 
 ###
 
-The Explorer shows my `files` repo, which holds one directory, `data`, and one file, `AGENTS.md`. Nothing from `codespace-starter` is listed, even though my prompt says `codespace-starter $`. That means the Explorer is still open on `files`, while the bash Terminal has moved somewhere else.
+`cd` moves only the bash Terminal. The Explorer stays on the folder that is open in VS Code, which is still `files`.
 
 ###
 
-The bash Terminal can go anywhere. The Explorer shows only the one folder that is open. `cd` moves the bash Terminal and leaves the Explorer alone. To change the folder in the Explorer, use `File -> Open Folder...`.
+To change the folder in the Explorer, use `File -> Open Folder...`.
 
 ### Exercise 4
 
@@ -457,7 +461,7 @@ Tokyo
 files $
 ```
 
-This is **tab completion**. Use it constantly. It saves typing and prevents spelling mistakes. If you press `Tab` and nothing happens, either no name starts that way or more than one does.
+This is **tab completion**. It saves typing and prevents spelling mistakes, because bash only fills in names that exist. If you press `Tab` and nothing happens, either no name starts that way or more than one does.
 
 ### Exercise 3
 
@@ -545,7 +549,7 @@ cities.txt
 files $
 ```
 
-`ls data` lists the contents of `data` without going there. You are still in `files`, as the prompt shows. From here, the relative path to your file is `data/cities.txt`. You will write paths like that whenever you read data from a `data` directory.
+`ls data` lists the contents of `data` without going there. You are still in `files`, as the prompt shows. From here, the relative path to your file is `data/cities.txt`. Code that reads a data file needs the same path.
 
 ## Files in and out
 
@@ -659,17 +663,17 @@ nothing added to commit but untracked files present (use "git add" to track)
 files $
 ```
 
-The slash at the end of `data/` marks it as a directory. Git lists the directory once, rather than listing each file inside.
+`git status` compares the files in your folder with what Git has saved, and reports the differences. It never changes anything, so it is always safe to run, whether you run it or an AI does.
 
 ### Exercise 2
 
-Describe what the output of `git status` shows.
+In your own words, explain what `git status` does.
 
 ```{r}
 #| label: save-your-work-2
 #| echo: false
 learnr2::question(
-  "Describe what the output of git status shows.",
+  "In your own words, explain what git status does.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -680,11 +684,11 @@ learnr2::question(
 
 ###
 
-The output shows that I am on the `main` branch, that there are no commits yet, and that two items are untracked: `AGENTS.md` and the `data` directory. Everything in the repo is on the untracked list. That means Git can see my work but has not saved any of it.
+It compares the files in my folder with what Git has saved and tells me what is different. It does not change any of my files.
 
 ###
 
-Git tracks files, not directories. `data/` is in the list only because there is a file inside it, and Git would not mention an empty directory.
+Git saves files, not directories. `data/` is in the report only because there are files inside it. Git does not mention an empty directory.
 
 ### Exercise 3
 
@@ -716,7 +720,7 @@ Date:   Mon Dec 28 15:12:40 2026 +0000
 files $
 ```
 
-Your commit code, name, and date will differ. `main` and `origin/main` on the same line mean that your Codespace and GitHub agree, so the push worked.
+`git log -1` shows only the last commit: who made it, when, and the message. The words `origin/main` in its top line mean that GitHub has the commit, so your push worked.
 
 ### Exercise 4
 
@@ -755,7 +759,8 @@ This tutorial taught the handful of bash commands you need to move around the di
 | `cd /workspaces/files` | Go to this repo, from anywhere |
 | `code`, followed by a path | Open a file in the Editor, wherever it is |
 | `cat cities.txt` | Print a file |
-| `cp`, `mv` | Copy a file; move or rename it |
+| `cp` | Copy a file |
+| `mv` | Move a file, or rename it |
 | `rm`, `rm -r` | Remove a file or a directory, permanently |
 
 Press `Tab` to finish a name and the up-arrow to bring back a command.

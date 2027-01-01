@@ -96,7 +96,7 @@ terminal-1 $
 
 ###
 
-`mkdir` prints nothing when it works. It can also make several directories at once: `mkdir one two` would make both `one` and `two`. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates, to tell AI tools how to work with you.
+`mkdir` prints nothing when it works. It can also make several directories at once: `mkdir one two` would make both `one` and `two`. `AGENTS.md` was already there: `connect-repo` puts it in every repo it creates. The file tells whichever AI you use how to work with a student.
 
 ### Exercise 3
 
@@ -292,8 +292,6 @@ terminal-1 $
 
 `ls` now shows only `AGENTS.md`, because `example` is gone. The `-r` option, for **r**ecursive, tells `rm` to delete a directory along with every directory and file within it. A more cautious command is `rmdir`, which removes a directory only if it is empty. Here it would have refused, because `example` still held `my_2.txt`.
 
-Don't leave junk files lying around.
-
 ### Exercise 10
 
 In your own words, what is the difference between `rm -r` and `rmdir`?
@@ -468,7 +466,7 @@ learnr2::question(
 
 ###
 
-Get in the habit of using the tab key. If nothing happens because more than one name matches, press it a second time and bash lists all the candidates.
+The tab key saves typing, and it prevents mistakes, because bash only fills in names that exist. If nothing happens because more than one name matches, press it a second time and bash lists all the candidates.
 
 ### Exercise 7
 
