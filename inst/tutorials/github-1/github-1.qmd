@@ -768,7 +768,13 @@ learnr2::question(
 
 ###
 
-![](images/gh-repo-delete.png){width=90% fig-alt="The bash Terminal. gh repo delete scratch-repo asks for the full name of the repo, and then prints HTTP 403, Must have admin rights to Repository, and a line saying that the operation needs the delete_repo scope."}
+```{.output}
+scratch-repo $ gh repo delete scratch-repo
+? Type your-username/scratch-repo to confirm deletion: your-username/scratch-repo
+HTTP 403: Must have admin rights to Repository. (https://api.github.com/repos/your-username/scratch-repo)
+This API operation needs the "delete_repo" scope. To request it, run:  gh auth refresh -h github.com -s delete_repo
+scratch-repo $
+```
 
 `gh` first makes you type the repo's full name. Only after you confirm does GitHub refuse.
 

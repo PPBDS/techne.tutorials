@@ -10,7 +10,7 @@
     - Files, Publishing, Antigravity, and Analysis 2 through 4 no longer bring
       up branches or untracked files. GitHub 1 now says what a remote is, and
       GitHub 2 explains the letters beside file names in the Explorer.
-    - Every picture that shows a GitHub account shows `davekane-student`. 17
+    - Every picture that shows a GitHub account shows `davekane-student`. 16
       pictures were retaken and 4 are new: three in Terminal 2, one in Dotfiles.
       Two in Devcontainers still show a Codespace before it was published.
     - No warnings about unlikely problems, no names in all caps, no output shown
