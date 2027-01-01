@@ -1,7 +1,7 @@
 ---
 title: "Terminal 3"
 author: David Kane
-description: Third bash Terminal tutorial. Covers wildcards, regular expressions, grep, and pipes --- the pattern language you will constantly read in the commands AI agents run on your behalf.
+description: "The third bash Terminal tutorial: wildcards, regular expressions, grep, and pipes --- the pattern language you will constantly read in the commands AI agents run on your behalf."
 format: live-html
 engine: knitr
 toc: true
@@ -21,17 +21,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1 and Terminal 2. You know the core bash commands, paths, options, and how programs run. Here we cover three final topics. **Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together. These are the grammar of the compound commands you will constantly read --- and approve or reject --- when AI agents work on your behalf.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial builds on Terminal 1 and Terminal 2 and covers three final topics: wildcards, grep, and pipes. These are the grammar of the compound commands that AI agents constantly run on your behalf.
 
 ###
+
+You know the core bash commands, paths, options, and how programs run. **Wildcards** match many file names at once using metacharacters like `*`. **grep** searches for patterns *inside* files. **Pipes** chain programs together.
 
 You should be doing this tutorial in a repo named `terminal-3`. If you are not, create one and then connect to it.
 
 ## Wildcards
 
-You will learn how to search for files by using **wildcards** to form **wildcard patterns**, which the shell expands into lists of matching file names.
+A **wildcard** is a character, such as `*`, that stands for other characters in a file name. You will use wildcards to form **wildcard patterns**, which the shell expands into lists of matching file names.
 
 ### Exercise 1
 
@@ -810,7 +810,11 @@ The `-r` option makes `grep` **r**ecursive: starting from `.`, it descends into 
 
 ## Pipes
 
-Every command you have met is a program that reads text and spits out text. The **pipe** symbol --- `|` --- connects them: it feeds the output of one program straight into the next. Pipes are everywhere in the commands AI agents run, so you need to read them fluently. We are still in the `grepping` directory.
+Every command you have met is a program that reads text and spits out text. The **pipe** symbol --- `|` --- connects them: it feeds the output of one program straight into the next.
+
+###
+
+Pipes are everywhere in the commands AI agents run, so you need to read them fluently. We are still in the `grepping` directory.
 
 ### Exercise 1
 
@@ -993,7 +997,11 @@ Clean up temporary files and directories when you are done with them.
 
 ## Summary
 
-This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which the shell expands into file names, and your first **regular expressions**, which `grep` matches against text --- both built from metacharacters like `*`, `^`, and `$`. You will rarely type these yourself in the age of AI, but you will constantly *read* them in the commands your AI agents run, and knowing what they mean is how you audit that work before approving it.
+This tutorial covered **wildcards**, **grep**, and **pipes**, and through them two pattern languages: **wildcard patterns**, which the shell expands into file names, and your first **regular expressions**, which `grep` matches against text. You will rarely type these yourself in the age of AI, but you will constantly *read* them in the commands your AI agents run.
+
+###
+
+Both pattern languages are built from metacharacters like `*`, `^`, and `$`.
 
 Learn more about the command line and related topics by reading [*The Unix Workbench*](https://seankross.com/the-unix-workbench/) by Sean Kross.
 

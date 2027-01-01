@@ -1,7 +1,7 @@
 ---
 title: Analysis 1
 author: David Kane
-description: 'Introduces AI-assisted data analysis with the Billboard Hot 100. Students download a CSV, read and cache it, inspect the weekly rankings, reshape the data to plot every song''s run on the chart, discover the cliff at week 20 and the chart rule behind it, and build a plot that highlights three notable top-10 hits.'
+description: "An AI-assisted analysis of the Billboard Hot 100: reshape a year of weekly rankings, plot every song's run on the chart, discover the cliff at week 20 and the chart rule behind it, and highlight three notable top-10 hits."
 format: live-html
 engine: knitr
 toc: true
@@ -218,7 +218,7 @@ The file you will put in `data/` is `billboard.csv`, a copy of the `billboard` d
 
 ## Billboard Hot 100
 
-[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. The file you are about to download covers one year of it: one row per song, with the song's rank in each week after it entered the chart.
+[Billboard](https://www.billboard.com/charts/hot-100/) has published the Hot 100 every week since August 1958. The file you are about to download covers one year of it, with one row per song and that song's rank in each week after it entered the chart.
 
 ### Exercise 1
 

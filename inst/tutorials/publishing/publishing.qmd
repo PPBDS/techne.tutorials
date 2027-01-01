@@ -1,7 +1,7 @@
 ---
 title: "Publishing"
 author: David Kane
-description: "The routine behind every data analysis in this course. Create work.qmd, render it from the bash Terminal, view it with Live Server, keep generated files out of Git with .gitignore, commit and push, and publish the result to the web with GitHub Pages."
+description: "The routine behind every data analysis in this course: create work.qmd, render it from the bash Terminal, view it with Live Server, keep generated files out of Git, commit and push, and publish the result with GitHub Pages."
 format: live-html
 engine: knitr
 toc: true
@@ -27,9 +27,11 @@ learnr2::student_info()
 
 ## Introduction
 
-In the Quarto tutorial, you made documents that only you could see. In this one, you will make a document with a graphic in it and publish it on the web, where anyone can see it. The steps are the same ones you will follow in every data analysis from now on, so we take them slowly here.
+In this tutorial, you will make a document with a graphic in it and publish it on the web, where anyone can see it. The steps are the same ones you will follow in every data analysis from now on, so we take them slowly here.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+The documents you made in the Quarto tutorial were ones that only you could see.
 
 ### Exercise 1
 
@@ -65,7 +67,7 @@ Stop and fix the open folder if your result does not end in `publishing`. Your r
 
 ## work.qmd
 
-From now on, the document for each analysis is always called `work.qmd`. The name never changes, so the commands never change either. The repo's name tells you which analysis it is.
+From now on, the document for each analysis is always called `work.qmd`, so the commands never change either. The repo's name tells you which analysis it is.
 
 ### Exercise 1
 
@@ -129,14 +131,22 @@ learnr2::question(
 
 ###
 
-Below the YAML header, you should see:
-
 ````{verbatim}
+publishing $ cat work.qmd
+---
+title: "Fuel Economy"
+author: "Your Name"
+format: html
+execute:
+  echo: false
+---
+
 ```{r}
 #| label: setup
 #| message: false
 library(tidyverse)
 ```
+publishing $
 ````
 
 Nearly every analysis starts with this chunk. As an analysis grows, any other packages it needs are loaded here too.
@@ -188,9 +198,12 @@ learnr2::question(
 
 ###
 
-`show_file()` prints your whole file. Your plotting code will differ from ours, which is:
+For a file with code chunks, `show_file()` prints only the last chunk. Your plotting code will differ from ours, which is:
 
 ```{.output}
+R 4.6.2> library(learnr2)
+R 4.6.2> show_file("work.qmd")
+#| label: mpg-plot
 ggplot(data = mpg,
        mapping = aes(x = displ, y = hwy, color = class)) +
   geom_point() +
@@ -198,6 +211,7 @@ ggplot(data = mpg,
        x = "Engine Displacement (liters)",
        y = "Highway Miles per Gallon",
        color = "Class")
+R 4.6.2>
 ```
 
 If your AI added its own `library()` line, delete it. The `setup` chunk has already loaded the **tidyverse**.
@@ -208,7 +222,11 @@ Your document now has a YAML header, a `setup` chunk that loads libraries, and a
 
 ## Render
 
-So far you have rendered with `Cmd/Ctrl + Shift + K`. From now on, you will render from the bash Terminal and look at the result in your browser.
+So far you have rendered with `Cmd/Ctrl + Shift + K`. Now you will render from the bash Terminal and look at the result in your browser.
+
+###
+
+We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render.
 
 ### Exercise 1
 
@@ -328,6 +346,8 @@ https://congenial-chainsaw-wv757pv4pp67cpw-5500.app.github.dev/work.html
 
 Keep this tab open.
 
+The right-click only works in the Explorer. The Source Control view also lists your files and looks a lot like the Explorer, but **Open with Live Server** is not in its menu. If you don't see it, click the Explorer icon at the top of the Activity Bar and try again.
+
 ###
 
 Your files live on a remote computer, so your browser cannot open them directly. Live Server delivers the page to your browser. This address is private: it works for you, while your Codespace is running, and for nobody else.
@@ -426,7 +446,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
+R 4.6.2>
 ```
 
 `.gitignore` tells Git which files to leave alone, with one name on each line. The files stay in your Codespace. Git just stops listing them.
@@ -573,7 +595,7 @@ publishing $
 
 ## The web
 
-**Publish Branch** sent your files to GitHub, but it did not make a web page. An HTML file in a repo is still just a file. [GitHub Pages](https://pages.github.com/) solves this: it serves files from your repo as a public website, with a real URL you can share.
+**Publish Branch** sent your files to GitHub, but an HTML file in a repo is still just a file, not a web page. [GitHub Pages](https://pages.github.com/) solves this: it serves files from your repo as a public website, with a real URL you can share.
 
 ### Exercise 1
 
@@ -824,10 +846,14 @@ In this URL, `main` is the branch and `work.qmd` is the file. Later tutorials as
 
 ## Summary
 
-You made a document, put it on GitHub, and published it to the web. Then you changed it and published it again. The routine is always the same:
+You made a document, put it on GitHub, and published it to the web. Then you changed it and published it again.
+
+###
+
+The routine is always the same:
 
 1. Create `work.qmd`, with a YAML header and a `setup` chunk.
-2. Render with `quarto render work.qmd` in the bash Terminal, and keep `work.html` open with Live Server.
+2. Render with `quarto render work.qmd` in the bash Terminal, or tell the AI to render, and keep `work.html` open with Live Server.
 3. List `work_files` in `.gitignore`, and `work_cache` too if any chunk uses `#| cache: true`.
 4. Edit, render, and look, as many times as you need.
 5. Commit and push, and check with `git log --oneline -3`.

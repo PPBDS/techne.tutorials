@@ -1,7 +1,7 @@
 ---
 title: Quarto
 author: David Kane
-description: Introduction to using Quarto documents. Covers YAML headers, Markdown, code chunks with chunk options, the setup chunk, and the difference between a Quarto document and the R Terminal.
+description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, the setup chunk, and the difference between a Quarto document and the R Terminal."
 format: live-html
 engine: knitr
 toc: true
@@ -27,11 +27,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers how to create Quarto documents using Visual Studio Code in [GitHub Codespaces](https://github.com/features/codespaces). It assumes that you have completed the previous tutorials, through "Code."
-
-You should be running this tutorial from a Codespace created from the [Codespace starter](https://github.com/PPBDS/codespace-starter). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial covers how to create Quarto documents using Visual Studio Code in [GitHub Codespaces](https://github.com/features/codespaces). You will write Markdown, run R code in code chunks, and control what readers see.
 
 ###
+
+This tutorial assumes that you have completed the previous tutorials, through "Code." You should be running it from a Codespace created from the [Codespace starter](https://github.com/PPBDS/codespace-starter).
 
 You should be doing this tutorial in a repo named `quarto`. Recall from the Workflow tutorial: a repo is a folder that Git watches, with a copy kept on GitHub.
 
@@ -75,8 +75,11 @@ If the window switched, the tutorial tab in your browser keeps working. If it ev
 
 ## Quarto 1
 
-Quarto is a file format for making dynamic documents with R and other languages, like Python. To learn more about Quarto and how to use it, check out the [official webpage](https://quarto.org/). Quarto is the successor technology to [R Markdown](https://rmarkdown.rstudio.com/).
+Quarto is a file format for making dynamic documents with R and other languages, like Python. It is the successor technology to [R Markdown](https://rmarkdown.rstudio.com/).
 
+###
+
+To learn more about Quarto and how to use it, check out the [official webpage](https://quarto.org/).
 
 ### Exercise 1
 
@@ -457,7 +460,7 @@ That shortcut runs the "Preview" command, which renders the QMD once and then ke
 
 ### Exercise 8
 
-Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Workflow tutorial: review **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
+Your first Quarto document is done, so commit it. Through the Source Control view, as you did in the Workflow tutorial: look at the list under **Changes** --- you should see `.gitignore`, `AGENTS.md`, `quarto-1.qmd`, and `quarto-1.html`, but no `_files` directory, thanks to your `.gitignore` --- type `Add quarto-1` as the message, press **Commit**, then **Publish Branch**. (This is the first push from a brand-new repo, which is why the button says **Publish Branch**. After this, it will say **Sync Changes**.)
 
 In the bash Terminal, run `git log -1`. CP/CR.
 
@@ -465,7 +468,7 @@ In the bash Terminal, run `git log -1`. CP/CR.
 #| label: quarto-1-8
 #| echo: false
 learnr2::question(
-  "Commit your work through the Source Control view: review Changes, type Add quarto-1 as the message, press Commit, then Publish Branch. In the bash Terminal, run git log -1. CP/CR.",
+  "Commit your work through the Source Control view: look at the list under Changes, type Add quarto-1 as the message, press Commit, then Publish Branch. In the bash Terminal, run git log -1. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -489,9 +492,11 @@ quarto $
 
 ## Quarto 2
 
-Restart your R session. (In other words, close your current R Terminal and open a new one.)
+A Quarto document and the R Terminal are separate worlds: each has its own R session. In this section, you will create another Quarto document to explore how to include R code within it.
 
-Let's create another Quarto document to explore how to include R code within it.
+###
+
+Restart your R session. (In other words, close your current R Terminal and open a new one.)
 
 ### Exercise 1
 
@@ -736,6 +741,7 @@ learnr2::question(
 ###
 
 ````{verbatim}
+quarto $ cat quarto-2.qmd
 ---
 title: "My Second Quarto Document"
 author: "Your Name"
@@ -749,6 +755,7 @@ execute:
 #| label: setup
 library(tidyverse)
 ```
+quarto $
 ````
 
 You may label chunks however you like, but `setup` is the conventional name for the chunk that loads libraries and does other housekeeping, and readers of your code will look for it there. Every chunk label in a document must be unique.
@@ -782,10 +789,11 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> pull(mtcars, 1)
+R 4.6.2> pull(mtcars, 1)
  [1] 21.0 21.0 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 17.8 16.4 17.3 15.2 10.4
 [16] 10.4 14.7 32.4 30.4 33.9 21.5 15.5 15.2 13.3 19.2 27.3 26.0 30.4 15.8 19.7
 [31] 15.0 21.4
+R 4.6.2>
 ```
 
 Your lines may break in different places, depending on the width of your terminal. `pull()` is a **dplyr** function. It extracts one column --- here the first, `mpg` --- from a data frame as a plain vector.

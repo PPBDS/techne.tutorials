@@ -21,13 +21,11 @@ learnr2::student_info()
 
 ## Introduction
 
-So far, your Git history has been a straight line. You made a change, committed it, and pushed it. This tutorial covers what to do when things are not so simple: when you make a mistake, when you give a repo the wrong name, when you want to try something without disturbing your good work, and when two people change the same file. It assumes that you have completed "GitHub 1," "GitHub 2," and the Dotfiles tutorial.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial covers what to do when your Git history is no longer a straight line of changes, commits and pushes. You will undo mistakes, rename a repo, try something on a branch without disturbing your good work, and handle two people changing the same file.
 
 ###
 
-You will:
+It assumes that you have completed "GitHub 1," "GitHub 2," and the Dotfiles tutorial. You will:
 
 * See exactly what changed, with `git diff`.
 * Undo a change, with `git restore` and `git revert`.
@@ -136,7 +134,7 @@ The three dots stand for a few lines about counting and writing objects. Your co
 
 ## What changed?
 
-`git status` tells you which files changed. `git diff` tells you what changed inside them. You will use it to check your own work, and even more to check an AI's.
+`git status` tells you which files changed. `git diff` tells you what changed inside them.
 
 ### Exercise 1
 
@@ -217,11 +215,11 @@ The output shows one change to one file, `notes.md`. The line "Lima is foggy." w
 
 ###
 
-To see the same diff in color, with the old version beside the new one, click `notes.md` under **Changes** in the Source Control view. Look at the diff before every commit, above all when an AI made the change.
+To see the same diff in color, with the old version beside the new one, click `notes.md` under **Changes** in the Source Control view. You will rarely need to. Most of the time, you look at the result, not at the diff. It is there for the day when you want to know exactly which lines changed.
 
 ## Undo
 
-There are two common mistakes. You changed a file and wish you had not. Or you committed something wrong. Git has a way to undo each one.
+There are two common mistakes: you changed a file and wish you had not, or you committed something wrong. Git has a way to undo each one.
 
 ### Exercise 1
 
@@ -394,7 +392,11 @@ A revert is a commit like any other, so you can revert that, too. The line about
 
 ## Renaming a repo
 
-Sooner or later you will give a repo the wrong name: a capital letter, a missing dash, a typo. The name matters, because the folder, the prompt, and every URL in a tutorial are built from it. Our rule is lowercase words with dashes between them, as in `github-3`. You will now break the rule on purpose, in a scratch repo, and then rename that repo twice: once with a command, and once on the website.
+Sooner or later you will give a repo the wrong name: a capital letter, a missing dash, a typo. You will now do it on purpose, in a scratch repo, and then rename that repo twice: once with a command, and once on the website.
+
+###
+
+The name matters, because the folder, the prompt, and every URL in a tutorial are built from it. Our rule is lowercase words with dashes between them, as in `github-3`.
 
 ### Exercise 1
 
@@ -649,7 +651,7 @@ When a tutorial's repo has the wrong name and you have barely started, there is 
 
 ## Branches
 
-A branch is a separate line of commits. You have seen one already: `gh-pages`, which `quarto publish` makes for you. Now you will make your own. A branch lets you try something while `main` stays exactly as it was.
+A branch is a separate line of commits, which lets you try something while `main` stays exactly as it was. You have seen one already, `gh-pages`, which `quarto publish` makes for you, and now you will make your own.
 
 ### Exercise 1
 
@@ -787,7 +789,11 @@ Deleting a branch deletes only its name. The commit is still there, because it i
 
 ## A conflict
 
-Git can usually combine two branches by itself. It cannot when both of them change the same line in different ways. That is a **merge conflict**. It looks alarming, but it is only a question: which version do you want? You will now cause one on purpose.
+Git can usually combine two branches by itself, but not when both of them change the same line in different ways. That is a **merge conflict**, and you will now cause one on purpose.
+
+###
+
+A merge conflict looks alarming, but it is only a question: which version do you want?
 
 ### Exercise 1
 
@@ -1018,7 +1024,11 @@ Read the graph from the bottom up. The history is one line until "Add Oslo," spl
 
 ## A pull request
 
-You merged your own branches in your own Codespace. On a team, you usually ask first. A **pull request** is a page on GitHub that says: here is a branch, here is what it changes, please merge it into `main`. Other people can read the changes and comment on them before `main` changes at all. Many AI agents hand in their work the same way.
+You merged your own branches in your own Codespace, but on a team, you usually ask first. A **pull request** is a page on GitHub that says: here is a branch, here is what it changes, please merge it into `main`.
+
+###
+
+Other people can read the changes and comment on them before `main` changes at all. Many AI agents hand in their work the same way.
 
 ### Exercise 1
 
@@ -1121,7 +1131,7 @@ Your screenshot should show the title, **Add Nairobi**, with a green **Open** la
 
 ###
 
-Click the **Files changed** tab. It shows the same kind of diff as `git diff`, with the new line in green. This is where a reviewer reads your work and leaves comments. When the pull request comes from an AI agent, the reviewer is you.
+Click the **Files changed** tab. It shows the same kind of diff as `git diff`, with the new line in green. This is where a reviewer reads your work and leaves comments.
 
 ### Exercise 4
 
@@ -1209,7 +1219,9 @@ You can also open a pull request in a repo that is not yours. You cannot push to
 
 ## Summary
 
-You can now undo a mistake, rename a repo, work on a branch, and propose a change:
+You can now undo a mistake, rename a repo, work on a branch, and propose a change. You also resolved a merge conflict, by editing the file until it said what you wanted.
+
+###
 
 | Command | What it does |
 |---|---|

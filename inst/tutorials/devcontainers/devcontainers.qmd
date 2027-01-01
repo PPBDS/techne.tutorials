@@ -1,7 +1,7 @@
 ---
 title: "Devcontainers"
 author: David Kane
-description: "An introduction to devcontainers. Tours a pre-built Jupyter Notebook devcontainer.json, then builds a minimal R devcontainer.json from scratch and then creates a Codespace with it."
+description: "An introduction to devcontainers: tour a pre-built Jupyter Notebook devcontainer.json, then build a minimal R devcontainer.json from scratch and create a Codespace with it."
 format: live-html
 engine: knitr
 toc: true
@@ -21,9 +21,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial explores devcontainers --- configuration files that define how a GitHub Codespace is set up. You will examine a `devcontainer.json` file to understand how it specifies the starting image, installed packages, VS Code extensions, and startup commands that make a Codespace ready to use. You will also compare two different Codespace configurations side by side.
+This tutorial explores devcontainers --- configuration files that define how a GitHub Codespace is set up. You will examine one that someone else wrote, and then build your own from scratch and start a Codespace with it.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+You will examine a `devcontainer.json` file to understand how it specifies the starting image, installed packages, VS Code extensions, and startup commands that make a Codespace ready to use. You will also compare two different Codespace configurations side by side.
 
 ### Exercise 1
 
@@ -678,7 +680,11 @@ Stopped Codespaces don't use compute hours but still occupy storage --- they can
 
 ## New Devcontainer
 
-In the previous section you explored a devcontainer someone else wrote. Now you will build one from scratch. You will open a blank codespace with no configuration at all, manually create the devcontainer files, use AI to draft the JSON, replace it with a clean version, and rebuild the container to see the new environment take effect.
+In the previous section you explored a devcontainer someone else wrote. Now you will build one from scratch.
+
+###
+
+You will open a blank codespace with no configuration at all, manually create the devcontainer files, use AI to draft the JSON, replace it with a clean version, and rebuild the container to see the new environment take effect.
 
 ### Exercise 1
 
@@ -727,7 +733,9 @@ learnr2::question(
 Your output should look like:
 
 ```{.output}
+@your-username ➜ /workspaces/codespaces-blank $ ls .devcontainer/
 devcontainer.json
+@your-username ➜ /workspaces/codespaces-blank $
 ```
 
 ###
@@ -756,7 +764,7 @@ learnr2::question(
 
 ###
 
-AI tends to produce longer `devcontainer.json` files than needed, adding optional fields like `postCreateCommand` or `features` as a precaution. Reviewing and simplifying the output is a normal part of using AI for technical setup work.
+AI tends to produce longer `devcontainer.json` files than needed, adding optional fields like `postCreateCommand` or `features` as a precaution. If the result is longer than you want, tell the AI to make it shorter.
 
 ### Exercise 4
 
@@ -797,6 +805,7 @@ learnr2::question(
 ###
 
 ```{.output}
+@your-username ➜ /workspaces/codespaces-blank $ cat .devcontainer/devcontainer.json
 {
   "name": "R Dev Container",
   "image": "ghcr.io/rocker-org/devcontainer/tidyverse:4",
@@ -808,6 +817,7 @@ learnr2::question(
     }
   }
 }
+@your-username ➜ /workspaces/codespaces-blank $
 ```
 
 ###
@@ -843,7 +853,10 @@ learnr2::question(
 Your output should begin with something like:
 
 ```{.output}
+@your-username ➜ /workspaces/codespaces-blank $ R --version
 R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+...
+@your-username ➜ /workspaces/codespaces-blank $
 ```
 
 Note that your R version may differ as R releases new versions regularly.

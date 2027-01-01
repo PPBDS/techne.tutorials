@@ -21,9 +21,11 @@ learnr2::student_info()
 
 ## Introduction
 
-In the Devcontainers tutorial you examined a generic Python devcontainer and wrote a minimal R devcontainer from scratch. Now you will look at the devcontainer behind the Codespace you are working in right now. `codespace-starter` uses a custom image built specifically for this course, plus a detailed `settings` block that configures all of it.
+In this tutorial, you will look at the devcontainer behind the Codespace you are working in right now. `codespace-starter` uses a custom image built specifically for this course, plus a detailed `settings` block that configures all of it.
 
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+In the Devcontainers tutorial you examined a generic Python devcontainer and wrote a minimal R devcontainer from scratch.
 
 ### Exercise 1
 
@@ -95,6 +97,7 @@ learnr2::question(
 our-codespace-starter $ cd ../codespace-starter
 codespace-starter $ ls .devcontainer
 connect-repo.sh  devcontainer.json  setup.sh  student-AGENTS.md  welcome.sh
+codespace-starter $
 ```
 
 ###
@@ -105,9 +108,13 @@ Your new repo and `codespace-starter` sit side by side under `/workspaces` in th
 
 ## Codespace Starter Devcontainer
 
-This section walks through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: the custom image, the VS Code extensions, the settings, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand`. Unlike the minimal configurations from the Devcontainers tutorial, this one customizes almost everything so that every student gets an identical setup. The last few exercises install packages by hand, since everything the course itself needs is already baked into the image.
+This section walks through `codespace-starter`'s `.devcontainer/devcontainer.json` field by field: the custom image, the VS Code extensions, the settings, the `onCreateCommand` behind the ready banner, and the retired `postCreateCommand`. Unlike the minimal configurations from the Devcontainers tutorial, this one customizes almost everything so that every student gets an identical setup.
+
+###
 
 Exercise 1 opens `devcontainer.json` in an editor tab. Keep that tab open, because Exercises 2 through 20 all read from the same file. If you close it, run `code /workspaces/codespace-starter/.devcontainer/devcontainer.json` in the bash Terminal to reopen it.
+
+The last few exercises install packages by hand, since everything the course itself needs is already baked into the image.
 
 ### Exercise 1
  
@@ -631,6 +638,7 @@ downloaded 17 KB
 
 The downloaded source packages are in
 	‘/tmp/RtmpZESSwK/downloaded_packages’
+R 4.6.2>
 ```
 
 ###
@@ -660,6 +668,7 @@ Collecting emoji
 Downloading emoji-2.16.0-py3-none-any.whl (610 kB)
 Installing collected packages: emoji
 Successfully installed emoji-2.16.0
+codespace-starter $
 ```
 
 ###
@@ -716,6 +725,7 @@ Collecting pyfiglet
   Downloading pyfiglet-1.0.2-py3-none-any.whl (1.1 MB)
 Installing collected packages: pyfiglet
 Successfully installed pyfiglet-1.0.2
+codespace-starter $
 ```
 
 ###
@@ -724,7 +734,13 @@ A good AI agent in this Codespace targets `/opt/venv/bin/pip`, the environment `
 
 ## Summary
 
-This tutorial toured the `devcontainer.json` behind `codespace-starter` itself: its pinned custom PPBDS image, its VS Code extensions array, the settings that control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior, the `onCreateCommand` behind the ready banner, and why there is no `postCreateCommand` --- course packages ship baked into the image. The next tutorial, "The Devcontainer Dockerfile," goes one level deeper and reads through the Dockerfile that actually builds the `ghcr.io/ppbds/devcontainer` image this `devcontainer.json` points at.
+This tutorial toured the `devcontainer.json` behind `codespace-starter` itself: its pinned custom PPBDS image, its VS Code extensions array, its settings, and the `onCreateCommand` behind the ready banner. You also saw why there is no `postCreateCommand` --- course packages ship baked into the image.
+
+###
+
+The settings control the R Terminal, plot rendering, Git commits, autosave, word wrap, and tab behavior.
+
+The next tutorial, "The Devcontainer Dockerfile," goes one level deeper and reads through the Dockerfile that actually builds the `ghcr.io/ppbds/devcontainer` image this `devcontainer.json` points at.
 
 ### Exercise 1
 

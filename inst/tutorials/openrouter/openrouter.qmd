@@ -49,23 +49,17 @@ learnr2::student_info()
 
 ## Introduction
 
-Every AI tool you have used so far --- Copilot, Antigravity, Claude Code --- locks you to one company's models. [OpenRouter](https://openrouter.ai/) does not. It is a **router**: one account and one key, with hundreds of models behind it. To use a different model, you type a different name.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+[OpenRouter](https://openrouter.ai/) is a **router**: one account and one key, with hundreds of AI models behind it. You will get a key without giving anyone a credit card, store it safely, and use it to switch between models in the middle of a conversation.
 
 ###
 
-OpenRouter matters for two reasons.
+Every AI tool you have used so far --- Copilot, Antigravity, Claude Code --- locks you to one company's models. OpenRouter does not. To use a different model, you type a different name. It matters for two reasons.
 
 **Money.** The cheapest good models cost about a hundredth of what the famous ones cost. For most of your work they are good enough.
 
 **Habit.** If you only ever use one model, you start to think that model *is* AI. Once you have switched models a few times, you see it for what it is: a part you choose.
 
-###
-
-You will not need a credit card for anything in this tutorial. Everything here runs on a free account and free models.
-
-The next tutorial, "Models And Money," is a different story. That one asks you to buy $10 of credits, and that does need a real card.
+You will not need a credit card for anything in this tutorial. Everything here runs on a free account and free models. The next tutorial, "Models And Money," is a different story. That one asks you to buy $10 of credits, and that does need a real card.
 
 ### Exercise 1
 
@@ -112,6 +106,7 @@ learnr2::question(
 ```{.output}
 openrouter $ aider --version
 aider 0.86.2
+openrouter $
 ```
 
 ###
@@ -139,6 +134,7 @@ learnr2::question(
 ```{.output}
 openrouter $ which aider
 /usr/local/bin/aider
+openrouter $
 ```
 
 ###
@@ -289,6 +285,7 @@ learnr2::question(
 ```{.output}
 openrouter $ echo ${OPENROUTER_API_KEY:0:8}
 sk-or-v1
+openrouter $
 ```
 
 ###
@@ -320,9 +317,11 @@ learnr2::question(
 ###
 
 ```{.output}
+openrouter $ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -m json.tool | grep -E '"label"|"usage"|"is_free_tier"'
         "label": "sk-or-v1-2f3...4db",
         "usage": 0,
         "is_free_tier": true,
+openrouter $
 ```
 
 ###
@@ -359,6 +358,7 @@ learnr2::question(
 ```{.output}
 openrouter $ echo ${OPENROUTER_API_KEY:0:8}
 
+openrouter $
 ```
 
 ###
@@ -449,7 +449,9 @@ learnr2::question(
 ###
 
 ```{.output}
+openrouter $ cat .gitignore
 .env
+openrouter $
 ```
 
 ###
@@ -494,6 +496,7 @@ openrouter $ aider --no-gitignore --no-analytics --list-models openrouter/ | gre
 - openrouter/deepseek/deepseek-chat:free
 - openrouter/deepseek/deepseek-r1:free
 - openrouter/google/gemini-2.0-flash-exp:free
+openrouter $
 ```
 
 ###
@@ -529,6 +532,7 @@ learnr2::question(
 ###
 
 ```{.output}
+openrouter $ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print('\n'.join(sorted(m['id'] for m in json.load(sys.stdin)['data'] if m['id'].endswith(':free'))))"
 cohere/north-mini-code:free
 google/gemma-4-26b-a4b-it:free
 google/gemma-4-31b-it:free
@@ -544,6 +548,7 @@ openai/gpt-oss-20b:free
 poolside/laguna-m.1:free
 poolside/laguna-s-2.1:free
 poolside/laguna-xs-2.1:free
+openrouter $
 ```
 
 ###
@@ -645,9 +650,11 @@ learnr2::question(
 ###
 
 ```{.output}
+openrouter $ cat hello.R
 library(ggplot2)
 
 cat(nrow(diamonds), "\n")
+openrouter $
 ```
 
 ###
@@ -684,6 +691,7 @@ $ 0.0000       24 hello.R         /drop to remove
 $ 0.0000      495 tokens total
           999,505 tokens remaining in context window
          1,000,000 tokens max context window size
+>
 ```
 
 ###
@@ -751,6 +759,7 @@ Weak model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
 Git repo: .git with 1 files
 Repo-map: using 4096 tokens, auto refresh
 Added hello.R to the chat.
+>
 ```
 
 ###
@@ -792,6 +801,7 @@ The library(ggplot2) call on line 1 would fail with "there is no package
 called 'ggplot2'", and the script would stop there. Nothing after it runs,
 so nrow(diamonds) is never reached --- diamonds ships inside ggplot2, so
 it would not exist either way.
+>
 ```
 
 ###
@@ -827,7 +837,9 @@ learnr2::question(
 ###
 
 ```{.output}
+openrouter $ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -m json.tool | grep '"usage"'
         "usage": 0,
+openrouter $
 ```
 
 ###
@@ -861,6 +873,7 @@ learnr2::question(
 ```{.output}
 openrouter $ git log --oneline
 a3f9c21 (HEAD -> main, origin/main) Add hello.R and .gitignore
+openrouter $
 ```
 
 ###
@@ -869,23 +882,17 @@ One commit, and you wrote it. `connect-repo` makes no commits of its own. Yours 
 
 ## Summary
 
-You have an OpenRouter account and an API key. Neither cost anything, and neither needed a credit card. The key is saved as a Codespaces secret, so it survives this machine being deleted and never sits in a repo.
+You have an OpenRouter account and an API key, and neither one cost anything or needed a credit card. The key is saved as a Codespaces secret, so it survives this machine being deleted and never sits in a repo.
+
+###
 
 That storage decision is the one to carry forward. The Dotfiles tutorial and this one used the same settings page for two different jobs: a repo for the settings you want to keep forever, encrypted secrets for the things you may need to revoke in a hurry --- your GitHub token there, your OpenRouter key here.
 
-###
-
 Along the way you learned that an `export` only affects the terminal you typed it in, that `Authorization: Bearer` is how APIs check who you are, and that a leaked key gets deleted rather than hidden.
 
-You also ran `aider` on a free model, watched it write a file, saw how tokens are counted, and switched to another company's model mid-conversation without losing your work.
+You also ran `aider` on a free model, watched it write a file, saw how tokens are counted, and switched to another company's model mid-conversation without losing your work. A model is a part with a name, a price, and a limit, and you get to choose it.
 
-###
-
-A model is a part with a name, a price, and a limit, and you get to choose it.
-
-In the next tutorial, "Models And Money," you will find out what those prices actually are, why some models cost a hundred times less than others, and how to use a model from R instead of from a coding assistant.
-
-Bring a credit card to that one. It is the only tutorial in this course that needs one, and the $10 it asks for is the whole budget.
+In the next tutorial, "Models And Money," you will find out what those prices actually are, why some models cost a hundred times less than others, and how to use a model from R instead of from a coding assistant. Bring a credit card to that one. It is the only tutorial in this course that needs one, and the $10 it asks for is the whole budget.
 
 ## Download answers
 

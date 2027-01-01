@@ -1,7 +1,7 @@
 ---
 title: "The Devcontainer Dockerfile"
 author: David Kane
-description: "A reading tour of the real Dockerfile that builds ghcr.io/ppbds/devcontainer --- the image codespace-starter's devcontainer.json points at. Covers digest pinning, layer ordering, system libraries, permissions, R and Python package installs, and the smoke tests that guard the build."
+description: "A reading tour of the real Dockerfile that builds ghcr.io/ppbds/devcontainer, the image codespace-starter's devcontainer.json points at, from digest pinning to the smoke tests that guard the build."
 format: live-html
 engine: knitr
 toc: true
@@ -21,21 +21,23 @@ learnr2::student_info()
 
 ## Introduction
 
-In the Our Codespace Starter tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS. This tutorial reads through that real, current Dockerfile, section by section, to understand what it does and why it is written the way it is.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial reads through the real, current Dockerfile behind `ghcr.io/ppbds/devcontainer`, section by section, to understand what it does and why it is written the way it is. You will also write one tiny Dockerfile of your own and read the workflow that turns Dockerfiles like it into published images.
 
 ###
 
-This is a **reading tour, not a building exercise**. You will not build this image yourself. It cannot be built inside the course Codespace. Each exercise asks you to find and quote a specific line or block from the Dockerfile, then explains what that piece does and why it exists. You will also write one tiny Dockerfile of your own and read the workflow that turns Dockerfiles like it into published images.
+In the Our Codespace Starter tutorial, you found the `"image"` line inside `codespace-starter`'s `devcontainer.json` --- `ghcr.io/ppbds/devcontainer`, pinned to an exact version. That image is built from a Dockerfile maintained by PPBDS.
 
-###
+This is a **reading tour, not a building exercise**. You will not build this image yourself. It cannot be built inside the course Codespace. Each exercise asks you to find and quote a specific line or block from the Dockerfile, then explains what that piece does and why it exists.
 
 You should be doing this tutorial in a repo named `the-devcontainer-dockerfile`. If you are not, create one and then connect to it.
 
 ## The Devcontainer Image
 
-Here is the complete Dockerfile that builds `ghcr.io/ppbds/devcontainer`. Skim it once. The exercises below walk through it. A few longer pieces live in separate files in the same repo, in a folder named `image/`: the list of R packages, the script that installs the VS Code extensions, and the tests.
+Here is the complete Dockerfile that builds `ghcr.io/ppbds/devcontainer`. Skim it once, because the exercises below walk through it.
+
+###
+
+A few longer pieces live in separate files in the same repo, in a folder named `image/`: the list of R packages, the script that installs the VS Code extensions, and the tests.
 
 ````dockerfile
 # syntax=docker/dockerfile:1.7
@@ -970,7 +972,9 @@ Version 1.3.7 of this image was 8.2 GB to download, and most of that was install
 
 ## Summary
 
-You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer`, the image that `codespace-starter`'s `devcontainer.json` points at.
+You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer`, the image that `codespace-starter`'s `devcontainer.json` points at. Four ideas explain most of it: the same build every time, a fast build and a small image, the right permissions, and failing early.
+
+###
 
 **The same build every time.** The base image is pinned by digest because a tag can move. Every R package comes from one dated snapshot. Each command-line tool has its version in an `ARG`, and the `agy` download is checked against a checksum.
 
@@ -979,8 +983,6 @@ You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer
 **Permissions.** The build runs as `root`, but a student is `codespace`. The `chmod` line lets `codespace` install R packages, and `PKG_SYSREQS=false` stops `pak` from installing system libraries on its own.
 
 **Failing early.** The smoke tests and the image-size guard stop a bad build before a student ever opens a Codespace.
-
-###
 
 You also wrote a small Dockerfile of your own and read the GitHub Actions workflow that builds and publishes the real one. A machine runs `docker build` and `docker push` on every push to `main` and every release. It publishes the image under a candidate name first, and gives it the real tags only after its checks pass.
 

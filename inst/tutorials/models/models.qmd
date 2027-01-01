@@ -1,7 +1,7 @@
 ---
 title: "Models And Money"
 author: David Kane
-description: "What is underneath a coding agent --- one HTTP request. Buy $10 of OpenRouter credits with a real credit card, call the API from bash and from R with `ellmer`, and find out how much of the forty-fold gap between a cheap model and a frontier one is quality and how much is ownership."
+description: "What is underneath a coding agent: one HTTP request, which you make yourself from bash and from R to find out how much of the price gap between a cheap model and a frontier one is quality."
 format: live-html
 engine: knitr
 toc: true
@@ -49,35 +49,19 @@ learnr2::student_info()
 
 ## Introduction
 
-In the OpenRouter tutorial, `aider` talked to the model for you. Now you will take `aider` away and talk to the model yourself --- first from the bash Terminal, then from R.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+In the OpenRouter tutorial, `aider` talked to the model for you, and now you will take `aider` away and talk to the model yourself --- first from the bash Terminal, then from R. By the last exercise you will know what a model costs, why some cost a hundred times less than others, and how much of that gap is quality rather than ownership.
 
 ###
 
-**It stops being magic.** Underneath every AI tool is one ordinary web request.
-
-**Most useful AI work is not writing code.** It is reading ten thousand rows of messy text and telling you what is in them. For that you need to call a model from a script, over and over, cheaply.
-
-###
-
-By the last exercise you will know what a model costs, why some cost a hundred times less than others, and how much of that gap is quality rather than ownership.
-
-###
-
-**You need a real credit card.** Partway through you will buy $10 of credits on OpenRouter. The OpenRouter tutorial promised you would never need a card for it, and that promise held. This tutorial is the exception.
-
-A free account cannot run a paid model at all. Not slowly, not in a limited way --- the request is refused. So on a free account there is no way to answer the question this tutorial exists to ask: is the expensive model actually better, and by how much? You would be reading our word for it instead of finding out.
-
-###
+**You need a real credit card.** Partway through you will buy $10 of credits on OpenRouter. The OpenRouter tutorial promised you would never need a card for it, and that promise held. This tutorial is the exception. A free account cannot run a paid model at all: the request is refused. So on a free account there is no way to find out whether the expensive model is actually better, and by how much.
 
 The $10 is a **one-off purchase of credits**, not a subscription. Nothing renews and nothing needs cancelling. You buy $10 once, spend it slowly, and when it eventually runs out you decide again from scratch.
 
-The work in this tutorial costs a few cents. Almost all of the $10 is still sitting there when you finish, and it buys you two things that outlast today: your free-model limit goes from 50 requests a day to 1,000, and you can turn back off the data-training switches you had to turn on last time.
-
-###
+The work in this tutorial costs a few cents. Almost all of the $10 is still there when you finish, and it buys you two things that outlast today: your free-model limit goes from 50 requests a day to 1,000, and you can turn back off the data-training switches you had to turn on last time.
 
 If you would rather not spend it, decide that now rather than halfway through. Talk to your instructor about running this tutorial from a shared account or watching it as a demonstration. Do not start it and stop at the paywall --- half of this tutorial is the half after the purchase.
+
+Two ideas run through the tutorial. **It stops being magic:** underneath every AI tool is one ordinary web request. **Most useful AI work is not writing code.** It is reading ten thousand rows of messy text and telling you what is in them. For that you need to call a model from a script, over and over, cheaply.
 
 ### Exercise 1
 
@@ -130,6 +114,7 @@ learnr2::question(
 ```{.output}
 models-and-money $ echo ${OPENROUTER_API_KEY:0:8}
 sk-or-v1
+models-and-money $
 ```
 
 ###
@@ -169,6 +154,7 @@ learnr2::question(
 ```{.output}
 models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "import sys, json; print(len(json.load(sys.stdin)['data']))"
 490
+models-and-money $
 ```
 
 ###
@@ -208,6 +194,11 @@ learnr2::question(
 Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`), with the model's chain of thought cut short to fit:
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/chat/completions \
+>   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+>   -H "Content-Type: application/json" \
+>   -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "In one sentence, what is a tibble?"}]}' \
+>   | python -m json.tool
 {
     "id": "gen-1785184071-Ek9msxDQCT6FtDLjnFt7",
     "object": "chat.completion",
@@ -240,6 +231,7 @@ Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`), with the model'
         }
     }
 }
+models-and-money $
 ```
 
 ###
@@ -281,9 +273,17 @@ learnr2::question(
 Ours, from December 2026:
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "
+> import sys, json
+> data = json.load(sys.stdin)['data']
+> for name in ['qwen/qwen3-coder-30b-a3b-instruct', 'deepseek/deepseek-v3.2', 'anthropic/claude-opus-4.8']:
+>     m = next(m for m in data if m['id'] == name)
+>     print('%8.2f %8.2f  %s' % (1e6 * float(m['pricing']['prompt']), 1e6 * float(m['pricing']['completion']), m['id']))
+> "
     0.15     0.60  qwen/qwen3-coder-30b-a3b-instruct
     0.26     0.38  deepseek/deepseek-v3.2
     5.00    25.00  anthropic/claude-opus-4.8
+models-and-money $
 ```
 
 ###
@@ -321,7 +321,7 @@ Neither of the two cheap models is cheaper at everything. Qwen charges less for 
 
 ## Open Weights
 
-Why should two things that both answer questions in English differ in price by a factor of forty? The answer is mostly not about quality. It is about who is allowed to sell them.
+Two models that both answer questions in English can differ in price by a factor of forty. The reason is mostly not quality, but who is allowed to sell them.
 
 ### Exercise 1
 
@@ -354,6 +354,11 @@ learnr2::question(
 Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`), abridged --- it ran to 546 tokens and offered three different solutions:
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/chat/completions \
+>   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+>   -H "Content-Type: application/json" \
+>   -d '{"model": "openai/gpt-oss-20b:free", "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+>   | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content'] if 'choices' in d else d)"
 Below is a compact **R** script that will give you the number of observations
 for each level of the `cut` variable in the built-in `diamonds gegeben` data
 set from the **ggplot2** package.
@@ -369,6 +374,7 @@ cut_counts_tidy <- diamonds %>%
 
    Fair Good Ideal Premium       Very Good
     475    10105    12558    68146          46978
+models-and-money $
 ```
 
 ###
@@ -490,8 +496,10 @@ learnr2::question(
 ###
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -c "import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])"
 spent so far: 0
 free tier: False
+models-and-money $
 ```
 
 ###
@@ -537,6 +545,11 @@ learnr2::question(
 Ours:
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/chat/completions \
+>   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+>   -H "Content-Type: application/json" \
+>   -d '{"model": "anthropic/claude-opus-4.8", "max_tokens": 400, "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+>   | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])"
 library(ggplot2)
 library(dplyr)
 
@@ -547,6 +560,7 @@ diamonds |>
 # table(diamonds$cut)
 
 --- cost: 0.0057375
+models-and-money $
 ```
 
 ###
@@ -644,6 +658,13 @@ learnr2::question(
 Yours will differ from ours --- prices move and models come and go. We also left out three kinds of row that yours may include: `:batch` entries, which are discounts for work that can wait up to a day; entries starting with `~`, which are second names for models already listed; and a few specialized models that charge nothing for output.
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/models | python -c "
+> import sys, json
+> data = json.load(sys.stdin)['data']
+> paid = [m for m in data if float(m['pricing']['completion']) > 0]
+> for m in sorted(paid, key=lambda m: float(m['pricing']['completion']))[:10]:
+>     print('%8.2f %8.2f  %s' % (1e6 * float(m['pricing']['prompt']), 1e6 * float(m['pricing']['completion']), m['id']))
+> "
     0.03     0.03  mistralai/mistral-nemo
     0.02     0.04  meta-llama/llama-3.1-8b-instruct
     0.04     0.05  sao10k/l3-lunaris-8b
@@ -654,6 +675,7 @@ Yours will differ from ours --- prices move and models come and go. We also left
     0.10     0.10  rekaai/reka-edge
     0.10     0.10  mistralai/ministral-3b-2512
     0.05     0.10  google/gemma-3-4b-it
+models-and-money $
 ```
 
 ###
@@ -691,6 +713,11 @@ learnr2::question(
 ###
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/chat/completions \
+>   -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+>   -H "Content-Type: application/json" \
+>   -d '{"model": "qwen/qwen3-coder-30b-a3b-instruct", "max_tokens": 400, "messages": [{"role": "user", "content": "Write R code to count rows per cut in the diamonds data set."}]}' \
+>   | python -c "import sys, json; d = json.load(sys.stdin); print(d['choices'][0]['message']['content']); print('--- cost:', d['usage']['cost'])"
 library(ggplot2)
 library(dplyr)
 
@@ -698,6 +725,7 @@ diamonds %>%
   count(cut)
 
 --- cost: 0.0000525
+models-and-money $
 ```
 
 ###
@@ -734,6 +762,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> library(ggplot2)
+R 4.6.2> library(dplyr)
+R 4.6.2> diamonds |> count(cut)
 # A tibble: 5 × 2
   cut           n
   <ord>     <int>
@@ -742,6 +773,7 @@ learnr2::question(
 3 Very Good 12082
 4 Premium   13791
 5 Ideal     21551
+R 4.6.2>
 ```
 
 ###
@@ -838,7 +870,8 @@ learnr2::question(
 ###
 
 ```{.output}
-> library(ellmer)
+R 4.6.2> library(ellmer)
+R 4.6.2>
 ```
 
 Nothing is printed below the command, and that is the expected result. No message means the package loaded.
@@ -888,14 +921,15 @@ learnr2::question(
 Ours (from an earlier `:free` model, `openai/gpt-oss-20b:free`):
 
 ```{.output}
-> chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
-> chat$chat("In one sentence, what is a tibble?")
+R 4.6.2> chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+R 4.6.2> chat$chat("In one sentence, what is a tibble?")
 User asks: "In one sentence, what is a tibble?" Provide one sentence
 definition. Something like "In R, a tibble is a modern re-implementation of
 data frames that is part of the tidyverse." Should answer in one sentence.
 Alright.A **tibble** is a tidy-verse-style, modern reimplementation of R's
 data frame that stores tabular data as a list of consistent-typed columns
 with a clean, concise printing, and features straightforward subsetting.
+R 4.6.2>
 ```
 
 ###
@@ -938,6 +972,11 @@ learnr2::question(
 Ours (from `openai/gpt-oss-20b:free`), with the reasoning trimmed --- the last four lines are what it offered as the answer:
 
 ```{.output}
+R 4.6.2> reviews <- c("the room was filthy", "staff went out of their way for us",
++              "fine, but overpriced", "would absolutely stay again")
+R 4.6.2> chat <- chat_openrouter(model = "openai/gpt-oss-20b:free")
+R 4.6.2> chat$chat(paste("Label each line positive, negative, or mixed. One label per line, nothing else:",
++                 paste(reviews, collapse = "\n")))
 1. "the room was filthy" -> Negative (clear negative).
 2. staff ... it's a compliment about staff, positive.
 3. "fine, but overpriced" -> Mixed?  ...
@@ -946,6 +985,7 @@ negative
 positive
 mixed
  perhatian positif
+R 4.6.2>
 ```
 
 ###
@@ -990,8 +1030,10 @@ learnr2::question(
 ###
 
 ```{.output}
+models-and-money $ curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY" | python -c "import sys, json; d = json.load(sys.stdin)['data']; print('spent so far:', d['usage']); print('free tier:', d['is_free_tier'])"
 spent so far: 0.0061
 free tier: False
+models-and-money $
 ```
 
 ###
@@ -1053,6 +1095,7 @@ learnr2::question(
 ```{.output}
 models-and-money $ git log --oneline
 7d21ab8 (HEAD -> main, origin/main) Add model comparison work
+models-and-money $
 ```
 
 ###
@@ -1071,27 +1114,15 @@ You took the assistant away and found one ordinary web request underneath: a mod
 
 ###
 
-You saw prices as data rather than marketing, and found a forty-two-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes.
-
-That is why the sensible habit is a cheap model for most work and an expensive one for the problem you are truly stuck on.
-
-###
+You saw prices as data rather than marketing, and found a forty-two-fold gap between a cheap model and an expensive one. The reason is competition, not quality. Anyone can run a published model, so its price falls to the cost of running it. Only one company can run a closed model, so it charges what it likes. That is why the sensible habit is a cheap model for most work and an expensive one for the problem you are truly stuck on.
 
 Then you tested it rather than believing it. The same prompt went to a frontier model and to a model costing a fraction of a cent, and the answers were indistinguishable --- one at half a cent, one at less than a hundredth of that.
 
-What the expensive model was better at turned out to be something else entirely. Given a question it could not answer, it declined instead of inventing a table of numbers the way the free model did. On work where being confidently wrong is expensive, that is most of what the money buys.
-
-So pick a model the way you picked one today: run your own task on something cheap, and move up only when you can point at what it got wrong.
-
-###
+What the expensive model was better at turned out to be something else entirely. Given a question it could not answer, it declined instead of inventing a table of numbers the way the free model did. On work where being confidently wrong is expensive, that is most of what the money buys. So pick a model the way you picked one today: run your own task on something cheap, and move up only when you can point at what it got wrong.
 
 You called a model from R with **ellmer** and used it for the job nothing else can do: turning ordinary writing into a column of data. You also saw it get one of four labels wrong, which is why checking the output is part of the job.
 
-###
-
-And you spent, in total, well under a cent.
-
-The credit card was a real requirement and this was the only place in the course that asks for it. What it bought was not the tutorial --- it was the ability to check our claims instead of taking them. The remaining balance is yours, it is capped at $2 per key, and it will outlast this course.
+And you spent, in total, well under a cent. The credit card was a real requirement and this was the only place in the course that asks for it. What it bought was not the tutorial --- it was the ability to check our claims instead of taking them. The remaining balance is yours, it is capped at $2 per key, and it will outlast this course.
 
 You now know what a model costs, what it costs to be careless with one, and how to find out whether the expensive one is worth it for the work you actually do. The model names in this tutorial will all be gone in a year.
 

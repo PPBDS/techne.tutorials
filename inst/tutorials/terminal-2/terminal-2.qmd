@@ -1,7 +1,7 @@
 ---
 title: "Terminal 2"
 author: David Kane
-description: Second bash Terminal tutorial. Covers command options, environment variables, looking inside files, fetching and finding files, and running R and Python programs --- including how our Codespaces set up Python with uv.
+description: "The second bash Terminal tutorial: command options, environment variables, looking inside files, fetching and finding files, and running R and Python programs."
 format: live-html
 engine: knitr
 toc: true
@@ -21,19 +21,19 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial builds on Terminal 1. There you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. Here we cover the rest of what a working data scientist does at the command line: command options, environment variables, looking inside files, fetching files from the web and finding them again, what the Terminal view itself can do, and running programs --- both R scripts and Python scripts.
-
-In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and your job is to understand what you are approving.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial builds on Terminal 1 and covers the rest of what a working data scientist does at the command line. You will use command options and environment variables, look inside files, fetch files from the web and find them again, and run R and Python programs.
 
 ###
+
+In Terminal 1 you practiced the core verbs --- `pwd`, `ls`, `mkdir`, `cp`, `mv`, `rm`, and `cd` --- along with paths and redirection. You will also see here what the Terminal view itself can do.
+
+In the age of AI, you will *read* far more shell commands than you write: your AI agents run them constantly, and it helps to know what they are doing behind the scenes.
 
 You should be doing this tutorial in a repo named `terminal-2`. If you are not, create one and then connect to it.
 
 ## Options
 
-Options modify the behavior of command-line programs, as you saw with `ls -a` and `rm -r` in the Files tutorial and Terminal 1.
+Options modify the behavior of command-line programs, as you saw with `ls -a` and `rm -r` in the Files tutorial and Terminal 1. This section covers how to find a command's options, and how environment variables store settings that commands use.
 
 ### Exercise 1
 
@@ -232,7 +232,7 @@ Programs that you start from that terminal also get a copy of the variable. That
 
 ## Looking inside files
 
-Before you trust a file --- especially one an AI just wrote --- look inside it. These commands do that without opening an editor.
+Sometimes the quickest way to see what is in a file is to look inside it from the bash Terminal. These commands do that without opening an editor.
 
 ### Exercise 1
 
@@ -294,6 +294,7 @@ Authors of R.
 
 R was initially written by Robert Gentleman and Ross Ihaka, also known as "R & R"
 of the Statistics Department of the University of Auckland.
+options $
 ```
 
 ###
@@ -404,7 +405,7 @@ options $
 
 `38a39` means "after line 38 of the first file, line 39 of the second file was **a**dded," and the `>` marks a line that exists only in the second file. Lines only in the *first* file would get `<`. Two identical files produce no output at all.
 
-When an agent edits a file, `diff` shows you exactly what changed and nothing else. `git diff`, which you will meet in the GitHub 3 tutorial, applies the same idea to a whole repo.
+`git diff`, which you will meet in the GitHub 3 tutorial, applies the same idea to a whole repo. You will rarely need either one. Most of the time, you look at the result, not at the lines that changed.
 
 Clean up: in the bash Terminal, run `rm AUTHORS-edited`.
 
@@ -441,6 +442,7 @@ terminal-2 $ head -n 3 data/penguins.csv
 species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year
 Adelie,Torgersen,39.1,18.7,181,3750,male,2007
 Adelie,Torgersen,39.5,17.4,186,3800,female,2007
+terminal-2 $
 ```
 
 ###
@@ -714,7 +716,11 @@ Click the icon again to bring the Editor back. Two keys are worth knowing as wel
 
 ## Running programs
 
-You have been running programs all along --- `ls`, `curl`, and `git` are programs. But data scientists also run programs *they* (or their AI agents) just wrote: R scripts and Python scripts. AI agents constantly create small scripts on the fly and run them.
+You have been running programs all along --- `ls`, `curl`, and `git` are programs. But data scientists also run programs *they* (or their AI agents) just wrote: R scripts and Python scripts.
+
+###
+
+AI agents constantly create small scripts on the fly and run them.
 
 ### Exercise 1
 
@@ -1019,6 +1025,7 @@ Quarto 1.10.19
       Dart Sass version 1.70.0: OK
       Deno version 1.46.3: OK
 [✓] Checking Quarto installation......OK
+...
 ```
 
 The version numbers of the dependencies may differ.
@@ -1072,9 +1079,17 @@ Clean up: in the bash Terminal, run `rm hello.sh`, and then `rm -r options` to r
 
 ## Summary
 
-This tutorial covered command options, environment variables (reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal), looking inside files with `head`, `tail`, `cat`, the `less` pager, and `diff`, fetching files from the web with `curl` (including straight into a `data/` directory), finding files with `find`, the Terminal view's own tools (links you can click, search, paths dragged from the Explorer, a terminal opened in a chosen directory, and a Panel at full size), and running programs: `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable. You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
+This tutorial covered command options, environment variables, looking inside files, fetching and finding files, the Terminal view's own tools, and running programs. You will type some of these commands yourself, but mostly you will *read* them, in the transcripts of AI agents working on your behalf.
 
-You will type some of these commands yourself. But mostly you will *read* them, in the transcripts of AI agents working on your behalf.
+###
+
+* **Environment variables:** reading `$HOME` and `$PATH`, setting your own with `export`, and why an `export` dies with its terminal.
+* **Looking inside files:** `head`, `tail`, `cat`, the `less` pager, and `diff`.
+* **Fetching and finding files:** `curl` fetches files from the web, including straight into a `data/` directory, and `find` finds them.
+* **The Terminal view:** links you can click, search, paths dragged from the Explorer, a terminal opened in a chosen directory, and a Panel at full size.
+* **Running programs:** `Rscript` and `Rscript -e` for R, `python` and `python -c` for Python, `quarto check` for Quarto, and your own `hello.sh` --- once `chmod +x` marked it executable.
+
+You also saw how our Codespaces arrange the two languages differently --- R installed system-wide, Python in a uv-built virtual environment at `/opt/venv` that comes first on `$PATH`, stocked with the data science stack.
 
 ## Download answers
 

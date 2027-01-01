@@ -1,7 +1,7 @@
 ---
 title: "GitHub 1"
 author: David Kane
-description: What connect-repo has been doing for you. Compares a raw Codespace with one where connect-repo has run, then reproduces each step by hand --- dropping the built-in token, signing in with gh, saving the credential, creating a repo --- and finishes by deleting the repo and the Codespace.
+description: "What connect-repo has been doing for you: compare a raw Codespace with one where connect-repo has run, and then reproduce each step by hand."
 format: live-html
 engine: knitr
 toc: true
@@ -27,9 +27,11 @@ learnr2::student_info()
 
 ## Introduction
 
-[Git](https://git-scm.com/) is a program for keeping track of changes in your code, and [GitHub](https://github.com/) is the leading platform for storing your code in the cloud. You have used both many times by now, and each time `connect-repo` did the setup for you.
+This tutorial shows what `connect-repo` does, one setting at a time, by comparing two Codespaces: your usual one, where `connect-repo` has run, and a raw one, where it has not. For each setting you will look at the raw Codespace, look at your usual one, and then make the raw one match by hand.
 
-This tutorial shows what `connect-repo` does, one setting at a time, by comparing two Codespaces. In one, your usual one, `connect-repo` has run. In the other, it has not. For each setting you will look at the raw Codespace, look at your usual one, and then make the raw one match by hand. Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+###
+
+[Git](https://git-scm.com/) is a program for keeping track of changes in your code, and [GitHub](https://github.com/) is the leading platform for storing your code in the cloud. You have used both many times by now, and each time `connect-repo` did the setup for you.
 
 The most useful references for Git/GitHub are [*Happy Git and GitHub for the useR*](https://happygitwithr.com/) and [*Pro Git*](https://git-scm.com/book/en/v2). Refer to these for questions and further learning. Or use AI!
 
@@ -133,6 +135,7 @@ learnr2::question(
 ```{.output}
 github-1 $ pwd
 /workspaces/github-1
+github-1 $
 ```
 
 ###
@@ -141,7 +144,7 @@ github-1 $ pwd
 
 ## Signing in
 
-The first difference is who each Codespace thinks you are. GitHub does not ask for your password at each step. It uses a **token**, a long string of characters that stands in for a password and carries a list of what its holder may do.
+The first difference is who each Codespace thinks you are. GitHub does not ask for your password at each step, because it uses a **token**, a long string of characters that stands in for a password and carries a list of what its holder may do.
 
 ### Exercise 1
 
@@ -198,6 +201,7 @@ github.com
   - Git operations protocol: https
   - Token: gho_************************************
   - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+github-1 $
 ```
 
 ###
@@ -368,7 +372,7 @@ Compare this with your first `gh auth status` in the raw Codespace. The parenthe
 
 ## Saving the token
 
-`gh` is signed in. Git is a separate program, and it needs the token too, every time you push. This section puts the token where Git looks for it.
+`gh` is signed in, but Git is a separate program, and it needs the token too, every time you push. This section puts the token where Git looks for it.
 
 ### Exercise 1
 
@@ -414,6 +418,7 @@ learnr2::question(
 ```{.output}
 github-1 $ ls -l ~/.git-credentials
 -rw------- 1 codespace codespace 75 Oct 23 09:12 /home/codespace/.git-credentials
+github-1 $
 ```
 
 ###
@@ -878,7 +883,9 @@ Everything you set up by hand on that machine went with it: the login, the crede
 
 ## Summary
 
-`connect-repo` does five things. You have now seen the result of each, and done the first four by hand:
+`connect-repo` does five things, and you have now seen the result of each. You did the first four by hand, and then deleted a repo and a Codespace.
+
+###
 
 | Job | By hand |
 |-----|---------|
@@ -890,7 +897,7 @@ Everything you set up by hand on that machine went with it: the login, the crede
 
 Three commands show how things stand: `gh auth status` says who you are, `git remote -v` says where your work goes, and `ls -a` shows whether a folder is a repo. If `connect-repo` ever fails, `connect-repo --help` prints these same steps.
 
-You also deleted a repo and a Codespace. A repo on GitHub, its local clone, and the Codespace around it are separate things, and deleting one leaves the others alone, except that a Codespace takes its local clones with it.
+A repo on GitHub, its local clone, and the Codespace around it are separate things, and deleting one leaves the others alone, except that a Codespace takes its local clones with it.
 
 The next tutorial about GitHub, "GitHub 2," comes after "Analysis 5." It turns from the setup to Git itself: what happens each time you stage, commit, push and pull.
 

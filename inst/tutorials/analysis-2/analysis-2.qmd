@@ -1,7 +1,7 @@
 ---
 title: Analysis 2
 author: David Kane
-description: 'Explores a 10,000-song sample of the Million Song Dataset from CORGIS. Students download the CSV, cache the parse, discover that the file uses 0 to mean "missing" in text columns, release years, and coordinates, map the artists and watch the unknown ones pile up at Null Island, then filter them out for an honest map of where the data actually comes from.'
+description: "An AI-assisted look at a 10,000-song sample of the Million Song Dataset, a file that uses 0 to mean \"missing,\" ending with an honest map of where the data actually comes from."
 format: live-html
 engine: knitr
 toc: true
@@ -30,15 +30,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (importing a CSV, handling missing values, and exploratory data analysis) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
-
-You will use AI to explore a sample of the Million Song Dataset: a plain CSV that looks complete at first glance and turns out to be missing most of what it claims to hold. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial is practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You will use AI to explore a sample of the Million Song Dataset, a plain CSV that looks complete at first glance and turns out to be missing most of what it claims to hold.
 
 ###
 
-Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
+Use AI however you like. The steps are always the same:
+
+1. You tell the agent what you want.
+2. The agent edits the files and renders the result, usually as an HTML file.
+3. You look at the result and decide what to do next.
+
+Your job is to steer the analysis and to decide what the data can honestly show. The R ideas involved (importing a CSV, handling missing values, and exploratory data analysis) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
@@ -50,7 +52,11 @@ Create a new file, `work.qmd`, with the title `"Million Song Dataset"` and your 
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page.
+
+The right-click only works in the Explorer, not in the Source Control view, which also lists your files. If you don't see **Open with Live Server**, click the Explorer icon at the top of the Activity Bar and try again.
+
+We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
 In the bash Terminal, run `ls`.
 
@@ -69,7 +75,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-2 $ ls
 AGENTS.md  work_files  work.html  work.qmd
+analysis-2 $
 ```
 
 If `work.qmd` is not in this listing, you saved it somewhere else. Move it into the `analysis-2` folder before going on.
@@ -105,7 +113,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
+R 4.6.2>
 ```
 
 ###
@@ -154,9 +164,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 #| message: false
 library(tidyverse)
 library(maps)
+R 4.6.2>
 ```
 
 ###
@@ -192,12 +204,12 @@ learnr2::question(
 ###
 
 ```{.output}
-> getwd()
+R 4.6.2> getwd()
 [1] "/workspaces/analysis-2"
-> dir.create("data")
-> list.files()
+R 4.6.2> dir.create("data")
+R 4.6.2> list.files()
 [1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
->
+R 4.6.2>
 ```
 
 ###
@@ -240,7 +252,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-2 $ ls data
 music.csv
+analysis-2 $
 ```
 
 ###
@@ -295,7 +309,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("work.qmd")
 music <- read_csv("data/music.csv", show_col_types = FALSE)
+R 4.6.2>
 ```
 
 ###
@@ -323,7 +339,9 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-2 $ ls
 AGENTS.md  data  work_cache  work_files  work.html  work.qmd
+analysis-2 $
 ```
 
 ###
@@ -349,8 +367,10 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 work_files
 work_cache
+R 4.6.2>
 ```
 
 ###
@@ -813,8 +833,10 @@ learnr2::question(
 ###
 
 ```{.output}
+analysis-2 $ git log --oneline -3
 a1b2c3d (HEAD -> main, origin/main) Add Million Song analysis
 e4f5a6b Add work.qmd and .gitignore
+analysis-2 $
 ```
 
 ###
