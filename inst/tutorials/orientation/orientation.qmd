@@ -268,9 +268,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> 4 + 5
+R 4.6.2> 4 + 5
 [1] 9
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -298,9 +298,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> getwd()
+R 4.6.2> getwd()
 [1] "/workspaces/codespace-starter"
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -326,9 +326,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> R.version.string
-[1] "R version 4.6.1 (2026-06-24)"
-R 4.6.1> 
+R 4.6.2> R.version.string
+[1] "R version 4.6.2 (2026-10-29)"
+R 4.6.2> 
 ```
 
 ###
@@ -364,7 +364,7 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
+R 4.6.2> learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
                     GNU GENERAL PUBLIC LICENSE
                        Version 2, June 1991
 
@@ -372,7 +372,7 @@ R 4.6.1> learnr2::show_file(file.path(R.home(), "COPYING"), end = 7)
                        51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  Everyone is permitted to copy and distribute verbatim copies
  of this license document, but changing it is not allowed.
-R 4.6.1>
+R 4.6.2>
 ```
 
 `R.home()` returns the directory where R is installed, and `file.path()` joins pieces of a path together. Their help pages open when you run `?R.home` and `?file.path` in the R Terminal.
@@ -464,11 +464,11 @@ learnr2::question(
 
 ###
 
-The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.1>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
+The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.2>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
 
 ###
 
-The two terminals look alike, so check the prompt before you type. `R 4.6.1>` means that R is waiting for you, and `$` means that bash is.
+The two terminals look alike, so check the prompt before you type. `R 4.6.2>` means that R is waiting for you, and `$` means that bash is.
 
 ## GitHub Copilot
 
@@ -569,13 +569,13 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> learnr2::show_file("presidents.txt")
+R 4.6.2> learnr2::show_file("presidents.txt")
 George Washington
 John Adams
 Thomas Jefferson
 James Madison
 James Monroe
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -640,9 +640,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> learnr2::show_file("script.R")
+R 4.6.2> learnr2::show_file("script.R")
 2 + 2
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -674,11 +674,11 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
+R 4.6.2> source("/workspaces/codespace-starter/script.R", encoding = "UTF-8", echo = TRUE)
 
 > 2 + 2
 [1] 4
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###

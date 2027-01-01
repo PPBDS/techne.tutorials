@@ -112,9 +112,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file(".gitignore")
+R 4.6.2> show_file(".gitignore")
 work_files
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -165,10 +165,10 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file("work.qmd")
+R 4.6.2> show_file("work.qmd")
 #| message: false
 library(tidyverse)
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -204,12 +204,12 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> getwd()
+R 4.6.2> getwd()
 [1] "/workspaces/analysis-1"
-R 4.6.1> dir.create("data")
-R 4.6.1> list.files()
+R 4.6.2> dir.create("data")
+R 4.6.2> list.files()
 [1] "AGENTS.md"  "data"       "work.html"  "work.qmd"   "work_files"
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -309,9 +309,9 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file("work.qmd")
+R 4.6.2> show_file("work.qmd")
 billboard <- read_csv("data/billboard.csv", show_col_types = FALSE)
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
@@ -367,10 +367,10 @@ learnr2::question(
 ###
 
 ```{.output}
-R 4.6.1> show_file(".gitignore")
+R 4.6.2> show_file(".gitignore")
 work_files
 work_cache
-R 4.6.1>
+R 4.6.2>
 ```
 
 ###
