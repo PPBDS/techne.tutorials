@@ -10,6 +10,9 @@
   longer say that the tutorial is done "in a repo," because it is done in the
   browser.
 
+* Quarto links to quarto.org once, not four times, and no longer recommends AI
+  for getting answers. Analysis 1 no longer says "Use AI however you like."
+
 * Orientation says that students may use their own Codespace or computer, and
   which tools they then need.
 

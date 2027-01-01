@@ -133,7 +133,7 @@ If you already saved the file, your listing also shows `quarto-1.qmd`. An answer
 
 ###
 
-Quarto is a command line tool, not an R package, so its commands run in a bash Terminal. The [Quarto documentation](https://quarto.org/) is the reference, and an AI is often the quickest way to get an answer.
+Quarto is a command line tool, not an R package, so its commands run in a bash Terminal.
 
 ### Exercise 2
 
@@ -190,7 +190,7 @@ format: html
 
 ## Quarto
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto, see <https://quarto.org>.
+Quarto enables you to weave together content and executable code into a finished document.
 
 ## Running Code
 
@@ -949,7 +949,7 @@ Click `quarto-2.qmd` on that page and GitHub shows you the document you just wro
 
 ## Summary
 
-This tutorial covered how to create [Quarto documents](https://quarto.org/). You wrote Markdown, ran R code in code chunks, controlled what readers see with chunk options and the YAML header, and saw that a Quarto document and the R Terminal are separate worlds.
+This tutorial covered how to create Quarto documents. You wrote Markdown, ran R code in code chunks, controlled what readers see with chunk options and the YAML header, and saw that a Quarto document and the R Terminal are separate worlds.
 
 ###
 

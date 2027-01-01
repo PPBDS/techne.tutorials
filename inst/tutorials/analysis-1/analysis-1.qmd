@@ -33,7 +33,7 @@ This tutorial is practice with our basic tools --- Quarto documents, the Termina
 
 ###
 
-Use AI however you like. The steps are always the same:
+When you work with AI, the steps are always the same:
 
 1. You tell the agent what you want.
 2. The agent edits the files and renders the result, usually as an HTML file.
