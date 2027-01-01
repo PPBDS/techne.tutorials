@@ -6,6 +6,10 @@
 * Quarto no longer points back to earlier tutorials. It gives the reminder
   itself instead. It also no longer says where students should run it.
 
+* Quarto and Analysis 1 ask students to create a repo for their files. They no
+  longer say that the tutorial is done "in a repo," because it is done in the
+  browser.
+
 * Orientation says that students may use their own Codespace or computer, and
   which tools they then need.
 

@@ -148,14 +148,11 @@ How much the intro spells out scales with where the tutorial sits:
   so on. This is teaching content, not boilerplate, and naming `codespace-starter` /
   `connect-repo` here is correct because the environment is the subject.
 - **Later tutorials (and downstream packages):** just use the standard repo line:
-  *"You should be doing this tutorial in a repo named `whatever`. If you are not,
-  create one and then connect to it."* The mechanics were taught earlier, so
-  this wording carries the whole setup — it correctly covers the student who
-  already connected before launching the tutorial. (The old third sentence,
-  "You may need to restart this tutorial after you do so," was a learnr
-  artifact and is gone: a learnr2 page needs no restart.) Downstream normal tutorials keep this
-  environment-agnostic per the base guide — the student executes "create one and
-  then connect to it" the same way regardless of where they are.
+  *"Create a repo named `whatever` for the files you will make in this tutorial, and
+  connect to it."* The mechanics were taught earlier, so
+  this wording carries the whole setup. Downstream normal tutorials keep this
+  environment-agnostic per the base guide — the student creates and connects
+  to the repo the same way regardless of where they are.
 
 ### Running locally
 

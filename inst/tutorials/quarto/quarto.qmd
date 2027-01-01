@@ -31,7 +31,7 @@ This tutorial covers how to create Quarto documents using Visual Studio Code. Yo
 
 ###
 
-You should be doing this tutorial in a repo named `quarto`. A **repo** is a folder that Git watches, with a copy kept on GitHub.
+Create a repo named `quarto` for the files you will make in this tutorial, and connect to it. A **repo** is a folder that Git watches, with a copy kept on GitHub.
 
 ### Exercise 1
 

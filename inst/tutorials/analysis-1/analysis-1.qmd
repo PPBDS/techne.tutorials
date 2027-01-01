@@ -43,7 +43,7 @@ Getting good at these steps takes lots of practice. Your job is to steer the ana
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `analysis-1`. If you are not, create one and then connect to it. All lowercase: `analysis-1`, not `Analysis-1` — every path and URL below assumes it.
+Create a repo named `analysis-1` for the files you will make in this tutorial, and connect to it. All lowercase: `analysis-1`, not `Analysis-1` — every path and URL below assumes it.
 
 Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your name as the author. In a bash Terminal, render it:
 
@@ -65,7 +65,7 @@ CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named analysis-1. If you are not, create one and then connect to it. All lowercase: analysis-1, not Analysis-1. Every path and URL below assumes it. Create a new file, work.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
+  "Create a repo named analysis-1 for the files you will make in this tutorial, and connect to it. All lowercase: analysis-1, not Analysis-1. Every path and URL below assumes it. Create a new file, work.qmd, with the title \"Billboard Hot 100\" and your name as the author. In a bash Terminal, render it with quarto render work.qmd. Open work.html with Live Server and keep the tab open. In the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
