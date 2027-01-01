@@ -65,8 +65,9 @@ RUN usermod -l codespace -d /home/codespace -m rstudio \
     && ! grep -rl rstudio /etc/passwd /etc/group /etc/sudoers.d
 
 # OTEL: stop R printing an OpenTelemetry error on every render.
-# PKG_SYSREQS: pak must not try to apt-get system libraries; students cannot
-#   sudo. New system libraries go in the apt list below.
+# PKG_SYSREQS: pak must not apt-get system libraries on its own; it can take
+#   a library that is already here for a missing one. New system libraries
+#   go in the apt list below.
 # BROWSER: there is no desktop. VS Code replaces this inside its terminals.
 ENV OTEL_R_TRACES_EXPORTER=none \
     PKG_SYSREQS=false \
@@ -784,7 +785,7 @@ ENV OTEL_R_TRACES_EXPORTER=none \
 
 ###
 
-`ENV` sets an environment variable for the rest of the build and for every container started from the image. Without `PKG_SYSREQS=false`, `pak` would try `sudo apt-get install` whenever it thinks a system library is missing. The `codespace` user cannot `sudo`, so that attempt fails. Like the **V8**/`libnode-dev` case, `pak` sometimes *mis-detects* a baked-in library as missing. With this off, `pak` still prints any requirements it finds but installs nothing at the system level. The other two variables silence an error message from R and tell programs there is no desktop browser to open.
+`ENV` sets an environment variable for the rest of the build and for every container started from the image. Without `PKG_SYSREQS=false`, `pak` would run `sudo apt-get install` on its own whenever it thinks a system library is missing. The `codespace` user can `sudo`, so that would work, but it changes the system without being asked. And, like the **V8**/`libnode-dev` case, `pak` sometimes *mis-detects* a baked-in library as missing. With this off, `pak` still prints any requirements it finds but installs nothing at the system level. The other two variables silence an error message from R and tell programs there is no desktop browser to open.
 
 ### Exercise 15
 
@@ -975,7 +976,7 @@ You read, piece by piece, the real Dockerfile behind `ghcr.io/ppbds/devcontainer
 
 **A fast build and a small image.** Docker reuses every layer above the first one that changed, so the stable pieces come first and the course packages last. A later layer cannot shrink an earlier one, so each `RUN` deletes its own debris.
 
-**Permissions.** The build runs as `root`, but a student is `codespace`. The `chmod` line lets `codespace` install R packages, and `PKG_SYSREQS=false` stops `pak` from trying a `sudo` that would fail.
+**Permissions.** The build runs as `root`, but a student is `codespace`. The `chmod` line lets `codespace` install R packages, and `PKG_SYSREQS=false` stops `pak` from installing system libraries on its own.
 
 **Failing early.** The smoke tests and the image-size guard stop a bad build before a student ever opens a Codespace.
 
