@@ -451,13 +451,13 @@ Some questions ask you to speak instead of type. Click **Record**, say your answ
 
 ###
 
-Return to your Codespace and look at the R Terminal. Describe what it shows.
+Return to your Codespace and look at the R Terminal. Name two or three of the commands you ran there, and say what R gave back for one of them.
 
 ```{r}
 #| label: r-terminal-7
 #| echo: false
 learnr2::question(
-  "Return to your Codespace and look at the R Terminal. Describe what it shows.",
+  "Return to your Codespace and look at the R Terminal. Name two or three of the commands you ran there, and say what R gave back for one of them.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -468,7 +468,7 @@ learnr2::question(
 
 ###
 
-The R Terminal shows the commands I have run, including `4 + 5`, `getwd()`, and `R.version.string`, along with what R gave back. Each command sits next to the `R 4.6.2>` prompt, with its result just below. The last line is an empty prompt, which means that R is ready for the next command.
+I ran `4 + 5`, `getwd()`, and `R.version.string`. For `4 + 5`, R gave back 9.
 
 ###
 
@@ -609,11 +609,11 @@ learnr2::question(
 
 ###
 
-The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, while the file is new and has a `U` next to its name. The `U` means that Git is not yet tracking the file.
+The Explorer shows one folder, `.devcontainer`, and one file, `presidents.txt`. The folder was there from the start, and the file is the one I asked Copilot to make.
 
 ###
 
-The letter next to a file name is its Git status. Later you will also see `M`, for a file that Git already tracks and that has been **m**odified.
+The letter next to a file name is its Git status. The `U` next to `presidents.txt` means that the file is **u**ntracked: Git has never saved it. Later you will also see `M`, for a file that Git already tracks and that has been **m**odified.
 
 ### Exercise 4
 
@@ -719,13 +719,13 @@ You have now run the same script in two ways: by clicking the Run Source button 
 
 ### Exercise 7
 
-Look at the end of your conversation in the Copilot Chat view. Describe what it shows.
+You ran `script.R` in two ways. In your own words, explain what they were.
 
 ```{r}
 #| label: github-copilot-7
 #| echo: false
 learnr2::question(
-  "Look at the end of your conversation in the Copilot Chat view. Describe what it shows.",
+  "You ran script.R in two ways. In your own words, explain what they were.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -736,7 +736,7 @@ learnr2::question(
 
 ###
 
-The Chat view shows my message, "Run script.R," followed by Copilot's reply, which reports the result, `4`. My message is in plain English, and the reply comes directly below it. The result matches the one in the R Terminal, which means that Copilot ran the same script and got the same answer.
+First I clicked the Run Source button, and then I asked Copilot to run the script. Both gave the same answer, `4`.
 
 ###
 

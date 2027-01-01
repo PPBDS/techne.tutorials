@@ -97,7 +97,7 @@ Make sure you can see the Terminal. It lives in the Panel across the bottom of t
 
 ![](images/open-terminal-menu.png){width=90%}
 
-In the picture below, the **TERMINAL** view is selected, the **bash** tab sits at the right side of the Panel, and the `+` and down-arrow buttons for opening more terminals are just beside it. If you ever need another bash Terminal, click the `+`.
+In the picture below, the **Terminal** view is selected, the **bash** tab sits at the right side of the Panel, and the `+` and down-arrow buttons for opening more terminals are just beside it. If you ever need another bash Terminal, click the `+`.
 
 ![](images/terminal-on-open.png){width=90%}
 
@@ -232,7 +232,7 @@ VS Code tells you which project you are in, in three places: the bar at the top 
 
 **Most of the time, the window switches to the new folder by itself.** VS Code closes the old terminals, including **R Tutorial**, opens Chat again, and starts a fresh **bash** Terminal in `/workspaces/workflow`. This tutorial keeps working in its own browser tab, even though the **R Tutorial** terminal is gone.
 
-**In rare cases, nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Then open the folder yourself. In the Application Menu, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked.
+**In rare cases, nothing switches.** The prompt says `workflow $`, but the Explorer still says `codespace-starter`, and VS Code never asked about trust. Then open the folder yourself. In the Application Menu, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked.
 
 ![](images/open-folder-dialog.png){width=90% fig-alt="The Open Folder box, with /workspaces/ typed in it and the folders codespace-starter and workflow listed below."}
 
@@ -244,7 +244,7 @@ In the bash Terminal, run `ls`. CP/CR.
 #| label: git-and-github-3
 #| echo: false
 learnr2::question(
-  "The Explorer should now show the workflow folder. If nothing switched and the Explorer still says CODESPACE-STARTER, open the folder yourself: open the Application Menu in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, run ls. CP/CR.",
+  "The Explorer should now show the workflow folder. If nothing switched and the Explorer still says codespace-starter, open the folder yourself: open the Application Menu in the top-left corner, choose File -> Open Folder..., type /workspaces/workflow in the box, press OK, and click Trust Folder & Continue when asked. Then, in the bash Terminal, run ls. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -428,7 +428,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should look like ours, with your username in place of `davidkane9`:
+Your screenshot should look like ours, with your username in place of `davekane-student`:
 
 ![](images/git-and-github-8-answer.png){width=90% fig-alt="The workflow repository on GitHub, with no files yet. The blue Quick setup box shows the address of the repository."}
 
@@ -464,17 +464,17 @@ nothing added to commit but untracked files present (use "git add" to track)
 workflow $
 ```
 
-This report is short, and you will read many like it.
+`git status` compares the files in your folder with what Git has saved, and reports the differences. It never changes anything, so it is always safe to run, whether you run it or an AI does.
 
 ### Exercise 10
 
-Describe what the output of `git status` shows.
+In your own words, explain what `git status` does.
 
 ```{r}
 #| label: git-and-github-10
 #| echo: false
 learnr2::question(
-  "Describe what the output of git status shows.",
+  "In your own words, explain what git status does.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -485,11 +485,11 @@ learnr2::question(
 
 ###
 
-The report shows a repo on a branch called `main`, with no commits yet and one untracked file, `AGENTS.md`. This means the file is in the folder, but Git has not saved it to the repo's history.
+It compares the files in my folder with what Git has saved and tells me what is different. It does not change any of my files.
 
 ###
 
-**Untracked files** sit in the folder, but Git has not been told to watch them. `connect-repo` did not commit `AGENTS.md`, so it will go in with your first commit, along with the files you create. Your first commit will change all of this.
+The report listed `AGENTS.md` as an **untracked** file, which means that the file is in your folder but Git has never saved it. It will go in with your first commit, along with the files you create.
 
 ## Script 1: GitHub Copilot
 
@@ -641,17 +641,17 @@ ggsave("diamonds-1.png", diamonds_plot, width = 8, height = 5)
 workflow $
 ```
 
-This solution loads only **tidyverse**, uses only `diamonds`, assigns the plot to an object, and saves a PNG.
+`Rscript` does not open a window to show a plot, so the script has to save the plot to a file. PNG is a common format for pictures, and VS Code can open it.
 
 ### Exercise 4
 
-Click `diamonds-1.png` in the Explorer to open your plot in the Editor. Explain what this graphic shows.
+Click `diamonds-1.png` in the Explorer to open your plot in the Editor. Describe what this graphic shows.
 
 ```{r}
 #| label: script-1-github-copilot-4
 #| echo: false
 learnr2::question(
-  "Click diamonds-1.png in the Explorer to open your plot in the Editor. Explain what this graphic shows.",
+  "Click diamonds-1.png in the Explorer to open your plot in the Editor. Describe what this graphic shows.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -670,7 +670,7 @@ Your plot is probably different from ours, so your explanation will be too. The 
 
 ### Exercise 5
 
-A **commit** is a snapshot of your files that Git saves in your repo's history, with a short message describing it. A **push** sends your commits up to GitHub. You will do both all the time. In this exercise you commit, through the Source Control view.
+A **commit** is a snapshot of your files that Git saves in your repo's history, with a short message describing it. A **push** sends your commits up to GitHub. You will usually ask AI to do both. In this exercise you commit by hand, through the Source Control view, so that you see what the AI does for you.
 
 Click the Source Control icon (the branching icon) in the Activity Bar on the left. Three files appear under **Changes**: `AGENTS.md` and your new files, `diamonds-1.png` and `script-1.R`. Each one has a `U`, which means **untracked**: Git can see the file, but it is not yet part of any commit.
 
@@ -716,7 +716,7 @@ Now push. Press **Publish Branch**, which has taken the place of the **Commit** 
 
 ###
 
-When the push finishes, open your `workflow` repository on GitHub and refresh the page. It looks like this, with three files: `AGENTS.md`, `diamonds-1.png`, and `script-1.R`.
+When the push finishes, open your `workflow` repository on GitHub and refresh the page. It looks like this, with three files: `AGENTS.md`, `diamonds-1.png`, and `script-1.R`. Next to each file is the same message, "Add script-1 and diamonds plot," because all three went in with the same commit.
 
 ![](images/github-repository.png){width=90%}
 
@@ -754,13 +754,13 @@ The Codespace is where you work. The GitHub repo is where you keep and share it.
 
 ### Exercise 7
 
-Go back to your `workflow` repository's page on GitHub. Describe what this page shows.
+In your own words, explain what you use the Codespace for and what you use the GitHub repo for.
 
 ```{r}
 #| label: script-1-github-copilot-7
 #| echo: false
 learnr2::question(
-  "Go back to your workflow repository's page on GitHub. Describe what this page shows.",
+  "In your own words, explain what you use the Codespace for and what you use the GitHub repo for.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -771,7 +771,7 @@ learnr2::question(
 
 ###
 
-The page shows the `workflow` repo, which has three files: `AGENTS.md`, `diamonds-1.png`, and `script-1.R`. Next to each file is the same message, "Add script-1 and diamonds plot," because all three went in with the same commit. This means that all the work so far is on GitHub.
+The Codespace is where I work. The GitHub repo is where I keep my work and share it, and the work is safe there even if my computer stops working.
 
 ###
 
@@ -824,7 +824,7 @@ print(paste("Mean:", mean_result))
 workflow $
 ```
 
-The particular numbers do not matter. What matters is a saved script that runs successfully with `Rscript`.
+A **vector** is a set of values of the same kind, stored under one name. Here the vector holds ten numbers, and R turns all ten into one sum and one mean without going through them one at a time in the code.
 
 ### Exercise 2
 

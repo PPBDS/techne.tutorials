@@ -1,5 +1,10 @@
 # techne.tutorials (development version)
 
+* Voice questions in Workflow, Orientation, and Quarto ask only about a picture
+  or something students read in the last question or two. Knowledge drops in
+  Workflow and Quarto that taught nothing have been replaced.
+* Workflow writes the names of repos and views as VS Code shows them, never in
+  all caps.
 * Workflow says exactly what `connect-repo` does, and then points out each step
   in its output. Output that was shown as text and again as a screenshot is now
   only a screenshot.

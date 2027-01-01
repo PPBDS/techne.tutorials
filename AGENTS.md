@@ -75,9 +75,8 @@ The version before the move to learnr2 is the git tag `last-learnr-version`.
 
 **No picture shows the list of tutorials** in the R Tutorials side bar, because
 that list changes whenever a tutorial is added, renamed or re-ordered. Collapse
-the `techne.tutorials` row or switch the side bar to the Explorer first. The
-account `davidkane9` may appear in pictures: it is the one the tutorials are
-worked through with. A picture that must be taken or retaken is marked in the
+the `techne.tutorials` row or switch the side bar to the Explorer first. Every
+picture that shows a GitHub account shows `davekane-student`. A picture that must be taken or retaken is marked in the
 `.qmd` with a `<!-- SCREENSHOT TODO (retake|crop|new): images/<file> ... -->`
 comment saying when to take it, the state to be in, what to capture and what to
 do afterwards; `SCREENSHOTS.md` is an index of those comments. A
@@ -241,7 +240,7 @@ and Terminal 1, so it adds:
 - The Panel's views are Problems, Output, Terminal and Ports. "Tab" refers only
   to the tabs that select a terminal, on the right side of the Panel, never to
   the Panel's view labels.
-- Bold verbatim UI strings (**TERMINAL**, **bash**, **R Terminal**,
+- Bold verbatim UI strings (**Terminal**, **bash**, **R Terminal**,
   **R Interactive**) only when pointing the student at something on screen. Wrinkle
   worth a parenthetical where it bites: the drop-down item is labeled "R Terminal"
   but the resulting terminal's tab is "R Interactive."
