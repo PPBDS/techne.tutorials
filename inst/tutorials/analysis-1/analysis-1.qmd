@@ -53,6 +53,8 @@ quarto render work.qmd
 
 Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page.
 
+The right-click only works in the Explorer. The Source Control view also lists your files and looks a lot like the Explorer, but **Open with Live Server** is not in its menu. If you don't see it, click the Explorer icon at the top of the Activity Bar and try again.
+
 We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
 In the bash Terminal, run `ls`.
