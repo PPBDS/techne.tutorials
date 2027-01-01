@@ -218,7 +218,7 @@ github.com
 workflow $
 ```
 
-`gh` is GitHub's own command-line tool. The line with the check mark names the account you are signed in to, so it should show your username. You sign in once per Codespace. The next time you run `connect-repo` in this one, it skips this step.
+`gh` is GitHub's own command-line tool. The line with the check mark names the account you are signed in to, so it should show your username. You sign in once per Codespace. If you choose to run `connect-repo` again --- as you sometimes will when completing more than one tutorial in a sitting --- you will not need to log in to GitHub again. GitHub already knows that you are you, at least in this Codespace.
 
 ### Exercise 3
 
