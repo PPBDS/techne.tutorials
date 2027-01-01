@@ -337,7 +337,7 @@ AGENTS.md
 workflow $
 ```
 
-`AGENTS.md` is the one file `connect-repo` put in your new folder. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything; this one tells them how to work with a beginner: use R and Quarto, show the commands they run, do only what you ask, and keep explanations short. It is your file to edit or delete. Running `connect-repo --clean workflow` would have made the repo without it. The result of `connect-repo` is a GitHub repository named `workflow` and a folder at `/workspaces/workflow`.
+`AGENTS.md` is the one file `connect-repo` put in your new folder. AI tools such as Copilot and Antigravity read a file named `AGENTS.md` before they do anything. The file tells whichever AI you use how to work with a student. It says to use R and Quarto, show the commands it runs, do only what you ask, and keep explanations short. It is your file to edit or delete. Running `connect-repo --clean workflow` would have made the repo without it. The result of `connect-repo` is a GitHub repository named `workflow` and a folder at `/workspaces/workflow`.
 
 ###
 
