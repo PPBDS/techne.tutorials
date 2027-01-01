@@ -203,7 +203,7 @@ sophistication (salvaged from the retired Primer §12.6 Theme 1):
    other.
 2. Rendering runs in a *fresh* session — packages loaded in the R Terminal are
    invisible to the render, which is why every library the document needs must be in
-   the QMD's setup chunk.
+   a code chunk in the QMD.
 3. Several R sessions can run simultaneously (R Terminal, render, AI agent), each with
    its own workspace.
 4. The isolation is usually a feature: renders start from a known-clean state, so

@@ -1,7 +1,7 @@
 ---
 title: Quarto
 author: David Kane
-description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, the setup chunk, and the difference between a Quarto document and the R Terminal."
+description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, and the difference between a Quarto document and the R Terminal."
 format: live-html
 engine: knitr
 toc: true
@@ -718,7 +718,7 @@ Indent `echo: false` again. `Cmd/Ctrl + Shift + K` to confirm that everything wo
 
 ### Exercise 7
 
-Add another code chunk option: `label: setup`. Don't forget to preface it with the hash-pipe: `#|`.
+Add another code chunk option: `label: load-packages`. Don't forget to preface it with the hash-pipe: `#|`.
 
 `Cmd/Ctrl + Shift + K`. The rendered page does not change. In the bash Terminal, run:
 
@@ -732,7 +732,7 @@ CP/CR.
 #| label: quarto-2-7
 #| echo: false
 learnr2::question(
-  "Add another code chunk option to the chunk with library(tidyverse): label: setup. Don't forget to preface it with the hash-pipe: #|. Cmd/Ctrl + Shift + K. In the bash Terminal, run cat quarto-2.qmd. CP/CR.",
+  "Add another code chunk option to the chunk with library(tidyverse): label: load-packages. Don't forget to preface it with the hash-pipe: #|. Cmd/Ctrl + Shift + K. In the bash Terminal, run cat quarto-2.qmd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -752,13 +752,13 @@ execute:
 
 ```{r}
 #| message: false
-#| label: setup
+#| label: load-packages
 library(tidyverse)
 ```
 quarto $
 ````
 
-You may label chunks however you like, but `setup` is the conventional name for the chunk that loads libraries and does other housekeeping, and readers of your code will look for it there. Every chunk label in a document must be unique.
+You may label a chunk however you like, as long as every label in a document is different. Pick a label that says what the chunk does. When a chunk fails, the error message gives its label, so you (or the AI) know where to look. In older documents, you may see `setup` as the label of the chunk that loads the packages. Quarto does not need one.
 
 ### Exercise 8
 
@@ -955,7 +955,7 @@ This tutorial covered how to create [Quarto documents](https://quarto.org/) usin
 
 ###
 
-Your document now has a YAML header, a `setup` chunk that loads libraries, and a work chunk that makes a graphic. That is the skeleton of every analysis document you will make from now on.
+Your document now has a YAML header, a chunk that loads packages, and a chunk that makes a graphic. That is the skeleton of every analysis document you will make from now on.
 
 ###
 
