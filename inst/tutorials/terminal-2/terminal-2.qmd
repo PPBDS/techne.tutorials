@@ -140,10 +140,6 @@ drwxr-xr-x 4 codespace codespace 4096 Oct 12 16:20 terminal-2
 options $
 ```
 
-Your dates will differ.
-
-###
-
 In a long list, names are in the last column and file type is in the first: a leading `d` means **d**irectory, a leading `-` means file, a leading `l` means **l**ink. Both entries here are directories: `codespace-starter`, where every Codespace begins, and `terminal-2`, the repo `connect-repo` created for you, sitting side by side under `/workspaces`. The middle columns give permissions, owner (`codespace`, the user you work as in every Codespace), size in bytes, and the date last modified.
 
 `ls -l $HOME` prints a lone `total 0`, because your home directory holds nothing but hidden files. `ls -la $HOME` combines the two options and shows them.
@@ -451,13 +447,13 @@ Make a `data/` directory, fetch a file into it, and `head` it to confirm it is w
 
 ### Exercise 2
 
-Look at the three lines that `head` printed from `data/penguins.csv`. Describe what they show.
+In your own words, explain what a CSV file looks like inside.
 
 ```{r}
 #| label: getting-and-finding-files-2
 #| echo: false
 learnr2::question(
-  "Look at the three lines that head printed from data/penguins.csv. Describe what they show.",
+  "In your own words, explain what a CSV file looks like inside.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -468,7 +464,7 @@ learnr2::question(
 
 ###
 
-The first line names the eight columns, such as species, island, and body mass. Each of the next two lines describes one penguin. Both are Adelie penguins from Torgersen island, measured in 2007, one male and one female.
+The first line has the names of the columns, with commas between them. Every line after that is one observation, such as one penguin, with its values in the same order.
 
 ###
 
@@ -558,26 +554,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show `Chinstrap` in the search box and the same word highlighted on every line of the Terminal that holds it.
-
-<!-- SCREENSHOT TODO (new): images/terminal-find.png
-Why: shows the student what the answer should look like: the search box and
-the highlighted matches.
-When: Exercise 2 of "The Terminal window", after typing Chinstrap in the
-search box.
-State: VS Code open on /workspaces/terminal-2; cat data/penguins.csv just run
-in the bash Terminal; the Terminal's search box open with Chinstrap typed in
-it.
-Capture: the Panel only, made tall enough to show ten or more lines.
-Must show: the search box with Chinstrap in it and the count of matches
-beside it; several highlighted Chinstrap lines.
-Check: the answer and the paragraph below say where the search box appears,
-what the arrows in it do and that it counts the matches. Correct them if the
-screen differs.
-Then: save as images/terminal-find.png (create the images folder if it is
-missing) and replace this comment with
-![](images/terminal-find.png){width=90%}
--->
+![](images/terminal-find.png){width=90% fig-alt="The Panel, with the lines of penguins.csv in the bash Terminal. The search box at the top right holds the word Chinstrap and says 68 of 68, and the word is highlighted on every line."}
 
 ###
 
@@ -615,22 +592,7 @@ terminal-2 $
 
 You can also start a terminal in the directory you want, with no `cd`. In the Explorer, right-click the `data` directory and choose **Open in Integrated Terminal**. A new bash Terminal opens. Run `pwd` in it. CP/CR.
 
-<!-- SCREENSHOT TODO (new): images/open-in-terminal.png
-Why: the menu that a right-click opens in the Explorer is long, and the student
-has to find one item in it.
-When: Exercise 4 of "The Terminal window", after right-clicking the data
-directory and before choosing the item.
-State: VS Code open on /workspaces/terminal-2, Explorer showing AGENTS.md,
-data and options; the menu for data open.
-Capture: the Explorer and the open menu only.
-Must show: data selected in the Explorer; the menu, with a red box around
-Open in Integrated Terminal.
-Check: the name of the menu item in the exercise above. Correct the prose and
-the text of the question if the menu words it differently.
-Then: save as images/open-in-terminal.png (create the images folder if it is
-missing) and replace this comment with
-![](images/open-in-terminal.png){width=60%}
--->
+![](images/open-in-terminal.png){width=60% fig-alt="The Explorer, with the data directory selected and its menu open. A red outline marks the choice Open in Integrated Terminal."}
 
 ```{r}
 #| label: the-terminal-window-4
@@ -658,7 +620,9 @@ You now have one more terminal than you need. Close the new one with its trash c
 
 ### Exercise 5
 
-The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **TERMINAL**. One of them, just left of the `X`, is a small square drawn as four corners. Point at it and VS Code names it **Maximize Panel**. Click it, and the Panel grows to fill the space the Editor had.
+The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word **Terminal**. One of them, just left of the `X`, is a small square drawn as four corners. Point at it and VS Code names it **Maximize Panel**. Click it, and the Panel grows to fill the space the Editor had.
+
+![](images/maximize-panel.png){width=90% fig-alt="The top edge of the Panel, with a red outline around the Maximize Panel icon, just left of the X."}
 
 Paste a screenshot of the whole VS Code window with the Panel at full size.
 
@@ -666,7 +630,7 @@ Paste a screenshot of the whole VS Code window with the Panel at full size.
 #| label: the-terminal-window-5
 #| echo: false
 learnr2::question(
-  "The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word TERMINAL. One of them, just left of the X, is a small square drawn as four corners. Point at it and VS Code names it Maximize Panel. Click it, and the Panel grows to fill the space the Editor had. Paste a screenshot of the whole VS Code window with the Panel at full size.",
+  "The Panel is small, and it does not have to be. Find the row of icons at the top right of the Panel, on the same line as the word Terminal. One of them, just left of the X, is a small square drawn as four corners. Point at it and VS Code names it Maximize Panel. Click it, and the Panel grows to fill the space the Editor had. Paste a screenshot of the whole VS Code window with the Panel at full size.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -677,25 +641,6 @@ learnr2::question(
 ###
 
 Your screenshot should show the Terminal filling the window from just below the top bar to the Status Bar, with no Editor above it. The icon you clicked is now highlighted, and its name has changed to **Restore Panel**.
-
-<!-- SCREENSHOT TODO (new): images/maximize-panel.png
-Why: the icon is small and unlabeled, and no earlier tutorial points at it.
-When: Exercise 5 of "The Terminal window", before clicking the icon.
-State: VS Code open on /workspaces/terminal-2, one bash Terminal, the Panel at
-its usual size.
-Capture: the top edge of the Panel only, from the word TERMINAL to the icons
-at its right end.
-Must show: the row of icons, with a red box around the one that makes the
-Panel larger.
-Check: the exercise calls the icon a small square drawn as four corners, named
-Maximize Panel, and says it is highlighted and named Restore Panel afterwards. Correct the prose, the text of the question and the
-answer if the icon looks different.
-Then: save as images/maximize-panel.png (create the images folder if it is
-missing) and replace this comment with
-![](images/maximize-panel.png){width=90%}
-and move the picture up, to just above the sentence that begins "Paste a
-screenshot of the whole VS Code window".
--->
 
 ###
 
@@ -919,11 +864,7 @@ uv 0.14.0 (x86_64-unknown-linux-musl)
 terminal-2 $
 ```
 
-Your version number may differ.
-
-###
-
-[uv](https://docs.astral.sh/uv/) is a fast, modern tool for managing Python environments and packages. When our Codespace image was built, uv created the venv (`uv venv /opt/venv`) and installed a locked list of data science packages into it (`uv pip install`). There is usually **one R** on a machine, with packages in a shared library, but often **many Pythons**, each project carrying its own venv so its packages cannot conflict with another project's. Tools like uv manage that. When an agent runs `uv pip install ...` or `uv run ...`, it is working inside this system.
+[uv](https://docs.astral.sh/uv/) is a fast, modern tool for managing Python environments and packages. When our Codespace image was built, uv created the venv (`uv venv /opt/venv`) and installed a locked list of data science packages into it (`uv pip install`). A **virtual environment**, or venv, is a private Python installation with its own packages. There is usually **one R** on a machine, with packages in a shared library, but often **many Pythons**, each project carrying its own venv so its packages cannot conflict with another project's. Tools like uv manage that. When an agent runs `uv pip install ...` or `uv run ...`, it is working inside this system.
 
 ### Exercise 8
 
@@ -979,10 +920,6 @@ terminal-2 $ rm add.R add.py
 terminal-2 $
 ```
 
-Your version number may differ.
-
-###
-
 **pandas** is Python's rough equivalent of the tidyverse's data-manipulation tools, and it was already installed --- along with **numpy**, **matplotlib**, **seaborn**, **scikit-learn**, and the rest of the standard Python data science stack --- because uv baked them into the venv when the image was built. On a random laptop, `python -c 'import pandas'` might fail with `ModuleNotFoundError`. In our Codespaces it works.
 
 ### Exercise 10
@@ -1014,10 +951,6 @@ Quarto 1.10.19
 [✓] Checking Quarto installation......OK
 ...
 ```
-
-The version numbers of the dependencies may differ.
-
-###
 
 `quarto check` inspects the whole Quarto installation --- the rendering engines, R, Python --- and reports what works. It is the first thing to run (or to let an AI run) when rendering breaks mysteriously. `Cmd/Ctrl + Shift + K` runs this same `quarto` program. So do `quarto render` and `quarto publish`.
 

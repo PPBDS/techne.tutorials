@@ -39,7 +39,7 @@ Create a repo named `code` for the files you will make in this tutorial, and con
 connect-repo code
 ```
 
-If a sign-in message appears, follow it. The VS Code window usually switches to the new folder by itself. Click **Trust Folder & Continue** if VS Code asks. If the window does not switch, use `File -> Open Folder...`, type `/workspaces/code`, and press **OK**. This tutorial keeps running in your browser tab either way.
+If a sign-in message appears, follow it. The VS Code window switches to the new folder by itself. Click **Trust Folder & Continue** if VS Code asks.
 
 In a bash Terminal, run `pwd`. CP/CR.
 
@@ -47,7 +47,7 @@ In a bash Terminal, run `pwd`. CP/CR.
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Create a repo named code for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo code. If the VS Code window does not switch to the new folder by itself, use File -> Open Folder..., type /workspaces/code, and press OK. In a bash Terminal, run pwd. CP/CR.",
+  "Create a repo named code for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo code. Click Trust Folder & Continue if VS Code asks. In a bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -61,21 +61,19 @@ code $ pwd
 code $
 ```
 
-Stop and fix the open folder if your result still ends in `codespace-starter`. All work in this tutorial belongs in `/workspaces/code`.
+All of your work in this tutorial belongs in `/workspaces/code`.
 
 ###
 
-Your repo lives in two places: this folder and `github.com`. `connect-repo` created (or found) both. The `codespace-starter` folder still sits beside yours at `/workspaces/codespace-starter` --- it belongs to the course.
+Your repo lives in two places: this folder and `github.com`. `connect-repo` created (or found) both, and connected them, so that you can send your work from one to the other. The `codespace-starter` folder still sits beside yours at `/workspaces/codespace-starter` --- it belongs to the course.
 
 ###
 
-The terminal that started this tutorial is "busy" running it. Its tab, on the right side of the Panel, is labeled **R Tutorial**. (If `connect-repo` switched your window, that tab is gone from the Panel, but the tutorial keeps running. Either way, you cannot type R commands there.)
-
-To run R commands while the tutorial is open, open a second R Terminal. Click the small down arrow in the top right of the Panel, next to the `+` button. From the drop-down menu, select **R Terminal**.
+To run R commands, you need an R Terminal. Click the small down arrow in the top right of the Panel, next to the `+` button. From the drop-down menu, select **R Terminal**.
 
 ![](images/new-r-terminal.png){width=70%}
 
-You can switch between terminals by clicking their tabs on the right side of the Panel, such as **bash** or **R Tutorial**, to bring a different terminal into view. (The tab for the R Terminal you just opened is labeled **R Interactive**.)
+You can switch between terminals by clicking their tabs on the right side of the Panel, such as **bash** or **R Interactive**, to bring a different terminal into view. (The tab for the R Terminal you just opened is labeled **R Interactive**.)
 
 ## Packages
 
@@ -220,17 +218,17 @@ R 4.6.2> library(tidyverse)
 R 4.6.2> 
 ```
 
-Most packages, like **learnr2**, print nothing when they load. The **tidyverse** prints a message because it is a family of packages: one `library()` command loads them all.
+Most packages, like **learnr2**, print nothing when they load. The **tidyverse** prints a message because it is a family of packages: one `library()` command loads them all. The message lists the nine core packages and the version of each.
 
 ### Exercise 5
 
-Describe what the message from `library(tidyverse)` shows.
+In your own words, explain why `library(tidyverse)` prints a message when most packages print nothing.
 
 ```{r}
 #| label: packages-5
 #| echo: false
 learnr2::question(
-  "Describe what the message from library(tidyverse) shows.",
+  "In your own words, explain why library(tidyverse) prints a message when most packages print nothing.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -241,11 +239,11 @@ learnr2::question(
 
 ###
 
-The message lists the nine core packages that were just loaded, each with its version number, and then two conflicts. Each conflict is a function name that exists in two packages, like `filter()` in **dplyr** and **stats**. The last-loaded package wins, so `filter()` now means `dplyr::filter()`.
+The **tidyverse** is a family of packages. One `library()` command loads all of them, and the message lists what was loaded.
 
 ###
 
-A masked function is still there. To use the other version, put the name of its package in front: `stats::filter()`.
+The message ends with two conflicts. Each is a function name that exists in two packages, like `filter()` in **dplyr** and **stats**. The package loaded last wins, so `filter()` now means `dplyr::filter()`. To use the other version, put the name of its package in front: `stats::filter()`.
 
 ## Script 1
 
@@ -286,7 +284,7 @@ CP/CR.
 #| label: script-1-1
 #| echo: false
 learnr2::question(
-  "Create a new R script: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one; check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
+  "Create a new R script: File -> New File ... from the Application Menu, then select R Document. Type two lines into the file: 5 + 5 on the first, 6 * 3 on the second. Save it as script-1.R, inside the code repo. The file name must end in .R or .r. The folder VS Code suggests in the save dialog is not always the right one. Check that it is /workspaces/code. In the bash Terminal, run cat script-1.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -414,13 +412,13 @@ R 4.6.2>
 
 ### Exercise 5
 
-Describe what the output of `ls()` and `x` shows.
+In your own words, explain what `ls()` does in the R Terminal.
 
 ```{r}
 #| label: script-1-5
 #| echo: false
 learnr2::question(
-  "Describe what the output of ls() and x shows.",
+  "In your own words, explain what ls() does in the R Terminal.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -431,11 +429,11 @@ learnr2::question(
 
 ###
 
-The output of `ls()` shows one name, `"x"`, and the output of `x` shows one number, 10. There is only one object in this R session, and it holds the sum from the first line of the script. The result of `6 * 3` is not listed, because the script never gave it a name.
+`ls()` lists the objects in my environment, which are the values I have given a name. Mine has only one, called `x`.
 
 ###
 
-Look in the environment, not only at the script, when something seems wrong. An object keeps its old value until you run the line that changes it.
+The result of `6 * 3` is not in the list, because the script never gave it a name. R printed it and then forgot it.
 
 ### Exercise 6
 
@@ -710,7 +708,7 @@ CP/CR.
 #| label: script-2-4
 #| echo: false
 learnr2::question(
-  "Now make a plot. Match the exact one shown (a histogram of carat, the weight, among the 50,000 diamonds in the diamonds dataset), and run the code yourself, line by line. Skip a line after your comment. Ask AI to recreate this chart in script-2.R, describing it in words or showing AI the image itself. Advice you should feel free to give to the AI: the title should mention the key variables, the subjects of the plot; the subtitle should provide the key takeaway, the one sentence that you want viewers to remember; the caption should mention the data source. Run the script interactively, line by line, using Cmd/Ctrl + Enter. If there are problems, show AI the errors and let it fix them. It will probably take a few iterations to get something close. In the bash Terminal, run cat script-2.R. CP/CR.",
+  "Now make a plot. Match the exact one shown (a histogram of carat, the weight, among the 50,000 diamonds in the diamonds dataset), and run the code yourself, line by line. Skip a line after your comment. Ask AI to recreate this chart in script-2.R, describing it in words or showing AI the image itself. Advice you should feel free to give to the AI: the title should mention the key variables, the subjects of the plot. The subtitle should provide the key takeaway, the one sentence that you want viewers to remember. The caption should mention the data source. Run the script interactively, line by line, using Cmd/Ctrl + Enter. If there are problems, show AI the errors and let it fix them. It will probably take a few iterations to get something close. In the bash Terminal, run cat script-2.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

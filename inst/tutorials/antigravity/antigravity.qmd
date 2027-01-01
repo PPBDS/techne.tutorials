@@ -257,7 +257,7 @@ Press `esc` to leave this view.
 
 ###
 
-The models differ in speed and cost, and they are not all Google's: Claude comes from Anthropic and GPT from OpenAI. The list changes often, so yours may differ. "Effort" sets how long the model thinks before it answers. The default model and effort are fine for this course.
+The models differ in speed and cost, and they are not all Google's: Claude comes from Anthropic and GPT from OpenAI. The list changes often. "Effort" sets how long the model thinks before it answers. The default model and effort are fine for this course.
 
 ## Using Antigravity
 
@@ -306,21 +306,21 @@ learnr2::question(
 
 ###
 
-Antigravity turned your sentence into a command, ran it, and read the result. That is what makes it an *agent* rather than a chat window. Your output will differ from ours, because the exact commands depend on how it reads your request.
+Antigravity turned your sentence into a command, ran it, and read the result. That is what makes it an **agent**. A chat window can only answer you, but an agent can also act. Ask twice and the words of the answer change, because the model writes a new answer each time.
 
 ###
 
-`connect-repo` put `AGENTS.md` in your repo when it created it. Antigravity, Copilot, and the other AI tools read a file named `AGENTS.md` before they do anything, and follow its instructions. This one tells them how to work with a beginner: use R, Quarto, and GitHub Pages, show you the commands they run, and do only what you ask. It is your file to edit or delete.
+`connect-repo` put `AGENTS.md` in your repo when it created it. Antigravity, Copilot, and the other AI tools read a file named `AGENTS.md` before they do anything, and follow its instructions. The file tells whichever AI you use how to work with a student: use R, Quarto, and GitHub Pages, show you the commands it runs, and do only what you ask. It is your file to edit or delete.
 
 ### Exercise 2
 
-Describe what Antigravity's answer shows about your repository.
+In your own words, explain what makes Antigravity an agent rather than a chat window.
 
 ```{r}
 #| label: using-antigravity-2
 #| echo: false
 learnr2::question(
-  "Describe what Antigravity's answer shows about your repository.",
+  "In your own words, explain what makes Antigravity an agent rather than a chat window.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -331,7 +331,7 @@ learnr2::question(
 
 ###
 
-The answer lists each item in the repository, with a short description beside it. There are only two: `.git`, where Git keeps its records, and `AGENTS.md`, the instructions for AI tools. The repository is nearly empty, because we have not made anything in it yet.
+A chat window can only answer me. Antigravity can also act: it turned my request into a command, ran the command, and read the result.
 
 ###
 
@@ -408,7 +408,7 @@ learnr2::question(
 
 ###
 
-Antigravity ran `wc -l README.md` and read the number from its output rather than guessing. Our two sentences count as one line because `wc -l` counts line breaks, not sentences; your number may differ. In the second bash Terminal, `wc -l README.md` gives you the same number, which is how you check an agent's claim.
+Antigravity ran `wc -l README.md` and read the number from its output rather than guessing. Our two sentences count as one line because `wc -l` counts line breaks, not sentences. In the second bash Terminal, `wc -l README.md` gives you the same number, which is how you check an agent's claim.
 
 ### Exercise 5
 
@@ -479,7 +479,7 @@ antigravity $
 
 ###
 
-`origin/main` beside `HEAD -> main` means the push landed. Never take an agent's word for a commit or a push. `git log` takes two seconds and settles it.
+The words `origin/main` in that line mean that GitHub has the commit, so the push worked. An agent sometimes reports success when a push has failed, and `git log` shows what really happened.
 
 ### Exercise 7
 
@@ -618,10 +618,6 @@ library(tidyverse)
 antigravity $
 ````
 
-Yours will differ in small ways.
-
-###
-
 You know what each of these lines does, because you have typed them yourself. That is what lets you check an agent's work: read the file, and look for the title, your name, `echo: false`, and `library(tidyverse)`. If something is missing, tell Antigravity what to fix.
 
 ### Exercise 2
@@ -694,7 +690,7 @@ ggplot2::ggplot(ggplot2::diamonds, ggplot2::aes(x = cut)) +
   )
 ```
 
-Yours will differ, because Antigravity chooses the words and perhaps the colors.
+You did not say what the title should be, so Antigravity chose the words. Anything you leave out of a request, an agent decides for you.
 
 ###
 
@@ -788,10 +784,6 @@ b72c4d9 (HEAD -> main, origin/main, origin/HEAD) Add diamonds analysis and .giti
 antigravity $
 ```
 
-Your codes and messages will differ.
-
-###
-
 The `-3` limits the list to the three most recent commits, and this repo has only two so far. As before, look for `origin/main` on the top line: it means that your newest commit is on GitHub, whatever Antigravity said.
 
 ### Exercise 7
@@ -822,17 +814,17 @@ https://your-username.github.io/antigravity/
 
 ###
 
-Publishing puts your work in front of other people, so it is a good step to take with your own hands, after you have looked at the page.
+Publishing puts your work in front of other people, and anyone with the address can read it. Look at the page first, so that you find the mistakes before they do.
 
 ### Exercise 8
 
-Describe what your published page shows.
+In your own words, explain why you should look at a page before you publish it.
 
 ```{r}
 #| label: a-first-analysis-8
 #| echo: false
 learnr2::question(
-  "Describe what your published page shows.",
+  "In your own words, explain why you should look at a page before you publish it.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -843,7 +835,7 @@ learnr2::question(
 
 ###
 
-The page shows the title "Diamonds," my name, and one bar chart of the number of diamonds of each cut. The bars rise from Fair to Ideal, and none of the code appears. A reader sees only the finished result: most of these diamonds are well cut.
+Publishing puts my work in front of other people. Anyone with the address can read it, so I should find the mistakes before they do.
 
 ###
 

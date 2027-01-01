@@ -138,7 +138,7 @@ Why `--public`? A public repo is visible to anyone on the internet. A private re
 
 ### Exercise 3
 
-Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/github-2` in the box, and press **OK**. The window reloads, and VS Code asks whether you trust the authors of the files in this folder --- click **Trust Folder & Continue**. This tutorial is in its own browser tab and keeps working, just as it does when `connect-repo` switches folders. If it ever stops responding, reload the tab. Your answers are saved in your browser.
+Point VS Code at your new repo: `File -> Open Folder...`, type `/workspaces/github-2` in the box, and press **OK**. The window reloads, and VS Code asks whether you trust the authors of the files in this folder --- click **Trust Folder & Continue**. This tutorial is in its own browser tab and keeps working.
 
 Then, in the bash Terminal (the reload opens a fresh one, already in `/workspaces/github-2`), run `ls -a`. CP/CR.
 
@@ -216,7 +216,7 @@ github-2 $
 
 ###
 
-`git status` shows the same information as the Source Control view, in text form. Open that view and you will see the same three files, each with a "U" for **U**ntracked: the file is on disk, but Git is not keeping a history of it. Knowing the text version means you know what the buttons actually do, and it is how you check up on an AI agent's work in your repo.
+`git status` shows the same information as the Source Control view, in text form. Open that view and you will see the same three files, each with a "U" for **U**ntracked: the file is on disk, but Git is not keeping a history of it. The Explorer shows the same letter beside each file's name.
 
 ### Exercise 2
 
@@ -300,7 +300,7 @@ Date:   Tue Oct 13 00:05:06 2026 +0000
 github-2 $
 ```
 
-The long string after `commit` is the commit's address, and yours will differ. Git often shortens it to the first seven characters, as in the output of `git commit`. `root-commit` marks the first commit in the repo's entire history.
+The long string after `commit` is the commit's address. Git makes a new one for every commit, so no two are the same. Git often shortens it to the first seven characters, as in the output of `git commit`. `root-commit` marks the first commit in the repo's entire history.
 
 ###
 
@@ -378,17 +378,17 @@ Changes not staged for commit:
 github-2 $
 ```
 
-The Source Control view shows the same split, with `work.qmd` under **Staged Changes** and `work.html` under **Changes**.
+The Source Control view shows the same split, with `work.qmd` under **Staged Changes** and `work.html` under **Changes**. A commit saves only what is staged, so a commit made now would include `work.qmd` and leave `work.html` for later.
 
 ### Exercise 6
 
-Describe what the output of `git status` shows.
+In your own words, explain what would happen to your two changed files if you committed now.
 
 ```{r}
 #| label: staging-and-committing-6
 #| echo: false
 learnr2::question(
-  "Describe what the output of git status shows.",
+  "In your own words, explain what would happen to your two changed files if you committed now.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -399,7 +399,7 @@ learnr2::question(
 
 ###
 
-The output shows two modified files on the `main` branch, in two separate groups. `work.qmd` is under "Changes to be committed," and `work.html` is under "Changes not staged for commit." That means a commit made now would include the new version of `work.qmd` but not the new version of `work.html`.
+The commit would include `work.qmd`, because that file is staged. It would leave out `work.html`, which has changed but is not staged.
 
 ###
 
@@ -548,7 +548,7 @@ Three commits, newest first, matching your `git log`. GitHub has exactly the his
 
 ###
 
-Click the title of any commit on that page, and GitHub shows which lines it added and which it removed. When an AI agent commits to your repo, that is the page to read to see what it changed.
+Click the title of any commit on that page, and GitHub shows which lines it added and which it removed. The page is public, like the repo, so anyone can see how your work changed over time.
 
 ## The gh-pages branch
 
@@ -574,7 +574,7 @@ learnr2::question(
 
 ###
 
-Your screenshot should show the title, your name, and the plot, with no code. Your plot will differ from ours. Our code:
+Your screenshot should show the title, your name, and the plot, with no code. Our code:
 
 ```r
 ggplot(mpg, aes(x = displ, y = hwy, color = class)) +
@@ -1000,7 +1000,7 @@ Our two Codespaces:
 
 ###
 
-Every active Codespace counts against your free Codespace hours. Get in the habit of visiting this page and cleaning up --- stopped Codespaces cost storage, deleted ones cost nothing.
+Every active Codespace counts against your free Codespace hours. Stopped Codespaces use none of those hours, but they still take up storage. Deleted ones cost nothing.
 
 ### Exercise 2
 
@@ -1036,13 +1036,13 @@ The machine that wrote the newest commit no longer exists, and the commit surviv
 
 ### Exercise 3
 
-Describe the history that `git log --oneline` shows.
+In your own words, explain why the commit is still here when the machine that made it is gone.
 
 ```{r}
 #| label: disposable-desks-3
 #| echo: false
 learnr2::question(
-  "Describe the history that git log --oneline shows.",
+  "In your own words, explain why the commit is still here when the machine that made it is gone.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -1053,11 +1053,11 @@ learnr2::question(
 
 ###
 
-The log shows five commits, one per line, with the newest at the top and the first version at the bottom. The messages tell the story in order: an initial version, a sentence, an updated page, a graphic, and a line from the second machine. `main` and `origin/main` are both on the newest commit, so this Codespace and GitHub have the same history.
+I pushed the commit to GitHub before I deleted the Codespace. GitHub kept it, and this Codespace got a copy when I pulled.
 
 ###
 
-The messages are the only part of this list that you wrote. "Add graphic" will still make sense a year from now, and "stuff" would not.
+The list runs from the newest commit at the top to the first one at the bottom. The messages are the only part that you wrote. "Add graphic" will still make sense a year from now, and "stuff" would not.
 
 ## Summary
 

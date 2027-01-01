@@ -106,7 +106,7 @@ codespace-starter $
 
 Your new repo and `codespace-starter` sit side by side under `/workspaces` in this same Codespace. `codespace-starter` is the checkout GitHub read to build this machine, and its `.devcontainer/devcontainer.json` is the file that configured it.
 
-`student-AGENTS.md` is the file `connect-repo` copies into each new repo as `AGENTS.md`, like the one in your `our-codespace-starter` repo: a few lines telling AI tools how to work with a beginner. It has a different name here so that AI tools working on `codespace-starter` itself do not take it as their own instructions.
+`student-AGENTS.md` is the file `connect-repo` copies into each new repo as `AGENTS.md`, like the one in your `our-codespace-starter` repo: a few lines that tell whichever AI you use how to work with a student. It has a different name here so that AI tools working on `codespace-starter` itself do not take it as their own instructions.
 
 ## Codespace Starter Devcontainer
 

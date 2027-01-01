@@ -587,15 +587,7 @@ learnr2::question(
 
 ###
 
-<!-- SCREENSHOT TODO (new): images/tokens-empty.png
-Why: shows the student the page the answer should show: the list of classic tokens before any exists.
-When: Exercise 1 of "What Does Not Belong In A Repo", before the token of Exercise 2 is created.
-State: a browser tab at https://github.com/settings/tokens, signed in to an account that has no classic tokens. Do not delete tokens that are in use to get there; use another account.
-Capture: the browser page, cropped to the left menu and the Personal access tokens (classic) section.
-Must show: the heading Personal access tokens (classic); the empty list; Tokens (classic) selected in the left menu.
-Must not show: any account name other than davidkane9, or any email address.
-Then: save as images/tokens-empty.png (create the images folder if it is missing) and replace this comment with ![](images/tokens-empty.png){width=90%}
--->
+![](images/tokens-empty.png){width=90% fig-alt="The page of classic personal access tokens on GitHub. The list is empty and says No personal access token created."}
 
 For most students the list is empty. A **token** is a password made for programs rather than people. It has a job description attached and an expiry date, and you can revoke it without changing anything else about your account.
 
@@ -631,7 +623,7 @@ The list now shows a token named `Codespaces` with its expiration date, and noth
 
 ### Exercise 3
 
-Your second secret is a Census API key, which the **tidycensus** package reads from the environment whenever you pull US Census data. Request a free one at <https://api.census.gov/data/key_signup.html> and click the activation link in the message that arrives; the key is in that same email. Paste the **first ten characters** of the key below, and no more. We never put a whole key anywhere that is saved.
+Your second secret is a Census API key, which the **tidycensus** package reads from the environment whenever you pull US Census data. Request a free one at <https://api.census.gov/data/key_signup.html> and click the activation link in the message that arrives. The key is in that same email. Paste the **first ten characters** of the key below, and no more. We never put a whole key anywhere that is saved.
 
 ```{r}
 #| label: what-does-not-belong-in-a-repo-3

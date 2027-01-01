@@ -203,7 +203,7 @@ Download the DuckDB database `seda_2025.duckdb` to your own computer: open this 
 https://github.com/PPBDS/techne.tutorials/raw/refs/heads/main/inst/tutorials/analysis-5/data/seda_2025.duckdb
 ```
 
-Now move it into the Codespace by hand. Open your Downloads folder beside the browser window and drag `seda_2025.duckdb` onto the `data` folder in the VS Code Explorer. Copy and paste works too: copy the file in your Downloads folder, click the `data` folder in the Explorer, and paste. The upload takes a moment; the file is 27 MB.
+Now move it into the Codespace by hand. Open your Downloads folder beside the browser window and drag `seda_2025.duckdb` onto the `data` folder in the VS Code Explorer. Copy and paste works too: copy the file in your Downloads folder, click the `data` folder in the Explorer, and paste. The upload takes a moment, because the file is 27 MB.
 
 In the bash Terminal, run `ls -lh data`.
 
@@ -230,7 +230,7 @@ analysis-5 $
 
 ###
 
-Your Codespace is a different computer from the one in front of you. The URL put the file on your laptop; the drag sent a copy across the network into `/workspaces/analysis-5/data`, the only place your code can see it. Until now a command fetched each file straight into the Codespace, which is faster, but files you already have, or that reach you by email, go in this way.
+Your Codespace is a different computer from the one in front of you. The URL put the file on your laptop. The drag sent a copy across the network into `/workspaces/analysis-5/data`, the only place your code can see it. Until now a command fetched each file straight into the Codespace, which is faster, but files you already have, or that reach you by email, go in this way.
 
 ###
 

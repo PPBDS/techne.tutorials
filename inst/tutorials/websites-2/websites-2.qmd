@@ -166,7 +166,7 @@ learnr2::question(
 
 ###
 
-Our code came from an AI. Yours will differ:
+Our code came from an AI:
 
 ```r
 data("billboard", package = "tidyr")
@@ -492,7 +492,7 @@ Save the file. In the bash Terminal, run `cat _quarto.yml`. CP/CR.
 #| label: navigation-1
 #| echo: false
 learnr2::question(
-  "Let's create a drop-down menu called \"Sources\" which leads to both of the new pages. In _quarto.yml, change the navbar section so that the list below left has three entries: an entry with href: index.qmd and text: Home; then an entry with text: Sources and a menu containing two items, one with href: source-1.qmd and text: Source 1 and one with href: source-2.qmd and text: Source 2; then about.qmd. Save the file. In the bash Terminal, run cat _quarto.yml. CP/CR.",
+  "Let's create a drop-down menu called \"Sources\" which leads to both of the new pages. In _quarto.yml, change the navbar section so that the list below left has three entries. The first has href: index.qmd and text: Home. The second has text: Sources and a menu containing two items, one with href: source-1.qmd and text: Source 1 and one with href: source-2.qmd and text: Source 2. The third is about.qmd. Save the file. In the bash Terminal, run cat _quarto.yml. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -555,17 +555,21 @@ learnr2::question(
 
 ###
 
+The bar comes from `_quarto.yml`, so it is the same on every page. A reader can get from any page to any other.
+
+###
+
 If the site does not appear, the usual reason is indentation. In a YAML file, `menu:` must line up with the `text:` above it, and the entries below `menu:` must be indented further.
 
 ### Exercise 3
 
-Describe what the navigation bar of your site shows.
+In your own words, explain why the navigation bar is the same on every page of your site.
 
 ```{r}
 #| label: navigation-3
 #| echo: false
 learnr2::question(
-  "Describe what the navigation bar of your site shows.",
+  "In your own words, explain why the navigation bar is the same on every page of your site.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -576,11 +580,11 @@ learnr2::question(
 
 ###
 
-The bar runs across the top of the page and shows the site title, "Websites 2," followed by Home, Sources, and About. Sources has a small arrow beside it and opens to show Source 1 and Source 2. The bar is the same on every page, so a reader can get from any page to any other.
+The bar comes from `_quarto.yml`, which holds the settings for the whole site. It does not belong to any one page.
 
 ###
 
-The bar comes from `_quarto.yml`, not from any one page. Change it there, render, and it changes on every page.
+To change the bar, edit `_quarto.yml` and render. It then changes on every page at once.
 
 ### Exercise 4
 
@@ -653,7 +657,7 @@ learnr2::question(
 
 ###
 
-Yours will differ, here and in the rest of this section, because your plot is different.
+The code in your file prepares the data for your own plot, so the columns in the rest of this section are yours and not ours.
 
 ```{.output}
 websites-2 $ cat process_data.R
@@ -867,7 +871,7 @@ Save the file. In the bash Terminal, run `cat make_plot.R`. CP/CR.
 #| label: scripts-and-saved-results-6
 #| echo: false
 learnr2::question(
-  "Use File -> New File... to create make_plot.R. The script should do four things: load the tidyverse with library(tidyverse); read the saved tibble with x <- read_rds(\"clean_data.rds\"); build the plot, using the ggplot() pipe from index.qmd and starting from x, and assign it to an object named billboard_plot; and save the plot with ggsave(\"billboard.png\", billboard_plot). Save the file. In the bash Terminal, run cat make_plot.R. CP/CR.",
+  "Use File -> New File... to create make_plot.R. The script should do four things. Load the tidyverse with library(tidyverse). Read the saved tibble with x <- read_rds(\"clean_data.rds\"). Build the plot, using the ggplot() pipe from index.qmd and starting from x, and assign it to an object named billboard_plot. Save the plot with ggsave(\"billboard.png\", billboard_plot). Save the file. In the bash Terminal, run cat make_plot.R. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

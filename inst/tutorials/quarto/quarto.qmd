@@ -290,7 +290,7 @@ At the far right, the box-with-an-arrow icon is the "Open in Browser" button, wh
 
 ### Exercise 5
 
-Look at the list of terminals on the righthand side of the Panel. It shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document. (If the window did not switch after `connect-repo`, the list also holds the terminals you opened earlier.)
+Look at the list of terminals on the righthand side of the Panel. It shows two entries. The first, `bash`, is the terminal the Codespace opened when it switched to your new folder. The second, `Quarto Preview`, is a terminal that VS Code opened just now: it is where the `quarto preview` command is running, which is what generates the rendered document.
 
 ###
 

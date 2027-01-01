@@ -218,7 +218,7 @@ codespace typed, every other field left as it was.
 Capture: only the form.
 Must show: codespace in the name field and the button that creates the key, with a
 red box around each.
-Must not show: any key, whole or in part, or any account name other than davidkane9, or any email address.
+Must not show: any key, whole or in part, or any account name other than davekane-student, or any email address.
 Take the picture before the key exists.
 Check: the names of buttons, links and headings in this exercise and in this
 comment were not compared with the live page. Correct any that differ, as the

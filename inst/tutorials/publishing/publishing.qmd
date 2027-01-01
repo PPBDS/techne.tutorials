@@ -39,15 +39,13 @@ Create a repo named `publishing` for the files you will make in this tutorial, a
 connect-repo publishing
 ```
 
-If VS Code does not switch to the new folder by itself, use `File -> Open Folder...` to open `/workspaces/publishing`.
-
-Then, in a new bash Terminal, run `pwd`. CP/CR.
+In the bash Terminal, run `pwd`. CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "Create a repo named publishing for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo publishing. If VS Code does not switch to the new folder by itself, use File -> Open Folder... to open /workspaces/publishing. Then, in a new bash Terminal, run pwd. CP/CR.",
+  "Create a repo named publishing for the files you will make in this tutorial, and connect to it. In the bash Terminal, run connect-repo publishing. In the bash Terminal, run pwd. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -61,7 +59,7 @@ publishing $ pwd
 publishing $
 ```
 
-Stop and fix the open folder if your result does not end in `publishing`. Your repo's name will be part of your web page's address.
+Your repo's name will be part of your web page's address.
 
 ## work.qmd
 
@@ -524,17 +522,17 @@ nothing added to commit but untracked files present (use "git add" to track)
 publishing $
 ```
 
-If `work_files/` or `work_cache/` is in your list, check the spelling in `.gitignore`, and that each name is on its own line.
+`git status` lists the files that Git has not saved yet. `work_files` and `work_cache` are not in the list, because Git leaves alone everything that `.gitignore` names. If one of them is in your list, check the spelling in `.gitignore`, and that each name is on its own line.
 
 ### Exercise 4
 
-Describe what the output of `git status` shows.
+In your own words, explain what the `.gitignore` file does.
 
 ```{r}
 #| label: git-4
 #| echo: false
 learnr2::question(
-  "Describe what the output of git status shows.",
+  "In your own words, explain what the .gitignore file does.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -545,7 +543,7 @@ learnr2::question(
 
 ###
 
-The output shows a repo on the `main` branch with no commits yet and four untracked files: `.gitignore`, `AGENTS.md`, `work.html`, and `work.qmd`. The two directories that rendering made, `work_files` and `work_cache`, are not in the list. That means `.gitignore` is working, and these four files are the ones that will go into the first commit.
+It tells Git which files and directories to leave alone. They stay in my Codespace, but Git does not save them or send them to GitHub.
 
 ###
 
@@ -581,11 +579,11 @@ publishing $ git log --oneline -3
 publishing $
 ```
 
-`--oneline` puts each commit on one line, and `-3` shows at most the last three. You have only one so far. The first seven characters are the commit's ID, so yours will differ.
+`--oneline` puts each commit on one line, and `-3` shows at most the last three. You have only one so far. Git gives every commit its own ID, and the seven characters at the start of the line are the short form of it.
 
 ###
 
-`main` is the branch in your Codespace, and `origin/main` is the copy on GitHub. Both names on the same line mean that the two agree: your push worked. If `origin/main` is missing or on an older line, you have committed but not pushed.
+The words `origin/main` mean that GitHub has the commit, so your push worked. If they are missing or on an older line, you have committed but not pushed.
 
 ###
 
@@ -659,11 +657,11 @@ To https://github.com/your-username/publishing.git
 publishing $
 ```
 
-The line `fatal: pathspec '.' did not match any files` looks alarming but is harmless. The brand-new `gh-pages` branch simply had nothing in it yet. The line to look for is `[✓] Published to`.
+The line `fatal: pathspec '.' did not match any files` looks alarming but is harmless. The line to look for is `[✓] Published to`.
 
 ###
 
-`quarto publish` rendered your document again and put the resulting page on a separate Git branch called `gh-pages`, apart from your own files on `main`. GitHub Pages serves that branch as a website.
+`quarto publish` rendered your document again and sent the resulting page to GitHub, where it is kept apart from your own files under the name `gh-pages`. GitHub Pages serves that page to anyone who asks for it.
 
 ### Exercise 2
 
@@ -695,13 +693,13 @@ Anyone you send this URL to can read the page, even when your Codespace is stopp
 
 ### Exercise 3
 
-Look at your published page. Describe what this web page shows.
+Look at your published page. In your own words, explain who can read it, and when.
 
 ```{r}
 #| label: the-web-3
 #| echo: false
 learnr2::question(
-  "Look at your published page. Describe what this web page shows.",
+  "Look at your published page. In your own words, explain who can read it, and when.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -712,7 +710,7 @@ learnr2::question(
 
 ###
 
-The page shows the title, "Fuel Economy," with my name below it, and then a scatterplot of highway mileage against engine size for 234 cars. The points slope downward, from small engines with high mileage to large engines with low mileage, and no code appears anywhere. A reader sees only the finished result: bigger engines generally mean fewer miles per gallon.
+Anyone who has the address can read it, at any time. It is on GitHub, so it does not matter whether my Codespace is running.
 
 ###
 
@@ -749,7 +747,7 @@ e6b2850 (HEAD -> main, origin/main) Add subtitle
 publishing $
 ```
 
-The newest commit is at the top, and `origin/main` has moved up to it. Our new line inside `labs()` is `subtitle = "Two-seaters are the exception"`.
+The newest commit is at the top, and `origin/main` is beside it, so GitHub has it too. Our new line inside `labs()` is `subtitle = "Two-seaters are the exception"`.
 
 ###
 
@@ -778,7 +776,7 @@ Pushing sends my commits to the repo on GitHub, where my files are kept. Publish
 
 ###
 
-The two commands update different branches. A push updates `main`, which holds your files, and publishing updates `gh-pages`, which holds the page.
+Publish whenever you have a version that you want other people to read. You can push as often as you like before then, and the page does not change.
 
 ### Exercise 6
 
@@ -842,7 +840,7 @@ learnr2::question(
 https://github.com/your-username/publishing/blob/main/work.qmd
 ```
 
-In this URL, `main` is the branch and `work.qmd` is the file. You now have two addresses: `github.io` for the page and `github.com` for the code behind it.
+The address ends with the name of the file, `work.qmd`. You now have two addresses: `github.io` for the page and `github.com` for the code behind it.
 
 ## Summary
 

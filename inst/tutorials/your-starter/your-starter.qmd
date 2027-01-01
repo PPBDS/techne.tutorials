@@ -81,7 +81,7 @@ Then, in the bash Terminal, run `cat Dockerfile`. CP/CR.
 #| label: your-starter-1
 #| echo: false
 learnr2::question(
-  "In the Editor, create a new file with File -> New File... and save it as Dockerfile (no extension) at the top level of your your-starter repo, with exactly this content: a FROM line for ghcr.io/rocker-org/devcontainer/tidyverse:4.5; a RUN line that installs one package of your own, so this is provably your image (R -q -e 'install.packages(\"praise\")'); and a RUN line that is a smoke test, failing the build if the package did not install (R -q -e 'stopifnot(requireNamespace(\"praise\"))'). Then, in the bash Terminal, run cat Dockerfile. CP/CR.",
+  "In the Editor, create a new file with File -> New File... and save it as Dockerfile (no extension) at the top level of your your-starter repo, with exactly this content. First, a FROM line for ghcr.io/rocker-org/devcontainer/tidyverse:4.5. Second, a RUN line that installs one package of your own, so this is provably your image (R -q -e 'install.packages(\"praise\")'). Third, a RUN line that is a smoke test, failing the build if the package did not install (R -q -e 'stopifnot(requireNamespace(\"praise\"))'). Then, in the bash Terminal, run cat Dockerfile. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -327,7 +327,7 @@ In the bash Terminal, run `cat .devcontainer/devcontainer.json`. CP/CR.
 #| label: your-starter-7
 #| echo: false
 learnr2::question(
-  "Now the file that ties it together. In the bash Terminal, at the top level of your repo, run mkdir -p .devcontainer. Then, in the Editor, create a new file with File -> New File... and save it as /workspaces/your-starter/.devcontainer/devcontainer.json with this content, again replacing YOUR_USERNAME with your lowercase GitHub username: name your-starter; image ghcr.io/YOUR_USERNAME/your-starter:1.0.0; under customizations, vscode, the extension reditorsupport.r@2.8.8 and the settings r.plot.useHttpgd true, files.autoSave afterDelay, and editor.wordWrap on; and postAttachCommand echo 'your-starter is ready'. In the bash Terminal, run cat .devcontainer/devcontainer.json. CP/CR.",
+  "Now the file that ties it together. In the bash Terminal, at the top level of your repo, run mkdir -p .devcontainer. Then, in the Editor, create a new file with File -> New File... and save it as /workspaces/your-starter/.devcontainer/devcontainer.json with this content, again replacing YOUR_USERNAME with your lowercase GitHub username. The name is your-starter. The image is ghcr.io/YOUR_USERNAME/your-starter:1.0.0. Under customizations, vscode, put the extension reditorsupport.r@2.8.8 and the settings r.plot.useHttpgd true, files.autoSave afterDelay, and editor.wordWrap on. The postAttachCommand is echo 'your-starter is ready'. In the bash Terminal, run cat .devcontainer/devcontainer.json. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

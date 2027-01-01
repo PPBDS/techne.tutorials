@@ -1,5 +1,21 @@
 # techne.tutorials (development version)
 
+* Everything from David Kane's review of Workflow now applies to all 27
+  tutorials:
+    - Every voice question asks about a graphic or table students just made, or
+      about something they read in the last question or two. None asks them to
+      describe output, a file, or a web page that nobody explained.
+    - Knowledge drops that only said "yours will differ," or told students to
+      get in a habit, now teach something.
+    - Files, Publishing, Antigravity, and Analysis 2 through 4 no longer bring
+      up branches or untracked files. GitHub 1 now says what a remote is, and
+      GitHub 2 explains the letters beside file names in the Explorer.
+    - Every picture that shows a GitHub account shows `davekane-student`. 17
+      pictures were retaken and 4 are new: three in Terminal 2, one in Dotfiles.
+      Two in Devcontainers still show a Codespace before it was published.
+    - No warnings about unlikely problems, no names in all caps, no output shown
+      both as text and as a picture, and no semicolons in prose.
+
 * Every picture in Workflow that shows a GitHub account now shows the same
   student account.
 * Workflow, Orientation, Quarto, and Analysis 1 no longer explain Git ideas,
