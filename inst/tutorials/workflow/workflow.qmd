@@ -222,13 +222,17 @@ workflow $
 
 ### Exercise 3
 
-The Explorer should now show the `workflow` folder. There are two ways to get there. Both are normal.
+The Explorer should now show the `workflow` folder.
 
-**Most of the time, the window switches to the new folder by itself.** VS Code rebuilds itself around `/workspaces/workflow`. The old terminals, including **R Tutorial**, vanish from the Panel. A Welcome tab flashes and closes. The Chat side bar reopens. A fresh, single **bash** terminal appears, already at `workflow $`. The Explorer now shows the `workflow` folder, with one file in it, `AGENTS.md`. The process serving this tutorial survives the switch, so this browser tab keeps working even though the **R Tutorial** terminal is gone.
+![](images/workflow-after-trust.png){width=90% fig-alt="The VS Code window with red outlines around the three places that say workflow: the top of the Explorer, the bar at the top of the window, and the prompt, workflow $, in the bash Terminal."}
 
-![](images/workflow-after-trust.png){width=90% fig-alt="The VS Code window after it switches to the workflow folder. The Explorer shows AGENTS.md, and the prompt in the bash Terminal is workflow $."}
+VS Code tells you which project you are in, in three places: the bar at the top of the window, the first line of the Explorer, and the prompt in the bash Terminal. All three should say `workflow`. Check them whenever you are not sure where you are working.
 
-**Sometimes nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Open the folder yourself: open the Application Menu in the top-left corner, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked. The same rebuild follows.
+###
+
+**Most of the time, the window switches to the new folder by itself.** VS Code closes the old terminals, including **R Tutorial**, opens Chat again, and starts a fresh **bash** Terminal in `/workspaces/workflow`. This tutorial keeps working in its own browser tab, even though the **R Tutorial** terminal is gone.
+
+**In rare cases, nothing switches.** The prompt says `workflow $`, but the Explorer still says `CODESPACE-STARTER`, and VS Code never asked about trust. Then open the folder yourself. In the Application Menu, choose `File -> Open Folder...`, type `/workspaces/workflow` in the box, and press **OK**. Click **Trust Folder & Continue** when asked.
 
 ![](images/open-folder-dialog.png){width=90% fig-alt="The Open Folder box, with /workspaces/ typed in it and the folders codespace-starter and workflow listed below."}
 
