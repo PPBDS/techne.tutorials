@@ -2,6 +2,46 @@
 
 ## techne.tutorials (development version)
 
+- David Kane’s review of Orientation and Analysis 1 now applies to all
+  27 tutorials:
+
+  - Every description is one sentence. The Introduction and each section
+    with exercises open with two sentences, and no section has more than
+    one Continue button of its own before its first exercise.
+  - Workflow and Files, like Orientation, say that the student probably
+    started from a GitHub Codespace, with a link to Getting Started.
+    Only Orientation asks for Chrome or Edge.
+  - Working with an AI agent is three steps: you say what you want, the
+    agent edits the files and renders, and you look at the result.
+    Students are no longer told to review an agent’s changes, its code
+    or its diffs.
+  - Every answer that comes from a terminal shows the prompt with the
+    command, the result, and the next prompt.
+  - Tutorials that open a page with Live Server say that the right-click
+    works only in the Explorer, not in the Source Control view, and the
+    early ones say why students run `quarto render` themselves.
+  - R prompts show version 4.6.2.
+
+- Publishing and Websites 2 now show what `show_file()` really prints
+  for a file with code chunks, which is its last chunk.
+
+- In Orientation and Analysis 1, every answer that comes from a terminal
+  now looks like the terminal: the prompt with the command, the result,
+  and the next prompt.
+
+- Analysis 1 describes working with an AI agent correctly: you tell the
+  agent what you want, it edits the files and renders the result, and
+  you look at the result and decide what to do next. Students are no
+  longer told to review the agent’s changes. The Introduction opens with
+  two sentences.
+
+- Orientation follows David Kane’s review. The Introduction and each
+  section open with two sentences, and no section has more than one
+  Continue button of its own before its first exercise. The link to
+  Getting Started now goes to the Techne book. The end of the tutorial
+  repeats two more of its lessons: where the answer file goes, and how
+  to stop or delete a Codespace.
+
 - The tutorials follow image 1.4.9: `agy` 1.6.7, which no longer updates
   itself in our Codespace, so Antigravity’s banner and `agy --version`
   show the version the image pins. Every build of the image now installs
