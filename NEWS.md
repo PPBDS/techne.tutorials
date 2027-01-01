@@ -1,5 +1,9 @@
 # techne.tutorials (development version)
 
+* Workflow shows the parts of the VS Code window one at a time. Each part has
+  its own step, with two or three sentences and a picture with that part
+  outlined in red.
+
 * Everything from David Kane's review of Quarto now applies to all 27
   tutorials:
     - No tutorial mentions another one, earlier or later, unless students need
