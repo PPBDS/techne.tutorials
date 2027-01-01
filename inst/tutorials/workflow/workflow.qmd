@@ -210,7 +210,7 @@ learnr2::question(
 ```{.output}
 workflow $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************

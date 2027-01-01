@@ -74,7 +74,7 @@ learnr2::question(
 ```{.output}
 workspaces $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
@@ -823,7 +823,7 @@ And the final `gh auth status`:
 ```{.output}
 codespace-starter $ gh auth status
 github.com
-  ✓ Logged in to github.com account your-username (/home/rstudio/.config/gh/hosts.yml)
+  ✓ Logged in to github.com account your-username (/home/codespace/.config/gh/hosts.yml)
   - Active account: true
   - Git operations protocol: https
   - Token: gho_************************************
