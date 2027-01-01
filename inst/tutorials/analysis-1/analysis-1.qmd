@@ -29,15 +29,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial is practice with our basic tools — Quarto documents, the Terminal, Git, and an AI agent — in the course of a small data analysis. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
-
-You will use AI to analyze a year of Billboard Hot 100 chart rankings. Your job is to steer the analysis, render often, inspect the output, and decide what the data can honestly show.
-
-Open this tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+This tutorial is practice with our basic tools --- Quarto documents, the Terminal, Git, and an AI agent --- in the course of a small data analysis. You will use AI to analyze a year of Billboard Hot 100 chart rankings, from downloading the data to publishing a plot of three notable hits.
 
 ###
 
-Use AI however you like. The rhythm is always the same: describe the result you want, let the agent edit your files, review its changes, render, and inspect the output.
+Use AI however you like. The steps are always the same:
+
+1. You tell the agent what you want.
+2. The agent edits the files and renders the result, usually as an HTML file.
+3. You look at the result and decide what to do next.
+
+Getting good at these steps takes lots of practice. Your job is to steer the analysis and to decide what the data can honestly show. The R ideas involved (importing a CSV, tidying data, and layering a plot) are covered in depth in [*R for Data Science (2e)*](https://r4ds.hadley.nz/).
 
 ### Exercise 1
 
@@ -49,7 +51,7 @@ Create a new file, `work.qmd`, with the title `"Billboard Hot 100"` and your nam
 quarto render work.qmd
 ```
 
-Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just tell you to "Render" when we want you to take these steps: render in the bash Terminal, then glance at the refreshed Live Server tab.
+Open `work.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render, so you always have a live view of your finished page. Going forward, we will just say "Render." That means: have the agent render the file, or run the command yourself, and then look at the refreshed Live Server tab.
 
 In the bash Terminal, run `ls`.
 

@@ -1,5 +1,10 @@
 # techne.tutorials (development version)
 
+* Analysis 1 describes working with an AI agent correctly: you tell the agent
+  what you want, it edits the files and renders the result, and you look at the
+  result and decide what to do next. Students are no longer told to review the
+  agent's changes. The Introduction opens with two sentences.
+
 * Orientation follows David Kane's review. The Introduction and each section
   open with two sentences, and no section has more than one Continue button of
   its own before its first exercise. The link to Getting Started now goes to
