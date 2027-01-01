@@ -31,6 +31,8 @@ After starting the tutorial, your Codespace looks something like this:
 
 ![](images/gs-1.png){width=90%}
 
+You do not have to use our Codespace. You can also do these tutorials in a Codespace of your own, or on your own computer. Ours is just easier, because the tools are already installed: R, Quarto, and VS Code extensions such as Live Server and R Tutorials. Anywhere else, you need to install those tools, or similar ones, yourself.
+
 ## Bash Terminal
 
 The **bash Terminal** is a text-based interface in which you type commands to tell your Codespace what to do. You send a command, the terminal executes it, and it (usually) gives you something back.

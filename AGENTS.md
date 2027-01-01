@@ -168,9 +168,8 @@ do not exist locally: a tool like `connect-repo` only exists when you begin from
 `git` commands) and clones it to their machine.
 
 We do **not** teach these local-vs-Codespace differences — the tutorials are written
-for the Codespace path — but we do **mention** them on occasion, so a local student
-isn't left stranded. **TODO: revisit which tutorials should carry these mentions, and
-where.** Right now they appear ad hoc; they deserve deliberate placement.
+for the Codespace path. Orientation says once that students may work elsewhere and
+which tools they then need. Later tutorials do not raise the topic.
 
 ## Generic knowledge drops to integrate
 

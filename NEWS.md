@@ -4,7 +4,10 @@
   Students label the chunk that loads the **tidyverse** `load-packages`.
 
 * Quarto no longer points back to earlier tutorials. It gives the reminder
-  itself instead.
+  itself instead. It also no longer says where students should run it.
+
+* Orientation says that students may use their own Codespace or computer, and
+  which tools they then need.
 
 * David Kane's review of Orientation and Analysis 1 now applies to all 27
   tutorials:
