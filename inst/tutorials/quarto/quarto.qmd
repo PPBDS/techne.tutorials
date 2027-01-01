@@ -2,7 +2,9 @@
 title: Quarto
 author: David Kane
 description: "An introduction to Quarto documents: YAML headers, Markdown, code chunks with chunk options, and the difference between a Quarto document and the R Terminal."
-format: live-html
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 learnr2:
@@ -190,7 +192,7 @@ format: html
 
 ## Quarto
 
-Quarto enables you to weave together content and executable code into a finished document.
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto, see <https://quarto.org>.
 
 ## Running Code
 
@@ -209,6 +211,14 @@ You can add options to executable code like this:
 
 The `echo: false` option disables the printing of code (only output is displayed).
 ````
+
+###
+
+This is how the top of that file looks in VS Code:
+
+![](images/q-4-wrap.png){width=90%}
+
+Look at the line numbers. Line 9 fills two rows on the screen, but it is still one line. VS Code **wraps** long lines so that you can read them without scrolling. This tutorial does the same with code. Wrapping does not change the file, and a long line that you copy and paste is still one line.
 
 ### 
 

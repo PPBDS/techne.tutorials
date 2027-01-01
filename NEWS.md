@@ -10,6 +10,9 @@
   longer say that the tutorial is done "in a repo," because it is done in the
   browser.
 
+* Quarto wraps long lines of code, as VS Code does, and explains that a wrapped
+  line is still one line.
+
 * Quarto links to quarto.org once, not four times, and no longer recommends AI
   for getting answers. Analysis 1 no longer says "Use AI however you like."
 
