@@ -1,5 +1,7 @@
 # techne.tutorials (development version)
 
+* Every picture in Workflow that shows a GitHub account now shows the same
+  student account.
 * Workflow, Orientation, Quarto, and Analysis 1 no longer explain Git ideas,
   such as branches, remotes, and untracked files, which GitHub 1 through 3 cover.
 * Voice questions in Workflow, Orientation, and Quarto ask only about a picture
