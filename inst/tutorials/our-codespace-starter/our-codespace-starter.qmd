@@ -159,7 +159,7 @@ learnr2::question(
 ###
 
 ```{.output}
-"image": "ghcr.io/ppbds/devcontainer:1.4.13",
+"image": "ghcr.io/ppbds/devcontainer:1.4.14",
 ```
 
 ###
