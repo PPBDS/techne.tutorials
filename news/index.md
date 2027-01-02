@@ -72,7 +72,7 @@
   - The wordiest exercises are two exercises each, in Workflow,
     Antigravity and Analysis 5. Nothing was cut.
 
-- Our Codespace Starter and GitHub 2 name image 1.4.13.
+- Our Codespace Starter and GitHub 2 name image 1.4.14.
 
 - The plot in Websites 2 has a legend with three rows, so that the last
   song is no longer cut off.
